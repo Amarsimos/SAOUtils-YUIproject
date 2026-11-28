@@ -96,7 +96,19 @@ var EDIT_RULES = ["",
 // The user message of that request: what is wanted, the code so far (when changing it) and, when
 // asked again, what went wrong. whole: the complete code is asked for (the last way out when the
 // edits do not fit); fresh: a new widget asked again, its code is the last try, not one to change.
-function codeRequest(request, currentCode, problem, whole, fresh) {
+// The language of the texts in the widget (titles, buttons, hints…) when the UI is not Chinese: the
+// rules are Chinese, so without this the model writes Chinese texts. code: "zh", "ja" or "en" (Bench's
+// languageCode, from the translation itself).
+function languageRule(code) {
+    if (code === "ja")
+        return "挂件里给人看的文字（标题、按钮、提示、占位文字等）一律用日语，不要用中文。";
+    if (code && code !== "zh")
+        return "挂件里给人看的文字（标题、按钮、提示、占位文字等）一律用英语，不要用中文。";
+    return "";
+}
+
+// language: the UI's language code (languageRule), last in the request so the model keeps it.
+function codeRequest(request, currentCode, problem, whole, fresh, language) {
     var parts = [];
     if (currentCode)
         parts.push((fresh ? "上一次写出的代码：" : "现在的代码：") + "\n```qml\n" + currentCode + "\n```");
@@ -107,6 +119,9 @@ function codeRequest(request, currentCode, problem, whole, fresh) {
 
     if (whole)
         parts.push("这一次请不要用 SEARCH/REPLACE，直接输出改好后的完整代码（一个 ```qml 代码块）。");
+
+    if (languageRule(language))
+        parts.push(languageRule(language));
 
     return parts.join("\n\n");
 }

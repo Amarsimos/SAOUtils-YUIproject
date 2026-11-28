@@ -198,5 +198,14 @@ test("api.js: Scan Cores (the model list's address, chat models only, newest fir
     assert.strictEqual(A.modelOf({ model: "picked", customModel: "typed" }), "typed");
 });
 
+test("the request asks for the widget's texts in the UI's language, last; none for Chinese", () => {
+    const ja = W.codeRequest("a clock", "", "", false, false, "ja");
+    assert.ok(ja.endsWith(W.languageRule("ja")) && W.languageRule("ja").includes("日语"));
+    assert.ok(W.codeRequest("a clock", "", "", false, false, "en").endsWith(W.languageRule("en")));
+    assert.ok(W.languageRule("en").includes("英语"));
+    assert.strictEqual(W.languageRule("zh"), "");
+    assert.strictEqual(W.codeRequest("a clock", "", "", false, false, "zh"), W.codeRequest("a clock", "", "", false, false));
+});
+
 console.log(passed + " passed, " + failed + " failed");
 process.exit(failed ? 1 : 0);

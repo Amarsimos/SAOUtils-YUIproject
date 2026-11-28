@@ -14,6 +14,9 @@ QtObject {
     id: bench
 
     property var widgets: []
+    // The UI's language as the translation itself says it ("zh", "ja"; "en" without one): the texts in
+    // a written widget are asked for in it (Writer.languageRule).
+    readonly property string languageCode: qsTr("en", "language code of this translation")
     // The Link interface (section 12 of "Seedling Development Plan.md"): what MHCP-YUI may call here
     // (linkVersion, attach, attached, detach, widgets, write, stop, ownSetup) and what Seedling may call of her
     // (her YuiPort). Goes up when it changes in a way that breaks the other side.
@@ -571,7 +574,7 @@ QtObject {
             var edits = editing && !whole;
             // The whole code asked for: the edit format is left out of the rules.
             var system = Writer.codePrompt(network, editing, keys, editing && whole) + extra;
-            current_job.handle = ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing), function(soFar) {
+            current_job.handle = ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing, languageCode), function(soFar) {
                 var count = edits ? Writer.editCount(soFar) : 0;
                 if (count > 0) {
                     if (count !== state.edits) {
