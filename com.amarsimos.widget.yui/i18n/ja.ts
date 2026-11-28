@@ -2681,21 +2681,25 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="1687"/>
+        <location filename="../qml/main-stand.qml" line="3415"/>
         <source>Mood noted: %1/5</source>
         <translation>気分を記録：%1/5</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="1691"/>
+        <location filename="../qml/main-stand.qml" line="3397"/>
         <source>Reminder set: </source>
         <translation>リマインダー設定：</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="1691"/>
+        <location filename="../qml/main-stand.qml" line="3397"/>
         <source>daily </source>
         <translation>毎日 </translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="1695"/>
+        <location filename="../qml/main-stand.qml" line="3406"/>
         <source>Noted: %1</source>
         <translation>メモしました：%1</translation>
     </message>
@@ -2711,6 +2715,7 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="1709"/>
+        <location filename="../qml/main-stand.qml" line="3357"/>
         <source>Done: %1</source>
         <translation>完了：%1</translation>
     </message>
@@ -2998,6 +3003,11 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>警告！今月の Col が予算を超えました……合計 %1k tokens 使いました。%2、少し節約しませんか？(・_・;)</translation>
     </message>
     <message>
+        <location filename="../qml/main-stand.qml" line="3348"/>
+        <source>Reminder cancelled: %1</source>
+        <translation>リマインダーを取り消しました：%1</translation>
+    </message>
+    <message>
         <location filename="../qml/main-stand.qml" line="3357"/>
         <location filename="../qml/main-stand.qml" line="3406"/>
         <source>Quest Log</source>
@@ -3022,6 +3032,11 @@ Start Everything first, then ask Yui to search again!</source>
         <location filename="../qml/main-stand.qml" line="3680"/>
         <source>Weekly Report</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/main-stand.qml" line="3680"/>
+        <source>This week&apos;s summary is ready~</source>
+        <translation>今週のまとめができましたよ～</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="3732"/>
@@ -3097,6 +3112,20 @@ Start Everything first, then ask Yui to search again!</source>
         <location filename="../qml/main-stand.qml" line="4137"/>
         <source>Seedling</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/main-stand.qml" line="4137"/>
+        <source>Yui is now using the AI set up in Seedling (%1 · %2)~ To change it, just do so in Cardinal System.</source>
+        <translation>ユイは Seedling で設定された AI（%1 · %2）を使うことにしました～ 変えたいときは Cardinal System で変更してくださいね。</translation>
+    </message>
+    <message>
+        <location filename="../qml/main-stand.qml" line="4222"/>
+        <source>%1, Seedling has nowhere to be planted yet…
+Open the widget library?
+Please drag &quot;Seedling&quot; onto the desktop~</source>
+        <translation>%1、Seedling を植える場所がまだありません……
+ウィジェットライブラリを開きますか？
+「Seedling」をデスクトップにドラッグしてくださいね～</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="4243"/>

@@ -2691,26 +2691,30 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+212"/>
+        <location line="+1728"/>
         <source>Mood noted: %1/5</source>
         <translation>心情记录：%1/5</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-1724"/>
+        <location line="+1706"/>
         <source>Reminder set: </source>
         <translation>已设提醒：</translation>
     </message>
     <message>
-        <location line="+0"/>
+        <location line="-1706"/>
+        <location line="+1706"/>
         <source>daily </source>
         <translation>每天 </translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="-1702"/>
+        <location line="+1711"/>
         <source>Noted: %1</source>
         <translation>已记下：%1</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-1702"/>
         <source>Sword skill: %1</source>
         <translation>剑技：%1</translation>
     </message>
@@ -2721,11 +2725,12 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+5"/>
+        <location line="+1648"/>
         <source>Done: %1</source>
         <translation>已完成：%1</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="-1615"/>
         <location line="+420"/>
         <source>This kind of action is turned off in System Authority; nothing was done</source>
         <translation>已在 System Authority 中关闭这类代行，没有执行</translation>
@@ -2979,7 +2984,12 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>警告！这个月的 Col 已经超出预算了……一共用掉了 %1k tokens。%2，要不要省着点用呢？(・_・;)</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+54"/>
+        <source>Reminder cancelled: %1</source>
+        <translation>已取消提醒：%1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <location line="+49"/>
         <source>Quest Log</source>
         <translation type="unfinished"></translation>
@@ -3003,6 +3013,11 @@ Start Everything first, then ask Yui to search again!</source>
         <location line="+1"/>
         <source>Weekly Report</source>
         <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>This week&apos;s summary is ready~</source>
+        <translation>这周的小结写好啦～</translation>
     </message>
     <message>
         <location line="+52"/>
@@ -3080,7 +3095,21 @@ Start Everything first, then ask Yui to search again!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+0"/>
+        <source>Yui is now using the AI set up in Seedling (%1 · %2)~ To change it, just do so in Cardinal System.</source>
+        <translation>结衣用上了 Seedling 里设置好的 AI（%1 · %2）哦～想换的话在 Cardinal System 里改就好。</translation>
+    </message>
+    <message>
+        <location line="+85"/>
+        <source>%1, Seedling has nowhere to be planted yet…
+Open the widget library?
+Please drag &quot;Seedling&quot; onto the desktop~</source>
+        <translation>%1，Seedling 还没地方种下呢……
+要打开挂件库吗？
+请把「Seedling」拖到桌面上哦～</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source>Seedling has nowhere to plant, so no growing this time. When you want one, put a Seedling on the desktop first, then call Yui</source>
         <translation>Seedling 没有能种下的地方，这次就先不培育了。想要的时候，先在桌面放一个 Seedling，再叫结衣一声吧</translation>
     </message>

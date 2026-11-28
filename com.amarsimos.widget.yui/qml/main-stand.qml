@@ -3345,7 +3345,7 @@ T.Widget {
                 return false;
 
             deleteReminder(next.id);
-            actionSay(qsTr("Alarm"), "⏰ 已取消提醒：" + next.text);
+            actionSay(qsTr("Alarm"), "⏰ " + qsTr("Reminder cancelled: %1").arg(next.text));
         } else if (command === "add_note") {
             openQuickInput("note");
         } else if (command === "finish_note") {
@@ -3354,7 +3354,7 @@ T.Widget {
                 return false;
 
             editNote(first.id, first.text, true);
-            actionSay(qsTr("Quest Log"), "✅ 已完成：" + first.text);
+            actionSay(qsTr("Quest Log"), "✅ " + qsTr("Done: %1").arg(first.text));
         } else if (command === "record_mood") {
             openQuickInput("mood");
         } else if (command === "weekly_report") {
@@ -3394,7 +3394,7 @@ T.Widget {
             return false;
 
         addReminder(reminder);
-        actionSay(qsTr("Alarm"), "⏰ 已设提醒：" + Qt.formatDateTime(new Date(reminder.due), reminder.daily ? "每天 HH:mm" : "MM-dd HH:mm") + " " + reminder.text);
+        actionSay(qsTr("Alarm"), "⏰ " + qsTr("Reminder set: ") + (reminder.daily ? qsTr("daily ") + Qt.formatDateTime(new Date(reminder.due), "HH:mm") : Qt.formatDateTime(new Date(reminder.due), "MM-dd HH:mm")) + " " + reminder.text);
         return true;
     }
 
@@ -3403,7 +3403,7 @@ T.Widget {
             return false;
 
         addQuestNote(text);
-        actionSay(qsTr("Quest Log"), "📜 已记下：" + String(text).trim());
+        actionSay(qsTr("Quest Log"), "📜 " + qsTr("Noted: %1").arg(String(text).trim()));
         return true;
     }
 
@@ -3412,7 +3412,7 @@ T.Widget {
             "score": score,
             "note": String(note || "").trim()
         });
-        actionSay(qsTr("Mental Record"), "📝 心情记录：" + score + "/5" + (String(note || "").trim() ? " " + String(note).trim() : ""));
+        actionSay(qsTr("Mental Record"), "📝 " + qsTr("Mood noted: %1/5").arg(score) + (String(note || "").trim() ? " " + String(note).trim() : ""));
         return true;
     }
 
@@ -3677,7 +3677,7 @@ T.Widget {
 
             if (announceIt) {
                 appendMessage("ai", "📊 " + qsTr("%1, this week's summary is ready~ It's in Records in System Console, take a look when you have time (｡･ω･｡)").arg(userTitle()), false, true);
-                announce(qsTr("Weekly Report"), "📊 这周的小结写好啦～");
+                announce(qsTr("Weekly Report"), "📊 " + qsTr("This week's summary is ready~"));
             }
             onDone("");
         }, textConfig());
@@ -4134,7 +4134,7 @@ T.Widget {
             widget.settings.provider_settings = all;
             widget.settings.provider = provider.id;
             diag("seedling: Yui uses Seedling's connection (" + provider.id + ", " + own.model + ")");
-            actionSay(qsTr("Seedling"), "结衣用上了 Seedling 里设置好的 AI（" + own.title + " · " + own.model + "）哦～想换的话在 Cardinal System 里改就好。");
+            actionSay(qsTr("Seedling"), qsTr("Yui is now using the AI set up in Seedling (%1 · %2)~ To change it, just do so in Cardinal System.").arg(own.title).arg(own.model));
         })();
     }
 
@@ -4219,7 +4219,7 @@ T.Widget {
         });
 
         // SAO Utils' message box shows about three short lines (more is cut off with "...").
-        askConfirm(qsTr("Navigation"), title + "，Seedling 还没地方种下呢……\n要打开挂件库吗？\n请把「Seedling」拖到桌面上哦～", function() {
+        askConfirm(qsTr("Navigation"), qsTr("%1, Seedling has nowhere to be planted yet…\nOpen the widget library?\nPlease drag \"Seedling\" onto the desktop~").arg(title), function() {
             var opened = NVG.SystemCall.manageWidgets();
             diag("seedling: no widget on the desktop, widget manager " + (opened ? "opened" : "could not be opened"));
             // The manager closing is not seen: waiting ends after a while with nothing placed (at once
