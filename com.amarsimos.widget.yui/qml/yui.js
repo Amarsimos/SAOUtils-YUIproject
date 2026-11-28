@@ -2434,7 +2434,7 @@ var ELEMENTS = {
 };
 
 // Every easter egg command, for Inspect Entire Command List's window: [section, its lines].
-var COMMAND_LIST = [["神圣术 · System Call, …", ["Generate Luminous / Thermal / Cryogenic / Aerial / Aqueous / Metallic / Umbra Element", "Discharge", "Burst Element", "Enhance Armament", "Release Recollection", "Transfer Durability", "Inspect Entire Command List"]], ["剑技 · 直接念招式名", ["Starburst Stream", "Mother's Rosario"]]];
+var COMMAND_LIST = [["神圣术 · System Call, …", ["Generate Luminous / Thermal / Cryogenic / Aerial / Aqueous / Metallic / Umbra Element", "Discharge", "Burst Element", "Enhance Armament", "Release Recollection", "Transfer Durability", "Inspect Entire Command List"]], ["剑技 · 直接念招式名", ["Starburst Stream（爸爸 · 桐人）", "Mother's Rosario（妈妈 · 亚丝娜）"]]];
 
 // The "System Call" easter egg (Sacred Arts of Alicization) and the two signature sword skills (Starburst
 // Stream, Mother's Rosario, said alone or after System Call). Returns null when the text is neither,
@@ -2446,6 +2446,15 @@ function systemCall(text, title, loads) {
     var skill = /^(?:(?:system\s*call|システムコール|系统呼叫)\s*[,，、.。!！]?\s*)?(starburst\s*stream|mother'?s\s*rosario|スターバースト・?ストリーム|マザーズ・?ロザリオ|星爆气流斩|圣母圣咏)\s*[.。!！]*$/i.exec(said);
     if (skill) {
         var starburst = /starburst|スターバースト|星爆/i.test(skill[1]);
+        // Each skill is its owner's: Starburst Stream Kirito's (papa), Mother's Rosario Asuna's (mama, from
+        // Yuuki). The other one is not cast; Yui says whose it is.
+        var mama = title === titleOf("mama");
+        if (starburst === mama)
+            return {
+                "reply": starburst ? "诶？Starburst Stream 是爸爸的二刀流剑技呢……" + title + "的话，有纪姐姐留下的 Mother's Rosario 才是你的剑技哦～ (｡•ᴗ-)" : "诶？Mother's Rosario 是有纪姐姐送给妈妈的剑技，只有妈妈才能用哦～" + title + "的招牌是 Starburst Stream 吧？(・ω・)",
+                "effect": null
+            };
+
         return {
             // Starburst Stream: the fight with The Gleam Eyes on the 74th floor (before Yui met them, so she
             // saw it in Cardinal's records).

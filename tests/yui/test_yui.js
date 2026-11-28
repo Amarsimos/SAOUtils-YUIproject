@@ -357,10 +357,14 @@ test("more system calls", () => {
     assert.strictEqual(Yui.systemCall("system call release recollection", "爸爸").effect.kind, "release");
     assert.strictEqual(Yui.systemCall("System Call, Transfer Durability", "爸爸").effect.kind, "transfer");
     // The sword skills: said alone (any case, a "!" after) or after System Call; not inside a sentence.
-    assert.strictEqual(Yui.systemCall("Starburst Stream!", "妈妈").effect.kind, "starburst");
-    assert.ok(Yui.systemCall("starburst stream", "妈妈").reply.includes("妈妈"));
-    assert.strictEqual(Yui.systemCall("System Call, Mother's Rosario", "爸爸").effect.kind, "rosario");
-    assert.strictEqual(Yui.systemCall("Mothers Rosario", "爸爸").effect.kind, "rosario");
+    assert.strictEqual(Yui.systemCall("Starburst Stream!", "爸爸").effect.kind, "starburst");
+    assert.ok(Yui.systemCall("starburst stream", "爸爸").reply.includes("爸爸"));
+    assert.strictEqual(Yui.systemCall("System Call, Mother's Rosario", "妈妈").effect.kind, "rosario");
+    assert.strictEqual(Yui.systemCall("Mothers Rosario", "妈妈").effect.kind, "rosario");
+    // Each skill only for its owner: Starburst Stream papa's (Kirito), Mother's Rosario mama's (Asuna).
+    assert.strictEqual(Yui.systemCall("Starburst Stream", "妈妈").effect, null);
+    assert.ok(Yui.systemCall("Starburst Stream", "妈妈").reply.includes("Mother's Rosario"));
+    assert.strictEqual(Yui.systemCall("Mother's Rosario", "爸爸").effect, null);
     assert.strictEqual(Yui.systemCall("我好喜欢 Starburst Stream 这招", "爸爸"), null);
     const durability = Yui.systemCall("System Call, Transfer Durability", "爸爸", { cpu: 41.6, gpu: NaN, ram: 70 });
     assert.ok(durability.reply.includes("CPU 42%") && durability.reply.includes("内存 70%") && !durability.reply.includes("GPU"));
