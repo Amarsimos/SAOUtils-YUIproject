@@ -4,32 +4,32 @@
 <context>
     <name>Bench</name>
     <message>
-        <location filename="../qml/link/Bench.qml" line="442"/>
+        <location filename="../qml/link/Bench.qml" line="459"/>
         <source>The disclaimer was not accepted, so nothing was written.</source>
         <translation>没有同意免责声明，所以没有写挂件。</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="492"/>
+        <location filename="../qml/link/Bench.qml" line="528"/>
         <source>The edits did not fit · Thinking about the whole code...</source>
         <translation>修改没能对上 · 正在重新思考整段代码...</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="503"/>
+        <location filename="../qml/link/Bench.qml" line="539"/>
         <source>Thinking about the fix (%1 / 2): %2</source>
         <translation>正在思考修复方法（%1 / 2）：%2</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="509"/>
+        <location filename="../qml/link/Bench.qml" line="545"/>
         <source>Checking and rendering...</source>
         <translation>正在检查并渲染...</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="543"/>
+        <location filename="../qml/link/Bench.qml" line="579"/>
         <source>Changing · %1 place(s)</source>
         <translation>正在修改 · %1 处</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="558"/>
+        <location filename="../qml/link/Bench.qml" line="594"/>
         <source>Writing · %1 lines</source>
         <translation>正在编写 · %1 行</translation>
     </message>

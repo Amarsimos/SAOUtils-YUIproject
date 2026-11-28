@@ -2496,7 +2496,7 @@
 <context>
     <name>main-stand</name>
     <message>
-        <location filename="../qml/main-stand.qml" line="+1965"/>
+        <location filename="../qml/main-stand.qml" line="+1959"/>
         <source>Yui will search for:</source>
         <translation>结衣将为你搜索：</translation>
     </message>
@@ -2506,19 +2506,19 @@
         <translation>结衣将为你打开这个页面：</translation>
     </message>
     <message>
-        <location line="+3198"/>
+        <location line="+3217"/>
         <source>MHCP-YUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3181"/>
-        <location line="+2214"/>
+        <location line="-3200"/>
+        <location line="+2233"/>
         <location line="+1081"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4491"/>
+        <location line="-4504"/>
         <source>Sword Skills</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2529,7 +2529,7 @@
     </message>
     <message>
         <location line="+73"/>
-        <location line="+2482"/>
+        <location line="+2476"/>
         <location line="+49"/>
         <source>Alarm</source>
         <translation type="unfinished"></translation>
@@ -2621,7 +2621,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+134"/>
+        <location line="+153"/>
         <source>%1 widgets growing</source>
         <translation>%1 个挂件在培育中</translation>
     </message>
@@ -2676,7 +2676,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2381"/>
+        <location line="+2194"/>
         <source>New messages</source>
         <translation>以下是新消息</translation>
     </message>
@@ -2701,7 +2701,7 @@
         <translation>System Authority</translation>
     </message>
     <message>
-        <location line="-2291"/>
+        <location line="-2104"/>
         <location line="+10"/>
         <location line="+61"/>
         <location line="+204"/>
@@ -2709,7 +2709,7 @@
         <location line="+11"/>
         <location line="+2"/>
         <location line="+5"/>
-        <location line="+1985"/>
+        <location line="+1798"/>
         <source>Mental Health Counseling</source>
         <translation>Mental Health Counseling</translation>
     </message>
@@ -2719,19 +2719,19 @@
         <translation>对结衣说点什么……</translation>
     </message>
     <message>
-        <location line="-6406"/>
-        <location line="+6440"/>
+        <location line="-6232"/>
+        <location line="+6266"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-6447"/>
-        <location line="+6447"/>
+        <location line="-6273"/>
+        <location line="+6273"/>
         <source>Send</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4448"/>
+        <location line="-4280"/>
         <source>Close %1 without asking from now on?
 You can change this in System Authority.</source>
         <translation>以后关闭 %1 时不再询问吗？
@@ -2743,7 +2743,7 @@ You can change this in System Authority.</source>
         <translation>备份写入失败，所以没有删除任何内容。请查看 System Authority 的日志。</translation>
     </message>
     <message>
-        <location line="+4006"/>
+        <location line="+3838"/>
         <source>Reset Log</source>
         <translation type="unfinished"></translation>
     </message>

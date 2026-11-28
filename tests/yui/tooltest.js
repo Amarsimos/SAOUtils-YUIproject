@@ -3,6 +3,7 @@
 // parseReply for the emotion tag, then toolCallToAction for every tool call. node tooltest.js <model>
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 
 const path = require("path");
 const root = path.join(__dirname, "..", "..", "com.amarsimos.widget.yui", "qml") + "/";
@@ -11,7 +12,7 @@ const ollama = process.env.OLLAMA_URL || "http://127.0.0.1:11434";
 const results = path.join(__dirname, "results");
 fs.mkdirSync(results, { recursive: true });
 const Yui = {};
-vm.runInNewContext(fs.readFileSync(root + "yui.js", "utf8").replace(/^\.pragma library\s*$/m, ""), Yui);
+qt.run(fs.readFileSync(root + "yui.js", "utf8").replace(/^\.pragma library\s*$/m, ""), Yui);
 const qml = fs.readFileSync(root + "main-stand.qml", "utf8");
 const persona = JSON.parse(qml.match(/readonly property string defaultSystemPrompt: ("(?:[^"\\]|\\.)*")/)[1]);
 

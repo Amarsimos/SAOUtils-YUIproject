@@ -3,11 +3,12 @@
 // changing a prompt: node tests/yui/prompt_doc.js (Seedling's: tests/seedling/prompt_doc.js)
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 const path = require("path");
 
 const root = path.join(__dirname, "..", "..");
 const Y = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, "com.amarsimos.widget.yui/qml/yui.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
+qt.run(fs.readFileSync(path.join(root, "com.amarsimos.widget.yui/qml/yui.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
 const qml = fs.readFileSync(path.join(root, "com.amarsimos.widget.yui/qml/main-stand.qml"), "utf8");
 const persona = JSON.parse(qml.match(/readonly property string defaultSystemPrompt: ("(?:[^"\\]|\\.)*")/)[1]);
 
