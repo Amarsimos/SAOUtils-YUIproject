@@ -290,8 +290,7 @@ NVG.View {
             font.family: bubble.fontFamily
             font.pixelSize: 13
             wrapMode: Text.Wrap
-            // Room for the longer Japanese / English lines (6 cut them off).
-            maximumLineCount: 10
+            maximumLineCount: 6
             elide: Text.ElideRight
             textFormat: Text.PlainText
         }
