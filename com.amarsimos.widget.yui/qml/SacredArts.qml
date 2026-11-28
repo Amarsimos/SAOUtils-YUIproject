@@ -13,7 +13,7 @@ import "yui.js" as Yui
 // into light, appearing in a burst) and back home once nothing plays any more; for a sword skill she is
 // hidden anyway.
 // Inspect Entire Command List opens Stacia's window (the translucent violet system window) with every
-// easter egg (Yui.COMMAND_LIST); a click or 10 s closes it.
+// easter egg (Yui.COMMAND_LIST); a click elsewhere, or 5 s without the mouse on it, closes it.
 Item {
     id: arts
 
@@ -364,7 +364,6 @@ Item {
                                         arts.copyText(modelData[0]);
                                         copyButton.copied = true;
                                         copiedReset.restart();
-                                        staciaTimer.restart();
                                     }
                                 }
 
@@ -387,12 +386,23 @@ Item {
 
         }
 
-        // Under the lines, so their Copy buttons get their clicks.
+        // Clicks on the window stay in it (not the click-away below); under the lines, so their Copy
+        // buttons get theirs.
         MouseArea {
             z: -1
             anchors.fill: parent
-            cursorShape: Qt.PointingHandCursor
-            onClicked: stacia.open = false
+        }
+
+        // While the mouse is on it, it stays; 5 s after the mouse leaves (or it opens without), it closes.
+        HoverHandler {
+            id: staciaHover
+
+            onHoveredChanged: {
+                if (hovered)
+                    staciaTimer.stop();
+                else if (stacia.open)
+                    staciaTimer.restart();
+            }
         }
 
         gradient: Gradient {
@@ -413,8 +423,22 @@ Item {
     Timer {
         id: staciaTimer
 
-        interval: 10000
-        onTriggered: stacia.open = false
+        interval: 5000
+        onTriggered: {
+            if (!staciaHover.hovered)
+                stacia.open = false;
+        }
+    }
+
+    // A click anywhere else in the view closes Stacia's window and still goes on to what is under it.
+    MouseArea {
+        z: -1
+        anchors.fill: parent
+        enabled: stacia.open
+        onPressed: {
+            stacia.open = false;
+            mouse.accepted = false;
+        }
     }
 
     // A command line's Copy button: QML has no clipboard of its own, a hidden TextEdit copies.
