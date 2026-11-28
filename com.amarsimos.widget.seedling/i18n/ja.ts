@@ -379,4 +379,12 @@ Allow it to go online and save?</source>
         <translation>Seedling Settings で AI を設定するとウィジェットを書いてもらえます</translation>
     </message>
 </context>
+<context>
+    <name>templates</name>
+    <message>
+        <location filename="../qml/templates.js" line="69"/>
+        <source>The style of the SAO (Sword Art Online) game UI: the main color is SAO orange #F1AA03; panels use a white to light grey gradient (#FAFAFA → #E9E9E9) with a thin grey border, or dark translucent #E61F2630; English and numbers in the font &quot;SAO UI&quot;, other text in the default font; corner radius 6 to 10, room around everything, clear text with enough contrast; few, well-chosen decorations and soft animations.</source>
+        <translation>SAO（ソードアート・オンライン）のゲーム UI の雰囲気：メインカラーは SAO オレンジ #F1AA03。パネルは白から薄いグレーのグラデーション（#FAFAFA → #E9E9E9）に細いグレーの枠、または暗い半透明 #E61F2630。英字と数字はフォント &quot;SAO UI&quot;、日本語は既定のフォント。角丸は 6〜10、周りに余白を取り、文字ははっきりとコントラストを十分に。装飾は少なく上品に、アニメーションはやわらかく。</translation>
+    </message>
+</context>
 </TS>

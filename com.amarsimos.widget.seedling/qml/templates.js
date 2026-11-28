@@ -65,7 +65,8 @@ var TEMPLATES = [
 
 // Widget Style's default (Seedling Settings): what Yui's widgets look like unless the user says
 // otherwise.
-var DEFAULT_STYLE = "SAO（刀剑神域）游戏界面的风格：主色是 SAO 橙 #F1AA03；面板用白色到浅灰的渐变（#FAFAFA → #E9E9E9）配细灰边，或深色半透明 #E61F2630；英文和数字用字体 \"SAO UI\"，中文用默认字体；圆角 6 到 10，四周留白，文字清楚、对比够；装饰少而精，动画柔和。";
+// Shown and edited in Seedling Settings (Widget Style), so in the UI's language.
+var DEFAULT_STYLE = qsTr("The style of the SAO (Sword Art Online) game UI: the main color is SAO orange #F1AA03; panels use a white to light grey gradient (#FAFAFA → #E9E9E9) with a thin grey border, or dark translucent #E61F2630; English and numbers in the font \"SAO UI\", other text in the default font; corner radius 6 to 10, room around everything, clear text with enough contrast; few, well-chosen decorations and soft animations.");
 
 // The template that fits request best (by its words), or null.
 function match(request) {
