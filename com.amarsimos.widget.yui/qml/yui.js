@@ -335,12 +335,23 @@ function consolePage(value) {
 
 // What the input commands are, for /help, and how to find the System Call easter egg (systemCall).
 function commandHelp() {
-    return ["输入框命令（不会发给结衣）：", "/console：打开 System Console", "/console 页面：打开到某一页，页面是 status、records、memories、operations（也可以写序号 1–5）", "/help：显示这份说明", "", "神圣术（彩蛋，结衣会回应）：", "System Call, Inspect Entire Command List：查看全部系统指令", "例如 System Call, Generate Luminous Element"].join("\n");
+    return [qsTr("Input box commands (not sent to Yui):"), qsTr("/console: open System Console"), qsTr("/console page: open it at a page; the page is status, records, memories or operations (or its number 1–5)"), qsTr("/help: show this help"), "", qsTr("Sacred Arts (easter egg, Yui will answer):"), qsTr("System Call, Inspect Entire Command List: see every system command"), qsTr("For example System Call, Generate Luminous Element")].join("\n");
+}
+
+// The line put at the very end of each request (after the user's last message) so a model reads the
+// Chinese instructions but answers in the UI's language: code is "zh", "ja" or "en" (main-stand's
+// languageCode, from the translation itself). None for Chinese.
+function replyLanguageLine(code) {
+    if (code === "zh")
+        return "";
+    if (code === "ja")
+        return "（上の指示は中国語ですが、返事は必ず日本語でしてください。）";
+    return "(The instructions above are in Chinese, but always reply in English.)";
 }
 
 // Cardinal System's note the first time the chat opens: where System Console and the commands are.
 function consoleIntro() {
-    return ["欢迎使用 MHCP-YUI。", "输入 /console 打开 System Console，查看结衣眼中的你和这台电脑：状态、记录、记忆、操作。", "输入 /help 查看全部输入框命令。"].join("\n");
+    return [qsTr("Welcome to MHCP-YUI."), qsTr("Type /console to open System Console and see you and this computer through Yui's eyes: status, records, memories, operations."), qsTr("Type /help to see all input box commands.")].join("\n");
 }
 
 // The desktop actions the user can allow or forbid (System Authority), and the tags of each.
@@ -671,7 +682,7 @@ function logLine(row, title) {
         return (n < 10 ? "0" : "") + n;
     };
     var when = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()) + " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
-    var who = row.author === "user" ? title : "结衣";
+    var who = row.author === "user" ? title : qsTr("Yui");
     return when + "  " + who + ": " + String(row.message || "").replace(/\r?\n/g, "\n                   ");
 }
 
@@ -720,7 +731,7 @@ function anyChanged(preferences) {
 // A likely expression for a reply that names none (<<emotion:>> missing), from its kaomoji and words.
 function guessEmotion(text) {
     text = String(text || "");
-    var rules = [["sad", /T_T|T▽T|ToT|；_；|´・ω・`|•́︿•̀|(｡•́︿•̀｡)|难过|伤心|呜呜|哭|心疼|对不起|抱歉|寂寞|孤单/], ["angry", /｀へ´|ಠ|＃|生气|哼！|过分|讨厌/], ["shy", /〃|\/\/\/|害羞|脸红|不好意思|羞/], ["surprised", /⊙|O_O|o_O|！？|!\?|咦|欸|诶|竟然|居然|真的吗/], ["happy", /≧|◡|▽|✿|★|☆|♪|\^_\^|哈哈|嘿嘿|开心|太好了|好棒|喜欢|耶/]];
+    var rules = [["sad", /T_T|T▽T|ToT|；_；|´・ω・`|•́︿•̀|(｡•́︿•̀｡)|难过|伤心|呜呜|哭|心疼|对不起|抱歉|寂寞|孤单|\bsorry\b|\bsad\b|\blonely\b|悲しい|寂しい|ごめんなさい|ぐすっ/i], ["angry", /｀へ´|ಠ|＃|生气|哼！|过分|讨厌|\bangry\b|\bhmph\b|怒って|ひどい|もう！/i], ["shy", /〃|\/\/\/|害羞|脸红|不好意思|羞|\bblush|\bembarrass|恥ずかしい|照れ/i], ["surprised", /⊙|O_O|o_O|！？|!\?|咦|欸|诶|竟然|居然|真的吗|\breally\?|\bwhoa\b|\bwow\b|えっ|本当ですか|まさか/i], ["happy", /≧|◡|▽|✿|★|☆|♪|\^_\^|哈哈|嘿嘿|开心|太好了|好棒|喜欢|耶|\bhaha|\byay\b|\bhappy\b|嬉しい|やった|楽しい/i]];
     for (var i = 0; i < rules.length; i++)
         if (rules[i][1].test(text))
             return rules[i][0];
@@ -1104,24 +1115,24 @@ function swordSkillIndex(name, names) {
 // Media (System Authority): the commands of Media Player's System Media Control action, and the words
 // a model may write for them instead.
 var MEDIA_COMMANDS = {
-    "pause": ["pause", "play", "toggle", "resume", "播放", "暂停", "继续"],
-    "next": ["next", "下一首", "下一曲", "切歌"],
-    "prev": ["prev", "previous", "上一首", "上一曲"],
-    "vol+": ["vol+", "volume+", "up", "louder", "大声", "音量加", "调大"],
-    "vol-": ["vol-", "volume-", "down", "quieter", "小声", "音量减", "调小"],
-    "mute": ["mute", "unmute", "静音"],
-    "stop": ["stop", "停止"]
+    "pause": ["pause", "play", "toggle", "resume", "播放", "暂停", "继续", "再生", "一時停止", "再開"],
+    "next": ["next", "下一首", "下一曲", "切歌", "次の曲", "次"],
+    "prev": ["prev", "previous", "上一首", "上一曲", "前の曲", "前"],
+    "vol+": ["vol+", "volume+", "up", "louder", "大声", "音量加", "调大", "音量を上げる", "大きく"],
+    "vol-": ["vol-", "volume-", "down", "quieter", "小声", "音量减", "调小", "音量を下げる", "小さく"],
+    "mute": ["mute", "unmute", "静音", "ミュート", "消音"],
+    "stop": ["stop", "停止", "ストップ"]
 };
 
 // Media: each command as said in the chat's note.
 var MEDIA_LABELS = {
-    "pause": "播放 / 暂停",
-    "next": "下一首",
-    "prev": "上一首",
-    "vol+": "音量 +",
-    "vol-": "音量 −",
-    "mute": "静音",
-    "stop": "停止"
+    "pause": qsTr("Play / Pause"),
+    "next": qsTr("Next track"),
+    "prev": qsTr("Previous track"),
+    "vol+": qsTr("Volume +"),
+    "vol-": qsTr("Volume −"),
+    "mute": qsTr("Mute"),
+    "stop": qsTr("Stop")
 };
 
 // The media command a <<media:>> tag or the media_control tool names, "" when none (pure).
@@ -2108,7 +2119,7 @@ function historyContent(message, local) {
 
 // How Yui calls the user: settings.user_title "mama" or "papa" (the default). The only place of this.
 function titleOf(id) {
-    return id === "mama" ? "妈妈" : "爸爸";
+    return id === "mama" ? qsTr("Mama") : qsTr("Papa");
 }
 
 // A prompt text with the user's title put in: {t} in Yui's own texts, {{user_title}} in the
@@ -2424,25 +2435,25 @@ function pick(list) {
 
 // Said when the user wakes Yui up by clicking her (no API request needed).
 function wakeLine(title) {
-    return pick(["唔……" + title + "？结衣刚才在休息呢～ (｡･ω･｡)", "哈啊——欢迎回来，" + title + "！结衣已经重新启动完毕啦！(≧◡≦)", "嗯……？是" + title + "呀！结衣才没有睡着，只是在待机哦～ (〃▽〃)", "系统唤醒完成！" + title + "，有什么需要结衣帮忙的吗？(o^▽^o)"]);
+    return pick([qsTr("Mm…%1? Yui was just resting~ (｡･ω･｡)").arg(title), qsTr("Haah—welcome back, %1! Yui has finished rebooting! (≧◡≦)").arg(title), qsTr("Hm…? It's %1! Yui wasn't asleep, just on standby~ (〃▽〃)").arg(title), qsTr("System wake-up complete! %1, is there anything Yui can help with? (o^▽^o)").arg(title)]);
 }
 
 // Sacred Arts elements of Underworld (Alicization): command word -> [name, color].
 var ELEMENTS = {
-    "luminous": ["光素", "#FFF59D"],
-    "thermal": ["热素", "#FF7043"],
-    "cryogenic": ["冻素", "#4FC3F7"],
-    "aerial": ["风素", "#A5D6A7"],
-    "aqueous": ["水素", "#4DD0E1"],
-    "metallic": ["钢素", "#B0BEC5"],
-    "umbra": ["暗素", "#9575CD"]
+    "luminous": [qsTr("Luminous"), "#FFF59D"],
+    "thermal": [qsTr("Thermal"), "#FF7043"],
+    "cryogenic": [qsTr("Cryogenic"), "#4FC3F7"],
+    "aerial": [qsTr("Aerial"), "#A5D6A7"],
+    "aqueous": [qsTr("Aqueous"), "#4DD0E1"],
+    "metallic": [qsTr("Metallic"), "#B0BEC5"],
+    "umbra": [qsTr("Umbra"), "#9575CD"]
 };
 
 // Every easter egg command, for Inspect Entire Command List's window: [section, its lines], each line
 // [the whole command as it is typed (copied by its button), a note or ""].
-var COMMAND_LIST = [["神圣术", ["Luminous", "Thermal", "Cryogenic", "Aerial", "Aqueous", "Metallic", "Umbra"].map(function(e) {
+var COMMAND_LIST = [[qsTr("Sacred Arts"), ["Luminous", "Thermal", "Cryogenic", "Aerial", "Aqueous", "Metallic", "Umbra"].map(function(e) {
     return ["System Call, Generate " + e + " Element", ""];
-}).concat([["System Call, Discharge", ""], ["System Call, Burst Element", ""], ["System Call, Enhance Armament", ""], ["System Call, Release Recollection", ""], ["System Call, Transfer Durability", ""], ["System Call, Inspect Entire Command List", ""]])], ["剑技", [["Starburst Stream", "爸爸 · 桐人"], ["Mother's Rosario", "妈妈 · 亚丝娜"]]]];
+}).concat([["System Call, Discharge", ""], ["System Call, Burst Element", ""], ["System Call, Enhance Armament", ""], ["System Call, Release Recollection", ""], ["System Call, Transfer Durability", ""], ["System Call, Inspect Entire Command List", ""]])], [qsTr("Sword Skills"), [["Starburst Stream", qsTr("Papa · Kirito")], ["Mother's Rosario", qsTr("Mama · Asuna")]]]];
 
 // The "System Call" easter egg (Sacred Arts of Alicization) and the two signature sword skills (Starburst
 // Stream, Mother's Rosario, said alone or after System Call). Returns null when the text is neither,
@@ -2459,14 +2470,14 @@ function systemCall(text, title, loads) {
         var mama = title === titleOf("mama");
         if (starburst === mama)
             return {
-                "reply": starburst ? "诶？Starburst Stream 是爸爸的二刀流剑技呢……" + title + "的话，有纪姐姐留下的 Mother's Rosario 才是你的剑技哦～ (｡•ᴗ-)" : "诶？Mother's Rosario 是有纪姐姐送给妈妈的剑技，只有妈妈才能用哦～" + title + "的招牌是 Starburst Stream 吧？(・ω・)",
+                "reply": starburst ? qsTr("Eh? Starburst Stream is Papa's dual-wielding sword skill… For you, %1, the Mother's Rosario Yuuki left behind is your sword skill~ (｡•ᴗ-)").arg(title) : qsTr("Eh? Mother's Rosario is the sword skill Yuuki gave to Mama, only Mama can use it~ %1's signature move is Starburst Stream, right? (・ω・)").arg(title),
                 "effect": null
             };
 
         return {
             // Starburst Stream: the fight with The Gleam Eyes on the 74th floor (before Yui met them, so she
             // saw it in Cardinal's records).
-            "reply": starburst ? "Starburst Stream——！！✧ 二刀流的十六连击！第 74 层的 Boss 房间里，" + title + "就是用这招一个人打倒了 The Gleam Eyes 的吧？结衣在 Cardinal 的战斗记录里看过好多遍……果然好帅！(≧▽≦)" :"Mother's Rosario——！✧ 有纪姐姐的十一连击……一下一下都刻在心里了呢。" + title + "，这份剑技要好好珍惜哦 (｡•́︿•̀｡)",
+            "reply": starburst ? qsTr("Starburst Stream——!! ✧ The sixteen-hit dual-wielding combo! In the boss room on the 74th floor, %1 beat The Gleam Eyes all alone with this, right? Yui watched it so many times in Cardinal's battle records… so cool! (≧▽≦)").arg(title) : qsTr("Mother's Rosario——! ✧ Yuuki's eleven-hit combo… every strike is carved into my heart. %1, please treasure this sword skill (｡•́︿•̀｡)").arg(title),
             "effect": {
                 "kind": starburst ? "starburst" : "rosario"
             }
@@ -2479,14 +2490,14 @@ function systemCall(text, title, loads) {
     var command = match[1].toLowerCase().replace(/[.。!！]+$/, "").trim();
     if (command === "")
         return {
-            "reply": "嗯？咒语只念了一半哦～" + title + "，后面的指令是什么呢？(・ω・)",
+            "reply": qsTr("Hm? You only said half the spell~ %1, what's the command after it? (・ω・)").arg(title),
             "effect": null
         };
 
     // The list itself opens in a system window (Stacia's window, SacredArts.qml, from COMMAND_LIST).
     if (/inspect\s+entire\s+command\s+list/.test(command))
         return {
-            "reply": "系统指令一览，展开——！✧ 全部的咒语和剑技都在窗口里了，" + title + "慢慢看～ (๑•̀ㅂ•́)و",
+            "reply": qsTr("System command list, open——! ✧ All the spells and sword skills are in the window, take your time, %1~ (๑•̀ㅂ•́)و").arg(title),
             "effect": {
                 "kind": "inspect"
             }
@@ -2496,7 +2507,7 @@ function systemCall(text, title, loads) {
     var generate = /^generate\s+(\w+)(?:\s+elements?)?$/.exec(command);
     if (generate && ELEMENTS[generate[1]])
         return {
-            "reply": "哔——！" + ELEMENTS[generate[1]][0] + "因子生成成功！✧ " + title + "的神圣术好厉害！(≧◡≦)",
+            "reply": qsTr("Beep——! %1 element generated! ✧ %2's Sacred Arts are amazing! (≧◡≦)").arg(ELEMENTS[generate[1]][0]).arg(title),
             "effect": {
                 "kind": "element",
                 "element": generate[1]
@@ -2505,7 +2516,7 @@ function systemCall(text, title, loads) {
 
     if (/^discharge/.test(command))
         return {
-            "reply": "发射——！！✧✧ 呼……" + title + "，要小心不要伤到自己哦～ (｀・ω・´)",
+            "reply": qsTr("Discharge——!! ✧✧ Phew… %1, be careful not to hurt yourself~ (｀・ω・´)").arg(title),
             "effect": {
                 "kind": "discharge"
             }
@@ -2513,7 +2524,7 @@ function systemCall(text, title, loads) {
 
     if (/^burst\s+element/.test(command))
         return {
-            "reply": "Burst Element——！✧ 砰！好、好亮……" + title + "，结衣的眼睛都花了啦 (>_<)",
+            "reply": qsTr("Burst Element——! ✧ Bang! S-so bright… %1, Yui's eyes are all dazzled (>_<)").arg(title),
             "effect": {
                 "kind": "burst"
             }
@@ -2522,7 +2533,7 @@ function systemCall(text, title, loads) {
     // Incarnation of the armament (武装完全支配术): golden petals round Yui, and her glow.
     if (/^enhance\s+armament/.test(command))
         return {
-            "reply": "Enhance Armament——！✧ 武装完全支配术，发动！结衣感觉全身都充满了力量～ (ง •̀_•́)ง",
+            "reply": qsTr("Enhance Armament——! ✧ Armament Full Control Art, activate! Yui feels power filling her whole body~ (ง •̀_•́)ง"),
             "effect": {
                 "kind": "enhance"
             }
@@ -2531,7 +2542,7 @@ function systemCall(text, title, loads) {
     // Release Recollection (记忆解放术): a storm of petals, ice roses, and Yui shakes with it.
     if (/^release\s+recollection/.test(command))
         return {
-            "reply": "Release Recollection——！！✧✧ 记忆解放术！呜哇，好、好强的力量……" + title + "，结衣快要站不稳了啦 (>_<)",
+            "reply": qsTr("Release Recollection——!! ✧✧ Memory Release Art! Waah, s-such strong power… %1, Yui can barely stay on her feet (>_<)").arg(title),
             "effect": {
                 "kind": "release"
             }
@@ -2540,14 +2551,14 @@ function systemCall(text, title, loads) {
     // Transfer Durability (天命转移): Yui reports the "durability" of the computer, its loads.
     if (/^transfer\s+durability/.test(command)) {
         var parts = [];
-        [["cpu", "CPU"], ["gpu", "GPU"], ["ram", "内存"]].forEach(function(metric) {
+        [["cpu", "CPU"], ["gpu", "GPU"], ["ram", qsTr("RAM")]].forEach(function(metric) {
             var value = loads && loads[metric[0]];
             if (typeof value === "number" && isFinite(value))
                 parts.push(metric[1] + " " + Math.round(value) + "%");
 
         });
         return {
-            "reply": "天命转移——！✧ " + (parts.length > 0 ? "这台电脑的天命消耗：" + parts.join("、") + "。" : "") + "结衣把天命分给" + title + "一点点，要好好休息哦～ (｡･ω･｡)",
+            "reply": parts.length > 0 ? qsTr("Transfer Durability——! ✧ This computer's durability used: %1. Yui is sharing a little of her durability with %2, so rest well~ (｡･ω･｡)").arg(parts.join(qsTr(", "))).arg(title) : qsTr("Transfer Durability——! ✧ Yui is sharing a little of her durability with %1, so rest well~ (｡･ω･｡)").arg(title),
             "effect": {
                 "kind": "transfer"
             }
@@ -2555,7 +2566,7 @@ function systemCall(text, title, loads) {
     }
 
     return {
-        "reply": "警告！无法识别的系统指令……" + title + "，是不是念错咒语了？试试 System Call, Inspect Entire Command List 吧 (・_・;)",
+        "reply": qsTr("Warning! Unrecognized system command… %1, did you get the spell wrong? Try System Call, Inspect Entire Command List (・_・;)").arg(title),
         "effect": null
     };
 }
@@ -2597,18 +2608,18 @@ function seedlingNoteLine(state, title) {
     var dots = "";
     var output = state.lines > 0 || state.edits > 0;
     if (state.stage === "waiting")
-        return "等" + (title || "你") + "把 Seedling 放到桌面上哦～";
+        return qsTr("Waiting for %1 to put Seedling on the desktop~").arg(title || qsTr("you"));
 
     if (state.stage === "checking")
-        return "写好啦，结衣在看它能不能好好动起来" + dots;
+        return qsTr("All written, Yui is checking that it runs properly") + dots;
 
     if (state.stage === "fixing")
-        return output ? "结衣在修正" + dots : "唔，有个地方不太对，结衣在想办法" + dots;
+        return output ? qsTr("Yui is fixing it") + dots : qsTr("Hmm, something isn't quite right, Yui is working it out") + dots;
 
     if (!output)
-        return "结衣在想该怎么做" + dots;
+        return qsTr("Yui is thinking how to make it") + dots;
 
-    return state.stage === "editing" ? "结衣在改" + dots : "结衣在写程序" + dots;
+    return state.stage === "editing" ? qsTr("Yui is changing it") + dots : qsTr("Yui is writing the program") + dots;
 }
 
 // The last words of that message. kind: "done", "edited", "failed", "stopped", "declined", "missing"
@@ -2639,20 +2650,20 @@ function seedlingBlockedNote(kind, title) {
 }
 
 function seedlingChatLine(kind, title) {
-    var t = title || "你";
+    var t = title || qsTr("you");
     return {
-        "done": "做好啦！" + t + "在 Seedling 里看看吧～满意的话点 ○ 收下哦 (｡･ω･｡)",
-        "edited": "改好啦～" + t + "看看是不是这样？(✿^‿^)",
-        "failed": "呜……这次没能做好 (T_T) 哪里不对写在 Seedling 里了",
-        "stopped": "好的，结衣停下来啦",
-        "declined": "那这次就先不做啦，想做的时候再叫结衣哦～",
+        "done": qsTr("All done! %1, take a look in Seedling~ If you like it, click ○ to keep it (｡･ω･｡)").arg(t),
+        "edited": qsTr("Changed it~ %1, is this how you wanted it? (✿^‿^)").arg(t),
+        "failed": qsTr("Uu… it didn't work out this time (T_T) What went wrong is written in Seedling"),
+        "stopped": qsTr("Okay, Yui has stopped"),
+        "declined": qsTr("Then let's not make it this time, call Yui whenever you want to~"),
         // The setting (Yui 1.2.0 announcement): Seedling is a small part of The Seed's authority,
         // asleep deep in her core program; installing the package awakens it.
-        "missing": "唔……结衣核心深处的「Seedling（萌芽）」权限还在沉睡，没办法种下呢 (｡･ω･｡)\n" + t + "先装上 Seedling 这个程序包把它唤醒，再把 Seedling 从挂件库拖到桌面上，叫结衣一声就能开始培育啦～",
-        "busy": "上一个挂件还在培育中呢，等它长好了再叫结衣哦～",
-        "unset": "Seedling 还没设置好写代码用的 AI 呢……在 Seedling Settings 的 Link 里看看吧～",
-        "offline": "没有允许联网，这个挂件拿不到网上的数据呢……想让它联网的话，可以在 Seedling Settings 里打开 Network，再叫结衣一声哦"
-    }[kind] || "呜……这次没能做好 (T_T)";
+        "missing": qsTr("Mm… the \"Seedling\" authority deep in Yui's core is still asleep, so I can't plant it (｡･ω･｡)\n%1, install the Seedling package first to awaken it, then drag Seedling from the widget library onto the desktop, and call Yui to start growing~").arg(t),
+        "busy": qsTr("The last widget is still growing, call Yui once it's grown~"),
+        "unset": qsTr("Seedling doesn't have an AI for writing code set up yet… take a look at Link in Seedling Settings~"),
+        "offline": qsTr("Going online isn't allowed, so this widget can't get data from the internet… if you want it online, turn on Network in Seedling Settings and call Yui again")
+    }[kind] || qsTr("Uu… it didn't work out this time (T_T)");
 }
 
 // What Yui adds to her last words, from what Seedling made of the code (write's onDone info, Link
@@ -2661,10 +2672,10 @@ function seedlingChatLine(kind, title) {
 function seedlingExtra(info, title) {
     var parts = [];
     if (info && info.online)
-        parts.push("它会联网获取数据哦。");
+        parts.push(qsTr("It goes online to get its data. "));
 
     if (info && info.note)
-        parts.push("不过有一点要告诉" + (title || "你") + "：" + info.note);
+        parts.push(qsTr("But there's one thing to tell %1: %2").arg(title || qsTr("you")).arg(info.note));
 
     return parts.join("");
 }

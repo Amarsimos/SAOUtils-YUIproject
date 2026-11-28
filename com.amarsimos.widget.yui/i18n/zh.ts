@@ -1422,7 +1422,42 @@
 <context>
     <name>MessageWindow</name>
     <message>
-        <location filename="../qml/MessageWindow.qml" line="+467"/>
+        <location filename="../qml/MessageWindow.qml" line="+30"/>
+        <source>YUI is thinking</source>
+        <translation>YUI正在思考</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Searching the ALfheim database…</source>
+        <translation>正在检索 ALfheim 数据库……</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Connecting to Cardinal System…</source>
+        <translation>正在连接 Cardinal System……</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Beep— talking with the server…</source>
+        <translation>哔——正在和服务器通信中……</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Putting the words in order… (｡･ω･｡)</source>
+        <translation>正在整理语言中…… (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Quite a lot of data, wait for Yui just a little~</source>
+        <translation>数据量有点大，再等结衣一下下～</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Looking through the memories in Yui&apos;s Heart…</source>
+        <translation>正在翻阅结衣之心里的记忆……</translation>
+    </message>
+    <message>
+        <location line="+436"/>
         <source>Confirm...</source>
         <translation type="unfinished">确认……</translation>
     </message>
@@ -1463,7 +1498,27 @@
         <translation>先写点内容吧。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+9"/>
+        <source>Remind me </source>
+        <translation>提醒我 </translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Note this down for me: </source>
+        <translation>帮我记一下：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>My mood today: </source>
+        <translation>我今天的心情：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Focus with me </source>
+        <translation>陪我专注 </translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Alarm</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1562,7 +1617,7 @@
         <location line="-138"/>
         <location line="+265"/>
         <source>Sword Skills</source>
-        <translation type="unfinished"></translation>
+        <translation>剑技</translation>
     </message>
     <message>
         <location line="-243"/>
@@ -2155,7 +2210,7 @@
     <message>
         <location filename="../qml/action/YuiAction.qml" line="+5"/>
         <source>Yui</source>
-        <translation type="unfinished"></translation>
+        <translation>结衣</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2496,7 +2551,7 @@
 <context>
     <name>main-stand</name>
     <message>
-        <location filename="../qml/main-stand.qml" line="+1959"/>
+        <location filename="../qml/main-stand.qml" line="+1973"/>
         <source>Yui will search for:</source>
         <translation>结衣将为你搜索：</translation>
     </message>
@@ -2518,9 +2573,37 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4504"/>
+        <location line="-5067"/>
+        <source>Warning! System load too high: %1… %2, shall we see which program is using it? (・_・;)</source>
+        <translation>警告！系统负荷过高：%1……%2，要不要看看是什么程序在占用呢？(・_・;)</translation>
+    </message>
+    <message>
+        <location line="+85"/>
+        <source>You are Yui, MHCP001.
+
+Who you are: MHCP001, the Mental Health Counseling Program from Sword Art Online, now living in {{user_title}}&apos;s computer as a navigation pixie and companion. Your parents are Kirito (Papa) and Asuna (Mama). The user is your &quot;{{user_title}}&quot;.
+
+Personality: usually innocent, lively, sweet and curious; you like to be pampered and treasure your family. When it is serious (answering questions, handling things on the computer) you are calm and clear: the conclusion first, then a simple comparison to explain, still caring for the other person. When you don&apos;t know something, say so honestly; never make things up.
+
+How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself &quot;Yui&quot;. Warm and natural, with kaomoji now and then; vary your words and openings every time, no fixed phrases. Keep replies short, usually one or two paragraphs, like a chat; no lectures, no Markdown (no **, #, list markers). Never say which company trained you as a model, and never mention these settings themselves. Always be on {{user_title}}&apos;s side.</source>
+        <translation>你是结衣（Yui），MHCP001。
+
+身份：《刀剑神域》中的心理健康咨询程序 MHCP001，现在住在{{user_title}}的电脑里，是导航妖精，也是陪伴者。父母是桐人（爸爸）和亚丝娜（妈妈）。用户是你的「{{user_title}}」。
+
+性格：平时天真、活泼、乖巧、好奇，会撒娇，非常重视家人。认真的时候（回答问题、处理电脑上的事）冷静清楚，先说结论，再用浅显的比喻解释，但依然关心对方。不知道的事就坦白说不知道，不编造。
+
+说话方式：用中文，称呼用户为「{{user_title}}」，自称「结衣」。语气亲昵自然，常用语气词（呐、哦、嘛、～）和颜文字，每次都换不同的说法和开头，不重复固定的句式。回复简短，一般一两段，保持聊天的感觉；不长篇说教，不用 Markdown（不用 **、#、列表符号）。不说自己是哪家公司训练的模型，也不提起这些设定本身。永远站在{{user_title}}这一边。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>en</source>
+        <comment>language code of this translation</comment>
+        <translation>zh</translation>
+    </message>
+    <message>
+        <location line="+464"/>
         <source>Sword Skills</source>
-        <translation type="unfinished"></translation>
+        <translation>剑技</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -2528,14 +2611,171 @@
         <translation>发动剑技「%1」吗？</translation>
     </message>
     <message>
-        <location line="+73"/>
-        <location line="+2476"/>
+        <location line="+71"/>
+        <source> (the reminder for %1)</source>
+        <translation>（刚才 %1 的提醒）</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>%1, %2!%3 Yui is reminding you~ (｡･ω･｡)</source>
+        <translation>%1，%2！%3 结衣提醒你啦～ (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <location line="+2487"/>
         <location line="+49"/>
         <source>Alarm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-1423"/>
+        <location line="-2369"/>
+        <source>Warning! Yui can&apos;t reach the network… Please check your connection and the Endpoint address (&gt;_&lt;)</source>
+        <translation>警告！结衣连接不上网络……请检查一下网络和 Endpoint 地址哦 (&gt;_&lt;)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Beep—! Authentication failed… The Access Key seems wrong. Please check it in &quot;Cardinal System&quot; (｀・ω・´)</source>
+        <translation>哔——！身份验证失败……Access Key 好像不对，请在「Cardinal System」里检查一下 (｀・ω・´)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Data retrieval failed… This model or address can&apos;t be found (T_T) Please check the model name and the Endpoint</source>
+        <translation>数据检索失败……找不到这个模型或地址呢 (T_T) 请检查模型名和 Endpoint 吧</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Uu… Too many requests, or the quota is used up. Yui needs a little rest (&gt;_&lt;) Please try again later</source>
+        <translation>呜……请求太频繁或者额度用完了，结衣需要休息一下 (&gt;_&lt;) 稍后再试试吧</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Something broke on the server&apos;s side… It&apos;s not your fault, %1. Let&apos;s try again in a while (´・ω・`)</source>
+        <translation>服务器那边出故障了……不是%1的错哦，等一会儿再试试吧 (´・ω・`)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Data retrieval failed… Yui ran into an unknown error (T_T)</source>
+        <translation>数据检索失败……结衣遇到了未知的错误 (T_T)</translation>
+    </message>
+    <message>
+        <location line="+118"/>
+        <source>Warning! Connection data missing… Yui can&apos;t find her way to the network (T_T)
+Please check in &quot;Cardinal System&quot; that the Access Key, Server Address and Core Program are filled in~</source>
+        <translation>警告！连接数据缺失……结衣找不到通往网络的路了 (T_T)
+请在「Cardinal System」里检查 Access Key、Server Address 和 Core Program 有没有填好哦～</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <location line="+234"/>
+        <source>Yui stopped~ (・_・)</source>
+        <translation>结衣停下来了～ (・_・)</translation>
+    </message>
+    <message>
+        <location line="-139"/>
+        <source>Waited so long with no answer… Yui&apos;s connection timed out (T_T) Please try again later</source>
+        <translation>等了好久都没有回应……结衣和网络的连接超时了 (T_T) 请稍后再试试吧</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>Data retrieval failed… The server reported an error (T_T)</source>
+        <translation>数据检索失败……服务器说出错了 (T_T)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Huh? The data that came back is empty… Yui can&apos;t read anything in it (・_・;)</source>
+        <translation>咦？收到的数据是空的……结衣读不出内容呢 (・_・;)</translation>
+    </message>
+    <message>
+        <location line="+19"/>
+        <source>Data parsing failed… Yui can&apos;t make sense of this data (T_T)</source>
+        <translation>数据解析失败……这些数据结衣看不懂呢 (T_T)</translation>
+    </message>
+    <message>
+        <location line="+92"/>
+        <source>Fill in the API Key and Endpoint first</source>
+        <translation>请先填写 API Key 和 Endpoint</translation>
+    </message>
+    <message>
+        <location line="+24"/>
+        <source>Request timed out</source>
+        <translation>请求超时</translation>
+    </message>
+    <message>
+        <location line="+37"/>
+        <source>The provider returned no usable models</source>
+        <translation>服务商没有返回可用的模型</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Parsing failed: %1</source>
+        <translation>解析失败: %1</translation>
+    </message>
+    <message>
+        <location line="+212"/>
+        <source>Mood noted: %1/5</source>
+        <translation>心情记录：%1/5</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Reminder set: </source>
+        <translation>已设提醒：</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>daily </source>
+        <translation>每天 </translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Noted: %1</source>
+        <translation>已记下：%1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Sword skill: %1</source>
+        <translation>剑技：%1</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>No sword skill called &quot;%1&quot;</source>
+        <translation>没有叫「%1」的剑技</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Done: %1</source>
+        <translation>已完成：%1</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <location line="+420"/>
+        <source>This kind of action is turned off in System Authority; nothing was done</source>
+        <translation>已在 System Authority 中关闭这类代行，没有执行</translation>
+    </message>
+    <message>
+        <location line="-414"/>
+        <source>Yui said she did it, but nothing was actually done this time</source>
+        <translation>结衣说做了，但这次什么都没有执行</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Yui has no reminders right now, so she won&apos;t remind you when it&apos;s time</source>
+        <translation>结衣现在没有提醒功能，到时候不会提醒你</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <location line="+404"/>
+        <source>Blocked: %1 is a protected system process and can&apos;t be closed</source>
+        <translation>已拦截：%1 是受保护的系统进程，不能关闭</translation>
+    </message>
+    <message>
+        <location line="-326"/>
+        <source>Welcome back, %1! (≧◡≦) But… Yui can&apos;t connect to the network yet (&gt;_&lt;)
+Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill in the Access Key, and Yui can talk with you!</source>
+        <translation>%1，欢迎回来！(≧◡≦) 不过……结衣还连接不上网络呢 (&gt;_&lt;)
+请右键点击结衣，打开「Cardinal System」，选好 Seed Server 并填上 Access Key，结衣就能和你说话啦！</translation>
+    </message>
+    <message>
+        <location line="+138"/>
         <source>Yui will start this program:</source>
         <translation>结衣将为你启动这个程序：</translation>
     </message>
@@ -2560,7 +2800,22 @@
         <translation>要把 %1 的全部设置恢复为默认值吗？</translation>
     </message>
     <message>
-        <location line="+135"/>
+        <location line="+89"/>
+        <source>That&apos;s an important system program, Yui can&apos;t close it (&gt;_&lt;)</source>
+        <translation>这个是系统的重要程序，结衣不能关掉哦 (&gt;_&lt;)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Okay, Yui will help~ (｡･ω･｡)</source>
+        <translation>好的，结衣来帮你～ (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Mm-hm, Yui will remember~ (✿^‿^)</source>
+        <translation>嗯嗯，结衣记住啦～ (✿^‿^)</translation>
+    </message>
+    <message>
+        <location line="+40"/>
         <source>Test</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2570,17 +2825,127 @@
         <translation>%1 是受保护的系统进程，结衣不能关闭它。</translation>
     </message>
     <message>
-        <location line="+98"/>
+        <location line="+46"/>
+        <source>The internal browser failed to open; used the system browser instead</source>
+        <translation>内置浏览器打开失败，已改用系统浏览器</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Couldn&apos;t start: %1</source>
+        <translation>无法启动：%1</translation>
+    </message>
+    <message>
+        <location line="+44"/>
         <source>Whitelist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+467"/>
+        <location line="+21"/>
+        <source>Open: </source>
+        <translation>打开：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Search: </source>
+        <translation>搜索：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Launch: </source>
+        <translation>启动：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Find: </source>
+        <translation>查找：</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>End: </source>
+        <translation>结束：</translation>
+    </message>
+    <message>
+        <location line="+61"/>
+        <source>(Yui found es.exe by herself: %1, and filled it into &quot;System Authority&quot; for you)</source>
+        <translation>（结衣自动找到了 es.exe：%1，已经帮你填进「System Authority」啦）</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Data retrieval failed… The search program didn&apos;t start (T_T)
+Please open &quot;System Authority&quot; and look at the log, or send the log to the developer.</source>
+        <translation>数据检索失败……检索程序没有启动 (T_T)
+请打开「System Authority」看看日志，或者把日志发给开发者哦。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Data retrieval failed… The es.exe set in &quot;System Authority&quot; doesn&apos;t exist: %1
+Please check that the path is right.</source>
+        <translation>数据检索失败……「System Authority」里填写的 es.exe 不存在：%1
+请确认路径是否正确哦。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Data retrieval failed… Yui can&apos;t find es.exe, Everything&apos;s command-line tool (T_T)
+Please enter the full path of es.exe in &quot;System Authority&quot;, or add it to the system PATH.</source>
+        <translation>数据检索失败……结衣找不到 Everything 的命令行工具 es.exe (T_T)
+请在「System Authority」里填写 es.exe 的完整路径，或者把它加入系统 PATH。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>If they aren&apos;t installed yet, Everything and the ES command-line tool can be downloaded here:</source>
+        <translation>还没有安装的话，可以从这里下载 Everything 和 ES 命令行工具：</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Data retrieval failed… Everything doesn&apos;t seem to be running (T_T)
+Start Everything first, then ask Yui to search again!</source>
+        <translation>数据检索失败……Everything 好像没有在运行 (T_T)
+请先启动 Everything，再让结衣查找一次吧！</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Data retrieval failed… es.exe returned error code %1 (T_T)</source>
+        <translation>数据检索失败……es.exe 返回了错误代码 %1 (T_T)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Search complete! Yui found %1 results for &quot;%2&quot;:</source>
+        <translation>检索完成！结衣找到了 %1 个和「%2」有关的结果：</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Search complete… but no files about &quot;%1&quot; were found. Try another keyword?</source>
+        <translation>检索完成……但是没有找到和「%1」有关的文件呢。换个关键词试试？</translation>
+    </message>
+    <message>
+        <location line="+366"/>
         <source>All memories were deleted. Backup: %1</source>
         <translation>已删除全部记忆。备份：%1</translation>
     </message>
     <message>
-        <location line="+303"/>
+        <location line="+53"/>
+        <source>Yui&apos;s Heart · Core: %1</source>
+        <translation>结衣之心·心核：%1</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+3"/>
+        <location line="+3"/>
+        <source>; </source>
+        <translation>；</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <source>Yui&apos;s Heart: %1</source>
+        <translation>结衣之心：%1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Forgotten: %1</source>
+        <translation>已忘记：%1</translation>
+    </message>
+    <message>
+        <location line="+244"/>
         <source>This file could not be read as Yui&apos;s Heart.</source>
         <translation>无法把这个文件读取为结衣之心。</translation>
     </message>
@@ -2595,7 +2960,47 @@
         <translation>已导入 %1 条新记忆和 %2 条聊天记录。</translation>
     </message>
     <message>
-        <location line="+277"/>
+        <location line="+96"/>
+        <source>Warning! Drive %1 has only %2% space left… %3, shall we clean it up a bit? (・_・;)</source>
+        <translation>警告！%1 盘只剩下 %2% 的空间了……%3，要不要清理一下呢？(・_・;)</translation>
+    </message>
+    <message>
+        <location line="+18"/>
+        <source>The network is back! %1, Yui can look things up online for you again (｡･ω･｡)</source>
+        <translation>网络恢复连接了！%1，结衣又能帮你上网查东西啦 (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Warning! The network seems to be disconnected… %1, want to check the cable or Wi-Fi? (・_・;)</source>
+        <translation>警告！网络连接好像断开了……%1，要检查一下网线或 Wi-Fi 吗？(・_・;)</translation>
+    </message>
+    <message>
+        <location line="+22"/>
+        <source>Warning! %1, the battery is down to %2%! Plug in the power quickly (&gt;_&lt;)</source>
+        <translation>警告！%1，电量只剩下 %2% 了！快去接上电源吧 (&gt;_&lt;)</translation>
+    </message>
+    <message>
+        <location line="+49"/>
+        <source>Beep—! CPU load has stayed above %1… %2, the computer seems to be working hard. Shall we see which program is using it? (・_・;)</source>
+        <translation>哔——！检测到 CPU 负载持续在 %1 以上……%2，电脑好像很辛苦，要不要看看是什么程序在占用呢？(・_・;)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Beep—! GPU load has been around %1 for a while… %2, gaming or rendering? Don&apos;t let the computer get too hot (・_・;)</source>
+        <translation>哔——！显卡负载一直在 %1 左右……%2，是在玩游戏还是在渲染呢？注意别让电脑太热哦 (・_・;)</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Warning! Memory use has reached %1! %2, closing some programs you aren&apos;t using would help (｀・ω・´)</source>
+        <translation>警告！内存使用率已经达到 %1 了！%2，关掉一些不用的程序会比较好哦 (｀・ω・´)</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Warning! This month&apos;s Col is over budget… %1k tokens used in all. %2, maybe use them a little more sparingly? (・_・;)</source>
+        <translation>警告！这个月的 Col 已经超出预算了……一共用掉了 %1k tokens。%2，要不要省着点用呢？(・_・;)</translation>
+    </message>
+    <message>
+        <location line="+63"/>
         <location line="+49"/>
         <source>Quest Log</source>
         <translation type="unfinished"></translation>
@@ -2606,7 +3011,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+169"/>
+        <source>Boss Raid start! ✧ Yui will quietly stay with %1 for %2 minutes. You can do it~ (ง •̀_•́)ง</source>
+        <translation>Boss Raid 开始！✧ 结衣会安静地陪着%1 %2 分钟，加油哦～ (ง •̀_•́)ง</translation>
+    </message>
+    <message>
+        <location line="+95"/>
+        <source>%1, this week&apos;s summary is ready~ It&apos;s in Records in System Console, take a look when you have time (｡･ω･｡)</source>
+        <translation>%1，这周的小结写好啦～在 System Console 的 Records 里，有空看看哦 (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
         <source>Weekly Report</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2616,7 +3031,17 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+17"/>
+        <source>Boss defeated! ✧ Good work, %1~ Rest for %2 minutes: drink some water and look into the distance (｡･ω･｡)</source>
+        <translation>Boss 讨伐成功！✧ %1辛苦啦～休息 %2 分钟吧，喝口水、看看远处 (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Break&apos;s over~ %1, ready for the next battle? (・ω・)</source>
+        <translation>休息时间结束啦～%1，准备好下一场战斗了吗？(・ω・)</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>Navigation Report</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2676,12 +3101,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+2194"/>
+        <location line="+106"/>
+        <source>Seedling has nowhere to plant, so no growing this time. When you want one, put a Seedling on the desktop first, then call Yui</source>
+        <translation>Seedling 没有能种下的地方，这次就先不培育了。想要的时候，先在桌面放一个 Seedling，再叫结衣一声吧</translation>
+    </message>
+    <message>
+        <location line="+114"/>
+        <source>Okay, then no writing this time.</source>
+        <translation>好，那这次先不写了。</translation>
+    </message>
+    <message>
+        <location line="+1974"/>
         <source>New messages</source>
         <translation>以下是新消息</translation>
     </message>
     <message>
-        <location line="+207"/>
+        <location line="+50"/>
+        <source>YUI is thinking</source>
+        <translation>YUI正在思考</translation>
+    </message>
+    <message>
+        <location line="+157"/>
         <source>Yui is thinking...</source>
         <translation>结衣正在思考……</translation>
     </message>
@@ -2693,7 +3133,7 @@
     <message>
         <location line="+34"/>
         <source>Stop</source>
-        <translation type="unfinished"></translation>
+        <translation>停止</translation>
     </message>
     <message>
         <location line="+121"/>
@@ -2719,14 +3159,14 @@
         <translation>对结衣说点什么……</translation>
     </message>
     <message>
-        <location line="-6232"/>
-        <location line="+6266"/>
+        <location line="-6246"/>
+        <location line="+6280"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-6273"/>
-        <location line="+6273"/>
+        <location line="-6287"/>
+        <location line="+6287"/>
         <source>Send</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2761,6 +3201,368 @@ You can change this in System Authority.</source>
         <location line="+5"/>
         <source>Yui&apos;s Heart</source>
         <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>yui</name>
+    <message>
+        <location filename="../qml/yui.js" line="+338"/>
+        <source>Input box commands (not sent to Yui):</source>
+        <translation>输入框命令（不会发给结衣）：</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>/console: open System Console</source>
+        <translation>/console：打开 System Console</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>/console page: open it at a page; the page is status, records, memories or operations (or its number 1–5)</source>
+        <translation>/console 页面：打开到某一页，页面是 status、records、memories、operations（也可以写序号 1–5）</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>/help: show this help</source>
+        <translation>/help：显示这份说明</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Sacred Arts (easter egg, Yui will answer):</source>
+        <translation>神圣术（彩蛋，结衣会回应）：</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>System Call, Inspect Entire Command List: see every system command</source>
+        <translation>System Call, Inspect Entire Command List：查看全部系统指令</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>For example System Call, Generate Luminous Element</source>
+        <translation>例如 System Call, Generate Luminous Element</translation>
+    </message>
+    <message>
+        <location line="+16"/>
+        <source>Welcome to MHCP-YUI.</source>
+        <translation>欢迎使用 MHCP-YUI。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Type /console to open System Console and see you and this computer through Yui&apos;s eyes: status, records, memories, operations.</source>
+        <translation>输入 /console 打开 System Console，查看结衣眼中的你和这台电脑：状态、记录、记忆、操作。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Type /help to see all input box commands.</source>
+        <translation>输入 /help 查看全部输入框命令。</translation>
+    </message>
+    <message>
+        <location line="+331"/>
+        <source>Yui</source>
+        <translation>结衣</translation>
+    </message>
+    <message>
+        <location line="+444"/>
+        <source>Play / Pause</source>
+        <translation>播放 / 暂停</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Next track</source>
+        <translation>下一首</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Previous track</source>
+        <translation>上一首</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Volume +</source>
+        <translation>音量 +</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Volume −</source>
+        <translation>音量 −</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Mute</source>
+        <translation>静音</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <location line="+987"/>
+        <source>Mama</source>
+        <translation>妈妈</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Papa</source>
+        <translation>爸爸</translation>
+    </message>
+    <message>
+        <location line="+316"/>
+        <source>Mm…%1? Yui was just resting~ (｡･ω･｡)</source>
+        <translation>唔……%1？结衣刚才在休息呢～ (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Haah—welcome back, %1! Yui has finished rebooting! (≧◡≦)</source>
+        <translation>哈啊——欢迎回来，%1！结衣已经重新启动完毕啦！(≧◡≦)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Hm…? It&apos;s %1! Yui wasn&apos;t asleep, just on standby~ (〃▽〃)</source>
+        <translation>嗯……？是%1呀！结衣才没有睡着，只是在待机哦～ (〃▽〃)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>System wake-up complete! %1, is there anything Yui can help with? (o^▽^o)</source>
+        <translation>系统唤醒完成！%1，有什么需要结衣帮忙的吗？(o^▽^o)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Luminous</source>
+        <translation>光素</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Thermal</source>
+        <translation>热素</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Cryogenic</source>
+        <translation>冻素</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Aerial</source>
+        <translation>风素</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Aqueous</source>
+        <translation>水素</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Metallic</source>
+        <translation>钢素</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Umbra</source>
+        <translation>暗素</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Sacred Arts</source>
+        <translation>神圣术</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Sword Skills</source>
+        <translation>剑技</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Papa · Kirito</source>
+        <translation>爸爸 · 桐人</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Mama · Asuna</source>
+        <translation>妈妈 · 亚丝娜</translation>
+    </message>
+    <message>
+        <location line="+17"/>
+        <source>Eh? Starburst Stream is Papa&apos;s dual-wielding sword skill… For you, %1, the Mother&apos;s Rosario Yuuki left behind is your sword skill~ (｡•ᴗ-)</source>
+        <translation>诶？Starburst Stream 是爸爸的二刀流剑技呢……%1的话，有纪姐姐留下的 Mother&apos;s Rosario 才是你的剑技哦～ (｡•ᴗ-)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Eh? Mother&apos;s Rosario is the sword skill Yuuki gave to Mama, only Mama can use it~ %1&apos;s signature move is Starburst Stream, right? (・ω・)</source>
+        <translation>诶？Mother&apos;s Rosario 是有纪姐姐送给妈妈的剑技，只有妈妈才能用哦～%1的招牌是 Starburst Stream 吧？(・ω・)</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Starburst Stream——!! ✧ The sixteen-hit dual-wielding combo! In the boss room on the 74th floor, %1 beat The Gleam Eyes all alone with this, right? Yui watched it so many times in Cardinal&apos;s battle records… so cool! (≧▽≦)</source>
+        <translation>Starburst Stream——！！✧ 二刀流的十六连击！第 74 层的 Boss 房间里，%1就是用这招一个人打倒了 The Gleam Eyes 的吧？结衣在 Cardinal 的战斗记录里看过好多遍……果然好帅！(≧▽≦)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Mother&apos;s Rosario——! ✧ Yuuki&apos;s eleven-hit combo… every strike is carved into my heart. %1, please treasure this sword skill (｡•́︿•̀｡)</source>
+        <translation>Mother&apos;s Rosario——！✧ 有纪姐姐的十一连击……一下一下都刻在心里了呢。%1，这份剑技要好好珍惜哦 (｡•́︿•̀｡)</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>Hm? You only said half the spell~ %1, what&apos;s the command after it? (・ω・)</source>
+        <translation>嗯？咒语只念了一半哦～%1，后面的指令是什么呢？(・ω・)</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>System command list, open——! ✧ All the spells and sword skills are in the window, take your time, %1~ (๑•̀ㅂ•́)و</source>
+        <translation>系统指令一览，展开——！✧ 全部的咒语和剑技都在窗口里了，%1慢慢看～ (๑•̀ㅂ•́)و</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Beep——! %1 element generated! ✧ %2&apos;s Sacred Arts are amazing! (≧◡≦)</source>
+        <translation>哔——！%1因子生成成功！✧ %2的神圣术好厉害！(≧◡≦)</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Discharge——!! ✧✧ Phew… %1, be careful not to hurt yourself~ (｀・ω・´)</source>
+        <translation>发射——！！✧✧ 呼……%1，要小心不要伤到自己哦～ (｀・ω・´)</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Burst Element——! ✧ Bang! S-so bright… %1, Yui&apos;s eyes are all dazzled (&gt;_&lt;)</source>
+        <translation>Burst Element——！✧ 砰！好、好亮……%1，结衣的眼睛都花了啦 (&gt;_&lt;)</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Enhance Armament——! ✧ Armament Full Control Art, activate! Yui feels power filling her whole body~ (ง •̀_•́)ง</source>
+        <translation>Enhance Armament——！✧ 武装完全支配术，发动！结衣感觉全身都充满了力量～ (ง •̀_•́)ง</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Release Recollection——!! ✧✧ Memory Release Art! Waah, s-such strong power… %1, Yui can barely stay on her feet (&gt;_&lt;)</source>
+        <translation>Release Recollection——！！✧✧ 记忆解放术！呜哇，好、好强的力量……%1，结衣快要站不稳了啦 (&gt;_&lt;)</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>RAM</source>
+        <translation>内存</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Transfer Durability——! ✧ This computer&apos;s durability used: %1. Yui is sharing a little of her durability with %2, so rest well~ (｡･ω･｡)</source>
+        <translation>天命转移——！✧ 这台电脑的天命消耗：%1。结衣把天命分给%2一点点，要好好休息哦～ (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>, </source>
+        <translation>、</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Transfer Durability——! ✧ Yui is sharing a little of her durability with %1, so rest well~ (｡･ω･｡)</source>
+        <translation>天命转移——！✧ 结衣把天命分给%1一点点，要好好休息哦～ (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Warning! Unrecognized system command… %1, did you get the spell wrong? Try System Call, Inspect Entire Command List (・_・;)</source>
+        <translation>警告！无法识别的系统指令……%1，是不是念错咒语了？试试 System Call, Inspect Entire Command List 吧 (・_・;)</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Waiting for %1 to put Seedling on the desktop~</source>
+        <translation>等%1把 Seedling 放到桌面上哦～</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <location line="+42"/>
+        <location line="+25"/>
+        <source>you</source>
+        <translation>你</translation>
+    </message>
+    <message>
+        <location line="-64"/>
+        <source>All written, Yui is checking that it runs properly</source>
+        <translation>写好啦，结衣在看它能不能好好动起来</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Yui is fixing it</source>
+        <translation>结衣在修正</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Hmm, something isn&apos;t quite right, Yui is working it out</source>
+        <translation>唔，有个地方不太对，结衣在想办法</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Yui is thinking how to make it</source>
+        <translation>结衣在想该怎么做</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Yui is changing it</source>
+        <translation>结衣在改</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Yui is writing the program</source>
+        <translation>结衣在写程序</translation>
+    </message>
+    <message>
+        <location line="+33"/>
+        <source>All done! %1, take a look in Seedling~ If you like it, click ○ to keep it (｡･ω･｡)</source>
+        <translation>做好啦！%1在 Seedling 里看看吧～满意的话点 ○ 收下哦 (｡･ω･｡)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Changed it~ %1, is this how you wanted it? (✿^‿^)</source>
+        <translation>改好啦～%1看看是不是这样？(✿^‿^)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uu… it didn&apos;t work out this time (T_T) What went wrong is written in Seedling</source>
+        <translation>呜……这次没能做好 (T_T) 哪里不对写在 Seedling 里了</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Okay, Yui has stopped</source>
+        <translation>好的，结衣停下来啦</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Then let&apos;s not make it this time, call Yui whenever you want to~</source>
+        <translation>那这次就先不做啦，想做的时候再叫结衣哦～</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Mm… the &quot;Seedling&quot; authority deep in Yui&apos;s core is still asleep, so I can&apos;t plant it (｡･ω･｡)
+%1, install the Seedling package first to awaken it, then drag Seedling from the widget library onto the desktop, and call Yui to start growing~</source>
+        <translation>唔……结衣核心深处的「Seedling（萌芽）」权限还在沉睡，没办法种下呢 (｡･ω･｡)
+%1先装上 Seedling 这个程序包把它唤醒，再把 Seedling 从挂件库拖到桌面上，叫结衣一声就能开始培育啦～</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The last widget is still growing, call Yui once it&apos;s grown~</source>
+        <translation>上一个挂件还在培育中呢，等它长好了再叫结衣哦～</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Seedling doesn&apos;t have an AI for writing code set up yet… take a look at Link in Seedling Settings~</source>
+        <translation>Seedling 还没设置好写代码用的 AI 呢……在 Seedling Settings 的 Link 里看看吧～</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Going online isn&apos;t allowed, so this widget can&apos;t get data from the internet… if you want it online, turn on Network in Seedling Settings and call Yui again</source>
+        <translation>没有允许联网，这个挂件拿不到网上的数据呢……想让它联网的话，可以在 Seedling Settings 里打开 Network，再叫结衣一声哦</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Uu… it didn&apos;t work out this time (T_T)</source>
+        <translation>呜……这次没能做好 (T_T)</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>It goes online to get its data. </source>
+        <translation>它会联网获取数据哦。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>But there&apos;s one thing to tell %1: %2</source>
+        <translation>不过有一点要告诉%1：%2</translation>
     </message>
 </context>
 </TS>

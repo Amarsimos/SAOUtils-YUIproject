@@ -76,6 +76,7 @@ tools                         只在 Tools 模式（toolDefinitions）
 | 小模型提醒 | `Yui.smallModelReminder(mode, allowed)` | Authority Level = Limited（默认；原 Small Model Mode，设置键 `small_model`，未设置即 Limited） | 「回复最后加上表情标签；需要操作电脑或记忆时写对应的标签」。**不写出标签本身**（有重复惩罚时，前面刚出现过的标签会被模型拼错，如 `<<emphy:happy>>`） |
 | 换歌提示 | `Yui.mediaChangeNote(info)` | 曲目与上次请求不同（含重载后第一次），或点 Say Again | 「播放器里现在的歌是 …，之前提到的歌如果不是这首，说明已经换歌了」 |
 | 主动开口的指令 | `yuiSpeaks(instruction)` | 结衣主动说话时 | 见第五节；没有用户消息时作为一条新的 user 消息 |
+| 回复语言（最后一个附注，排在所有附注之后） | `Yui.replyLanguageLine(languageCode)`（`languageCode` = `qsTr("en")` 的译文：zh / ja / en） | SAO Utils 界面语言不是中文 | 英语「(The instructions above are in Chinese, but always reply in English.)」/ 日语「（上の指示は中国語ですが、返事は必ず日本語でしてください。）」；中文不加 |
 | 跟进 | `Yui.followupNote(due, title)`（`sendMessage`） | Follow-ups 打开、08:00–22:00、有到期的跟进（当天未打气，或之后 7 天内未问过）；附上即算已说 | 「结衣记得：爸爸之前说过「11月28日考试」（就是今天 / 那是昨天的事）。合适的话可以顺口关心、打气 / 问问怎么样了，和这次的话题不搭就不提」 |
 
 ---
@@ -140,6 +141,8 @@ tools                         只在 Tools 模式（toolDefinitions）
 ## 八、写提示词的通用规范
 
 适用于结衣和 Seedling 发给模型的所有文字。原第八节的 0–9 条保留并入下面各条。
+
+**语言（2026-11-29 本地化）**：发给模型的规则和说明只写中文一份，不做多语言。用户看得到的文字（结衣的固定台词、Cardinal System 的说明、默认人格 `defaultSystemPrompt`）用 `qsTr()` 写英文原文，中文和日文在 `i18n/zh.ts`、`ja.ts`。英语、日语界面靠请求最后的回复语言附注（第三节）让模型用对应语言回答。规则里如果写了模型可能照抄给用户的例句，例句也要做成三语。
 
 **内容**
 1. **关掉的功能不出现**：功能说明跟着 `allowed` 和设置开关走；Authority Level = Limited 时只剩陪伴（表情、记忆、心情、快捷回复、感知）。

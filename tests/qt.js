@@ -27,6 +27,21 @@ if (lang !== "en")
                 table[unescape(m[1])] = unescape(m[3]);
     }
 
+// Texts newly put in qsTr whose translations are not in the .ts files yet: i18n/pending/*.json of each
+// package, { "English source": { "zh": "…", "ja": "…" } } (tests/i18n_fill.js moves them into the .ts).
+if (lang !== "en")
+    for (const pkg of ["com.amarsimos.widget.yui", "com.amarsimos.widget.seedling"]) {
+        const dir = path.join(root, pkg, "i18n", "pending");
+        if (!fs.existsSync(dir))
+            continue;
+        for (const name of fs.readdirSync(dir).filter((n) => n.endsWith(".json"))) {
+            const map = JSON.parse(fs.readFileSync(path.join(dir, name), "utf8"));
+            for (const source in map)
+                if (map[source][lang])
+                    table[source] = map[source][lang];
+        }
+    }
+
 function qsTr(source) {
     return Object.prototype.hasOwnProperty.call(table, source) ? table[source] : source;
 }

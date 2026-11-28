@@ -4,6 +4,15 @@
 <context>
     <name>Bench</name>
     <message>
+        <location filename="../qml/link/Bench.qml" line="391"/>
+        <source>Widget code is written by AI and is not guaranteed to be correct or safe.
+Preview it in the workbench first, and save it only once you are sure.
+Any problem that comes from using it is the user&apos;s own responsibility.</source>
+        <translation>挂件代码由 AI 生成，不保证正确、安全。
+请先在工作台预览，确认后再保存使用。
+使用中产生的问题由使用者自行承担。</translation>
+    </message>
+    <message>
         <location filename="../qml/link/Bench.qml" line="459"/>
         <source>The disclaimer was not accepted, so nothing was written.</source>
         <translation>没有同意免责声明，所以没有写挂件。</translation>
@@ -12,6 +21,11 @@
         <location filename="../qml/link/Bench.qml" line="528"/>
         <source>The edits did not fit · Thinking about the whole code...</source>
         <translation>修改没能对上 · 正在重新思考整段代码...</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="532"/>
+        <source>Still not working after several fixes: %1</source>
+        <translation>改了几次还是不行：%1</translation>
     </message>
     <message>
         <location filename="../qml/link/Bench.qml" line="539"/>
@@ -24,6 +38,21 @@
         <translation>正在检查并渲染...</translation>
     </message>
     <message>
+        <location filename="../qml/link/Bench.qml" line="556"/>
+        <source>Changed %1 places (+%2 −%3 lines); press ○ to save if you like it</source>
+        <translation>改了 %1 处（+%2 −%3 行），满意就点 ○ 保存</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="556"/>
+        <source>Done · %1 × %2; press ○ to save if you like it</source>
+        <translation>完成 · %1 × %2，满意就点 ○ 保存</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="561"/>
+        <source>Going online was not allowed</source>
+        <translation>没有允许联网</translation>
+    </message>
+    <message>
         <location filename="../qml/link/Bench.qml" line="579"/>
         <source>Changing · %1 place(s)</source>
         <translation>正在修改 · %1 处</translation>
@@ -32,6 +61,26 @@
         <location filename="../qml/link/Bench.qml" line="594"/>
         <source>Writing · %1 lines</source>
         <translation>正在编写 · %1 行</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="599"/>
+        <source>Stopped; the code was not changed</source>
+        <translation>已停止，代码没有改动</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="599"/>
+        <source>Stopped; the half-written code is left in the workbench</source>
+        <translation>已停止，写到一半的代码留在工作台里</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="602"/>
+        <source>The request to write the code failed: %1</source>
+        <translation>写代码的请求失败了：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="627"/>
+        <source>The model gave no code</source>
+        <translation>模型没有给出代码</translation>
     </message>
 </context>
 <context>

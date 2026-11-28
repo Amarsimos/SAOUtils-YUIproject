@@ -254,6 +254,14 @@ test("templates: a request finds the template of its kind; Widget Style has a de
     assert.strictEqual(T.match("番茄钟").key, "pomodoro");
     assert.strictEqual(T.match("显示东京天气").key, "weather");
     assert.strictEqual(T.match("一只会眨眼的猫"), null);
+    // English and Japanese requests find theirs too
+    assert.strictEqual(T.match("Make me a To-Do list").key, "todo");
+    assert.strictEqual(T.match("a countdown to my anniversary").key, "countdown");
+    assert.strictEqual(T.match("Tokyo weather").key, "weather");
+    assert.strictEqual(T.match("タスクを管理したい").key, "todo");
+    assert.strictEqual(T.match("今日の天気を表示して").key, "weather");
+    assert.strictEqual(T.match("ポモドーロタイマー").key, "pomodoro");
+    assert.strictEqual(T.match("a blinking cat"), null);
     assert.ok(T.DEFAULT_STYLE.indexOf("#F1AA03") !== -1);
 });
 

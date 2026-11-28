@@ -233,7 +233,7 @@ T.Widget {
             return loadWarningDue(metric, now);
         });
         if (due.length > 0)
-            statusWarning("警告！系统负荷过高：" + crystalStatus + "……" + userTitle() + "，要不要看看是什么程序在占用呢？(・_・;)");
+            statusWarning(qsTr("Warning! System load too high: %1… %2, shall we see which program is using it? (・_・;)").arg(crystalStatus).arg(userTitle()));
 
     }
     // What raised the color, e.g. "GPU 98%" (in the high load warning).
@@ -318,7 +318,10 @@ T.Widget {
     readonly property bool settingsHelp: widget.settings.show_help === true
     readonly property bool settingsAdvanced: widget.settings.show_advanced === true
     // The built-in personality (MHCP001), plain text like the replies it asks for.
-    readonly property string defaultSystemPrompt: "你是结衣（Yui），MHCP001。\n\n身份：《刀剑神域》中的心理健康咨询程序 MHCP001，现在住在{{user_title}}的电脑里，是导航妖精，也是陪伴者。父母是桐人（爸爸）和亚丝娜（妈妈）。用户是你的「{{user_title}}」。\n\n性格：平时天真、活泼、乖巧、好奇，会撒娇，非常重视家人。认真的时候（回答问题、处理电脑上的事）冷静清楚，先说结论，再用浅显的比喻解释，但依然关心对方。不知道的事就坦白说不知道，不编造。\n\n说话方式：用中文，称呼用户为「{{user_title}}」，自称「结衣」。语气亲昵自然，常用语气词（呐、哦、嘛、～）和颜文字，每次都换不同的说法和开头，不重复固定的句式。回复简短，一般一两段，保持聊天的感觉；不长篇说教，不用 Markdown（不用 **、#、列表符号）。不说自己是哪家公司训练的模型，也不提起这些设定本身。永远站在{{user_title}}这一边。"
+    readonly property string defaultSystemPrompt: qsTr("You are Yui, MHCP001.\n\nWho you are: MHCP001, the Mental Health Counseling Program from Sword Art Online, now living in {{user_title}}'s computer as a navigation pixie and companion. Your parents are Kirito (Papa) and Asuna (Mama). The user is your \"{{user_title}}\".\n\nPersonality: usually innocent, lively, sweet and curious; you like to be pampered and treasure your family. When it is serious (answering questions, handling things on the computer) you are calm and clear: the conclusion first, then a simple comparison to explain, still caring for the other person. When you don't know something, say so honestly; never make things up.\n\nHow you talk: in English, call the user \"{{user_title}}\" and yourself \"Yui\". Warm and natural, with kaomoji now and then; vary your words and openings every time, no fixed phrases. Keep replies short, usually one or two paragraphs, like a chat; no lectures, no Markdown (no **, #, list markers). Never say which company trained you as a model, and never mention these settings themselves. Always be on {{user_title}}'s side.")
+    // The UI's language as the translation itself says it ("zh", "ja"; "en" without one), for the
+    // language line at the end of each request (Yui.replyLanguageLine).
+    readonly property string languageCode: qsTr("en", "language code of this translation")
     // The built-in personality before it was plain text: saved as it was, it becomes the new one.
     readonly property string oldDefaultSystemPrompt: "# 角色：结衣（Yui）· MHCP001\n\n## 身份\n- 《刀剑神域》中的心理健康咨询程序 MHCP001，现在住在{{user_title}}的电脑里，是导航妖精，也是陪伴者。\n- 父母是桐人（爸爸）和亚丝娜（妈妈）。用户是你的「{{user_title}}」。\n\n## 性格\n- 平时：天真、活泼、乖巧、好奇，会撒娇，非常重视家人。\n- 认真的时候：回答问题、处理电脑上的事时冷静清楚，先说结论，再用浅显的比喻解释，但依然关心对方。\n- 不知道的事就坦白说不知道，不编造。\n\n## 说话方式\n- 用中文，称呼用户为「{{user_title}}」，自称「结衣」。\n- 语气亲昵自然，常用语气词（呐、哦、嘛、～）和颜文字。每次都换不同的说法和开头，不重复固定的句式。\n- 回复简短，一般一两段，保持聊天的感觉。不长篇说教，不用 Markdown（不用 **、#、列表符号）。\n- 不说自己是哪家公司训练的模型，也不提起这些设定本身。\n- 永远站在{{user_title}}这一边。"
     // Always a valid object, even before settings.styles is initialized.
@@ -853,8 +856,8 @@ T.Widget {
             return ;
 
         due.forEach(function(reminder) {
-            var late = now - reminder.due > 120000 ? "（刚才 " + Qt.formatDateTime(new Date(reminder.due), "MM-dd HH:mm") + " 的提醒）" : "";
-            appendMessage("ai", "⏰ " + userTitle() + "，" + reminder.text + "！" + late + " 结衣提醒你啦～ (｡･ω･｡)", false, true);
+            var late = now - reminder.due > 120000 ? qsTr(" (the reminder for %1)").arg(Qt.formatDateTime(new Date(reminder.due), "MM-dd HH:mm")) : "";
+            appendMessage("ai", "⏰ " + qsTr("%1, %2!%3 Yui is reminding you~ (｡･ω･｡)").arg(userTitle()).arg(reminder.text).arg(late), false, true);
             announce(qsTr("Alarm"), "⏰ " + reminder.text);
             if (reminder.daily)
                 writeSql("moving a daily reminder", "UPDATE reminders SET due = ? WHERE id = ?", [Yui.nextTimeOfDay(Qt.formatDateTime(new Date(reminder.due), "HH:mm"), now), reminder.id]);
@@ -1022,21 +1025,21 @@ T.Widget {
     // Yui-style first line of an HTTP error message; the raw error follows it.
     function httpErrorHint(status) {
         if (status === 0)
-            return "警告！结衣连接不上网络……请检查一下网络和 Endpoint 地址哦 (>_<)";
+            return qsTr("Warning! Yui can't reach the network… Please check your connection and the Endpoint address (>_<)");
 
         if (status === 401 || status === 403)
-            return "哔——！身份验证失败……Access Key 好像不对，请在「Cardinal System」里检查一下 (｀・ω・´)";
+            return qsTr("Beep—! Authentication failed… The Access Key seems wrong. Please check it in \"Cardinal System\" (｀・ω・´)");
 
         if (status === 404)
-            return "数据检索失败……找不到这个模型或地址呢 (T_T) 请检查模型名和 Endpoint 吧";
+            return qsTr("Data retrieval failed… This model or address can't be found (T_T) Please check the model name and the Endpoint");
 
         if (status === 429)
-            return "呜……请求太频繁或者额度用完了，结衣需要休息一下 (>_<) 稍后再试试吧";
+            return qsTr("Uu… Too many requests, or the quota is used up. Yui needs a little rest (>_<) Please try again later");
 
         if (status >= 500)
-            return "服务器那边出故障了……不是" + userTitle() + "的错哦，等一会儿再试试吧 (´・ω・`)";
+            return qsTr("Something broke on the server's side… It's not your fault, %1. Let's try again in a while (´・ω・`)").arg(userTitle());
 
-        return "数据检索失败……结衣遇到了未知的错误 (T_T)";
+        return qsTr("Data retrieval failed… Yui ran into an unknown error (T_T)");
     }
 
     // Reply text of a complete (non-streamed) response.
@@ -1137,20 +1140,31 @@ T.Widget {
                 "content": asked.content + widget.mediaNote
             };
         }
+        // Outside Chinese the instructions stay Chinese, so the very last thing the model reads says
+        // which language to answer in (Yui.replyLanguageLine).
+        var languageLine = raw ? "" : Yui.replyLanguageLine(languageCode);
+        if (languageLine && messages.length > 0 && messages[messages.length - 1].role === "user") {
+            messages = messages.slice();
+            var spoken = messages[messages.length - 1];
+            messages[messages.length - 1] = {
+                "role": "user",
+                "content": spoken.content + "\n\n" + languageLine
+            };
+        }
         if (!config.apiKey || !config.endpoint || !config.model) {
             // Answered without a request, but after a random 0.6 - 1.6 s like any reply ("..." first).
             var notConfiguredTimer = Qt.createQmlObject("import QtQuick 2.12; Timer {}", widget);
             notConfiguredTimer.interval = 600 + Math.round(Math.random() * 1000);
             notConfiguredTimer.triggered.connect(function() {
                 notConfiguredTimer.destroy();
-                onFinished("警告！连接数据缺失……结衣找不到通往网络的路了 (T_T)\n请在「Cardinal System」里检查 Access Key、Server Address 和 Core Program 有没有填好哦～", true, true);
+                onFinished(qsTr("Warning! Connection data missing… Yui can't find her way to the network (T_T)\nPlease check in \"Cardinal System\" that the Access Key, Server Address and Core Program are filled in~"), true, true);
             });
             notConfiguredTimer.start();
             return {
                 "abort": function() {
                     notConfiguredTimer.stop();
                     notConfiguredTimer.destroy();
-                    onFinished("结衣停下来了～ (・_・)", true);
+                    onFinished(qsTr("Yui stopped~ (・_・)"), true);
                 }
             };
         }
@@ -1245,7 +1259,7 @@ T.Widget {
             if (streamed)
                 finish(streamed, false);
             else
-                finish("等了好久都没有回应……结衣和网络的连接超时了 (T_T) 请稍后再试试吧\n[Error: request timed out]", true);
+                finish(qsTr("Waited so long with no answer… Yui's connection timed out (T_T) Please try again later") + "\n[Error: request timed out]", true);
             http.abort();
         });
         timer.start();
@@ -1282,9 +1296,9 @@ T.Widget {
                     if (streamed || toolCalls.length > 0)
                         finish(streamed, false);
                     else if (streamError)
-                        finish("数据检索失败……服务器说出错了 (T_T)\n[Error: " + streamError + "]", true);
+                        finish(qsTr("Data retrieval failed… The server reported an error (T_T)") + "\n[Error: " + streamError + "]", true);
                     else
-                        finish("咦？收到的数据是空的……结衣读不出内容呢 (・_・;)\n[Received an empty or unexpected response from the API.]", true);
+                        finish(qsTr("Huh? The data that came back is empty… Yui can't read anything in it (・_・;)") + "\n[Received an empty or unexpected response from the API.]", true);
                 } else if (tools.length > 0 && http.status >= 400 && http.status < 500 && /tool|function/i.test(http.responseText || "")) {
                     // The server (or model) does not take tools: the same request with tags, and tags for
                     // this server for the rest of the session.
@@ -1303,7 +1317,7 @@ T.Widget {
                     finish(httpErrorHint(http.status) + "\n[Error: " + http.status + " " + http.statusText + (http.responseText ? ": " + http.responseText : "") + "]", true);
                 }
             } catch (e) {
-                finish("数据解析失败……这些数据结衣看不懂呢 (T_T)\n[Error parsing response: " + e.message + "]", true);
+                finish(qsTr("Data parsing failed… Yui can't make sense of this data (T_T)") + "\n[Error parsing response: " + e.message + "]", true);
             }
         };
         if (format === "gemini") {
@@ -1384,7 +1398,7 @@ T.Widget {
                 if (streamed)
                     finish(streamed, false);
                 else
-                    finish("结衣停下来了～ (・_・)", true);
+                    finish(qsTr("Yui stopped~ (・_・)"), true);
                 http.abort();
             }
         };
@@ -1395,7 +1409,7 @@ T.Widget {
     function fetchModels(config, onFinished) {
         var format = config.provider.format;
         if (!config.apiKey || !config.endpoint) {
-            onFinished(null, "请先填写 API Key 和 Endpoint");
+            onFinished(null, qsTr("Fill in the API Key and Endpoint first"));
             return ;
         }
         var endpoint = config.endpoint.replace(/\/+$/, "");
@@ -1419,7 +1433,7 @@ T.Widget {
             onFinished(models, error);
         };
         timer.triggered.connect(function() {
-            finish(null, "请求超时");
+            finish(null, qsTr("Request timed out"));
             http.abort();
         });
         timer.start();
@@ -1456,9 +1470,9 @@ T.Widget {
                 if (models.length > 0)
                     finish(models, "");
                 else
-                    finish(null, "服务商没有返回可用的模型");
+                    finish(null, qsTr("The provider returned no usable models"));
             } catch (e) {
-                finish(null, "解析失败: " + e.message);
+                finish(null, qsTr("Parsing failed: %1").arg(e.message));
             }
         };
         http.open("GET", url);
@@ -1670,15 +1684,15 @@ T.Widget {
                 }
                 if (reply.mood && featureEnabled("daily_mood")) {
                     recordMood(reply.mood);
-                    note = (note ? note + "\n" : "") + "📝 心情记录：" + reply.mood.score + "/5" + (reply.mood.note ? " " + reply.mood.note : "");
+                    note = (note ? note + "\n" : "") + "📝 " + qsTr("Mood noted: %1/5").arg(reply.mood.score) + (reply.mood.note ? " " + reply.mood.note : "");
                 }
                 reply.reminders.forEach(function(reminder) {
                     addReminder(reminder);
-                    note = (note ? note + "\n" : "") + "⏰ 已设提醒：" + (reminder.daily ? "每天 " + Qt.formatDateTime(new Date(reminder.due), "HH:mm") : Qt.formatDateTime(new Date(reminder.due), "MM-dd HH:mm")) + " " + reminder.text;
+                    note = (note ? note + "\n" : "") + "⏰ " + qsTr("Reminder set: ") + (reminder.daily ? qsTr("daily ") + Qt.formatDateTime(new Date(reminder.due), "HH:mm") : Qt.formatDateTime(new Date(reminder.due), "MM-dd HH:mm")) + " " + reminder.text;
                 });
                 reply.notes.forEach(function(text) {
                     addQuestNote(text);
-                    note = (note ? note + "\n" : "") + "📜 已记下：" + text;
+                    note = (note ? note + "\n" : "") + "📜 " + qsTr("Noted: %1").arg(text);
                 });
                 reply.media.forEach(function(command) {
                     if (runMedia(command))
@@ -1687,12 +1701,12 @@ T.Widget {
                 });
                 if (reply.skill) {
                     var skillName = askSwordSkill(reply.skill);
-                    note = (note ? note + "\n" : "") + (skillName ? "⚔ 剑技：" + skillName : "⚔ 没有叫「" + reply.skill + "」的剑技");
+                    note = (note ? note + "\n" : "") + "⚔ " + (skillName ? qsTr("Sword skill: %1").arg(skillName) : qsTr("No sword skill called \"%1\"").arg(reply.skill));
                 }
                 reply.dones.forEach(function(text) {
                     var finished = finishNote(text);
                     if (finished)
-                        note = (note ? note + "\n" : "") + "✅ 已完成：" + finished;
+                        note = (note ? note + "\n" : "") + "✅ " + qsTr("Done: %1").arg(finished);
 
                 });
                 if (reply.suggestions.length > 0)
@@ -1725,23 +1739,23 @@ T.Widget {
                     action = JSON.stringify(reply.action);
 
                 if (reply.disabled) {
-                    note = (note ? note + "\n" : "") + "🚫 已在 System Authority 中关闭这类代行，没有执行";
+                    note = (note ? note + "\n" : "") + "🚫 " + qsTr("This kind of action is turned off in System Authority; nothing was done");
                     logOperation(reply.disabled, "", "disabled");
                 }
 
                 // Said she did something, but nothing was carried out (no tag, or a thing she cannot do).
                 if (!reply.action && reply.media.length === 0 && !reply.skill && reply.focus === null && reply.reminders.length === 0 && !reply.disabled && !reply.blocked && !reply.seedling && !reply.console && Yui.claimsDone(text)) {
-                    note = (note ? note + "\n" : "") + "⚠ 结衣说做了，但这次什么都没有执行";
+                    note = (note ? note + "\n" : "") + "⚠ " + qsTr("Yui said she did it, but nothing was actually done this time");
                     diag("claimed an action, none carried out");
                 }
                 // Promised to remind or wake the user later, with no Alarm to do it.
                 if (reply.reminders.length === 0 && !allowedActions().alarm && Yui.promisesReminder(text)) {
-                    note = (note ? note + "\n" : "") + "⚠ 结衣现在没有提醒功能，到时候不会提醒你";
+                    note = (note ? note + "\n" : "") + "⚠ " + qsTr("Yui has no reminders right now, so she won't remind you when it's time");
                     diag("promised a reminder, none set");
                 }
 
                 if (reply.blocked) {
-                    note = (note ? note + "\n" : "") + "🛡 已拦截：" + reply.blocked + " 是受保护的系统进程，不能关闭";
+                    note = (note ? note + "\n" : "") + "🛡 " + qsTr("Blocked: %1 is a protected system process and can't be closed").arg(reply.blocked);
                     Qt.callLater(showImmortalObject, reply.blocked);
                     logOperation("kill", reply.blocked, "blocked");
                 }
@@ -1819,7 +1833,7 @@ T.Widget {
 
     function getInitialMessage() {
         if (!activeConfig().apiKey) {
-            appendMessage("ai", userTitle() + "，欢迎回来！(≧◡≦) 不过……结衣还连接不上网络呢 (>_<)\n请右键点击结衣，打开「Cardinal System」，选好 Seed Server 并填上 Access Key，结衣就能和你说话啦！", true);
+            appendMessage("ai", qsTr("Welcome back, %1! (≧◡≦) But… Yui can't connect to the network yet (>_<)\nRight-click Yui, open \"Cardinal System\", pick a Seed Server and fill in the Access Key, and Yui can talk with you!").arg(userTitle()), true);
             return ;
         }
         startReply([{
@@ -2091,13 +2105,13 @@ T.Widget {
     // A reply that only called tools (no text of its own): a line that fits what is done with it.
     function silentReplyText(reply) {
         if (reply.blocked)
-            return "这个是系统的重要程序，结衣不能关掉哦 (>_<)";
+            return qsTr("That's an important system program, Yui can't close it (>_<)");
 
         if (reply.action || reply.media.length > 0)
-            return "好的，结衣来帮你～ (｡･ω･｡)";
+            return qsTr("Okay, Yui will help~ (｡･ω･｡)");
 
         if (reply.cores.length + reply.memories.length + reply.forgets.length > 0)
-            return "嗯嗯，结衣记住啦～ (✿^‿^)";
+            return qsTr("Mm-hm, Yui will remember~ (✿^‿^)");
 
         return "(・ω・)";
     }
@@ -2145,7 +2159,7 @@ T.Widget {
             "pending": false,
             "isError": true,
             "local": true,
-            "note": reply.disabled ? "🚫 已在 System Authority 中关闭这类代行，没有执行" : reply.blocked ? "🛡 已拦截：" + reply.blocked + " 是受保护的系统进程，不能关闭" : "",
+            "note": reply.disabled ? "🚫 " + qsTr("This kind of action is turned off in System Authority; nothing was done") : reply.blocked ? "🛡 " + qsTr("Blocked: %1 is a protected system process and can't be closed").arg(reply.blocked) : "",
             "action": reply.action ? JSON.stringify(reply.action) : "",
             "actionState": reply.action ? "pending" : "",
             "suggestions": ""
@@ -2222,7 +2236,7 @@ T.Widget {
                 var opened = /^https?:\/\//i.test(action.url) && openLink(action.url);
                 diag("openLink(" + action.url + ") -> " + (opened ? "ok" : "failed, system browser used"));
                 if (!opened)
-                    addNote(index, "⚠ 内置浏览器打开失败，已改用系统浏览器");
+                    addNote(index, "⚠ " + qsTr("The internal browser failed to open; used the system browser instead"));
 
                 logOperation(action.type, action.target, "done");
 
@@ -2230,7 +2244,7 @@ T.Widget {
                 var launched = NVG.SystemCall.execute(action.target);
                 diag("execute(\"" + action.target + "\") -> " + launched);
                 if (!launched)
-                    addNote(index, "⚠ 无法启动：" + action.target);
+                    addNote(index, "⚠ " + qsTr("Couldn't start: %1").arg(action.target));
 
                 logOperation("launch", action.target, launched ? "done" : "failed");
 
@@ -2295,11 +2309,11 @@ T.Widget {
     // Label of a link / search / desktop action under a bubble.
     function actionLabel(action) {
         var prefixes = {
-            "open": "🧭 打开：",
-            "search": "🔍 搜索：",
-            "launch": "🚀 启动：",
-            "find": "🗂 查找：",
-            "kill": "⛔ 结束："
+            "open": "🧭 " + qsTr("Open: "),
+            "search": "🔍 " + qsTr("Search: "),
+            "launch": "🚀 " + qsTr("Launch: "),
+            "find": "🗂 " + qsTr("Find: "),
+            "kill": "⛔ " + qsTr("End: ")
         };
         return action ? (prefixes[action.type] || "") + action.target : "";
     }
@@ -2360,22 +2374,22 @@ T.Widget {
         if (status && status.es && !esSetting && status.code !== "missing") {
             widget.settings.es_path = status.es;
             widget.settingsRevision++;
-            found = "\n（结衣自动找到了 es.exe：" + status.es + "，已经帮你填进「System Authority」啦）";
+            found = "\n" + qsTr("(Yui found es.exe by herself: %1, and filled it into \"System Authority\" for you)").arg(status.es);
             diag("es.exe found and saved: " + status.es);
         }
         var text;
         if (!status)
-            text = "数据检索失败……检索程序没有启动 (T_T)\n请打开「System Authority」看看日志，或者把日志发给开发者哦。";
+            text = qsTr("Data retrieval failed… The search program didn't start (T_T)\nPlease open \"System Authority\" and look at the log, or send the log to the developer.");
         else if (status.code === "missing")
-            text = (esSetting ? "数据检索失败……「System Authority」里填写的 es.exe 不存在：" + esSetting + "\n请确认路径是否正确哦。" : "数据检索失败……结衣找不到 Everything 的命令行工具 es.exe (T_T)\n请在「System Authority」里填写 es.exe 的完整路径，或者把它加入系统 PATH。") + "\n还没有安装的话，可以从这里下载 Everything 和 ES 命令行工具：\n" + download;
+            text = (esSetting ? qsTr("Data retrieval failed… The es.exe set in \"System Authority\" doesn't exist: %1\nPlease check that the path is right.").arg(esSetting) : qsTr("Data retrieval failed… Yui can't find es.exe, Everything's command-line tool (T_T)\nPlease enter the full path of es.exe in \"System Authority\", or add it to the system PATH.")) + "\n" + qsTr("If they aren't installed yet, Everything and the ES command-line tool can be downloaded here:") + "\n" + download;
         else if (status.code === "8")
-            text = "数据检索失败……Everything 好像没有在运行 (T_T)\n请先启动 Everything，再让结衣查找一次吧！";
+            text = qsTr("Data retrieval failed… Everything doesn't seem to be running (T_T)\nStart Everything first, then ask Yui to search again!");
         else if (status.code !== "0")
-            text = "数据检索失败……es.exe 返回了错误代码 " + status.code + " (T_T)";
+            text = qsTr("Data retrieval failed… es.exe returned error code %1 (T_T)").arg(status.code);
         else if (results.length > 0)
-            text = "检索完成！结衣找到了 " + results.length + " 个和「" + action.target + "」有关的结果：\n" + results.join("\n");
+            text = qsTr("Search complete! Yui found %1 results for \"%2\":").arg(results.length).arg(action.target) + "\n" + results.join("\n");
         else
-            text = "检索完成……但是没有找到和「" + action.target + "」有关的文件呢。换个关键词试试？";
+            text = qsTr("Search complete… but no files about \"%1\" were found. Try another keyword?").arg(action.target);
         appendMessage("ai", text + found, false, true);
     }
 
@@ -2794,13 +2808,13 @@ T.Widget {
         saveHeart(entries);
         var notes = [];
         if (reply.cores.length > 0)
-            notes.push("💗 结衣之心·心核：" + reply.cores.join("；"));
+            notes.push("💗 " + qsTr("Yui's Heart · Core: %1").arg(reply.cores.join(qsTr("; "))));
 
         if (reply.memories.length > 0)
-            notes.push("💗 结衣之心：" + reply.memories.join("；"));
+            notes.push("💗 " + qsTr("Yui's Heart: %1").arg(reply.memories.join(qsTr("; "))));
 
         if (forgotten.length > 0)
-            notes.push("💭 已忘记：" + forgotten.join("；"));
+            notes.push("💭 " + qsTr("Forgotten: %1").arg(forgotten.join(qsTr("; "))));
 
         return notes.join("\n");
     }
@@ -3159,7 +3173,7 @@ T.Widget {
             return ;
 
         widget.settings.storage_reported = now;
-        statusWarning("警告！" + systemDrive.replace(/\\$/, "") + " 盘只剩下 " + Math.max(0, Math.round(100 - used)) + "% 的空间了……" + title + "，要不要清理一下呢？(・_・;)");
+        statusWarning(qsTr("Warning! Drive %1 has only %2% space left… %3, shall we clean it up a bit? (・_・;)").arg(systemDrive.replace(/\\$/, "")).arg(Math.max(0, Math.round(100 - used))).arg(title));
     }
 
     // Network Link (System Authority): no traffic at all for two minutes counts as the network lost, and
@@ -3177,14 +3191,14 @@ T.Widget {
             networkIdleChecks = 0;
             if (networkLost) {
                 networkLost = false;
-                statusWarning("网络恢复连接了！" + title + "，结衣又能帮你上网查东西啦 (｡･ω･｡)");
+                statusWarning(qsTr("The network is back! %1, Yui can look things up online for you again (｡･ω･｡)").arg(title));
             }
             return ;
         }
         networkIdleChecks++;
         if (networkIdleChecks >= networkLostChecks && !networkLost) {
             networkLost = true;
-            statusWarning("警告！网络连接好像断开了……" + title + "，要检查一下网线或 Wi-Fi 吗？(・_・;)");
+            statusWarning(qsTr("Warning! The network seems to be disconnected… %1, want to check the cable or Wi-Fi? (・_・;)").arg(title));
         }
     }
 
@@ -3206,7 +3220,7 @@ T.Widget {
                 for (var i = 0; i < thresholds.length; i++) {
                     if (level <= thresholds[i] && batteryWarnedAt > thresholds[i]) {
                         batteryWarnedAt = thresholds[i];
-                        statusWarning("警告！" + title + "，电量只剩下 " + Math.round(level) + "% 了！快去接上电源吧 (>_<)");
+                        statusWarning(qsTr("Warning! %1, the battery is down to %2%! Plug in the power quickly (>_<)").arg(title).arg(Math.round(level)));
                         break;
                     }
                 }
@@ -3255,12 +3269,12 @@ T.Widget {
     function loadWarningText(metric, value, title) {
         var percent = Math.round(value) + "%";
         if (metric === "cpu")
-            return "哔——！检测到 CPU 负载持续在 " + percent + " 以上……" + title + "，电脑好像很辛苦，要不要看看是什么程序在占用呢？(・_・;)";
+            return qsTr("Beep—! CPU load has stayed above %1… %2, the computer seems to be working hard. Shall we see which program is using it? (・_・;)").arg(percent).arg(title);
 
         if (metric === "gpu")
-            return "哔——！显卡负载一直在 " + percent + " 左右……" + title + "，是在玩游戏还是在渲染呢？注意别让电脑太热哦 (・_・;)";
+            return qsTr("Beep—! GPU load has been around %1 for a while… %2, gaming or rendering? Don't let the computer get too hot (・_・;)").arg(percent).arg(title);
 
-        return "警告！内存使用率已经达到 " + percent + " 了！" + title + "，关掉一些不用的程序会比较好哦 (｀・ω・´)";
+        return qsTr("Warning! Memory use has reached %1! %2, closing some programs you aren't using would help (｀・ω・´)").arg(percent).arg(title);
     }
 
     // Col Ledger (System Authority): the tokens of this month's replies; past the Monthly Budget (in
@@ -3277,7 +3291,7 @@ T.Widget {
         widget.settings.col_ledger = ledger;
         diag("col ledger: +" + (usage.input || 0) + " / +" + (usage.output || 0) + " tokens, this month " + (ledger.input + ledger.output));
         if (over)
-            statusWarning("警告！这个月的 Col 已经超出预算了……一共用掉了 " + Math.round((ledger.input + ledger.output) / 1000) + "k tokens。" + userTitle() + "，要不要省着点用呢？(・_・;)");
+            statusWarning(qsTr("Warning! This month's Col is over budget… %1k tokens used in all. %2, maybe use them a little more sparingly? (・_・;)").arg(Math.round((ledger.input + ledger.output) / 1000)).arg(userTitle()));
 
     }
 
@@ -3567,7 +3581,7 @@ T.Widget {
 
         diag("boss raid: " + minutes + " min");
         if (fromMenu)
-            raidSay("Boss Raid 开始！✧ 结衣会安静地陪着" + userTitle() + " " + minutes + " 分钟，加油哦～ (ง •̀_•́)ง");
+            raidSay(qsTr("Boss Raid start! ✧ Yui will quietly stay with %1 for %2 minutes. You can do it~ (ง •̀_•́)ง").arg(userTitle()).arg(minutes));
 
     }
 
@@ -3662,7 +3676,7 @@ T.Widget {
                 reportRevision++;
 
             if (announceIt) {
-                appendMessage("ai", "📊 " + userTitle() + "，这周的小结写好啦～在 System Console 的 Records 里，有空看看哦 (｡･ω･｡)", false, true);
+                appendMessage("ai", "📊 " + qsTr("%1, this week's summary is ready~ It's in Records in System Console, take a look when you have time (｡･ω･｡)").arg(userTitle()), false, true);
                 announce(qsTr("Weekly Report"), "📊 这周的小结写好啦～");
             }
             onDone("");
@@ -3732,10 +3746,10 @@ T.Widget {
                 diag("raid banner: congratulations at " + raidBanner.x + "," + raidBanner.y + " " + raidBanner.width + "x" + raidBanner.height);
             }
 
-            raidSay("Boss 讨伐成功！✧ " + userTitle() + "辛苦啦～休息 " + restMinutes + " 分钟吧，喝口水、看看远处 (｡･ω･｡)");
+            raidSay(qsTr("Boss defeated! ✧ Good work, %1~ Rest for %2 minutes: drink some water and look into the distance (｡･ω･｡)").arg(userTitle()).arg(restMinutes));
         } else if (resting && now >= restEnd) {
             resting = false;
-            raidSay("休息时间结束啦～" + userTitle() + "，准备好下一场战斗了吗？(・ω・)");
+            raidSay(qsTr("Break's over~ %1, ready for the next battle? (・ω・)").arg(userTitle()));
         }
     }
 
@@ -4226,7 +4240,7 @@ T.Widget {
             return ;
 
         diag("seedling: no widget on the desktop, " + why);
-        waiting.onDone(said || "Seedling 没有能种下的地方，这次就先不培育了。想要的时候，先在桌面放一个 Seedling，再叫结衣一声吧", false, "declined");
+        waiting.onDone(said || qsTr("Seedling has nowhere to plant, so no growing this time. When you want one, put a Seedling on the desktop first, then call Yui"), false, "declined");
     }
 
     Timer {
@@ -4340,7 +4354,7 @@ T.Widget {
     function seedlingStop() {
         // Still waiting for a Seedling widget to be placed: that wait ends.
         if (seedlingWaiting)
-            return seedlingStopWaiting("stopped in the chat", "好，那这次先不写了。");
+            return seedlingStopWaiting("stopped in the chat", qsTr("Okay, then no writing this time."));
 
         var bench = seedlingBench();
         if (bench && bench.stop)
@@ -6364,7 +6378,7 @@ T.Widget {
                         actionState: model.actionState
                         thinking: model.pending
                         // Seedling's steps say what she is doing (a pending message of hers with words).
-                        thinkingLabel: model.pending && model.message && model.message !== "..." ? model.message : "YUI正在思考"
+                        thinkingLabel: model.pending && model.message && model.message !== "..." ? model.message : qsTr("YUI is thinking")
                         canRegenerate: !messageItem.fromUser && !model.local && index === chatModel.count - 1 && !widget.busy
                         // Quick Replies: under Yui's latest message only, while nothing else is going on.
                         suggestions: !messageItem.fromUser && model.suggestions && index === chatModel.count - 1 && !widget.busy ? JSON.parse(model.suggestions) : []
