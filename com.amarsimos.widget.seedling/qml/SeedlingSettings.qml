@@ -127,15 +127,210 @@ NVG.Window {
         });
     }
 
+    // Style Profile, as MHCP-YUI's MHCP Profile: SAO is the built-in style (in the UI's language), saved
+    // profiles are { name, style } (Bench setting "style_profiles"), the chosen one "style_profile". The
+    // style in use stays "widget_style" ("" for the built-in one, so a later default applies).
+    readonly property string builtInStyle: "SAO"
+    property var styleProfiles: []
+    property int shownStyle: 0
+    readonly property var styleNames: [builtInStyle].concat(styleProfiles.map(function(profile) {
+        return profile.name;
+    }))
+    readonly property bool styleEdited: stylePreference.value !== styleText(shownStyle)
+    // While the profile list itself changes (the dropdown's model): its value changes are not switches.
+    property bool updatingStyles: false
+    property bool stylesReady: false
+
+    function styleText(index) {
+        if (index <= 0)
+            return Templates.DEFAULT_STYLE;
+
+        return styleProfiles[index - 1] ? styleProfiles[index - 1].style : "";
+    }
+
+    // The style in use: the editor's text, "" for the built-in one unchanged.
+    function storeStyle() {
+        if (!stylesReady)
+            return ;
+
+        var text = stylePreference.value.trim();
+        Link.Bench.setSetting("widget_style", shownStyle === 0 && text === Templates.DEFAULT_STYLE ? "" : text);
+        Link.Bench.setSetting("style_profile", styleNames[shownStyle] || builtInStyle);
+    }
+
+    function showStyle(index) {
+        shownStyle = index;
+        updatingStyles = true;
+        styleProfilePreference.value = index;
+        updatingStyles = false;
+        stylePreference.value = styleText(index);
+        styleStatus.text = "";
+        storeStyle();
+    }
+
+    // SAO Utils' alert box (OK / Cancel), as Reset's.
+    function askStyle(text, onOk, onCancel) {
+        try {
+            var answer = NVG.SystemCall.messageBox({
+                "title": "Alert",
+                "text": text,
+                "modal": true
+            });
+            if (answer && typeof answer.then === "function")
+                answer.then(function(result) {
+                if (result !== false && result !== 0)
+                    onOk();
+                else if (onCancel)
+                    onCancel();
+            });
+        } catch (e) {
+            console.log("Seedling: cannot ask:", e);
+        }
+    }
+
+    // Another profile chosen: with unsaved edits, asks first; Cancel keeps the shown one and the edits.
+    function switchStyle(index) {
+        if (index === shownStyle)
+            return ;
+
+        if (!styleEdited) {
+            showStyle(index);
+            return ;
+        }
+        var back = shownStyle;
+        askStyle(qsTr("Discard the unsaved changes to %1?").arg(styleNames[back]), function() {
+            showStyle(index);
+        }, function() {
+            updatingStyles = true;
+            styleProfilePreference.value = back;
+            updatingStyles = false;
+        });
+    }
+
+    function setStyleProfiles(list, index) {
+        updatingStyles = true;
+        styleProfiles = list;
+        Link.Bench.setSetting("style_profiles", JSON.parse(JSON.stringify(list)));
+        updatingStyles = false;
+        showStyle(index);
+    }
+
+    // A name for a saved profile, or "" (with the reason shown) when it cannot be used.
+    function styleName(text, except) {
+        var name = String(text || "").trim();
+        if (name === "") {
+            styleStatus.text = qsTr("Enter a name.");
+            return "";
+        }
+        if (name.toLowerCase() === builtInStyle.toLowerCase() || (except !== undefined && name !== except && styleNames.indexOf(name) > 0)) {
+            styleStatus.text = qsTr("%1 is already taken.").arg(name);
+            return "";
+        }
+        return name;
+    }
+
+    function saveStyle() {
+        if (shownStyle <= 0)
+            return ;
+
+        var list = styleProfiles.slice();
+        list[shownStyle - 1] = {
+            "name": list[shownStyle - 1].name,
+            "style": stylePreference.value
+        };
+        setStyleProfiles(list, shownStyle);
+        styleStatus.text = qsTr("Saved.");
+    }
+
+    function saveStyleAs(text) {
+        var name = styleName(text);
+        if (name === "")
+            return ;
+
+        var style = stylePreference.value;
+        var existing = styleNames.indexOf(name);
+        var store = function() {
+            var list = styleProfiles.slice();
+            var item = {
+                "name": name,
+                "style": style
+            };
+            if (existing > 0)
+                list[existing - 1] = item;
+            else
+                list.push(item);
+            setStyleProfiles(list, existing > 0 ? existing : list.length);
+            styleStatus.text = qsTr("Saved.");
+        };
+        if (existing > 0)
+            askStyle(qsTr("Replace the profile %1?").arg(name), store);
+        else
+            store();
+    }
+
+    function renameStyle(text) {
+        if (shownStyle <= 0)
+            return ;
+
+        var name = styleName(text, styleNames[shownStyle]);
+        if (name === "" || name === styleNames[shownStyle])
+            return ;
+
+        var edited = stylePreference.value;
+        var list = styleProfiles.slice();
+        list[shownStyle - 1] = {
+            "name": name,
+            "style": list[shownStyle - 1].style
+        };
+        setStyleProfiles(list, shownStyle);
+        // Renaming keeps the editor's unsaved edits.
+        stylePreference.value = edited;
+    }
+
+    function deleteStyle() {
+        if (shownStyle <= 0)
+            return ;
+
+        var index = shownStyle;
+        askStyle(qsTr("Delete the profile %1?").arg(styleNames[index]), function() {
+            var list = styleProfiles.slice();
+            list.splice(index - 1, 1);
+            setStyleProfiles(list, 0);
+        });
+    }
+
+    function loadStyles() {
+        var saved = Link.Bench.setting("style_profiles", []) || [];
+        var active = Link.Bench.setting("style_profile", undefined);
+        var text = String(Link.Bench.setting("widget_style", "")).trim();
+        // From before Style Profile: an edited style becomes the profile "Custom".
+        if (active === undefined && text !== "" && text !== Templates.DEFAULT_STYLE) {
+            saved = saved.concat([{
+                "name": "Custom",
+                "style": text
+            }]);
+            active = "Custom";
+            Link.Bench.setSetting("style_profiles", saved);
+            Link.Bench.setSetting("style_profile", active);
+        }
+        styleProfiles = saved;
+        shownStyle = Math.max(0, styleNames.indexOf(active || builtInStyle));
+        updatingStyles = true;
+        styleProfilePreference.value = shownStyle;
+        updatingStyles = false;
+        stylePreference.value = text || styleText(shownStyle);
+        stylesReady = true;
+    }
+
     // Reset (title bar): the settings back to their defaults (Code Editor and Network off).
     function reset() {
         codePreference.value = false;
         networkPreference.value = false;
-        stylePreference.value = Templates.DEFAULT_STYLE;
         targetWidget.settings.show_code = false;
         targetWidget.settings.allow_network = false;
-        // The Link settings (server, key, core) stay: Reset does not lose an access key.
-        Link.Bench.setSetting("widget_style", "");
+        // The Link settings (server, key, core) stay: Reset does not lose an access key. The style goes
+        // back to SAO; saved style profiles are kept.
+        showStyle(0);
         if (targetWidget.workbench)
             targetWidget.workbench.render(true);
 
@@ -304,31 +499,129 @@ NVG.Window {
 
                     P.PreferenceGroup {
                         Layout.fillWidth: true
+                        spacing: 10
 
-                        P.TextAreaPreference {
-                            id: stylePreference
+                        P.SelectPreference {
+                            id: styleProfilePreference
 
-                            property bool ready: false
-
-                            label: "Widget Style"
-                            Component.onCompleted: {
-                                value = String(Link.Bench.setting("widget_style", "")).trim() || Templates.DEFAULT_STYLE;
-                                ready = true;
-                            }
-                            // The default is kept as "" (a later default then applies).
+                            defaultValue: 0
+                            label: "Style Profile"
+                            model: settingsWindow.styleNames
+                            warning: settingsWindow.styleEdited ? qsTr("Unsaved changes") : ""
                             onValueChanged: {
-                                if (ready)
-                                    Link.Bench.setSetting("widget_style", value.trim() === Templates.DEFAULT_STYLE ? "" : value.trim());
+                                if (settingsWindow.stylesReady && !settingsWindow.updatingStyles && value >= 0)
+                                    settingsWindow.switchStyle(value);
 
                             }
                         }
 
+                        SettingNote {
+                            visible: settingsWindow.help
+                            besidePreferences: true
+                            text: qsTr("How the widgets look. SAO is the built-in style; edit the style below and keep it with Save As…, then switch between your profiles here.")
+                        }
+
+                        P.TextAreaPreference {
+                            id: stylePreference
+
+                            wrapMode: Text.Wrap
+                            label: "Widget Style"
+                            Component.onCompleted: settingsWindow.loadStyles()
+                            onValueChanged: settingsWindow.storeStyle()
+                        }
+
+                        SettingNote {
+                            visible: settingsWindow.help
+                            besidePreferences: true
+                            text: qsTr("What the widgets the AI writes look like (colors, fonts, mood), sent with every widget, for all Seedling widgets; what is asked for comes first. Reset brings back the SAO style.")
+                        }
+
+                        // The four buttons share the settings' width, as MHCP Profile's.
+                        RowLayout {
+                            Layout.fillWidth: true
+                            Layout.leftMargin: 16
+                            Layout.rightMargin: 16
+                            spacing: 8
+
+                            Button {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 0
+                                text: qsTr("Save")
+                                enabled: settingsWindow.shownStyle > 0 && settingsWindow.styleEdited
+                                onClicked: settingsWindow.saveStyle()
+                            }
+
+                            Button {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 0
+                                text: qsTr("Save As…")
+                                onClicked: styleNameDialog.ask("saveAs")
+                            }
+
+                            Button {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 0
+                                text: qsTr("Rename…")
+                                enabled: settingsWindow.shownStyle > 0
+                                onClicked: styleNameDialog.ask("rename")
+                            }
+
+                            Button {
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 0
+                                text: qsTr("Delete")
+                                enabled: settingsWindow.shownStyle > 0
+                                onClicked: settingsWindow.deleteStyle()
+                            }
+
+                        }
+
+                        Label {
+                            id: styleStatus
+
+                            Layout.alignment: Qt.AlignHCenter
+                            visible: text !== ""
+                        }
+
                     }
 
-                    SettingNote {
-                        visible: settingsWindow.help
-                        besidePreferences: true
-                        text: qsTr("What the widgets the AI writes look like (colors, fonts, mood), sent with every widget, for all Seedling widgets; what is asked for comes first. Reset brings back the SAO style.")
+                    // The name for Save As… and Rename… of a Style Profile.
+                    Dialog {
+                        id: styleNameDialog
+
+                        property string mode: "saveAs"
+
+                        function ask(newMode) {
+                            mode = newMode;
+                            open();
+                        }
+
+                        parent: Overlay.overlay
+                        x: (parent.width - width) / 2
+                        y: (parent.height - height) / 3
+                        modal: true
+                        title: mode === "rename" ? qsTr("Rename Profile") : qsTr("Save Profile As")
+                        standardButtons: Dialog.Ok | Dialog.Cancel
+                        onAboutToShow: {
+                            styleNameField.text = mode === "rename" ? settingsWindow.styleNames[settingsWindow.shownStyle] : "";
+                            styleNameField.forceActiveFocus();
+                            styleNameField.selectAll();
+                        }
+                        onAccepted: {
+                            if (mode === "rename")
+                                settingsWindow.renameStyle(styleNameField.text);
+                            else
+                                settingsWindow.saveStyleAs(styleNameField.text);
+                        }
+
+                        TextField {
+                            id: styleNameField
+
+                            implicitWidth: 280
+                            placeholderText: qsTr("Profile name")
+                            onAccepted: styleNameDialog.accept()
+                        }
+
                     }
 
                 }

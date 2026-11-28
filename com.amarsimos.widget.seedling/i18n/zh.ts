@@ -92,7 +92,7 @@ Any problem that comes from using it is the user&apos;s own responsibility.</sou
 <context>
     <name>SeedlingSettings</name>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="656"/>
+        <location filename="../qml/SeedlingSettings.qml" line="949"/>
         <source>Test tries the workbench without the AI: nothing here makes a request. Each button opens the workbench (or uses the open one).</source>
         <translation>测试不经过 AI 试用工作台：这里的按钮都不会发出请求。每个按钮会打开工作台（或使用已打开的工作台）。</translation>
     </message>
@@ -135,102 +135,178 @@ Any problem that comes from using it is the user&apos;s own responsibility.</sou
         <translation>连接成功</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="149"/>
+        <location filename="../qml/SeedlingSettings.qml" line="201"/>
+        <source>Discard the unsaved changes to %1?</source>
+        <translation>放弃对 %1 未保存的修改吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="222"/>
+        <source>Enter a name.</source>
+        <translation>请输入名字。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="226"/>
+        <source>%1 is already taken.</source>
+        <translation>%1 已被使用。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="242"/>
+        <location filename="../qml/SeedlingSettings.qml" line="263"/>
+        <source>Saved.</source>
+        <translation>已保存。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="266"/>
+        <source>Replace the profile %1?</source>
+        <translation>要覆盖人格 %1 吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="295"/>
+        <source>Delete the profile %1?</source>
+        <translation>要删除人格 %1 吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="344"/>
         <source>Restore all settings of %1 to their defaults?</source>
         <translation>要把 %1 的全部设置恢复为默认值吗？</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="209"/>
+        <location filename="../qml/SeedlingSettings.qml" line="404"/>
         <source>General</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="209"/>
+        <location filename="../qml/SeedlingSettings.qml" line="404"/>
         <source>Test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="251"/>
+        <location filename="../qml/SeedlingSettings.qml" line="446"/>
         <source>Advanced: shows the code beside the preview in the workbench, to read or change what Yui wrote. Off, the workbench shows the widget only.</source>
         <translation>高级：在工作台的预览旁显示代码，可以查看或修改 AI 写的代码。关闭时工作台只显示挂件。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="331"/>
+        <location filename="../qml/SeedlingSettings.qml" line="510"/>
+        <source>Unsaved changes</source>
+        <translation>有未保存的修改</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="521"/>
+        <source>How the widgets look. SAO is the built-in style; edit the style below and keep it with Save As…, then switch between your profiles here.</source>
+        <translation>挂件的样子。SAO 是内置的风格；在下面修改风格后用 Save As… 保存，之后就可以在这里切换自己的配置。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="536"/>
         <source>What the widgets the AI writes look like (colors, fonts, mood), sent with every widget, for all Seedling widgets; what is asked for comes first. Reset brings back the SAO style.</source>
         <translation>AI 写出的挂件长什么样（颜色、字体、氛围），每次写挂件都会带上，所有 Seedling 挂件共用；要求里另外说的优先。Reset 恢复 SAO 风格。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="352"/>
+        <location filename="../qml/SeedlingSettings.qml" line="549"/>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="557"/>
+        <source>Save As…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="564"/>
+        <source>Rename…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="572"/>
+        <source>Delete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="603"/>
+        <source>Rename Profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="603"/>
+        <source>Save Profile As</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="621"/>
+        <source>Profile name</source>
+        <translation>人格名称</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingSettings.qml" line="645"/>
         <source>Yui&apos;s server: %1. Widgets are written through it, with the access key set in her Cardinal System.</source>
         <translation>结衣的服务器：%1。挂件通过它来写，Access Key 用结衣 Cardinal System 里设置的。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="384"/>
+        <location filename="../qml/SeedlingSettings.qml" line="677"/>
         <source>The AI service that writes the widgets.</source>
         <translation>写挂件用的 AI 服务。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="410"/>
+        <location filename="../qml/SeedlingSettings.qml" line="703"/>
         <source>The API endpoint URL. Change it only when using a proxy or a self-hosted service; empty uses the server&apos;s own.</source>
         <translation>API 接口地址。只有使用代理或自建服务时才需要修改；留空则用服务商默认的地址。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="422"/>
+        <location filename="../qml/SeedlingSettings.qml" line="715"/>
         <source>not needed</source>
         <translation>不需要</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="437"/>
+        <location filename="../qml/SeedlingSettings.qml" line="730"/>
         <source>The API key of this server. It stays on this computer, in Seedling&apos;s own data.</source>
         <translation>这个服务器的 API Key。只保存在这台电脑上，存在 Seedling 自己的数据里。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="542"/>
+        <location filename="../qml/SeedlingSettings.qml" line="835"/>
         <source>The AI model that writes the widgets. MHCP-YUI&apos;s AI and Seedling&apos;s own AI each keep their own choice; this is the one used now.</source>
         <translation>写挂件用的 AI 模型。结衣的 AI 和 Seedling 自己的 AI 各记各的选择；这里显示的是现在正在用的那个。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="575"/>
+        <location filename="../qml/SeedlingSettings.qml" line="868"/>
         <source>Scan Cores asks the server for its current model list; Restore Registry goes back to the built-in list.</source>
         <translation>Scan Cores 会向服务器查询当前的模型列表；Restore Registry 恢复内置列表。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="594"/>
+        <location filename="../qml/SeedlingSettings.qml" line="887"/>
         <source>model id, e.g. gpt-6-sol</source>
         <translation>模型 ID，例如 gpt-6-sol</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="607"/>
+        <location filename="../qml/SeedlingSettings.qml" line="900"/>
         <source>When filled in, this model id is used instead of the Core Program selected above.</source>
         <translation>填写后将使用这里的模型 ID，而不是上面选择的 Core Program。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="640"/>
+        <location filename="../qml/SeedlingSettings.qml" line="933"/>
         <source>Press Link Start! to test the connection.</source>
         <translation>按下「Link Start!」测试连接。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="685"/>
+        <location filename="../qml/SeedlingSettings.qml" line="978"/>
         <source>What Seedling gets of MHCP-YUI. Link Status: whether she is there, the Link version, which AI writes. Yui&apos;s Data: what @yui reads now. Send to Yui: she fixes this widget in her chat with a made-up reply (no request).</source>
         <translation>Seedling 从结衣那里拿到的东西。Link Status：结衣在不在、Link 版本、现在用哪个 AI 写代码。Yui&apos;s Data：@yui 现在读到的值。Send to Yui：结衣在聊天里用编好的回复修这个挂件（不发请求）。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="730"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1023"/>
         <source>Code put in the editor and rendered: a widget, a compile error (red marks, RENDER FAILED), refused by the safety check, one that needs to go online (Network is turned off first; the question comes as for code Yui brings, and on Save when typed in), and one larger than the preview (Fit, − / +).</source>
         <translation>把代码放进编辑器并渲染：正常挂件、编译错误（红色标记，RENDER FAILED）、被安全检查拒绝、需要联网（会先关闭 Network；和结衣带来的代码一样会询问，手动输入的则在 Save 时询问），以及比预览区大的挂件（Fit、− / +）。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="734"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1027"/>
         <source>The whole writing flow with made-up replies (no request): progress, edits, a fix after an error, the network question, Yui&apos;s data. Edit changes a color of the code there (Write first).</source>
         <translation>用编好的回复走一遍完整的写代码流程（不发请求）：进度、修改、出错后修好、联网询问、结衣的数据。Edit 会改现有代码里的一个颜色（先点 Write）。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="738"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1031"/>
         <source>A todo list with its own settings and memory (@name, @setting, @keep): save it with ○, then right-click the widget: Settings... and the Show Done switch. Add a few todos (Enter), restart SAO Utils: they are still there. The preview does not keep them.</source>
         <translation>一个带自己的设置和记忆的待办挂件（@name、@setting、@keep）：用 ○ 保存后，右键挂件可以看到 Settings... 和 Show Done 开关。添加几条待办（回车），重启 SAO Utils 后还在。预览里不会记住。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="297"/>
+        <location filename="../qml/SeedlingSettings.qml" line="492"/>
         <source>Lets this widget go online (weather, exchange rates, pictures from the Internet). Off by default: the safety check refuses code that goes online, and Yui writes widgets that do not. When a widget is refused only for going online, the workbench asks whether to allow it.</source>
         <translation>允许这个挂件联网（天气、汇率、网上的图片等）。默认关闭：安全检查会拒绝联网的代码，结衣也只写不联网的挂件。挂件只因联网被拒绝时，工作台会询问是否允许。</translation>
     </message>
@@ -388,7 +464,117 @@ Allow it to go online and save?</source>
 <context>
     <name>templates</name>
     <message>
-        <location filename="../qml/templates.js" line="69"/>
+        <location filename="../qml/templates.js" line="12"/>
+        <source>Clock: a ring ticking the seconds; seconds can be hidden, colors changed</source>
+        <translation>时钟：圆环走秒，可关秒、换颜色</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="19"/>
+        <source>Countdown: the title and date are changed in Settings</source>
+        <translation>倒计时：标题和日期在 Settings 里改</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="26"/>
+        <source>To-do: remembers its items; theme, font size and showing done ones can be chosen</source>
+        <translation>待办：会记住，可选主题、字号、是否显示已完成</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="33"/>
+        <source>Habit tracker: tap once a day, shows the streak</source>
+        <translation>习惯打卡：每天点一下，显示连续天数</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="40"/>
+        <source>Pomodoro: work / break lengths adjustable, counts how many are done today</source>
+        <translation>番茄钟：工作 / 休息时长可调，记录今天完成几个</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="47"/>
+        <source>Year / month / day progress bars</source>
+        <translation>年 / 月 / 日进度条</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="54"/>
+        <source>Weather (online): the city and coordinates are changed in Settings</source>
+        <translation>天气（联网）：城市和经纬度在 Settings 里改</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="61"/>
+        <source>Mood calendar (reads Yui&apos;s data, offline): moods of the last 30 days and days together</source>
+        <translation>心情日历（读结衣的数据，不联网）：最近 30 天的心情和陪伴天数</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="76"/>
+        <source>Exam</source>
+        <translation>考试</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="77"/>
+        <source>Until %1</source>
+        <translation>距离 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="78"/>
+        <source>%1 has passed</source>
+        <translation>%1 已过去</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="79"/>
+        <source>Drink water</source>
+        <translation>喝水</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="80"/>
+        <source>Tap to pause</source>
+        <translation>点击暂停</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="81"/>
+        <source>Tap to start</source>
+        <translation>点击开始</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="82"/>
+        <source> · today %1</source>
+        <translation> · 今天 %1</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="83"/>
+        <source>Clear</source>
+        <translation>晴</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="84"/>
+        <source>Cloudy</source>
+        <translation>多云</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="85"/>
+        <source>Fog</source>
+        <translation>雾</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="86"/>
+        <source>Rain</source>
+        <translation>雨</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="87"/>
+        <source>Snow</source>
+        <translation>雪</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="88"/>
+        <source>Thunderstorm</source>
+        <translation>雷雨</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="89"/>
+        <source>The darker the color, the better the mood that day</source>
+        <translation>颜色越深，那天心情越好</translation>
+    </message>
+    <message>
+        <location filename="../qml/templates.js" line="98"/>
         <source>The style of the SAO (Sword Art Online) game UI: the main color is SAO orange #F1AA03; panels use a white to light grey gradient (#FAFAFA → #E9E9E9) with a thin grey border, or dark translucent #E61F2630; English and numbers in the font &quot;SAO UI&quot;, other text in the default font; corner radius 6 to 10, room around everything, clear text with enough contrast; few, well-chosen decorations and soft animations.</source>
         <translation>SAO（刀剑神域）游戏界面的风格：主色是 SAO 橙 #F1AA03；面板用白色到浅灰的渐变（#FAFAFA → #E9E9E9）配细灰边，或深色半透明 #E61F2630；英文和数字用字体 &quot;SAO UI&quot;，中文用默认字体；圆角 6 到 10，四周留白，文字清楚、对比够；装饰少而精，动画柔和。</translation>
     </message>
