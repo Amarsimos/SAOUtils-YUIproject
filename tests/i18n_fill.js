@@ -37,7 +37,7 @@ for (const lang in byLang) {
     const map = byLang[lang];
     const used = new Set();
     let filled = 0;
-    const text = fs.readFileSync(file, "utf8").replace(/(<source>([\s\S]*?)<\/source>\s*(?:<comment>[\s\S]*?<\/comment>\s*)?)<translation[^>]*>[\s\S]*?<\/translation>/g, (all, head, src) => {
+    const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n").replace(/(<source>([\s\S]*?)<\/source>\s*(?:<comment>[\s\S]*?<\/comment>\s*)?)<translation[^>]*>[\s\S]*?<\/translation>/g, (all, head, src) => {
         const source = unesc(src);
         if (!Object.prototype.hasOwnProperty.call(map, source))
             return all;

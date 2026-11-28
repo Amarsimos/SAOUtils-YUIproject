@@ -19,7 +19,8 @@ if (lang !== "en")
         const file = path.join(root, pkg, "i18n", lang + ".ts");
         if (!fs.existsSync(file))
             continue;
-        const text = fs.readFileSync(file, "utf8");
+        // Windows line endings (git may check the .ts out so) are not part of the texts.
+        const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
         const re = /<source>([\s\S]*?)<\/source>\s*(?:<comment>[\s\S]*?<\/comment>\s*)?<translation(?:\s+type="(\w+)")?>([\s\S]*?)<\/translation>/g;
         let m;
         while ((m = re.exec(text)))
