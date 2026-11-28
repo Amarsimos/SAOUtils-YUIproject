@@ -3841,7 +3841,26 @@ T.Widget {
             widget.crystalBubble.follow(widget.collapsedScreenRect());
     }
 
-    onShowChatChanged: followBubble()
+    onShowChatChanged: {
+        followBubble();
+        if (showChat && !widget.settings.console_intro_done)
+            consoleIntroTimer.restart();
+    }
+
+    // The first time the chat opens (new users and those updating alike), once: a note of Cardinal System
+    // on /console and /help (not sent to Yui, not logged), after the view has opened.
+    Timer {
+        id: consoleIntroTimer
+
+        interval: 900
+        onTriggered: {
+            if (!widget.showChat || !widget.chatReady || widget.settings.console_intro_done)
+                return ;
+
+            widget.settings.console_intro_done = true;
+            appendMessage("system", Yui.consoleIntro(), false, true);
+        }
+    }
 
     Connections {
         target: widget.bubbleShown ? crystalForm : null
@@ -6502,7 +6521,7 @@ T.Widget {
                             }
 
                             // While she is occupied nothing is sent (text typed meanwhile waits here).
-                            placeholderText: widget.busy ? qsTr("Yui is thinking...") : widget.occupied ? qsTr("Yui is growing a widget...") : qsTr("Message to Yui...")
+                            placeholderText: widget.busy ? qsTr("Yui is thinking...") : widget.occupied ? qsTr("Yui is growing a widget...") : qsTr("Message to Yui...") + "   /help"
                             color: "black"
                             font.family: widget.fontFamilyOf(widget.styles.bubble_font_family)
                             wrapMode: TextArea.Wrap

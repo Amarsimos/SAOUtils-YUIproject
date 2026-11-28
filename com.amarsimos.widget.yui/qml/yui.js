@@ -338,6 +338,11 @@ function commandHelp() {
     return ["输入框命令（不会发给结衣）：", "/console：打开 System Console", "/console 页面：打开到某一页，页面是 status、records、memories、operations（也可以写序号 1–5）", "/help：显示这份说明", "", "神圣术（彩蛋，结衣会回应）：", "System Call, Inspect Entire Command List：查看全部系统指令", "例如 System Call, Generate Luminous Element"].join("\n");
 }
 
+// Cardinal System's note the first time the chat opens: where System Console and the commands are.
+function consoleIntro() {
+    return ["欢迎使用 MHCP-YUI。", "输入 /console 打开 System Console，查看结衣眼中的你和这台电脑：状态、记录、记忆、操作。", "输入 /help 查看全部输入框命令。"].join("\n");
+}
+
 // The desktop actions the user can allow or forbid (System Authority), and the tags of each.
 var ACTION_KINDS = {
     "open": "web",
