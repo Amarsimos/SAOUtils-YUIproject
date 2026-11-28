@@ -69,13 +69,13 @@
     </message>
     <message>
         <location filename="../qml/CardinalSystem.qml" line="357"/>
-        <location filename="../qml/CardinalSystem.qml" line="835"/>
+        <location filename="../qml/CardinalSystem.qml" line="836"/>
         <source>Core Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/CardinalSystem.qml" line="357"/>
-        <location filename="../qml/CardinalSystem.qml" line="1069"/>
+        <location filename="../qml/CardinalSystem.qml" line="1070"/>
         <source>Personality</source>
         <translation type="unfinished"></translation>
     </message>
@@ -205,339 +205,318 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="598"/>
-        <source>Off</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/CardinalSystem.qml" line="598"/>
-        <location filename="../qml/CardinalSystem.qml" line="661"/>
-        <location filename="../qml/CardinalSystem.qml" line="683"/>
-        <location filename="../qml/CardinalSystem.qml" line="753"/>
-        <location filename="../qml/CardinalSystem.qml" line="775"/>
-        <location filename="../qml/CardinalSystem.qml" line="1002"/>
-        <location filename="../qml/CardinalSystem.qml" line="1011"/>
-        <location filename="../qml/CardinalSystem.qml" line="1020"/>
-        <location filename="../qml/CardinalSystem.qml" line="1029"/>
+        <location filename="../qml/CardinalSystem.qml" line="662"/>
+        <location filename="../qml/CardinalSystem.qml" line="684"/>
+        <location filename="../qml/CardinalSystem.qml" line="754"/>
+        <location filename="../qml/CardinalSystem.qml" line="776"/>
+        <location filename="../qml/CardinalSystem.qml" line="1003"/>
+        <location filename="../qml/CardinalSystem.qml" line="1012"/>
+        <location filename="../qml/CardinalSystem.qml" line="1021"/>
+        <location filename="../qml/CardinalSystem.qml" line="1030"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="598"/>
-        <source>Low</source>
-        <translation>落ち込み</translation>
-    </message>
-    <message>
-        <location filename="../qml/CardinalSystem.qml" line="598"/>
-        <source>Medium</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/CardinalSystem.qml" line="598"/>
-        <source>High</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../qml/CardinalSystem.qml" line="604"/>
+        <location filename="../qml/CardinalSystem.qml" line="605"/>
         <source>How much thinking models think before answering. Off makes them much faster; models that always think (e.g. Claude Opus 5.5, newer Gemini) go as low as they can. Default leaves it to the server; Low, Medium and High ask for more, in each server&apos;s own way (reasoning effort, thinking level or budget).</source>
         <translation>思考型モデルが答える前にどれだけ考えるかです。Off にするとかなり速くなります。常に思考するモデル（Claude Opus 5.5、新しい Gemini など）は可能な最低レベルになります。Default はサーバーに任せます。Low、Medium、High はより多く考えさせ、各サーバーの方式（reasoning effort、思考レベル、思考予算）で設定します。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="613"/>
+        <location filename="../qml/CardinalSystem.qml" line="614"/>
         <source>Reply Length Limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="624"/>
+        <location filename="../qml/CardinalSystem.qml" line="625"/>
         <source>The longest reply Yui may give, in tokens, which also caps its cost. 0 (the default) sets no limit (Claude always gets 1024 then). Thinking models count their thinking too, so a low limit can cut their replies short.</source>
         <translation>ユイの1回の返答の最大長（token 単位）で、1回あたりの費用の上限にもなります。0（既定）は無制限です（その場合も Claude には 1024 を送ります）。思考型モデルは思考も含めて数えるため、上限が低いと返答が途中で切れることがあります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="629"/>
+        <location filename="../qml/CardinalSystem.qml" line="630"/>
         <source>Sampling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="639"/>
+        <location filename="../qml/CardinalSystem.qml" line="640"/>
         <source>Sampling Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="643"/>
-        <location filename="../qml/CardinalSystem.qml" line="993"/>
+        <location filename="../qml/CardinalSystem.qml" line="644"/>
+        <location filename="../qml/CardinalSystem.qml" line="994"/>
         <source>%1 changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="643"/>
-        <location filename="../qml/CardinalSystem.qml" line="993"/>
+        <location filename="../qml/CardinalSystem.qml" line="644"/>
+        <location filename="../qml/CardinalSystem.qml" line="994"/>
         <source>All default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="647"/>
+        <location filename="../qml/CardinalSystem.qml" line="648"/>
         <source>Randomness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="657"/>
+        <location filename="../qml/CardinalSystem.qml" line="658"/>
         <source>Temperature</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="669"/>
+        <location filename="../qml/CardinalSystem.qml" line="670"/>
         <source>Higher gives more varied replies, lower more predictable ones. Default leaves it to the server.</source>
         <translation>高いほど返答が多彩に、低いほど安定します。Default はサーバーに任せます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="679"/>
+        <location filename="../qml/CardinalSystem.qml" line="680"/>
         <source>Top P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="691"/>
+        <location filename="../qml/CardinalSystem.qml" line="692"/>
         <source>Only the most likely words, up to this share of probability, are chosen from; lower is more focused. Use it or Temperature, rarely both. Default leaves it to the server.</source>
         <translation>累積確率がこの割合までの、可能性の高い語からのみ選びます。低いほど集中します。通常は Temperature とどちらか一方を調整します。Default はサーバーに任せます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="700"/>
+        <location filename="../qml/CardinalSystem.qml" line="701"/>
         <source>Top K</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="713"/>
+        <location filename="../qml/CardinalSystem.qml" line="714"/>
         <source>Only the K most likely words are chosen from. 0 (the default) sends nothing. For Claude, Gemini and custom servers such as Ollama (OpenAI and similar servers do not take it).</source>
         <translation>可能性の高い上位 K 語からのみ選びます。0（既定）は送信しません。Claude、Gemini、Ollama などのカスタムサーバー向けです（OpenAI や類似のサーバーは非対応）。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="722"/>
+        <location filename="../qml/CardinalSystem.qml" line="723"/>
         <source>Seed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="735"/>
+        <location filename="../qml/CardinalSystem.qml" line="736"/>
         <source>The same seed gives the same reply to the same message, for trying out a personality. 0 (the default) is random. Not for Claude; not every server keeps to it.</source>
         <translation>同じシードなら同じメッセージに同じ返答を返すので、人格の調整に便利です。0（既定）はランダムです。Claude は非対応で、守らないサーバーもあります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="739"/>
+        <location filename="../qml/CardinalSystem.qml" line="740"/>
         <source>Repetition</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="749"/>
+        <location filename="../qml/CardinalSystem.qml" line="750"/>
         <source>Repetition Penalty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="761"/>
+        <location filename="../qml/CardinalSystem.qml" line="762"/>
         <source>Higher makes Yui repeat herself less (presence penalty). Default leaves it to the server.</source>
         <translation>高いほどユイが同じ話を繰り返しにくくなります（presence penalty）。Default はサーバーに任せます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="771"/>
+        <location filename="../qml/CardinalSystem.qml" line="772"/>
         <source>Frequency Penalty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="783"/>
+        <location filename="../qml/CardinalSystem.qml" line="784"/>
         <source>Higher makes Yui use the same words less often (each repetition counts). Default leaves it to the server. Not for Claude.</source>
         <translation>高いほどユイが同じ言葉を使いにくくなります（繰り返すたびに加算）。Default はサーバーに任せます。Claude は非対応です。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="790"/>
+        <location filename="../qml/CardinalSystem.qml" line="791"/>
         <source>Behavior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="804"/>
+        <location filename="../qml/CardinalSystem.qml" line="805"/>
         <source>Action Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="811"/>
+        <location filename="../qml/CardinalSystem.qml" line="812"/>
         <source>How Yui operates the computer. Tags (the default) writes the actions into her reply, which local models follow best; Tools uses the server&apos;s function calling, for large models that are good at it (for now only OpenAI-compatible servers; others keep Tags). Memories always use tags. A server that rejects tools is switched to Tags automatically.</source>
         <translation>ユイがパソコンを操作する方法です。Tags（既定）は操作を返答の中に書き、ローカルモデルで最も確実に動きます。Tools はサーバーの function calling を使い、それが得意な大型モデル向けです（現在は OpenAI 互換サーバーのみ。他は Tags のまま）。記憶は常にタグを使います。ツールを受け付けないサーバーは自動で Tags に切り替わります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="821"/>
+        <location filename="../qml/CardinalSystem.qml" line="822"/>
         <source>Authority Level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="822"/>
+        <location filename="../qml/CardinalSystem.qml" line="823"/>
         <source>Full</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="822"/>
+        <location filename="../qml/CardinalSystem.qml" line="823"/>
         <source>Limited</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="828"/>
+        <location filename="../qml/CardinalSystem.qml" line="829"/>
         <source>Limited, for small local models: Yui only keeps you company (talk, memories, care) and does nothing on the computer, as small models often say they did something without doing it; every message also carries a short reminder of the expression tag. Full: the actions as set in System Authority, for large models.</source>
         <translation>Limited：小型のローカルモデル向け。ユイは寄り添うこと（会話、記憶、気づかい）だけを行い、パソコンは操作しません。小型モデルは実行していないのに「やった」と言いがちなためです。各メッセージに表情タグの短いリマインドも付きます。Full：大型モデル向け。System Authority の設定どおりに操作を行います。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="854"/>
+        <location filename="../qml/CardinalSystem.qml" line="855"/>
         <source>Identity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="868"/>
+        <location filename="../qml/CardinalSystem.qml" line="869"/>
         <source>Registered Parent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="869"/>
+        <location filename="../qml/CardinalSystem.qml" line="870"/>
         <source>Papa (Kirito)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="869"/>
+        <location filename="../qml/CardinalSystem.qml" line="870"/>
         <source>Mama (Asuna)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="875"/>
+        <location filename="../qml/CardinalSystem.qml" line="876"/>
         <source>How Yui calls you. Replaces {{user_title}} in the personality data.</source>
         <translation>ユイがあなたを呼ぶ呼び名です。人格データ内の {{user_title}} を置き換えます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="880"/>
-        <location filename="../qml/CardinalSystem.qml" line="891"/>
+        <location filename="../qml/CardinalSystem.qml" line="881"/>
+        <location filename="../qml/CardinalSystem.qml" line="892"/>
         <source>MHCP Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="893"/>
+        <location filename="../qml/CardinalSystem.qml" line="894"/>
         <source>Unsaved changes</source>
         <translation>未保存の変更があります</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="904"/>
+        <location filename="../qml/CardinalSystem.qml" line="905"/>
         <source>Yui&apos;s personality. MHCP001 is the built-in one; edit the prompt below and keep it with Save As…, then switch between your profiles here.</source>
         <translation>ユイの人格です。MHCP001 は内蔵の人格です。下のプロンプトを編集して Save As… で保存すると、ここでプロファイルを切り替えられます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="912"/>
+        <location filename="../qml/CardinalSystem.qml" line="913"/>
         <source>Personality Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="920"/>
+        <location filename="../qml/CardinalSystem.qml" line="921"/>
         <source>The system prompt that defines Yui&apos;s personality. {{user_title}} is replaced with the registered parent.</source>
         <translation>ユイの人格を定めるシステムプロンプトです。{{user_title}} は登録された親の呼び名に置き換わります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="933"/>
+        <location filename="../qml/CardinalSystem.qml" line="934"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="941"/>
+        <location filename="../qml/CardinalSystem.qml" line="942"/>
         <source>Save As…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="948"/>
+        <location filename="../qml/CardinalSystem.qml" line="949"/>
         <source>Rename…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="956"/>
+        <location filename="../qml/CardinalSystem.qml" line="957"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="975"/>
+        <location filename="../qml/CardinalSystem.qml" line="976"/>
         <source>Character Traits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="988"/>
+        <location filename="../qml/CardinalSystem.qml" line="989"/>
         <source>Fine-Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1000"/>
+        <location filename="../qml/CardinalSystem.qml" line="1001"/>
         <source>Warmth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1002"/>
-        <location filename="../qml/CardinalSystem.qml" line="1011"/>
-        <location filename="../qml/CardinalSystem.qml" line="1020"/>
-        <location filename="../qml/CardinalSystem.qml" line="1029"/>
+        <location filename="../qml/CardinalSystem.qml" line="1003"/>
+        <location filename="../qml/CardinalSystem.qml" line="1012"/>
+        <location filename="../qml/CardinalSystem.qml" line="1021"/>
+        <location filename="../qml/CardinalSystem.qml" line="1030"/>
         <source>Less</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1002"/>
-        <location filename="../qml/CardinalSystem.qml" line="1011"/>
-        <location filename="../qml/CardinalSystem.qml" line="1020"/>
-        <location filename="../qml/CardinalSystem.qml" line="1029"/>
+        <location filename="../qml/CardinalSystem.qml" line="1003"/>
+        <location filename="../qml/CardinalSystem.qml" line="1012"/>
+        <location filename="../qml/CardinalSystem.qml" line="1021"/>
+        <location filename="../qml/CardinalSystem.qml" line="1030"/>
         <source>More</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1009"/>
+        <location filename="../qml/CardinalSystem.qml" line="1010"/>
         <source>Energy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1018"/>
+        <location filename="../qml/CardinalSystem.qml" line="1019"/>
         <source>Kaomoji</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1027"/>
+        <location filename="../qml/CardinalSystem.qml" line="1028"/>
         <source>Reply Length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1036"/>
+        <location filename="../qml/CardinalSystem.qml" line="1037"/>
         <source>Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1038"/>
+        <location filename="../qml/CardinalSystem.qml" line="1039"/>
         <source>Chat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1038"/>
+        <location filename="../qml/CardinalSystem.qml" line="1039"/>
         <source>Lists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1046"/>
+        <location filename="../qml/CardinalSystem.qml" line="1047"/>
         <source>Fine-tune how Yui talks without editing the personality: a little more or less of each, or Default to leave it to the personality. Lists lets her use simple lists when it helps.</source>
         <translation>人格を編集せずにユイの話し方を微調整できます。各項目を少し控えめ・少し多めにでき、Default は人格に任せます。Lists にすると、必要なときに簡単な箇条書きを使います。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1054"/>
+        <location filename="../qml/CardinalSystem.qml" line="1055"/>
         <source>Quick Replies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1061"/>
+        <location filename="../qml/CardinalSystem.qml" line="1062"/>
         <source>Under her latest message Yui offers two or three short replies you might say next; click one to send it.</source>
         <translation>ユイの最新メッセージの下に、次に言いそうな短い返答を2〜3個表示します。クリックすると送信します。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1103"/>
+        <location filename="../qml/CardinalSystem.qml" line="1104"/>
         <source>Rename Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1103"/>
+        <location filename="../qml/CardinalSystem.qml" line="1104"/>
         <source>Save Profile As</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1121"/>
+        <location filename="../qml/CardinalSystem.qml" line="1122"/>
         <source>Profile name</source>
         <translation>プロファイル名</translation>
     </message>

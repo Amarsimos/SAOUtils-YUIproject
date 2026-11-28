@@ -595,7 +595,8 @@ NVG.Window {
                             name: "thinking_depth"
                             defaultValue: 0
                             label: qsTr("Thinking Depth")
-                            model: [qsTr("Off"), qsTr("Default"), qsTr("Low"), qsTr("Medium"), qsTr("High")]
+                            // English in every language (as the setting's name).
+                            model: ["Off", "Default", "Low", "Medium", "High"]
                         }
 
                         SettingNote {

@@ -162,7 +162,7 @@
         <translation>按下「Link Start!」测试连接。</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+60"/>
         <source>Reply Length Limit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -172,8 +172,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+63"/>
+        <location line="+4"/>
         <location line="+22"/>
         <location line="+70"/>
         <location line="+22"/>
@@ -265,50 +264,30 @@
         <translation>结衣对你的称呼，会替换人格数据中的 {{user_title}}。</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-519"/>
         <location line="+210"/>
         <source>Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-210"/>
-        <location line="+478"/>
+        <location line="+479"/>
         <source>Core Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-478"/>
-        <location line="+712"/>
+        <location line="-479"/>
+        <location line="+713"/>
         <source>Personality</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-472"/>
+        <location line="-473"/>
         <source>Thinking Depth</source>
         <translation>Thinking Depth</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Off</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Low</source>
-        <translation>低落</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Medium</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>High</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+6"/>
+        <location line="+8"/>
         <source>How much thinking models think before answering. Off makes them much faster; models that always think (e.g. Claude Opus 5.5, newer Gemini) go as low as they can. Default leaves it to the server; Low, Medium and High ask for more, in each server&apos;s own way (reasoning effort, thinking level or budget).</source>
         <translation>思考型模型回答前要想多久。Off 会快很多；一直会思考的模型（如 Claude Opus 5.5、较新的 Gemini）会降到它能到的最低档。Default 交给服务器决定；Low、Medium、High 让它多想一些，按各家自己的方式设置（推理强度、思考档位或思考预算）。</translation>
     </message>
@@ -348,7 +327,7 @@
         <translation>Seed</translation>
     </message>
     <message>
-        <location line="-351"/>
+        <location line="-352"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -368,7 +347,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+47"/>
         <source>Sampling</source>
         <translation type="unfinished"></translation>
     </message>
