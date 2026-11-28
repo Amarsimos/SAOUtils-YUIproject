@@ -247,55 +247,78 @@ Item {
                 visible: messageWindow.thinking
 
                 // The words and three dots after them, every character hopping 3 px one by one (the
-                // next only when the one before has landed), then a short rest and again.
-                Row {
+                // next only when the one before has landed), then a short rest and again. Wrapped to the
+                // window: English / Japanese words stay whole, Chinese and Japanese characters break
+                // anywhere (words: [text, index of its first character]).
+                Flow {
                     id: thinkingRow
 
                     readonly property string line: messageWindow.thinkingLabel + "..."
+                    readonly property var words: {
+                        var list = [], at = 0;
+                        (line.match(/[\u3000-\u9fff\uff00-\uffef][。、，！？…]*|[^ \u3000-\u9fff\uff00-\uffef]+ */g) || []).forEach(function(word) {
+                            list.push([word, at]);
+                            at += word.length;
+                        });
+                        return list;
+                    }
+
+                    width: thinkingColumn.width
 
                     Repeater {
-                        model: thinkingRow.line.split("")
+                        model: thinkingRow.words
 
-                        Text {
-                            id: hopChar
+                        Row {
+                            readonly property int start: modelData[1]
 
-                            property real hop: 0
+                            Repeater {
+                                model: modelData[0].split("")
 
-                            text: modelData
-                            color: "#3A3A3A"
-                            font.family: messageWindow.fontFamily
-                            font.weight: messageWindow.fontStyle.weight !== undefined ? messageWindow.fontStyle.weight : Font.Normal
-                            font.italic: !!messageWindow.fontStyle.italic
-                            font.underline: !!messageWindow.fontStyle.underline
-                            font.strikeout: !!messageWindow.fontStyle.strikeout
-                            font.pixelSize: messageWindow.fontSize
+                                Text {
+                                    id: hopChar
 
-                            transform: Translate {
-                                y: hopChar.hop
-                            }
+                                    readonly property int at: parent.start + index
+                                    property real hop: 0
 
-                            SequentialAnimation on hop {
-                                running: messageWindow.thinking
-                                loops: Animation.Infinite
+                                    text: modelData
+                                    color: "#3A3A3A"
+                                    font.family: messageWindow.fontFamily
+                                    font.weight: messageWindow.fontStyle.weight !== undefined ? messageWindow.fontStyle.weight : Font.Normal
+                                    font.italic: !!messageWindow.fontStyle.italic
+                                    font.underline: !!messageWindow.fontStyle.underline
+                                    font.strikeout: !!messageWindow.fontStyle.strikeout
+                                    font.pixelSize: messageWindow.fontSize
 
-                                PauseAnimation {
-                                    duration: index * 200
-                                }
+                                    transform: Translate {
+                                        y: hopChar.hop
+                                    }
 
-                                NumberAnimation {
-                                    to: -3
-                                    duration: 100
-                                    easing.type: Easing.OutQuad
-                                }
+                                    SequentialAnimation on hop {
+                                        running: messageWindow.thinking
+                                        loops: Animation.Infinite
 
-                                NumberAnimation {
-                                    to: 0
-                                    duration: 100
-                                    easing.type: Easing.InQuad
-                                }
+                                        PauseAnimation {
+                                            duration: hopChar.at * 200
+                                        }
 
-                                PauseAnimation {
-                                    duration: Math.max(0, thinkingRow.line.length - index - 1) * 200 + 500
+                                        NumberAnimation {
+                                            to: -3
+                                            duration: 100
+                                            easing.type: Easing.OutQuad
+                                        }
+
+                                        NumberAnimation {
+                                            to: 0
+                                            duration: 100
+                                            easing.type: Easing.InQuad
+                                        }
+
+                                        PauseAnimation {
+                                            duration: Math.max(0, thinkingRow.line.length - hopChar.at - 1) * 200 + 500
+                                        }
+
+                                    }
+
                                 }
 
                             }
