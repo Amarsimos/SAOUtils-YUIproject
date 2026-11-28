@@ -3,6 +3,7 @@
 // normal widgets must still be able to do. Run: node tests/seedling/test_seedling_safety.js
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 const path = require("path");
 const assert = require("assert");
 const KEYS = require("./yui_port.js").dataKeys; // MHCP-YUI's @yui data (her port's dataKeys)
@@ -10,7 +11,7 @@ const KEYS = require("./yui_port.js").dataKeys; // MHCP-YUI's @yui data (her por
 const root = path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml");
 const load = (file) => {
     const box = {};
-    vm.runInNewContext(fs.readFileSync(path.join(root, file), "utf8").replace(/^\.pragma library\s*$/m, ""), box);
+    qt.run(fs.readFileSync(path.join(root, file), "utf8").replace(/^\.pragma library\s*$/m, ""), box);
     return box;
 };
 const S = load("safety.js");
@@ -181,7 +182,7 @@ Object.keys(allow).forEach((name) => expect(name, allow[name], false, "pass"));
 // ---- The code prompt (Seedling's writer.js, codePrompt) says the same as the check (S6): the modules it
 // allows are exactly the check's, the Qt functions it names are allowed, and its examples pass.
 const Y = {};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
+qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
 const prompt = Y.codePrompt(false, false, KEYS);
 const importRule = prompt.split("\n").find((line) => line.indexOf("1. 模块：只能 import") === 0);
 const promptModules = importRule.split("。")[0].replace("1. 模块：只能 import ", "").split("、").map((m) => m.trim().split(" ")[0]);

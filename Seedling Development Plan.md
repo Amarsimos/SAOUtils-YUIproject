@@ -656,8 +656,8 @@ user   ┬ 现在的代码      只在修改时
 8. 地址：source、url、.open( 用到的地址必须以写全的字符串开头，例如 "https://api.example.com/data?q=" + city；只能是 http / https。不能出现 file:、qrc:、C:/ 这类本地地址；source 也可以是空字符串，或代码里自己元素的 id（给效果用）。
 9. 联网：一般不要联网；只有挂件本身必须用网上的数据时（天气、汇率、新闻之类）才用 XMLHttpRequest，程序会先问用户是否允许。不要为了装饰去加载网络图片。拿不到数据时显示「--」或「offline」。用了 @yui（规则 15）的挂件无论如何都不能联网，这一条优先。
 10. 自己画：只用 QML 和 JavaScript，需要时间就用 Timer 和 new Date()。
-11. 格式：第一行 import QtQuick 2.12（其他模块紧接着写），然后一行 // @name 挂件名，再写唯一的根元素，给它 id: root。缩进 4 个空格；属性在前，子元素在后，Timer 放最后。颜色写成 "#RRGGBB" 或 "#AARRGGBB"；英文和数字用字体 "SAO UI"，中文不指定字体。注释只在不容易看懂的地方写一句中文。代码控制在 300 行以内：不堆示例数据、不写用不到的功能，一个挂件做好一件事。输出完整的代码。
-12. 不编数据：不要用编出来的数据冒充网上的实时数据。做不到要求里的某件事时，照样写出能用的部分，并在 import 之后写一行注释说明：// SEEDLING-NOTE: 原因（一句话）。
+11. 格式：第一行 import QtQuick 2.12（其他模块紧接着写），然后一行 // @name 挂件名，再写唯一的根元素，给它 id: root。缩进 4 个空格；属性在前，子元素在后，Timer 放最后。颜色写成 "#RRGGBB" 或 "#AARRGGBB"；英文和数字用字体 "SAO UI"，中文不指定字体。注释只用英文，只在不容易看懂的地方写，越短越好（几个词）。代码控制在 300 行以内：不堆示例数据、不写用不到的功能，一个挂件做好一件事。输出完整的代码。
+12. 不编数据：不要用编出来的数据冒充网上的实时数据。做不到要求里的某件事时，照样写出能用的部分，并在 import 之后写一行注释说明：// SEEDLING-NOTE: 原因（一句话）。这一行会显示给用户，是给人看的说明，不受第 11 条「注释只用英文」的限制。
 13. 设置和记忆：用户可能想调的值（城市、颜色、字号、主题、开关）写成根元素最外层的 property，上一行写 // @setting 标签；数字可加范围 // @setting 字号 | 12 - 48，几个选项 // @setting 主题 | 浅色 / 深色；类型用 string、int、real、bool、color。要在重启后记住的东西（待办、计数、笔记）也写在根元素最外层，上一行写 // @keep，类型用 var、string、int、real、bool。这类属性不要叫 source 或 url，默认值要能直接显示。用户在挂件右键的 Settings... 里调设置，记住的东西由 Seedling 自动保存。
 14. 外观：按下面的「外观」写；要求里另外说了风格时，以要求为准。
 15. 结衣的数据：挂件要显示结衣这边的数据时，写在根元素最外层的 property 上，上一行写 // @yui 名字，Seedling 会自动填进去（只读）。名字只能是：companion_days（陪伴天数，int）、mood（今天心情 1-5，0 是没记录，int）、mood_text（今天心情的文字，string）、mood_history（最近 30 天心情：[{day: "yyyy-MM-dd", score: 1-5}]，var）、boss_raid（Boss Raid 剩余分钟，int）、raid_timer（Boss Raid 计时文字，string）、raid_cleared（刚打赢 Boss Raid 的几秒内是 1，int）、next_alarm（下一个闹钟还有几分钟，int）、next_alarm_text（下一个闹钟的文字，string）、quest_log（待办，每行一条，string）、heart_core（结衣之心的记忆条数，int）、col_ledger（本月用掉的 k token，real）、latest_report（最新周报，string）。用了 @yui 的挂件不能联网（规则 9）。没有数据时保持属性的默认值，所以默认值要能直接显示。

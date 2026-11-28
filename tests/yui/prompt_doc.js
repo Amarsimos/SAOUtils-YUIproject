@@ -3,13 +3,15 @@
 // changing a prompt: node tests/yui/prompt_doc.js (Seedling's: tests/seedling/prompt_doc.js)
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 const path = require("path");
 
 const root = path.join(__dirname, "..", "..");
 const Y = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, "com.amarsimos.widget.yui/qml/yui.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
+qt.run(fs.readFileSync(path.join(root, "com.amarsimos.widget.yui/qml/yui.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
 const qml = fs.readFileSync(path.join(root, "com.amarsimos.widget.yui/qml/main-stand.qml"), "utf8");
-const persona = JSON.parse(qml.match(/readonly property string defaultSystemPrompt: ("(?:[^"\\]|\\.)*")/)[1]);
+// The persona is in qsTr (English source); the doc shows the Chinese of zh.ts, as Chinese users get it.
+const persona = qt.qsTr(JSON.parse(qml.match(/readonly property string defaultSystemPrompt: qsTr\(("(?:[^"\\]|\\.)*")\)/)[1]));
 
 const START = "<!-- yui/prompt_doc.js: start -->";
 const END = "<!-- yui/prompt_doc.js: end -->";

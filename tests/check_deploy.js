@@ -162,6 +162,7 @@ for (const pkg of packages) {
 // 7. the Link interface (only when both packages are here)
 if (packages.length === 2) {
     const vm = require("vm");
+const qt = require("./qt");
     const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
     const yuiDir = "com.amarsimos.widget.yui/qml";
     const seedDir = "com.amarsimos.widget.seedling/qml";
@@ -201,7 +202,7 @@ if (packages.length === 2) {
     if (version(bench) !== version(port) || version(bench) !== yuiVersion)
         errors.push("Link: versions differ (Bench " + version(bench) + ", SeedlingPort " + version(port) + ", main-stand " + yuiVersion + ")");
     const box = {};
-    vm.runInNewContext(read(yuiDir + "/yui.js").replace(/^\.pragma library\s*$/m, ""), box);
+    qt.run(read(yuiDir + "/yui.js").replace(/^\.pragma library\s*$/m, ""), box);
     const standIn = require(path.join(root, "tests/seedling/yui_port.js"));
     if (JSON.stringify(box.SEEDLING_DATA) !== JSON.stringify(standIn.dataKeys) || String(standIn.linkVersion) !== version(port))
         errors.push("Link: tests/seedling/yui_port.js no longer says what MHCP-YUI says (SEEDLING_DATA / linkVersion); copy hers");

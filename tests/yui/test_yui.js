@@ -1,11 +1,12 @@
 // Unit tests for qml/yui.js (the ".pragma library" line is stripped before evaluation).
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 const assert = require("assert");
 
 const src = fs.readFileSync(process.argv[2] || require("path").join(__dirname, "..", "..", "com.amarsimos.widget.yui", "qml", "yui.js"), "utf8").replace(/^\.pragma library\s*$/m, "");
 const Yui = {};
-vm.runInNewContext(src, Yui);
+qt.run(src, Yui);
 
 let passed = 0;
 function test(name, fn) {

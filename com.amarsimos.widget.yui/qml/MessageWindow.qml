@@ -26,9 +26,10 @@ Item {
     property bool thinking: false
     // The words before the hopping dots while thinking: "YUI正在思考", or what she is doing (Seedling's
     // steps, which come without the rotating hints).
-    property string thinkingLabel: "YUI正在思考"
+    property string thinkingLabel: defaultThinkingLabel
+    readonly property string defaultThinkingLabel: qsTr("YUI is thinking")
     // After 5 s of thinking, a line about what Yui is doing fades in under it, a different one every 5 s.
-    readonly property var thinkingHints: ["正在检索 ALfheim 数据库……", "正在连接 Cardinal System……", "哔——正在和服务器通信中……", "正在整理语言中…… (｡･ω･｡)", "数据量有点大，再等结衣一下下～", "正在翻阅结衣之心里的记忆……"]
+    readonly property var thinkingHints: [qsTr("Searching the ALfheim database…"), qsTr("Connecting to Cardinal System…"), qsTr("Beep— talking with the server…"), qsTr("Putting the words in order… (｡･ω･｡)"), qsTr("Quite a lot of data, wait for Yui just a little~"), qsTr("Looking through the memories in Yui's Heart…")]
     property string thinkingHint: ""
 
     onThinkingChanged: thinkingHint = ""
@@ -227,7 +228,7 @@ Item {
             Timer {
                 interval: 5000
                 repeat: true
-                running: messageWindow.thinking && messageWindow.thinkingLabel === "YUI正在思考"
+                running: messageWindow.thinking && messageWindow.thinkingLabel === messageWindow.defaultThinkingLabel
                 onTriggered: {
                     var hints = messageWindow.thinkingHints.filter(function(hint) {
                         return hint !== messageWindow.thinkingHint;

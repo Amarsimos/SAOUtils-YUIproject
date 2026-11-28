@@ -14,6 +14,9 @@ QtObject {
     id: bench
 
     property var widgets: []
+    // The UI's language as the translation itself says it ("zh", "ja"; "en" without one): the texts in
+    // a written widget are asked for in it (Writer.languageRule).
+    readonly property string languageCode: qsTr("en", "language code of this translation")
     // The Link interface (section 12 of "Seedling Development Plan.md"): what MHCP-YUI may call here
     // (linkVersion, attach, attached, detach, widgets, write, stop, ownSetup) and what Seedling may call of her
     // (her YuiPort). Goes up when it changes in a way that breaks the other side.
@@ -388,7 +391,7 @@ QtObject {
     // the moment the first Seedling widget is on the desktop (register: placed, or there at start),
     // before anything is written. Setting "disclaimer": "" never answered, "accepted", "declined".
     // Declined: asked again only when the AI is to write (write).
-    readonly property string disclaimerText: "挂件代码由 AI 生成，不保证正确、安全。\n请先在工作台预览，确认后再保存使用。\n使用中产生的问题由使用者自行承担。"
+    readonly property string disclaimerText: qsTr("Widget code is written by AI and is not guaranteed to be correct or safe.\nPreview it in the workbench first, and save it only once you are sure.\nAny problem that comes from using it is the user's own responsibility.")
     // Waiting for the box on screen (one box at a time: a write asked meanwhile, e.g. MHCP-YUI's right
     // after the widget she asked for was placed, waits for its answer).
     property var disclaimerWaiters: []
@@ -529,7 +532,7 @@ QtObject {
                     progress();
                     return askFor(code, problem, true);
                 }
-                return finish("failed", "改了几次还是不行：" + String(problem).split("\n")[0], code);
+                return finish("failed", qsTr("Still not working after several fixes: %1").arg(String(problem).split("\n")[0]), code);
             }
             state.attempt++;
             state.stage = "fixing";
@@ -553,12 +556,12 @@ QtObject {
                     return retry("代码能显示，但这些 @setting / @keep / @yui 声明没有生效：\n" + result.notes.join("\n") + (editing && !whole ? "\n请用 SEARCH/REPLACE 块改正。" : "\n请改正后输出完整代码。"), code, whole);
                 }
                 if (result.ok)
-                    return finish(changes ? "edited" : "done", changes ? "改了 " + changes.count + " 处（+" + changes.added + " −" + changes.removed + " 行），满意就点 ○ 保存" : "完成 · " + result.width + " × " + result.height + "，满意就点 ○ 保存", code);
+                    return finish(changes ? "edited" : "done", changes ? qsTr("Changed %1 places (+%2 −%3 lines); press ○ to save if you like it").arg(changes.count).arg(changes.added).arg(changes.removed) : qsTr("Done · %1 × %2; press ○ to save if you like it").arg(result.width).arg(result.height), code);
 
                 // Not allowed online (the user said no): said so, not rewritten without it behind
                 // their back.
                 if (result.networkDeclined)
-                    return finish("offline", "没有允许联网", code);
+                    return finish("offline", qsTr("Going online was not allowed"), code);
 
                 retry("上面这段代码没有通过（下面是检查程序的英文原文）：
 " + result.status + (editing && !whole ? "\n请用 SEARCH/REPLACE 块改正。" : "\n请改正后输出完整代码。"), code, whole);
@@ -571,7 +574,7 @@ QtObject {
             var edits = editing && !whole;
             // The whole code asked for: the edit format is left out of the rules.
             var system = Writer.codePrompt(network, editing, keys, editing && whole) + extra;
-            current_job.handle = ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing), function(soFar) {
+            current_job.handle = ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing, languageCode), function(soFar) {
                 var count = edits ? Writer.editCount(soFar) : 0;
                 if (count > 0) {
                     if (count !== state.edits) {
@@ -596,10 +599,10 @@ QtObject {
                 }
             }, function(text, isError) {
                 if (current_job.stopped)
-                    return finish("stopped", "已停止" + (edits ? "，代码没有改动" : "，写到一半的代码留在工作台里"), "");
+                    return finish("stopped", (edits ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench")), "");
 
                 if (isError)
-                    return finish("failed", "写代码的请求失败了：" + String(text).split("\n")[0], "");
+                    return finish("failed", qsTr("The request to write the code failed: %1").arg(String(text).split("\n")[0]), "");
 
                 var blocks = edits ? Writer.edits(text) : [];
                 if (blocks.length > 0) {
@@ -624,7 +627,7 @@ QtObject {
                     if (edits)
                         return retry("没有找到 SEARCH/REPLACE 块。请按格式输出要改的地方。", code, false);
 
-                    return finish("failed", "模型没有给出代码", "");
+                    return finish("failed", qsTr("The model gave no code"), "");
                 }
                 show(qml, null, true);
             });

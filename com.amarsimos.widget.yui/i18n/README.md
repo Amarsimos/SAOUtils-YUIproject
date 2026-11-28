@@ -22,5 +22,14 @@ Translate the new entries in the `.ts` file, then run the script again.
 Add a `call :lang <file name> <Qt language code>` line to `update.bat`, e.g.
 `call :lang ja ja_JP`, run it, translate `i18n/ja.ts`, and run it again.
 
-Yui's own lines (greetings, warnings, the System Call easter egg in `qml/yui.js`, and the
-default personality prompt) are character content in Chinese and are not part of these files.
+Languages: `zh` (Chinese) and `ja` (Japanese); English is the source text itself.
+
+Yui's own lines (greetings, warnings, errors, the System Call easter egg, Cardinal System's notes, the
+default personality prompt) are in `qsTr()` too, with the English as source: the Chinese in `zh.ts` is
+the original wording. What only the model reads (the rules and context of a request) stays Chinese in
+the code and is not translated; outside Chinese a line at the end of each request asks the model to
+answer in the UI's language (`Yui.replyLanguageLine`, the code from `qsTr("en")`).
+
+New texts: put them in `qsTr()`, list their translations in `i18n/pending/<any>.json`
+(`{ "English": { "zh": "…", "ja": "…" } }`, the tests read them at once), run `update.bat`, then
+`node tests/i18n_fill.js <package folder> --clear-pending`, and `update.bat` again.

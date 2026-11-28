@@ -45,10 +45,10 @@ NVG.Window {
 
     function askYui() {
         var starts = {
-            "alarm": "提醒我 ",
-            "note": "帮我记一下：",
-            "mood": "我今天的心情：",
-            "raid": "陪我专注 "
+            "alarm": qsTr("Remind me "),
+            "note": qsTr("Note this down for me: "),
+            "mood": qsTr("My mood today: "),
+            "raid": qsTr("Focus with me ")
         };
         targetWidget.prefillChat(starts[mode] + (mode === "alarm" ? alarmText.text : mode === "note" ? noteText.text : mode === "mood" ? moodNote.text : ""));
         close();

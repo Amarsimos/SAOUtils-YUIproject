@@ -3,15 +3,16 @@
 // are made to fit, and what stays when the code changes. Run: node tests/seedling/test_seedling_props.js
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 const path = require("path");
 const assert = require("assert");
 const KEYS = require("./yui_port.js").dataKeys; // MHCP-YUI's @yui data (her port's dataKeys)
 
 const box = { console };
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "props.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), box);
+qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "props.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), box);
 const P = box;
 const S = {};
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "safety.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), S);
+qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "safety.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), S);
 
 let passed = 0;
 let failed = 0;
@@ -205,7 +206,7 @@ test("declarations are only comments: the safety check is the same with or witho
 
 test("Yui's code prompt (rule 13) says the same as props.js: its examples are read", () => {
     const Y = {};
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
+    qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
     const rule = Y.codePrompt(false, false, KEYS).split("\n").find((l) => l.indexOf("13. ") === 0);
     assert.ok(rule, "rule 13 is in the prompt");
     const r = P.parse(`import QtQuick 2.12
@@ -228,7 +229,7 @@ Item {
 
 test("templates (templates.js): each passes the safety check (Weather only for going online) and all its declarations take effect", () => {
     const T = {};
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "templates.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), T);
+    qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "templates.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), T);
     assert.ok(T.TEMPLATES.length >= 7);
     T.TEMPLATES.forEach((t) => {
         const problems = S.check(t.code, false);
@@ -247,12 +248,20 @@ test("templates (templates.js): each passes the safety check (Weather only for g
 
 test("templates: a request finds the template of its kind; Widget Style has a default", () => {
     const T = {};
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "templates.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), T);
+    qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "templates.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), T);
     assert.strictEqual(T.match("帮我做一个考研倒计时").key, "countdown");
     assert.strictEqual(T.match("想要一个每天喝水打卡的").key, "habit");
     assert.strictEqual(T.match("番茄钟").key, "pomodoro");
     assert.strictEqual(T.match("显示东京天气").key, "weather");
     assert.strictEqual(T.match("一只会眨眼的猫"), null);
+    // English and Japanese requests find theirs too
+    assert.strictEqual(T.match("Make me a To-Do list").key, "todo");
+    assert.strictEqual(T.match("a countdown to my anniversary").key, "countdown");
+    assert.strictEqual(T.match("Tokyo weather").key, "weather");
+    assert.strictEqual(T.match("タスクを管理したい").key, "todo");
+    assert.strictEqual(T.match("今日の天気を表示して").key, "weather");
+    assert.strictEqual(T.match("ポモドーロタイマー").key, "pomodoro");
+    assert.strictEqual(T.match("a blinking cat"), null);
     assert.ok(T.DEFAULT_STYLE.indexOf("#F1AA03") !== -1);
 });
 
@@ -329,7 +338,7 @@ Item {
 
 test("Yui's code prompt (rule 15) names exactly the @yui keys props.js reads", () => {
     const Y = {};
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
+    qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
     const rule = Y.codePrompt(false, false, KEYS).split("\n").find((l) => l.indexOf("15. ") === 0);
     assert.ok(rule, "rule 15 is in the prompt");
     const named = (rule.match(/[a-z_]+（/g) || []).map((m) => m.slice(0, -1));
@@ -339,7 +348,7 @@ test("Yui's code prompt (rule 15) names exactly the @yui keys props.js reads", (
 
 test("Yui's code prompt: Widget Style and the template are added only when there are some", () => {
     const Y = {};
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
+    qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
     assert.strictEqual(Y.styleNote(""), "");
     assert.strictEqual(Y.templateNote("  "), "");
     assert.ok(Y.styleNote("极简黑白").indexOf("极简黑白") !== -1);

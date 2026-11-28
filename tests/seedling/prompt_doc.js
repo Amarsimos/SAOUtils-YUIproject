@@ -4,11 +4,12 @@
 // markers is replaced. Run after changing a prompt: node tests/seedling/prompt_doc.js
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 const path = require("path");
 
 const root = path.join(__dirname, "..", "..");
 const W = {};
-vm.runInNewContext(fs.readFileSync(path.join(root, "com.amarsimos.widget.seedling/qml/writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), W);
+qt.run(fs.readFileSync(path.join(root, "com.amarsimos.widget.seedling/qml/writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), W);
 const KEYS = require("./yui_port.js").dataKeys;
 
 const START = "<!-- seedling/prompt_doc.js: start -->";

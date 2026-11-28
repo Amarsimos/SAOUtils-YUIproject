@@ -3,13 +3,14 @@
 // edits, and what is told to the model when they do not fit. Run: node tests/seedling/test_seedling_writer.js
 const fs = require("fs");
 const vm = require("vm");
+const qt = require("../qt");
 const path = require("path");
 const assert = require("assert");
 const KEYS = require("./yui_port.js").dataKeys; // MHCP-YUI's @yui data (her port's dataKeys)
 
 const load = (file) => {
     const box = {};
-    vm.runInNewContext(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", file), "utf8").replace(/^\.pragma library\s*$/m, ""), box);
+    qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", file), "utf8").replace(/^\.pragma library\s*$/m, ""), box);
     return box;
 };
 const W = load("writer.js");
@@ -195,6 +196,15 @@ test("api.js: Scan Cores (the model list's address, chat models only, newest fir
     same(A.modelsFrom("anthropic", { data: [{ id: "claude-a" }] }), ["claude-a"]);
     assert.strictEqual(A.modelOf({ model: "picked", customModel: " " }), "picked");
     assert.strictEqual(A.modelOf({ model: "picked", customModel: "typed" }), "typed");
+});
+
+test("the request asks for the widget's texts in the UI's language, last; none for Chinese", () => {
+    const ja = W.codeRequest("a clock", "", "", false, false, "ja");
+    assert.ok(ja.endsWith(W.languageRule("ja")) && W.languageRule("ja").includes("日语"));
+    assert.ok(W.codeRequest("a clock", "", "", false, false, "en").endsWith(W.languageRule("en")));
+    assert.ok(W.languageRule("en").includes("英语"));
+    assert.strictEqual(W.languageRule("zh"), "");
+    assert.strictEqual(W.codeRequest("a clock", "", "", false, false, "zh"), W.codeRequest("a clock", "", "", false, false));
 });
 
 console.log(passed + " passed, " + failed + " failed");
