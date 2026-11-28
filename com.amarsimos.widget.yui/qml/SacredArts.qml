@@ -238,7 +238,7 @@ Item {
 
         property bool open: false
 
-        width: 300 * arts.k
+        width: 360 * arts.k
         height: staciaColumn.implicitHeight + 24 * arts.k
         x: (arts.width - width) / 2
         y: 60 * arts.k
@@ -304,14 +304,79 @@ Item {
                     Repeater {
                         model: modelData[1]
 
-                        Text {
+                        // One command a line, its note after it, a Copy button at the end.
+                        Item {
                             width: staciaColumn.width
-                            leftPadding: 8 * arts.k
-                            wrapMode: Text.Wrap
-                            text: "· " + modelData
-                            font.family: Yui.fontFor(text)
-                            font.pixelSize: 13 * arts.k
-                            color: "#FFFFFF"
+                            height: Math.max(commandText.implicitHeight, copyButton.height)
+
+                            Text {
+                                id: commandText
+
+                                anchors.verticalCenter: parent.verticalCenter
+                                leftPadding: 8 * arts.k
+                                text: modelData[0]
+                                font.family: "SAO UI"
+                                font.pixelSize: 13 * arts.k
+                                color: "#FFFFFF"
+                            }
+
+                            Text {
+                                anchors.left: commandText.right
+                                anchors.leftMargin: 6 * arts.k
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: text !== ""
+                                text: modelData[1]
+                                font.family: Yui.messageFont
+                                font.pixelSize: 11 * arts.k
+                                color: "#E8DDFF"
+                            }
+
+                            Rectangle {
+                                id: copyButton
+
+                                property bool copied: false
+
+                                anchors.right: parent.right
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: copyLabel.implicitWidth + 12 * arts.k
+                                height: 18 * arts.k
+                                radius: 2
+                                color: copyArea.containsMouse ? "#40FFFFFF" : "transparent"
+                                border.color: "#B3D9C8FF"
+
+                                Text {
+                                    id: copyLabel
+
+                                    anchors.centerIn: parent
+                                    text: copyButton.copied ? "Copied" : "Copy"
+                                    font.family: "SAO UI"
+                                    font.pixelSize: 11 * arts.k
+                                    color: "#FFFFFF"
+                                }
+
+                                MouseArea {
+                                    id: copyArea
+
+                                    anchors.fill: parent
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onClicked: {
+                                        arts.copyText(modelData[0]);
+                                        copyButton.copied = true;
+                                        copiedReset.restart();
+                                        staciaTimer.restart();
+                                    }
+                                }
+
+                                Timer {
+                                    id: copiedReset
+
+                                    interval: 1500
+                                    onTriggered: copyButton.copied = false
+                                }
+
+                            }
+
                         }
 
                     }
@@ -322,7 +387,9 @@ Item {
 
         }
 
+        // Under the lines, so their Copy buttons get their clicks.
         MouseArea {
+            z: -1
             anchors.fill: parent
             cursorShape: Qt.PointingHandCursor
             onClicked: stacia.open = false
@@ -348,6 +415,20 @@ Item {
 
         interval: 10000
         onTriggered: stacia.open = false
+    }
+
+    // A command line's Copy button: QML has no clipboard of its own, a hidden TextEdit copies.
+    function copyText(text) {
+        clipboardHelper.text = text;
+        clipboardHelper.selectAll();
+        clipboardHelper.copy();
+        clipboardHelper.text = "";
+    }
+
+    TextEdit {
+        id: clipboardHelper
+
+        visible: false
     }
 
 }

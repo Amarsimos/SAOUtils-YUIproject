@@ -132,6 +132,11 @@ test("systemCall recognises commands", () => {
     assert.strictEqual(Yui.systemCall("System Call, Inspect Entire Command List", "爸爸").effect.kind, "inspect");
     const list = JSON.stringify(Yui.COMMAND_LIST);
     ["Discharge", "Burst Element", "Enhance Armament", "Release Recollection", "Transfer Durability", "Starburst Stream", "Mother's Rosario"].forEach((name) => assert.ok(list.includes(name), name));
+    // Every listed line is a whole command that works as it is copied.
+    Yui.COMMAND_LIST.forEach((section) => section[1].forEach((line) => {
+        const title = line[0] === "Mother's Rosario" ? "妈妈" : "爸爸";
+        assert.ok(Yui.systemCall(line[0], title).effect, line[0]);
+    }));
     assert.strictEqual(Yui.systemCall("System Call", "爸爸").effect, null);
     assert.ok(Yui.systemCall("System Call, do something", "爸爸").reply.includes("无法识别"));
 });

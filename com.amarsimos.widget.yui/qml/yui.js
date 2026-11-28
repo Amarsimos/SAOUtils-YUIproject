@@ -2433,8 +2433,11 @@ var ELEMENTS = {
     "umbra": ["暗素", "#9575CD"]
 };
 
-// Every easter egg command, for Inspect Entire Command List's window: [section, its lines].
-var COMMAND_LIST = [["神圣术 · System Call, …", ["Generate Luminous / Thermal / Cryogenic / Aerial / Aqueous / Metallic / Umbra Element", "Discharge", "Burst Element", "Enhance Armament", "Release Recollection", "Transfer Durability", "Inspect Entire Command List"]], ["剑技 · 直接念招式名", ["Starburst Stream（爸爸 · 桐人）", "Mother's Rosario（妈妈 · 亚丝娜）"]]];
+// Every easter egg command, for Inspect Entire Command List's window: [section, its lines], each line
+// [the whole command as it is typed (copied by its button), a note or ""].
+var COMMAND_LIST = [["神圣术", ["Luminous", "Thermal", "Cryogenic", "Aerial", "Aqueous", "Metallic", "Umbra"].map(function(e) {
+    return ["System Call, Generate " + e + " Element", ""];
+}).concat([["System Call, Discharge", ""], ["System Call, Burst Element", ""], ["System Call, Enhance Armament", ""], ["System Call, Release Recollection", ""], ["System Call, Transfer Durability", ""], ["System Call, Inspect Entire Command List", ""]])], ["剑技", [["Starburst Stream", "爸爸 · 桐人"], ["Mother's Rosario", "妈妈 · 亚丝娜"]]]];
 
 // The "System Call" easter egg (Sacred Arts of Alicization) and the two signature sword skills (Starburst
 // Stream, Mother's Rosario, said alone or after System Call). Returns null when the text is neither,
