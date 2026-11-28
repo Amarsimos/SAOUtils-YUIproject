@@ -1,3 +1,4 @@
+import NERvGear 1.0 as NVG
 import QtQuick 2.12
 import QtGraphicalEffects 1.0
 import "sacredarts.js" as Engine
@@ -232,146 +233,287 @@ Item {
     }
 
 
-    // Stacia's window: opening downwards from its top edge, violet glass with a light edge.
-    Rectangle {
+    // The command list's window, as Yui's other windows (System Console, the chat): it widens from 10 %
+    // and fades in, the message sound, the body unfolds between the title and bottom bands, then its
+    // lines fade in; closing, the dismiss sound, it narrows and fades out. SAO's light window: grey bands
+    // with the title in SAO UI, a paper body, orange section names.
+    Item {
         id: stacia
 
         property bool open: false
+        property real scaleX: 0.1
+        property real panelOpacity: 0
+        property real reveal: 0
+        property real contentOpacity: 0
+        readonly property int titleHeight: 44
+        readonly property int bottomHeight: 24
+        readonly property color ink: "#4D4D4D"
 
-        width: 360 * arts.k
-        height: staciaColumn.implicitHeight + 24 * arts.k
+        width: 400
+        height: titleHeight + bottomHeight + staciaColumn.implicitHeight + 20
         x: (arts.width - width) / 2
-        y: 60 * arts.k
-        transformOrigin: Item.Top
-        scale: open ? 1 : 0.6
-        opacity: open ? 1 : 0
-        visible: opacity > 0.01
-        border.color: "#D9C8FF"
-        border.width: 1
+        y: Math.max(10, (arts.height - height) / 2)
+        visible: panelOpacity > 0
+        onOpenChanged: {
+            if (open) {
+                staciaClose.stop();
+                staciaOpen.restart();
+            } else if (visible) {
+                staciaOpen.stop();
+                staciaClose.restart();
+            }
+        }
 
-        Behavior on scale {
+        ParallelAnimation {
+            id: staciaOpen
+
             NumberAnimation {
-                duration: 320
-                easing.type: Easing.OutBack
+                target: stacia
+                property: "scaleX"
+                from: 0.1
+                to: 1
+                duration: 200
+                easing.type: Easing.OutQuad
+            }
+
+            SequentialAnimation {
+                ScriptAction {
+                    script: {
+                        stacia.reveal = 0;
+                        stacia.contentOpacity = 0;
+                    }
+                }
+
+                NumberAnimation {
+                    target: stacia
+                    property: "panelOpacity"
+                    from: 0
+                    to: 1
+                    duration: 250
+                }
+
+                ScriptAction {
+                    script: NVG.SystemCall.playSound(NVG.SFX.PopupMessage)
+                }
+
+                NumberAnimation {
+                    target: stacia
+                    property: "reveal"
+                    from: 0
+                    to: 1
+                    duration: 250
+                    easing.type: Easing.OutQuad
+                }
+
+                NumberAnimation {
+                    target: stacia
+                    property: "contentOpacity"
+                    from: 0
+                    to: 1
+                    duration: 250
+                }
+
             }
 
         }
 
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 250
+        SequentialAnimation {
+            id: staciaClose
+
+            ScriptAction {
+                script: NVG.SystemCall.playSound(NVG.SFX.DismissMessage)
+            }
+
+            ParallelAnimation {
+                NumberAnimation {
+                    target: stacia
+                    property: "scaleX"
+                    to: 0.1
+                    duration: 250
+                    easing.type: Easing.InQuad
+                }
+
+                NumberAnimation {
+                    target: stacia
+                    property: "panelOpacity"
+                    to: 0
+                    duration: 250
+                }
+
             }
 
         }
 
-        Column {
-            id: staciaColumn
+        RectangularGlow {
+            anchors.fill: staciaPanel
+            glowRadius: 8
+            spread: 0
+            cornerRadius: 8
+            color: "#1E000000"
+            opacity: Math.min(stacia.panelOpacity, stacia.contentOpacity)
+        }
 
-            x: 14 * arts.k
-            y: 10 * arts.k
-            width: parent.width - 28 * arts.k
-            spacing: 3 * arts.k
+        Item {
+            id: staciaPanel
 
-            Text {
-                text: "SYSTEM COMMAND LIST"
-                font.family: "SAO UI"
-                font.pixelSize: 16 * arts.k
-                font.letterSpacing: 1
-                color: "#FFFFFF"
+            // The title and bottom bands keep their size and move apart as the body unfolds.
+            anchors.centerIn: parent
+            width: parent.width
+            height: stacia.titleHeight + stacia.bottomHeight + (parent.height - stacia.titleHeight - stacia.bottomHeight) * stacia.reveal
+            opacity: stacia.panelOpacity
+            clip: true
+
+            transform: Scale {
+                origin.x: stacia.width / 2
+                origin.y: stacia.height / 2
+                xScale: stacia.scaleX
+            }
+
+            // Clicks on the window stay in it (not the click-away below); under the lines, so their Copy
+            // buttons get theirs.
+            MouseArea {
+                anchors.fill: parent
             }
 
             Rectangle {
+                id: staciaTitle
+
                 width: parent.width
-                height: 1
-                color: "#88D9C8FF"
-            }
+                height: stacia.titleHeight
 
-            Repeater {
-                model: Yui.COMMAND_LIST
+                Text {
+                    anchors.centerIn: parent
+                    text: "Command List"
+                    font.family: "SAO UI"
+                    font.pixelSize: 22
+                    color: stacia.ink
+                }
 
-                Column {
-                    width: staciaColumn.width
-                    spacing: 2 * arts.k
-                    topPadding: 4 * arts.k
-
-                    Text {
-                        text: modelData[0]
-                        font.family: Yui.fontFor(text)
-                        font.pixelSize: 12 * arts.k
-                        color: "#E8DDFF"
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0
+                        color: "#F2E4E4E4"
                     }
 
+                    GradientStop {
+                        position: 1
+                        color: "#F2F9F9F9"
+                    }
+
+                }
+
+            }
+
+            Rectangle {
+                y: stacia.titleHeight
+                width: parent.width
+                height: parent.height - stacia.titleHeight - stacia.bottomHeight
+                color: "#F2F9F9F9"
+
+                Rectangle {
+                    width: parent.width
+                    height: 1
+                    color: "#1A000000"
+                }
+
+                Column {
+                    id: staciaColumn
+
+                    // At its full height from the start, centred (the panel clips it while it unfolds).
+                    anchors.centerIn: parent
+                    width: parent.width - 32
+                    spacing: 4
+                    opacity: stacia.contentOpacity
+
                     Repeater {
-                        model: modelData[1]
+                        model: Yui.COMMAND_LIST
 
-                        // One command a line, its note after it, a Copy button at the end.
-                        Item {
+                        Column {
                             width: staciaColumn.width
-                            height: Math.max(commandText.implicitHeight, copyButton.height)
+                            spacing: 2
+                            topPadding: 4
 
                             Text {
-                                id: commandText
-
-                                anchors.verticalCenter: parent.verticalCenter
-                                leftPadding: 8 * arts.k
                                 text: modelData[0]
-                                font.family: "SAO UI"
-                                font.pixelSize: 13 * arts.k
-                                color: "#FFFFFF"
+                                font.family: Yui.fontFor(text)
+                                font.pixelSize: 13
+                                color: "#F1AA03"
                             }
 
-                            Text {
-                                anchors.left: commandText.right
-                                anchors.leftMargin: 6 * arts.k
-                                anchors.verticalCenter: parent.verticalCenter
-                                visible: text !== ""
-                                text: modelData[1]
-                                font.family: Yui.messageFont
-                                font.pixelSize: 11 * arts.k
-                                color: "#E8DDFF"
-                            }
+                            Repeater {
+                                model: modelData[1]
 
-                            Rectangle {
-                                id: copyButton
+                                // One command a line, its note after it, a Copy button at the end.
+                                Item {
+                                    width: staciaColumn.width
+                                    height: Math.max(commandText.implicitHeight, copyButton.height) + 2
 
-                                property bool copied: false
+                                    Text {
+                                        id: commandText
 
-                                anchors.right: parent.right
-                                anchors.verticalCenter: parent.verticalCenter
-                                width: copyLabel.implicitWidth + 12 * arts.k
-                                height: 18 * arts.k
-                                radius: 2
-                                color: copyArea.containsMouse ? "#40FFFFFF" : "transparent"
-                                border.color: "#B3D9C8FF"
-
-                                Text {
-                                    id: copyLabel
-
-                                    anchors.centerIn: parent
-                                    text: copyButton.copied ? "Copied" : "Copy"
-                                    font.family: "SAO UI"
-                                    font.pixelSize: 11 * arts.k
-                                    color: "#FFFFFF"
-                                }
-
-                                MouseArea {
-                                    id: copyArea
-
-                                    anchors.fill: parent
-                                    hoverEnabled: true
-                                    cursorShape: Qt.PointingHandCursor
-                                    onClicked: {
-                                        arts.copyText(modelData[0]);
-                                        copyButton.copied = true;
-                                        copiedReset.restart();
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        leftPadding: 8
+                                        text: modelData[0]
+                                        font.family: "SAO UI"
+                                        font.pixelSize: 14
+                                        color: stacia.ink
                                     }
-                                }
 
-                                Timer {
-                                    id: copiedReset
+                                    Text {
+                                        anchors.left: commandText.right
+                                        anchors.leftMargin: 6
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        visible: text !== ""
+                                        text: modelData[1]
+                                        font.family: Yui.messageFont
+                                        font.pixelSize: 11
+                                        color: "#7A7A7A"
+                                    }
 
-                                    interval: 1500
-                                    onTriggered: copyButton.copied = false
+                                    Rectangle {
+                                        id: copyButton
+
+                                        property bool copied: false
+
+                                        anchors.right: parent.right
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: copyLabel.implicitWidth + 14
+                                        height: 20
+                                        color: copied ? "#F1AA03" : (copyArea.containsMouse ? "#FFF3D6" : "#FFFFFF")
+                                        border.color: copied ? "#F1AA03" : "#26000000"
+
+                                        Text {
+                                            id: copyLabel
+
+                                            anchors.centerIn: parent
+                                            text: copyButton.copied ? "Copied" : "Copy"
+                                            font.family: "SAO UI"
+                                            font.pixelSize: 12
+                                            color: copyButton.copied ? "#FFFFFF" : stacia.ink
+                                        }
+
+                                        MouseArea {
+                                            id: copyArea
+
+                                            anchors.fill: parent
+                                            hoverEnabled: true
+                                            cursorShape: Qt.PointingHandCursor
+                                            onClicked: {
+                                                arts.copyText(modelData[0]);
+                                                copyButton.copied = true;
+                                                copiedReset.restart();
+                                            }
+                                        }
+
+                                        Timer {
+                                            id: copiedReset
+
+                                            interval: 1500
+                                            onTriggered: copyButton.copied = false
+                                        }
+
+                                    }
+
                                 }
 
                             }
@@ -384,13 +526,26 @@ Item {
 
             }
 
-        }
+            Rectangle {
+                anchors.bottom: parent.bottom
+                width: parent.width
+                height: stacia.bottomHeight
 
-        // Clicks on the window stay in it (not the click-away below); under the lines, so their Copy
-        // buttons get theirs.
-        MouseArea {
-            z: -1
-            anchors.fill: parent
+                gradient: Gradient {
+                    GradientStop {
+                        position: 0
+                        color: "#F2F9F9F9"
+                    }
+
+                    GradientStop {
+                        position: 1
+                        color: "#F2E4E4E4"
+                    }
+
+                }
+
+            }
+
         }
 
         // While the mouse is on it, it stays; 5 s after the mouse leaves (or it opens without), it closes.
@@ -403,19 +558,6 @@ Item {
                 else if (stacia.open)
                     staciaTimer.restart();
             }
-        }
-
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: "#D97A5CC8"
-            }
-
-            GradientStop {
-                position: 1
-                color: "#D94A3290"
-            }
-
         }
 
     }
