@@ -58,7 +58,7 @@
    - 借构造函数：`(function(){}).constructor("...")` 就等于 `Function(...)`。
    - 动态拼出的地址：`"fi" + "le:///C:/..."`。
    - 漏掉的禁用项：`Qt.quit`、`Qt.exit`，以及 `Image` / `AnimatedImage` / `FontLoader` 的 `source` 指向本地文件。
-3. **XMLHttpRequest 能读本地文件**：Qt 5.13 默认允许用 XHR 读 `file://`（5.15 起才默认禁止）。Network 一旦打开，"读本地文件再发出去"就只差一个拼接出来的地址。**待用 PoC 验证。**
+3. **XMLHttpRequest 能读本地文件**：Qt 5.13 默认允许用 XHR 读 `file://`（5.15 起才默认禁止）。Network 一旦打开，"读本地文件再发出去"就只差一个拼接出来的地址。~~待用 PoC 验证~~ **已在 S1 验证：能读（见"三之一"P7），由第 2、3 层堵住。**
 4. **无法打断的代码**：QML 的 JavaScript 跑在界面线程上，一个死循环就会让整个 SAO Utils 卡死，没有办法从外面打断。
 5. **启动即运行**：已保存的挂件在 SAO Utils 启动时自动运行。如果某个挂件一运行就卡死，SAO Utils 每次启动都会卡死，没有逃生办法。
 
@@ -187,7 +187,7 @@
 - **删除**：S2 Sandbox 测试按钮（绕过安全检查）；结衣里的旧 Seedling（`Seedling.qml`、`SeedlingWidget.qml`、挂件模式、住在结衣里、Pop Out、存到 My Widgets）。用户已删掉旧挂件，不做兼容。
 - **部署前检查**：`tests/check_deploy.js`，接进 `cp.bat`（不通过不复制）。查信号 / FINAL 冲突、Qt 5.13 写法、同步 XHR（本地文件用 `// sync-ok` 放行）、删掉但还在用的名字、两套测试。lint 输出太杂（Qt 6 的 qmllint 对 NVG 类型报大量警告），没有接进来。
 - **代码复查**：找出 5 个安全检查的绕过（见文末 Review fixes）和 5 个其他问题，都已修复：结衣写代码前先存版本；结衣删除后从 Bench 撤销登记；挂件只在显示成功时才保存；两个联网询问同时出现时第二个等待；检查脚本的名字比对改准。
-- **翻译**：Seedling 新建 `i18n/zh.ts`、`Locales/zh.qm`；名字（设置、按钮）保持英文，说明和状态翻成中文。结衣的翻译去掉旧 Seedling 的条目、补上新条目。
+- **翻译**：Seedling 新建 `i18n/zh.ts`、`Locales/zh.qm`；名字（设置、按钮）保持英文，说明和状态翻成中文。结衣的翻译去掉旧 Seedling 的条目、补上新条目。**更新（2026-11-29，feature/i18n）**：源文字改为英文，另有 `zh.ts`、`ja.ts`（`i18n/update.bat` + `tests/i18n_fill.js`）；见第十四节。
 - **Seedling Settings** 改成结衣设置窗口的样式（General / Test 标签页、SAO Utils 自带的开关）。
 - **Send to Yui** 直接发送；以「帮我修好这个挂件：」开头的消息不经聊天请求，直接走写代码的修复流程。聊天请求的首字超时 60 → 120 秒。
 - **文档**：Seedling `README.md`（用法、安全、更新记录）；结衣 README 的更新记录；`tests/README.md`。
@@ -686,3 +686,14 @@ user   ┬ 现在的代码      只在修改时
 ````
 
 <!-- seedling/prompt_doc.js: end -->
+
+## 十四、风格档案、免责声明与界面语言（feature/i18n 等，2026-11-28～29，已合并进 dev）
+
+- **Style Profile**（`SeedlingSettings.qml`）：仿结衣的 MHCP Profile。内置风格 "SAO"（以界面语言显示）；Save / Save As / Rename / Delete；切换时如有未保存的修改先询问；之前改过的旧风格自动迁移为档案 "Custom"。默认 Widget Style 以界面语言显示，中文不变。
+- **AI 代码免责声明**（`link/Bench.qml` 的 `disclaimerText`）：第一次写挂件前确认一次（拒绝则不写），第一个挂件出现在桌面时显示；一次只弹一个框；Test 页有 Reset Disclaimer。文字已缩短到 SAO Utils 询问框的三行以内。
+- **生成代码的界面语言**：界面不是中文时，每个写代码请求末尾附一行（`writer.js` 的 `languageRule`，语言来自 `Bench.languageCode`），要求挂件里给人看的文字和 SEEDLING-NOTE 的原因用界面语言（英语 / 日语）。
+  - 规则 11：注释只用英文，只在不易看懂处写，越短越好。
+  - 规则 12：SEEDLING-NOTE 是给用户看的说明，不受规则 11 的限制，用界面语言写。
+- **模板**：模板的描述等译成界面语言，模板里的注释缩短为几个英文词。
+- **翻译**：Seedling 同样以英文为源文字，另有 `zh.ts`、`ja.ts`；给模型的规则保持中文。
+- **仍待实机测试**：只装结衣 / 只装 Seedling / 两个都装三种组合（`tests/Link Test Checklist.md`）；复制联网挂件时 SAO Utils 是否连设置一起复制（4.1）。
