@@ -1916,17 +1916,18 @@ NVG.View {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.SizeFDiagCursor
+            // The usual frameless-window resize: the size when grabbed plus how far the cursor has moved on
+            // the screen (NVG.Utils.cursorPosition), the top-left kept, set in one setGeometry.
             onPressed: {
-                start = mapToItem(null, mouse.x, mouse.y);
+                start = NVG.Utils.cursorPosition();
                 origin = Qt.size(bench.width, bench.height);
             }
             onPositionChanged: {
                 if (!pressed)
                     return ;
 
-                var now = mapToItem(null, mouse.x, mouse.y);
-                bench.width = Math.round(Math.max(bench.leastWidth, origin.width + now.x - start.x));
-                bench.height = Math.round(Math.max(bench.leastHeight, origin.height + now.y - start.y));
+                var c = NVG.Utils.cursorPosition();
+                bench.setGeometry(Qt.rect(bench.x, bench.y, Math.round(Math.max(bench.leastWidth, origin.width + c.x - start.x)), Math.round(Math.max(bench.leastHeight, origin.height + c.y - start.y))));
             }
             onReleased: bench.saveGeometry()
         }
