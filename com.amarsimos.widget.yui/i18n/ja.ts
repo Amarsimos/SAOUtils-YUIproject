@@ -1436,22 +1436,22 @@
         <translation>Yui&apos;s Heart の記憶をめくっています……</translation>
     </message>
     <message>
-        <location filename="../qml/MessageWindow.qml" line="468"/>
+        <location filename="../qml/MessageWindow.qml" line="491"/>
         <source>Confirm...</source>
         <translation>確認…</translation>
     </message>
     <message>
-        <location filename="../qml/MessageWindow.qml" line="468"/>
+        <location filename="../qml/MessageWindow.qml" line="491"/>
         <source>Done ✓</source>
         <translation>完了 ✓</translation>
     </message>
     <message>
-        <location filename="../qml/MessageWindow.qml" line="468"/>
+        <location filename="../qml/MessageWindow.qml" line="491"/>
         <source>Cancelled</source>
         <translation>キャンセルしました</translation>
     </message>
     <message>
-        <location filename="../qml/MessageWindow.qml" line="468"/>
+        <location filename="../qml/MessageWindow.qml" line="491"/>
         <source>Say Again</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2479,8 +2479,17 @@
     </message>
     <message>
         <location filename="../qml/YuisHeart.qml" line="317"/>
-        <source>Delete the whole chat history kept in the recollection log, and clear the chat window? This cannot be undone.</source>
-        <translation>回想ログに保存されたチャット履歴をすべて削除し、チャットウィンドウを消去しますか？この操作は元に戻せません。</translation>
+        <source>Delete all chat history?
+This cannot be undone.</source>
+        <translation>チャット履歴をすべて削除しますか？
+元に戻せません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/YuisHeart.qml" line="350"/>
+        <source>Really forget everything?
+A backup is made first.</source>
+        <translation>本当にすべて忘れますか？
+先にバックアップします。</translation>
     </message>
     <message>
         <location filename="../qml/YuisHeart.qml" line="326"/>
@@ -2502,11 +2511,6 @@
         <location filename="../qml/YuisHeart.qml" line="349"/>
         <source>Delete all %1 memories of Yui&apos;s Heart?</source>
         <translation>Yui&apos;s Heart の記憶 %1 件をすべて削除しますか？</translation>
-    </message>
-    <message>
-        <location filename="../qml/YuisHeart.qml" line="350"/>
-        <source>Really forget everything? A backup file is written first.</source>
-        <translation>本当にすべて忘れますか？先にバックアップファイルを書き出します。</translation>
     </message>
     <message>
         <location filename="../qml/YuisHeart.qml" line="361"/>
@@ -2787,8 +2791,8 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="2019"/>
-        <source>Restore all settings of %1 to their defaults?</source>
-        <translation>%1 のすべての設定を既定値に戻しますか？</translation>
+        <source>Restore default settings?</source>
+        <translation>設定を既定に戻しますか？</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="2108"/>
@@ -3120,12 +3124,10 @@ Start Everything first, then ask Yui to search again!</source>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="4222"/>
-        <source>%1, Seedling has nowhere to be planted yet…
-Open the widget library?
-Please drag &quot;Seedling&quot; onto the desktop~</source>
-        <translation>%1、Seedling を植える場所がまだありません……
-ウィジェットライブラリを開きますか？
-「Seedling」をデスクトップにドラッグしてくださいね～</translation>
+        <source>Open the widget library?
+Drag Seedling onto the desktop~</source>
+        <translation>ライブラリを開きますか？
+Seedling をデスクトップへ～</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="4243"/>

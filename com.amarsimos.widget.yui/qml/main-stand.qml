@@ -2016,7 +2016,7 @@ T.Widget {
     // Asks with SAO Utils' message box before a settings window is reset; onYes runs after OK. Without
     // the message box (no Promise), it resets right away.
     function confirmReset(windowTitle, onYes) {
-        askConfirm(qsTr("Warning"), qsTr("Restore all settings of %1 to their defaults?").arg(windowTitle), onYes);
+        askConfirm(qsTr("Warning"), qsTr("Restore default settings?"), onYes);
     }
 
     // SAO Utils' message box with OK / Cancel; onYes runs after OK, onNo after Cancel. Without a
@@ -4219,7 +4219,7 @@ T.Widget {
         });
 
         // SAO Utils' message box shows about three short lines (more is cut off with "...").
-        askConfirm(qsTr("Navigation"), qsTr("%1, Seedling has nowhere to be planted yet…\nOpen the widget library?\nPlease drag \"Seedling\" onto the desktop~").arg(title), function() {
+        askConfirm(qsTr("Navigation"), qsTr("Open the widget library?\nDrag Seedling onto the desktop~"), function() {
             var opened = NVG.SystemCall.manageWidgets();
             diag("seedling: no widget on the desktop, widget manager " + (opened ? "opened" : "could not be opened"));
             // The manager closing is not seen: waiting ends after a while with nothing placed (at once

@@ -1436,7 +1436,7 @@
         <translation>正在翻阅结衣之心里的记忆……</translation>
     </message>
     <message>
-        <location line="+436"/>
+        <location line="+459"/>
         <source>Confirm...</source>
         <translation type="unfinished">确认……</translation>
     </message>
@@ -2446,22 +2446,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+2"/>
+        <source>Delete all chat history?
+This cannot be undone.</source>
+        <translation>删除全部聊天记录吗？
+无法撤销。</translation>
+    </message>
+    <message>
+        <location line="+21"/>
         <source>Every chat message is kept here, only for exports and searching (System Console, Memories). It is never sent to the AI, and Yui&apos;s memories stay when it is cleared.</source>
         <translation>每条聊天消息都保存在这里，只用于导出和搜索（System Console → Memories），不会发给 AI；清空后结衣的记忆仍会保留。</translation>
     </message>
     <message>
-        <location line="-12"/>
+        <location line="+12"/>
+        <source>Really forget everything?
+A backup is made first.</source>
+        <translation>真的要忘记一切吗？
+会先备份。</translation>
+    </message>
+    <message>
+        <location line="-24"/>
         <source>Export Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-9"/>
-        <source>Delete the whole chat history kept in the recollection log, and clear the chat window? This cannot be undone.</source>
-        <translation>删除回忆日志里保存的全部聊天记录，并清空聊天窗口吗？此操作无法撤销。</translation>
-    </message>
-    <message>
-        <location line="+25"/>
+        <location line="+16"/>
         <location line="+5"/>
         <source>Forget Everything</source>
         <translation type="unfinished"></translation>
@@ -2472,12 +2481,7 @@
         <translation>要删除结衣之心的全部 %1 条记忆吗？</translation>
     </message>
     <message>
-        <location line="+1"/>
-        <source>Really forget everything? A backup file is written first.</source>
-        <translation>真的要忘记一切吗？删除前会先写一份备份文件。</translation>
-    </message>
-    <message>
-        <location line="+11"/>
+        <location line="+12"/>
         <source>Deletes every memory (heart core and fragments). The recollection log stays. A backup is written first, so the memories can be imported again.</source>
         <translation>删除全部记忆（心核和碎片），回忆日志保留。删除前会先写一份备份，之后可以重新导入。</translation>
     </message>
@@ -2777,11 +2781,6 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <location line="+43"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Restore all settings of %1 to their defaults?</source>
-        <translation>要把 %1 的全部设置恢复为默认值吗？</translation>
     </message>
     <message>
         <location line="+89"/>
@@ -3100,16 +3099,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>结衣用上了 Seedling 里设置好的 AI（%1 · %2）哦～想换的话在 Cardinal System 里改就好。</translation>
     </message>
     <message>
-        <location line="+85"/>
-        <source>%1, Seedling has nowhere to be planted yet…
-Open the widget library?
-Please drag &quot;Seedling&quot; onto the desktop~</source>
-        <translation>%1，Seedling 还没地方种下呢……
-要打开挂件库吗？
-请把「Seedling」拖到桌面上哦～</translation>
-    </message>
-    <message>
-        <location line="+21"/>
+        <location line="+106"/>
         <source>Seedling has nowhere to plant, so no growing this time. When you want one, put a Seedling on the desktop first, then call Yui</source>
         <translation>Seedling 没有能种下的地方，这次就先不培育了。想要的时候，先在桌面放一个 Seedling，再叫结衣一声吧</translation>
     </message>
@@ -3179,7 +3169,12 @@ Please drag &quot;Seedling&quot; onto the desktop~</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4280"/>
+        <location line="-4553"/>
+        <source>Restore default settings?</source>
+        <translation>要恢复默认设置吗？</translation>
+    </message>
+    <message>
+        <location line="+273"/>
         <source>Close %1 without asking from now on?
 You can change this in System Authority.</source>
         <translation>以后关闭 %1 时不再询问吗？
@@ -3191,7 +3186,14 @@ You can change this in System Authority.</source>
         <translation>备份写入失败，所以没有删除任何内容。请查看 System Authority 的日志。</translation>
     </message>
     <message>
-        <location line="+3838"/>
+        <location line="+1469"/>
+        <source>Open the widget library?
+Drag Seedling onto the desktop~</source>
+        <translation>要打开挂件库吗？
+把 Seedling 拖到桌面上哦～</translation>
+    </message>
+    <message>
+        <location line="+2369"/>
         <source>Reset Log</source>
         <translation type="unfinished"></translation>
     </message>

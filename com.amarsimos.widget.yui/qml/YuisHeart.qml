@@ -314,7 +314,7 @@ NVG.Window {
                         Button {
                             text: qsTr("Clear Log")
                             enabled: heartWindow.logSize > 0
-                            onClicked: heartWindow.targetWidget.askConfirm(qsTr("Yui's Heart"), qsTr("Delete the whole chat history kept in the recollection log, and clear the chat window? This cannot be undone."), function() {
+                            onClicked: heartWindow.targetWidget.askConfirm(qsTr("Yui's Heart"), qsTr("Delete all chat history?\nThis cannot be undone."), function() {
                                 heartWindow.targetWidget.clearMessageLog();
                                 // The chat window too, or Yui keeps the cleared talk in her context.
                                 heartWindow.targetWidget.clearChat();
@@ -347,7 +347,7 @@ NVG.Window {
                         text: qsTr("Forget Everything")
                         enabled: heartWindow.targetWidget.heartCache.length > 0
                         onClicked: heartWindow.targetWidget.askConfirm(qsTr("Yui's Heart"), qsTr("Delete all %1 memories of Yui's Heart?").arg(heartWindow.targetWidget.heartCache.length), function() {
-                            heartWindow.targetWidget.askConfirm(qsTr("Yui's Heart"), qsTr("Really forget everything? A backup file is written first."), function() {
+                            heartWindow.targetWidget.askConfirm(qsTr("Yui's Heart"), qsTr("Really forget everything?\nA backup is made first."), function() {
                                 heartWindow.targetWidget.forgetEverything(function(text) {
                                     heartMessage.text = text;
                                 });
