@@ -121,16 +121,12 @@ NVG.View {
     property bool moving: false
     property point moveCursor
     property point moveOrigin
-    // Diagnostics for the drag (display scaling): moves logged in this drag, at most 30.
-    property int moveLogs: 0
 
     // Called on press: the drag starts only once the cursor has gone past a few pixels (moveDistance).
     function beginMove() {
         moving = true;
-        moveLogs = 0;
         moveCursor = NVG.Utils.cursorPosition();
         moveOrigin = Qt.point(x, y);
-        yui.diag("view: drag start at " + x + "," + y + ", cursor " + moveCursor.x + "," + moveCursor.y + ", dpr " + Screen.devicePixelRatio);
     }
 
     // How far the cursor has moved since beginMove (for the drag threshold).
@@ -153,14 +149,9 @@ NVG.View {
         if (nx !== x || ny !== y)
             setGeometry(Qt.rect(nx, ny, width, height));
 
-        if (moveLogs < 30) {
-            moveLogs++;
-            yui.diag("view: drag cursor " + c.x + "," + c.y + " want " + nx + "," + ny + " now " + x + "," + y);
-        }
     }
 
     function endMove() {
-        yui.diag("view: drag end at " + x + "," + y + " after " + moveLogs + " logged moves");
         moving = false;
         saveGeometry();
     }
@@ -236,13 +227,9 @@ NVG.View {
             x = roomRight >= width || roomRight >= roomLeft ? anchor.x + anchor.width : anchor.x - width;
             y = anchor.y + anchor.height / 2 - height / 2;
         }
-        var wantX = Math.round(Math.max(left, Math.min(right - width, x)));
-        var wantY = Math.round(Math.max(top, Math.min(bottom - height, y)));
-        x = wantX;
-        y = wantY;
+        x = Math.round(Math.max(left, Math.min(right - width, x)));
+        y = Math.round(Math.max(top, Math.min(bottom - height, y)));
         placing = false;
-        // Diagnostics (the view opened three times at different places on a scaled display).
-        yui.diag("view: place anchor " + anchor.x + "," + anchor.y + " " + anchor.width + "x" + anchor.height + ", saved " + (saved ? saved.dx + "," + saved.dy : "none") + ", area " + left + "," + top + " " + s.width + "x" + s.height + ", want " + wantX + "," + wantY + " now " + x + "," + y + (settling ? " (settling)" : ""));
     }
 
     // Where the widget is shown (desktop or launcher) and its z (on top, normal, at the bottom) are
