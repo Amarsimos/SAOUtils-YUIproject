@@ -116,17 +116,36 @@ NVG.View {
     // Moving by the chat panel's title or by Yui: by how far the cursor is from the point grabbed, in
     // the view's coordinates (global positions jumped with display scaling or several screens).
     property bool moving: false
+    // Diagnostics for the jittering drag (display scaling): moves logged in this drag, at most 30.
+    property int moveLogs: 0
+
+    function cursorText() {
+        try {
+            var c = NVG.Utils.cursorPosition();
+            return c.x + "," + c.y;
+        } catch (e) {
+            return "-";
+        }
+    }
 
     function beginMove() {
         moving = true;
+        moveLogs = 0;
+        yui.diag("view: drag start at " + x + "," + y + ", cursor " + cursorText() + ", dpr " + Screen.devicePixelRatio);
     }
 
     function moveBy(dx, dy) {
+        var fromX = x, fromY = y;
         x = Math.round(x + dx);
         y = Math.round(y + dy);
+        if (moveLogs < 30) {
+            moveLogs++;
+            yui.diag("view: drag d " + dx.toFixed(2) + "," + dy.toFixed(2) + " from " + fromX + "," + fromY + " to " + Math.round(fromX + dx) + "," + Math.round(fromY + dy) + " now " + x + "," + y + ", cursor " + cursorText());
+        }
     }
 
     function endMove() {
+        yui.diag("view: drag end at " + x + "," + y + " after " + moveLogs + " logged moves, cursor " + cursorText());
         moving = false;
         saveGeometry();
     }
@@ -202,9 +221,13 @@ NVG.View {
             x = roomRight >= width || roomRight >= roomLeft ? anchor.x + anchor.width : anchor.x - width;
             y = anchor.y + anchor.height / 2 - height / 2;
         }
-        x = Math.round(Math.max(left, Math.min(right - width, x)));
-        y = Math.round(Math.max(top, Math.min(bottom - height, y)));
+        var wantX = Math.round(Math.max(left, Math.min(right - width, x)));
+        var wantY = Math.round(Math.max(top, Math.min(bottom - height, y)));
+        x = wantX;
+        y = wantY;
         placing = false;
+        // Diagnostics (the view opened three times at different places on a scaled display).
+        yui.diag("view: place anchor " + anchor.x + "," + anchor.y + " " + anchor.width + "x" + anchor.height + ", saved " + (saved ? saved.dx + "," + saved.dy : "none") + ", area " + left + "," + top + " " + s.width + "x" + s.height + ", want " + wantX + "," + wantY + " now " + x + "," + y + (settling ? " (settling)" : ""));
     }
 
     // Where the widget is shown (desktop or launcher) and its z (on top, normal, at the bottom) are
