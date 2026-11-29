@@ -1,0 +1,78 @@
+# SAO YUI project
+
+Widgets for SAO Utils 2:
+
+- **MHCP-YUI** (`com.amarsimos.widget.yui`): an AI companion in the style of Yui (MHCP001) that lives on your desktop.
+- **Seedling** (`com.amarsimos.widget.seedling`): describe a small desktop widget, and an AI writes it in QML. You can preview it on the workbench, then save it.
+
+The interface is in English, Chinese and Japanese, and follows SAO Utils' language.
+
+## Features
+
+**MHCP-YUI**
+- Chat in an SAO-style message window, with streaming replies and expressions.
+- **Yui's Heart**: she remembers what you tell her. You can view, edit, export and back up her memories.
+- **Heart Crystal**: a collapsed form whose color follows CPU, GPU and memory load, with a speech bubble.
+- Care reminders late at night or after long sessions, plus battery, CPU and memory warnings.
+- **System Console**: commands typed in the chat (start with `/help`), reminders, mood records and weekly reports.
+- **Sword Skills**: desktop actions, such as starting programs, finding files and opening links. Yui always asks you first.
+- Settings windows in SAO style: Cardinal System, Equipment and System Authority. Persona profiles are in Cardinal System.
+
+**Seedling**
+- Turns a description into a widget. Yui can ask Seedling for you.
+- Templates, style profiles and per-widget settings.
+- Code written by AI is never saved without your review.
+
+## Requirements
+
+- SAO Utils 2.
+- An AI service. Any of these works: OpenAI, Gemini, DeepSeek, Kimi, Claude, a custom OpenAI-compatible server, or a local model through Ollama.
+- Optional: a [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) server for Yui's voice.
+
+## Installation
+
+1. Copy `com.amarsimos.widget.yui` (and `com.amarsimos.widget.seedling`, if you want it) into SAO Utils' `Packages` folder, for example `...\steamapps\common\SAO Utils 2\Packages`.
+   You can also install a `.nvg` package from the releases.
+2. Restart SAO Utils, and add the widgets from the widget library.
+3. Open **Cardinal System** from Yui's menu, and set up your AI service and API key.
+
+## Repository layout
+
+| Path | What it holds |
+|---|---|
+| `com.amarsimos.widget.yui/` | The MHCP-YUI package: QML, scripts, images and translations (`i18n/`, `Locales/`). |
+| `com.amarsimos.widget.seedling/` | The Seedling package. |
+| `tests/` | Node.js tests and checks. |
+| `Prompt Rules.md` | The prompt that is sent to the model, generated from the code. |
+| `Seedling Development Plan.md` | Seedling's design notes and prompt rules. |
+
+Run the checks and tests with:
+
+```
+node tests/check_deploy.js
+```
+
+Translations are updated with `i18n/update.bat` in each package. It needs the Qt tools; see `i18n/README.md`.
+
+## Disclaimer
+
+This is a fan-made project. It is not affiliated with or endorsed by the creators or rights holders of Sword Art Online. *Sword Art Online*, Yui and related names belong to their respective owners.
+
+Widget code written by AI is not guaranteed to be correct or safe. Review it before you use it.
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+
+---
+
+## 简介（中文）
+
+SAO Utils 2 的两个挂件：
+
+- **MHCP-YUI**：以结衣（MHCP001）为原型的 AI 陪伴挂件。她会聊天，记得你说过的事（结衣之心），也会关心你的作息。水晶形态的颜色会随电脑负载变化。
+- **Seedling**：用一句话描述想要的桌面挂件，AI 就会用 QML 把它写出来，在工作台预览后再保存。
+
+安装方法：把两个文件夹复制到 SAO Utils 2 的 `Packages` 目录，重启 SAO Utils，然后在 Cardinal System 里设置 AI 服务和 API Key。
+
+本项目是同人作品，与《刀剑神域》官方无关，相关名称和角色的权利归原作者及版权方所有。代码以 MIT 协议开源。
