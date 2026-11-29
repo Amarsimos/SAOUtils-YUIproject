@@ -266,14 +266,18 @@ NVG.View {
                 }
 
                 MouseArea {
-                    property point grab
+                    property point cursor
+                    property point origin
                     property bool dragging: false
 
                     anchors.fill: parent
                     hoverEnabled: true
                     cursorShape: dragging ? Qt.ClosedHandCursor : Qt.PointingHandCursor
                     onPressed: {
-                        grab = Qt.point(mouse.x, mouse.y);
+                        // The usual frameless-window drag: the place when grabbed plus how far the cursor has moved on
+                        // the screen (NVG.Utils.cursorPosition), never added to the current place, set in one setGeometry.
+                        cursor = NVG.Utils.cursorPosition();
+                        origin = Qt.point(consoleView.x, consoleView.y);
                         dragging = false;
                         consoleView.moving = true;
                     }
@@ -281,12 +285,12 @@ NVG.View {
                         if (!pressed)
                             return ;
 
-                        if (!dragging && Math.abs(mouse.x - grab.x) + Math.abs(mouse.y - grab.y) <= 4)
+                        var c = NVG.Utils.cursorPosition();
+                        if (!dragging && Math.abs(c.x - cursor.x) + Math.abs(c.y - cursor.y) <= 4)
                             return ;
 
                         dragging = true;
-                        consoleView.x += mouse.x - grab.x;
-                        consoleView.y += mouse.y - grab.y;
+                        consoleView.setGeometry(Qt.rect(Math.round(origin.x + c.x - cursor.x), Math.round(origin.y + c.y - cursor.y), consoleView.width, consoleView.height));
                     }
                     onReleased: {
                         consoleView.moving = false;

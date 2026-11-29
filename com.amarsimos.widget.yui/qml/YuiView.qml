@@ -7,7 +7,7 @@ import QtQuick.Window 2.12
 // Yui's expanded form (character and chat) in its own desktop view, opened by clicking her collapsed
 // form (crystal, pixie or avatar) and closed with ✕ or Esc. The widget keeps all the logic; it puts
 // its expanded layer into host, and moves the view by its chat panel's "Message" title (beginMove /
-// moveBy / endMove). The grip at the bottom-right resizes it; the geometry is remembered.
+// moveToCursor / endMove). The grip at the bottom-right resizes it; the geometry is remembered.
 // It is an NVG.View so that it is shown where the widget is (desktop or launcher, see compositor),
 // opened and closed like the SAO Utils mail box message panel (com.gpbeta.mail-box MessagePanel.qml).
 NVG.View {
@@ -113,39 +113,54 @@ NVG.View {
         }
     }
 
-    // Moving by the chat panel's title or by Yui: by how far the cursor is from the point grabbed, in
-    // the view's coordinates (global positions jumped with display scaling or several screens).
+    // Moving by the chat panel's title or by Yui, the usual way for a frameless window: the view's
+    // place when grabbed plus how far the cursor has moved on the screen since (NVG.Utils.cursorPosition,
+    // in the same coordinates as mapToGlobal, as SAO Utils' HUD uses it). Never added to the view's
+    // current place, so a view that moves late cannot feed its own move back (it ran away on a 124 %
+    // display before), and set with one setGeometry, kept on its screen.
     property bool moving: false
-    // Diagnostics for the jittering drag (display scaling): moves logged in this drag, at most 30.
+    property point moveCursor
+    property point moveOrigin
+    // Diagnostics for the drag (display scaling): moves logged in this drag, at most 30.
     property int moveLogs: 0
 
-    function cursorText() {
-        try {
-            var c = NVG.Utils.cursorPosition();
-            return c.x + "," + c.y;
-        } catch (e) {
-            return "-";
-        }
-    }
-
+    // Called on press: the drag starts only once the cursor has gone past a few pixels (moveDistance).
     function beginMove() {
         moving = true;
         moveLogs = 0;
-        yui.diag("view: drag start at " + x + "," + y + ", cursor " + cursorText() + ", dpr " + Screen.devicePixelRatio);
+        moveCursor = NVG.Utils.cursorPosition();
+        moveOrigin = Qt.point(x, y);
+        yui.diag("view: drag start at " + x + "," + y + ", cursor " + moveCursor.x + "," + moveCursor.y + ", dpr " + Screen.devicePixelRatio);
     }
 
-    function moveBy(dx, dy) {
-        var fromX = x, fromY = y;
-        x = Math.round(x + dx);
-        y = Math.round(y + dy);
+    // How far the cursor has moved since beginMove (for the drag threshold).
+    function moveDistance() {
+        var c = NVG.Utils.cursorPosition();
+        return Math.abs(c.x - moveCursor.x) + Math.abs(c.y - moveCursor.y);
+    }
+
+    function moveToCursor() {
+        var c = NVG.Utils.cursorPosition();
+        var nx = moveOrigin.x + c.x - moveCursor.x;
+        var ny = moveOrigin.y + c.y - moveCursor.y;
+        var s = areaAt(c.x, c.y) || areaAt(nx, ny);
+        if (s) {
+            nx = Math.max(s.virtualX, Math.min(s.virtualX + s.width - width, nx));
+            ny = Math.max(s.virtualY, Math.min(s.virtualY + s.height - height, ny));
+        }
+        nx = Math.round(nx);
+        ny = Math.round(ny);
+        if (nx !== x || ny !== y)
+            setGeometry(Qt.rect(nx, ny, width, height));
+
         if (moveLogs < 30) {
             moveLogs++;
-            yui.diag("view: drag d " + dx.toFixed(2) + "," + dy.toFixed(2) + " from " + fromX + "," + fromY + " to " + Math.round(fromX + dx) + "," + Math.round(fromY + dy) + " now " + x + "," + y + ", cursor " + cursorText());
+            yui.diag("view: drag cursor " + c.x + "," + c.y + " want " + nx + "," + ny + " now " + x + "," + y);
         }
     }
 
     function endMove() {
-        yui.diag("view: drag end at " + x + "," + y + " after " + moveLogs + " logged moves, cursor " + cursorText());
+        yui.diag("view: drag end at " + x + "," + y + " after " + moveLogs + " logged moves");
         moving = false;
         saveGeometry();
     }

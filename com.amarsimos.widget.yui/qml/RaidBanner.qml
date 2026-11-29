@@ -569,16 +569,16 @@ NVG.View {
         enabled: !banner.celebrating
         hoverEnabled: true
         onPressed: {
-            start = mapToGlobal(mouse.x, mouse.y);
+            // The usual frameless-window drag, on the screen's cursor (NVG.Utils.cursorPosition).
+            start = NVG.Utils.cursorPosition();
             origin = Qt.point(banner.x, banner.y);
         }
         onPositionChanged: {
             if (!pressed)
                 return ;
 
-            var at = mapToGlobal(mouse.x, mouse.y);
-            banner.x = origin.x + at.x - start.x;
-            banner.y = origin.y + at.y - start.y;
+            var at = NVG.Utils.cursorPosition();
+            banner.setGeometry(Qt.rect(Math.round(origin.x + at.x - start.x), Math.round(origin.y + at.y - start.y), banner.width, banner.height));
         }
         onReleased: banner.yui.settings.raid_banner_position = {
             "x": banner.x,

@@ -5894,15 +5894,12 @@ T.Widget {
             // Grabbing Yui and dragging moves the view (as the title bar does). A click without dragging
             // wakes a sleeping Yui, or closes the chat (back to the collapsed form) like the title and Esc.
             MouseArea {
-                property point pressPoint
                 property bool dragging: false
 
                 anchors.fill: parent
                 cursorShape: dragging ? Qt.ClosedHandCursor : Qt.OpenHandCursor
                 onPressed: {
                     dragging = false;
-                    // The point grabbed, in the view's own coordinates: it stays under the cursor.
-                    pressPoint = mapToItem(null, mouse.x, mouse.y);
                     if (widget.yuiView)
                         widget.yuiView.beginMove();
 
@@ -5911,18 +5908,18 @@ T.Widget {
                     if (!pressed || !widget.yuiView)
                         return ;
 
-                    // How far the cursor is from the grabbed point is how far the view moves; measured in
-                    // the view (not on the screen), so scaled or several screens cannot make it jump.
-                    var now = mapToItem(null, mouse.x, mouse.y);
-                    var dx = now.x - pressPoint.x, dy = now.y - pressPoint.y;
-                    if (!dragging && Math.abs(dx) + Math.abs(dy) > 4)
+                    // The view moves to where it was grabbed plus how far the cursor has gone (YuiView.moveToCursor).
+                    if (!dragging && widget.yuiView.moveDistance() > 4)
                         dragging = true;
 
                     if (dragging)
-                        widget.yuiView.moveBy(dx, dy);
+                        widget.yuiView.moveToCursor();
 
                 }
                 onReleased: {
+                    if (widget.yuiView)
+                        widget.yuiView.moving = false;
+
                     if (dragging) {
                         if (widget.yuiView)
                             widget.yuiView.endMove();
@@ -6153,7 +6150,6 @@ T.Widget {
             // widget, which closes on a click), pressing and dragging moves it. A press counts as a drag
             // once the mouse has moved more than dragThreshold px; Esc also closes.
             MouseArea {
-                property point pressPoint
                 property bool dragging: false
                 readonly property real dragThreshold: 4
 
@@ -6163,8 +6159,6 @@ T.Widget {
                 cursorShape: dragging ? Qt.ClosedHandCursor : Qt.PointingHandCursor
                 onPressed: {
                     dragging = false;
-                    // The point grabbed, in the view's own coordinates: it stays under the cursor.
-                    pressPoint = mapToItem(null, mouse.x, mouse.y);
                     if (widget.yuiView)
                         widget.yuiView.beginMove();
 
@@ -6173,18 +6167,18 @@ T.Widget {
                     if (!pressed || !widget.yuiView)
                         return ;
 
-                    // How far the cursor is from the grabbed point is how far the view moves; measured in
-                    // the view (not on the screen), so scaled or several screens cannot make it jump.
-                    var now = mapToItem(null, mouse.x, mouse.y);
-                    var dx = now.x - pressPoint.x, dy = now.y - pressPoint.y;
-                    if (!dragging && Math.abs(dx) + Math.abs(dy) > dragThreshold)
+                    // The view moves to where it was grabbed plus how far the cursor has gone (YuiView.moveToCursor).
+                    if (!dragging && widget.yuiView.moveDistance() > dragThreshold)
                         dragging = true;
 
                     if (dragging)
-                        widget.yuiView.moveBy(dx, dy);
+                        widget.yuiView.moveToCursor();
 
                 }
                 onReleased: {
+                    if (widget.yuiView)
+                        widget.yuiView.moving = false;
+
                     if (dragging) {
                         if (widget.yuiView)
                             widget.yuiView.endMove();

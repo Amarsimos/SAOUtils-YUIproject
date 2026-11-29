@@ -904,17 +904,20 @@ NVG.View {
             }
 
             // As Yui's chat title: a click closes, pressing and dragging moves (a drag once the mouse has
-            // moved more than 4 px), by the cursor's distance from the grabbed point in the window's own
-            // coordinates (right with display scaling and several screens).
+            // moved more than 4 px).
             MouseArea {
-                property point grab
+                property point cursor
+                property point origin
                 property bool dragging: false
 
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: dragging ? Qt.ClosedHandCursor : Qt.PointingHandCursor
                 onPressed: {
-                    grab = Qt.point(mouse.x, mouse.y);
+                    // The usual frameless-window drag: the place when grabbed plus how far the cursor has moved on
+                    // the screen (NVG.Utils.cursorPosition), never added to the current place, set in one setGeometry.
+                    cursor = NVG.Utils.cursorPosition();
+                    origin = Qt.point(bench.x, bench.y);
                     dragging = false;
                     bench.moving = true;
                 }
@@ -922,12 +925,12 @@ NVG.View {
                     if (!pressed)
                         return ;
 
-                    if (!dragging && Math.abs(mouse.x - grab.x) + Math.abs(mouse.y - grab.y) <= 4)
+                    var c = NVG.Utils.cursorPosition();
+                    if (!dragging && Math.abs(c.x - cursor.x) + Math.abs(c.y - cursor.y) <= 4)
                         return ;
 
                     dragging = true;
-                    bench.x += mouse.x - grab.x;
-                    bench.y += mouse.y - grab.y;
+                    bench.setGeometry(Qt.rect(Math.round(origin.x + c.x - cursor.x), Math.round(origin.y + c.y - cursor.y), bench.width, bench.height));
                 }
                 onReleased: {
                     bench.moving = false;
