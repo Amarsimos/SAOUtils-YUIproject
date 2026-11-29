@@ -312,12 +312,12 @@ NVG.View {
     // The sandbox the preview was created in (it goes with the preview).
     property var previewSandbox: null
 
-    // The preview goes, with its sandbox.
+    // The preview goes, with its sandbox; the preview first (see SeedlingWidget.clearShown).
     function clearPreview() {
+        if (preview)
+            preview.destroy();
         if (previewSandbox)
             previewSandbox.destroy();
-        else if (preview)
-            preview.destroy();
         preview = null;
         previewSandbox = null;
     }

@@ -176,13 +176,15 @@ T.Widget {
         show(code);
     }
 
-    // What is shown goes, with its sandbox (its kept values saved first).
+    // What is shown goes, with its sandbox (its kept values saved first). The widget is destroyed before
+    // its sandbox: destroying only the sandbox (Qt 5) took the widget off it first, and its
+    // "parent.left"-style bindings ran once more on an undefined parent (TypeError warnings).
     function clearShown() {
         saveKept();
+        if (created)
+            created.destroy();
         if (sandboxShown)
             sandboxShown.destroy();
-        else if (created)
-            created.destroy();
         created = null;
         sandboxShown = null;
     }
