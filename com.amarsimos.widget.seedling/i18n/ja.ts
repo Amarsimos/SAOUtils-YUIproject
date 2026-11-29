@@ -11,12 +11,10 @@
     </message>
     <message>
         <location filename="../qml/link/Bench.qml" line="394"/>
-        <source>Widget code is written by AI and is not guaranteed to be correct or safe.
-Preview it in the workbench first, and save it only once you are sure.
-Any problem that comes from using it is the user&apos;s own responsibility.</source>
-        <translation>ウィジェットのコードは AI が書いたもので、正しさや安全性は保証されません。
-まずワークベンチでプレビューし、確認してから保存して使ってください。
-使用中に起きた問題は使用者ご自身の責任となります。</translation>
+        <source>Widget code is written by AI and may be wrong or unsafe.
+Preview it first; use it at your own risk.</source>
+        <translation>コードは AI が書いたもので、安全とは限りません。
+先にプレビューし、自己責任で使ってください。</translation>
     </message>
     <message>
         <location filename="../qml/link/Bench.qml" line="462"/>
@@ -162,8 +160,8 @@ Any problem that comes from using it is the user&apos;s own responsibility.</sou
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="344"/>
-        <source>Restore all settings of %1 to their defaults?</source>
-        <translation>%1 のすべての設定を既定値に戻しますか？</translation>
+        <source>Restore default settings?</source>
+        <translation>設定を既定に戻しますか？</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="404"/>
@@ -338,13 +336,15 @@ Any problem that comes from using it is the user&apos;s own responsibility.</sou
     </message>
     <message>
         <location filename="../qml/WidgetSettings.qml" line="177"/>
-        <source>Clear what this widget remembers (%1)? It starts again from its defaults.</source>
-        <translation>このウィジェットが記憶している内容（%1）を消去しますか？既定の状態からやり直します。</translation>
+        <source>Clear what this widget remembers?
+It starts over from its defaults.</source>
+        <translation>このウィジェットの記憶を消去しますか？
+初期状態に戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/WidgetSettings.qml" line="195"/>
-        <source>Restore all settings of %1 to their defaults?</source>
-        <translation>%1 のすべての設定を既定値に戻しますか？</translation>
+        <location filename="../qml/WidgetSettings.qml" line="193"/>
+        <source>Restore default settings?</source>
+        <translation>設定を既定に戻しますか？</translation>
     </message>
 </context>
 <context>

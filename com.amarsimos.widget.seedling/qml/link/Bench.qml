@@ -391,7 +391,7 @@ QtObject {
     // the moment the first Seedling widget is on the desktop (register: placed, or there at start),
     // before anything is written. Setting "disclaimer": "" never answered, "accepted", "declined".
     // Declined: asked again only when the AI is to write (write).
-    readonly property string disclaimerText: qsTr("Widget code is written by AI and is not guaranteed to be correct or safe.\nPreview it in the workbench first, and save it only once you are sure.\nAny problem that comes from using it is the user's own responsibility.")
+    readonly property string disclaimerText: qsTr("Widget code is written by AI and may be wrong or unsafe.\nPreview it first; use it at your own risk.")
     // Waiting for the box on screen (one box at a time: a write asked meanwhile, e.g. MHCP-YUI's right
     // after the widget she asked for was placed, waits for its answer).
     property var disclaimerWaiters: []

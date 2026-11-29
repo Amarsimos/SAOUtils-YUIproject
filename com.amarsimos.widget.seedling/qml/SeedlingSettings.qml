@@ -341,7 +341,7 @@ NVG.Window {
             var answer = NVG.SystemCall.messageBox({
                 // "Alert": SAO Utils' alert box and sound (as MHCP-YUI's confirmations).
                 "title": "Alert",
-                "text": qsTr("Restore all settings of %1 to their defaults?").arg(title),
+                "text": qsTr("Restore default settings?"),
                 "modal": true
             });
             if (answer && typeof answer.then === "function")

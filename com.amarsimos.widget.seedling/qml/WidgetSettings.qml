@@ -174,9 +174,7 @@ NVG.Window {
 
                 Button {
                     text: "Clear Kept Data"
-                    onClicked: settingsWindow.confirm(qsTr("Clear what this widget remembers (%1)? It starts again from its defaults.").arg(settingsWindow.decl.keeps.map(function(k) {
-                        return k.name;
-                    }).join(", ")), function() {
+                    onClicked: settingsWindow.confirm(qsTr("Clear what this widget remembers?\nIt starts over from its defaults."), function() {
                         settingsWindow.targetWidget.clearKept();
                     })
                 }
@@ -192,7 +190,7 @@ NVG.Window {
             Button {
                 text: "Reset"
                 flat: true
-                onClicked: settingsWindow.confirm(qsTr("Restore all settings of %1 to their defaults?").arg(settingsWindow.title), function() {
+                onClicked: settingsWindow.confirm(qsTr("Restore default settings?"), function() {
                     settingsWindow.targetWidget.resetSettings();
                 })
                 DialogButtonBox.buttonRole: DialogButtonBox.ActionRole

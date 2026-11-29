@@ -11,12 +11,10 @@
     </message>
     <message>
         <location filename="../qml/link/Bench.qml" line="394"/>
-        <source>Widget code is written by AI and is not guaranteed to be correct or safe.
-Preview it in the workbench first, and save it only once you are sure.
-Any problem that comes from using it is the user&apos;s own responsibility.</source>
-        <translation>挂件代码由 AI 生成，不保证正确、安全。
-请先在工作台预览，确认后再保存使用。
-使用中产生的问题由使用者自行承担。</translation>
+        <source>Widget code is written by AI and may be wrong or unsafe.
+Preview it first; use it at your own risk.</source>
+        <translation>挂件代码由 AI 编写，不保证正确和安全。
+请先在工作台预览，使用风险自负。</translation>
     </message>
     <message>
         <location filename="../qml/link/Bench.qml" line="462"/>
@@ -167,8 +165,8 @@ Any problem that comes from using it is the user&apos;s own responsibility.</sou
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="344"/>
-        <source>Restore all settings of %1 to their defaults?</source>
-        <translation>要把 %1 的全部设置恢复为默认值吗？</translation>
+        <source>Restore default settings?</source>
+        <translation>要恢复默认设置吗？</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="404"/>
@@ -338,13 +336,15 @@ Any problem that comes from using it is the user&apos;s own responsibility.</sou
     </message>
     <message>
         <location filename="../qml/WidgetSettings.qml" line="177"/>
-        <source>Clear what this widget remembers (%1)? It starts again from its defaults.</source>
-        <translation>要清除这个挂件记住的内容（%1）吗？它会回到默认状态。</translation>
+        <source>Clear what this widget remembers?
+It starts over from its defaults.</source>
+        <translation>清除这个挂件记住的数据吗？
+会恢复成初始状态。</translation>
     </message>
     <message>
-        <location filename="../qml/WidgetSettings.qml" line="195"/>
-        <source>Restore all settings of %1 to their defaults?</source>
-        <translation>要把 %1 的全部设置恢复为默认值吗？</translation>
+        <location filename="../qml/WidgetSettings.qml" line="193"/>
+        <source>Restore default settings?</source>
+        <translation>要恢复默认设置吗？</translation>
     </message>
 </context>
 <context>
