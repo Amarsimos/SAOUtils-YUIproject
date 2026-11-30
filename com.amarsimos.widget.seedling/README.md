@@ -161,3 +161,18 @@ First version, split out of MHCP-YUI's built-in widget lab.
 - Eight templates as Examples, also shown to Yui as references.
 - Seedling writes widgets itself (its own AI, or MHCP-YUI's connection); MHCP-YUI only talks about it
   in her chat.
+- Link interface with MHCP-YUI: Seedling finds her through SAO Utils' resources and uses her
+  connection, models and data; Send to Yui is a direct call. Either package works without the other,
+  and removing or adding one while the other runs is handled.
+- Style Profile (Widget Style as profiles, SAO built in: Save / Save As / Rename / Delete).
+- English and Japanese: the UI, the default Widget Style and the widget's own texts follow SAO Utils'
+  language; code comments stay short English.
+- A disclaimer (AI-written code may be wrong or unsafe) accepted once, when the first widget is on the
+  desktop.
+- Safety: sizes that would freeze SAO Utils are refused (huge models, loops inside loops); file://
+  requests are blocked.
+- The workbench is dragged and resized the usual frameless-window way, so it no longer flies off on
+  scaled displays.
+- Saving or reloading a widget no longer logs TypeError warnings (the widget is destroyed before its
+  sandbox).
+- Message boxes cut short to fit SAO Utils' three-line box.
