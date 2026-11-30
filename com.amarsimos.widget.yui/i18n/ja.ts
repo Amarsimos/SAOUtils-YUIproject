@@ -1874,7 +1874,7 @@
     <message>
         <location filename="../qml/SystemAuthority.qml" line="346"/>
         <source>Yui tells you once a month when this month&apos;s tokens pass the budget, in thousands. 0: no budget. For reference: about 2000 for a few chats a day, 5000 for daily chats with Care on, 15000 or more for chatting all day; local models cost nothing.</source>
-        <translation>今月のトークンが予算を超えると、結衣が月に一度知らせます。単位は千。0：予算なし。目安：一日に少し話すなら約 2000、毎日話してケアもオンなら約 5000、一日中話すなら 15000 以上。ローカルモデルは無料です。</translation>
+        <translation>今月の token 使用量が予算（千単位）を超えると、月に1回ユイが知らせます。0：予算なし。目安：1日に少し話すなら約 2000、毎日話してケアもオンなら約 5000、1日中話すなら 15000 以上。ローカルモデルは無料です。</translation>
     </message>
     <message>
         <location filename="../qml/SystemAuthority.qml" line="364"/>
