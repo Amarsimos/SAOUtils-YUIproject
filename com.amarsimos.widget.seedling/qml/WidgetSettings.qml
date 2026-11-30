@@ -41,7 +41,12 @@ NVG.Window {
     width: 460
     height: Math.min(640, 150 + decl.settings.length * 64 + (decl.keeps.length > 0 ? 70 : 0))
     transientParent: targetWidget.NVG.View.window
-    onClosing: destroy()
+    // A value typed but not yet entered (a number or text box still being edited) is committed first:
+    // focus taken by the title bar, as gpbeta's own dialogs do.
+    onClosing: {
+        titleBar.forceActiveFocus();
+        destroy();
+    }
 
     Page {
         anchors.fill: parent
@@ -184,6 +189,8 @@ NVG.Window {
         }
 
         header: TitleBar {
+            id: titleBar
+
             Style.primary: settingsWindow.Style.dialogColor
             text: settingsWindow.title
 

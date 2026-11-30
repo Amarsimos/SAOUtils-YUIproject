@@ -382,7 +382,12 @@ NVG.Window {
     width: 520
     height: 640
     transientParent: targetWidget.NVG.View.window
-    onClosing: destroy()
+    // A value typed but not yet entered (a number or text box still being edited) is committed first:
+    // focus taken by the title bar, as gpbeta's own dialogs do.
+    onClosing: {
+        titleBar.forceActiveFocus();
+        destroy();
+    }
 
     // As MHCP-YUI's settings windows: tabs (the last one shown is remembered), SAO Utils' own
     // preferences, notes under them, the test buttons in centered rows.
@@ -1071,6 +1076,8 @@ NVG.Window {
 
         // As MHCP-YUI's SettingsTitleBar: Advanced, Help, Reset.
         header: TitleBar {
+            id: titleBar
+
             Style.primary: settingsWindow.Style.dialogColor
             text: "Seedling Settings"
 
