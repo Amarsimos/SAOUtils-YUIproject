@@ -315,7 +315,10 @@ NVG.Window {
     height: 930
     transientParent: widget.NVG.View.window
     onShownFetchedModelsChanged: scheduleApply()
+    // A value typed but not yet entered (a number or text box still being edited) is committed first:
+    // focus taken by the title bar, as gpbeta's own dialogs do.
     onClosing: {
+        titleBar.forceActiveFocus();
         if (applyTimer.running)
             applySettings();
 
@@ -1126,6 +1129,8 @@ NVG.Window {
         }
 
         header: SettingsTitleBar {
+            id: titleBar
+
             yui: coreSettings.targetWidget
             settingsWindow: coreSettings
             hasAdvanced: true

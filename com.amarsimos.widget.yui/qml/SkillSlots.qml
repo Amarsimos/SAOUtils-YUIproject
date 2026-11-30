@@ -29,7 +29,12 @@ NVG.Window {
     width: 520
     height: 640
     transientParent: widget.NVG.View.window
-    onClosing: destroy()
+    // A value typed but not yet entered (a number or text box still being edited) is committed first:
+    // focus taken by the title bar, as gpbeta's own dialogs do.
+    onClosing: {
+        titleBar.forceActiveFocus();
+        destroy();
+    }
 
     Page {
         anchors.fill: parent
@@ -324,6 +329,8 @@ NVG.Window {
 
         // Reset: the settings of every tab, never the reminders or the notes.
         header: SettingsTitleBar {
+            id: titleBar
+
             yui: skillsWindow.targetWidget
             settingsWindow: skillsWindow
             // load() is no edit, so the synced groups write the defaults to the settings by save().

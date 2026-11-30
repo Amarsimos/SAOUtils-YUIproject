@@ -220,7 +220,10 @@ NVG.Window {
     width: minimumWidth
     height: 640
     transientParent: widget.NVG.View.window
+    // A value typed but not yet entered (a number or text box still being edited) is committed first:
+    // focus taken by the title bar, as gpbeta's own dialogs do.
     onClosing: {
+        titleBar.forceActiveFocus();
         destroy();
     }
 
@@ -603,6 +606,8 @@ NVG.Window {
         }
 
         header: SettingsTitleBar {
+            id: titleBar
+
             yui: styleSettingsWindow.targetWidget
             settingsWindow: styleSettingsWindow
             hasAdvanced: true
