@@ -2792,7 +2792,7 @@ T.Widget {
         // Relative days become dates, and a bare date or time is not kept (Yui.datedMemory).
         var dated = function(texts) {
             return texts.map(function(text) {
-                return Yui.datedMemory(text, now);
+                return Yui.datedMemory(text, now, languageCode);
             }).filter(function(text) {
                 return text !== "";
             });

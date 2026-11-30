@@ -345,8 +345,8 @@ function replyLanguageLine(code) {
     if (code === "zh")
         return "";
     if (code === "ja")
-        return "（上の指示は中国語ですが、返事は必ず日本語でしてください。）";
-    return "(The instructions above are in Chinese, but always reply in English.)";
+        return "（上の指示は中国語ですが、返事は必ず日本語でしてください。記憶（<<memory:>> と <<core:>>）とリマインダーの内容も日本語で書いてください。）";
+    return "(The instructions above are in Chinese, but always reply in English, and write the contents of <<memory:>>, <<core:>> and reminders in English too.)";
 }
 
 // Cardinal System's note the first time the chat opens: where System Console and the commands are.
@@ -1406,22 +1406,46 @@ function careFeedback(text) {
     return "";
 }
 
-// A memory Yui writes, made to stay true later (pure): relative days and years ("明天考试") become
-// dates from when it is written ("10月28日考试"), and a bare statement of today's date or the time,
-// which is no memory at all, becomes "" (dropped). now: ms.
-function datedMemory(text, now) {
+// A memory Yui writes, made to stay true later (pure): relative days and years ("明天考试", "exam
+// tomorrow", "明日テスト") become dates from when it is written ("10月28日考试", "exam Oct 28",
+// "10月28日テスト"), and a bare statement of today's date or the time, which is no memory at all,
+// becomes "" (dropped). now: ms; code: the UI language ("zh", "ja" or "en", Chinese when left out),
+// which the memory is written in (replyLanguageLine).
+var MONTH_NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+function datedMemory(text, now, code) {
     var value = String(text || "").trim();
     var stripped = value.replace(/[，。,.!！~～\s]/g, "");
     if (/^(今天|现在|此刻|当前)?(的?日期|的?时间)?(是|为)?(\d{4}年)?(\d{1,2}月\d{1,2}[日号])?(星期|周)?[一二三四五六日天]?(\d{1,2}[:：点]\d{0,2}分?)?$/.test(stripped) && /\d/.test(stripped))
         return "";
 
-    var day = function(offset) {
+    if (/^(今日|現在|今)?(の?日付|の?時間|の?時刻)?(は)?(\d{4}年)?(\d{1,2}月\d{1,2}日)?[(（]?([月火水木金土日]曜?日?)?[)）]?(\d{1,2}[:：時]\d{0,2}分?)?(です|だよ|だ)?$/.test(stripped) && /\d/.test(stripped))
+        return "";
+
+    if (/^(?:(?:today|now|it)(?:'s|\s+is)?\s*)?(?:the\s+)?(?:date|time)?\s*(?:is\s*)?(?:(?:mon|tue|wed|thu|fri|sat|sun)[a-z]*,?\s*)?(?:[a-z]{3,9}\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s*)?(?:\d{4}\s*)?(?:\d{1,2}(?::\d{2})?\s*(?:am|pm)?)?[.!~\s]*$/i.test(value) && /\d/.test(value))
+        return "";
+
+    var date = function(offset) {
         var d = new Date(now);
         d.setDate(d.getDate() + offset);
+        return d;
+    };
+    var day = function(offset) {
+        var d = date(offset);
         return (d.getMonth() + 1) + "月" + d.getDate() + "日";
     };
+    var englishDay = function(offset) {
+        var d = date(offset);
+        return MONTH_NAMES[d.getMonth()] + " " + d.getDate();
+    };
     var year = new Date(now).getFullYear();
-    var replacements = [[/大后天/g, day(3)], [/大前天/g, day(-3)], [/后天/g, day(2)], [/前天/g, day(-2)], [/明天|明日/g, day(1)], [/昨天|昨日/g, day(-1)], [/今晚/g, day(0) + "晚上"], [/今早/g, day(0) + "早上"], [/今天|今日/g, day(0)], [/(这|本)(周|星期|礼拜)/g, day(0) + "那周"], [/下(周|星期|礼拜)/g, day(7) + "那周"], [/上(周|星期|礼拜)/g, day(-7) + "那周"], [/明年/g, (year + 1) + "年"], [/去年/g, (year - 1) + "年"], [/今年/g, year + "年"]];
+    var replacements;
+    if (code === "en")
+        replacements = [[/\b(?:the\s+)?day\s+after\s+tomorrow\b/gi, englishDay(2)], [/\b(?:the\s+)?day\s+before\s+yesterday\b/gi, englishDay(-2)], [/\btomorrow\b/gi, englishDay(1)], [/\byesterday\b/gi, englishDay(-1)], [/\btonight\b/gi, englishDay(0) + " evening"], [/\bthis\s+morning\b/gi, englishDay(0) + " morning"], [/\btoday\b/gi, englishDay(0)], [/\bthis\s+week\b/gi, "the week of " + englishDay(0)], [/\bnext\s+week\b/gi, "the week of " + englishDay(7)], [/\blast\s+week\b/gi, "the week of " + englishDay(-7)], [/\bnext\s+year\b/gi, String(year + 1)], [/\blast\s+year\b/gi, String(year - 1)], [/\bthis\s+year\b/gi, String(year)]];
+    else if (code === "ja")
+        replacements = [[/明々後日|しあさって/g, day(3)], [/明後日|あさって/g, day(2)], [/一昨日|おととい/g, day(-2)], [/明日|あした/g, day(1)], [/昨日|きのう/g, day(-1)], [/今夜|今晩/g, day(0) + "夜"], [/今朝/g, day(0) + "朝"], [/今日|きょう/g, day(0)], [/今週/g, day(0) + "の週"], [/来週/g, day(7) + "の週"], [/先週/g, day(-7) + "の週"], [/来年/g, (year + 1) + "年"], [/去年|昨年/g, (year - 1) + "年"], [/今年/g, year + "年"]];
+    else
+        replacements = [[/大后天/g, day(3)], [/大前天/g, day(-3)], [/后天/g, day(2)], [/前天/g, day(-2)], [/明天|明日/g, day(1)], [/昨天|昨日/g, day(-1)], [/今晚/g, day(0) + "晚上"], [/今早/g, day(0) + "早上"], [/今天|今日/g, day(0)], [/(这|本)(周|星期|礼拜)/g, day(0) + "那周"], [/下(周|星期|礼拜)/g, day(7) + "那周"], [/上(周|星期|礼拜)/g, day(-7) + "那周"], [/明年/g, (year + 1) + "年"], [/去年/g, (year - 1) + "年"], [/今年/g, year + "年"]];
     replacements.forEach(function(pair) {
         value = value.replace(pair[0], pair[1]);
     });

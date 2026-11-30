@@ -76,7 +76,7 @@ tools                         只在 Tools 模式（toolDefinitions）
 | 小模型提醒 | `Yui.smallModelReminder(mode, allowed)` | Authority Level = Limited（默认；原 Small Model Mode，设置键 `small_model`，未设置即 Limited） | 「回复最后加上表情标签；需要操作电脑或记忆时写对应的标签」。**不写出标签本身**（有重复惩罚时，前面刚出现过的标签会被模型拼错，如 `<<emphy:happy>>`） |
 | 换歌提示 | `Yui.mediaChangeNote(info)` | 曲目与上次请求不同（含重载后第一次），或点 Say Again | 「播放器里现在的歌是 …，之前提到的歌如果不是这首，说明已经换歌了」 |
 | 主动开口的指令 | `yuiSpeaks(instruction)` | 结衣主动说话时 | 见第五节；没有用户消息时作为一条新的 user 消息 |
-| 回复语言（最后一个附注，排在所有附注之后） | `Yui.replyLanguageLine(languageCode)`（`languageCode` = `qsTr("en")` 的译文：zh / ja / en） | SAO Utils 界面语言不是中文 | 英语「(The instructions above are in Chinese, but always reply in English.)」/ 日语「（上の指示は中国語ですが、返事は必ず日本語でしてください。）」；中文不加 |
+| 回复语言（最后一个附注，排在所有附注之后） | `Yui.replyLanguageLine(languageCode)`（`languageCode` = `qsTr("en")` 的译文：zh / ja / en） | SAO Utils 界面语言不是中文 | 英语「(The instructions above are in Chinese, but always reply in English, and write the contents of <<memory:>>, <<core:>> and reminders in English too.)」/ 日语「（上の指示は中国語ですが、返事は必ず日本語でしてください。記憶（<<memory:>> と <<core:>>）とリマインダーの内容も日本語で書いてください。）」；中文不加 |
 | 跟进 | `Yui.followupNote(due, title)`（`sendMessage`） | Follow-ups 打开、08:00–22:00、有到期的跟进（当天未打气，或之后 7 天内未问过）；附上即算已说 | 「结衣记得：爸爸之前说过「11月28日考试」（就是今天 / 那是昨天的事）。合适的话可以顺口关心、打气 / 问问怎么样了，和这次的话题不搭就不提」 |
 
 ---
@@ -132,7 +132,7 @@ tools                         只在 Tools 模式（toolDefinitions）
 * **只说不做**：回复声称做了（`Yui.claimsDone`：「已经 / 这就 / 帮你 + 动作动词 + 了 / 好了」、「音乐已经重新动起来」，问句和说用户做的不算），但这一轮没有执行任何动作、媒体、剑技、专注、提醒，也没有被关闭或拦截时，消息下加「⚠ 结衣说做了，但这次什么都没有执行」，Log 记 `claimed an action, none carried out`。不改她的原话。
 * **快捷回复只聊天**：说明里要求不要替用户想请结衣操作电脑、设提醒的回复；`suggestionsFrom` 再在本地去掉这类选项（`SUGGESTED_ACTION`：帮我打开…、下一首、音量、闹钟、提醒我等）。
 * **答应以后提醒**：Alarm 没开时，回复里承诺「到时候 / 明天 / 一定 / 会 … 叫 / 提醒 / 喊 … 爸爸」（`Yui.promisesReminder`，问句和「不能提醒」不算），消息下加「⚠ 结衣现在没有提醒功能，到时候不会提醒你」，Log 记 `promised a reminder, none set`。规则 ① 最后一条在 Alarm 没开时加上「也不要答应以后提醒、叫醒{title}」。
-* 记忆保存前 `Yui.datedMemory`：「今天 / 明天…」换成具体日期，只有日期或时间的丢弃。
+* 记忆保存前 `Yui.datedMemory(text, now, languageCode)`：按界面语言把「今天 / 明天…」「today / tomorrow…」「今日 / 明日…」换成具体日期（英文写成 Oct 28），只有日期或时间的丢弃。
 
 ---
 
