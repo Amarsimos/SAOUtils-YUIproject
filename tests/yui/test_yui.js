@@ -574,6 +574,37 @@ test("Alarm days in words", () => {
     assert.strictEqual(Yui.remindFrom("明天|没有时间", now), null);
 });
 
+test("Alarm times in English and Japanese, and Chinese clock words", () => {
+    const now = new Date(2026, 9, 26, 21, 0).getTime(); // a Monday
+    const at = (y, m, d, h, min) => new Date(y, m, d, h, min).getTime();
+    const due = (v) => (Yui.remindFrom(v + "|x", now) || {}).due;
+    assert.strictEqual(due("tomorrow 8:00"), at(2026, 9, 27, 8, 0));
+    assert.strictEqual(due("tomorrow at 9am"), at(2026, 9, 27, 9, 0));
+    assert.strictEqual(due("day after tomorrow 9:30 pm"), at(2026, 9, 28, 21, 30));
+    assert.strictEqual(due("Friday 3pm"), at(2026, 9, 30, 15, 0));
+    assert.strictEqual(due("mon 10:00"), at(2026, 10, 2, 10, 0));
+    assert.strictEqual(due("in 30 min"), now + 30 * 60000);
+    assert.strictEqual(due("at 10pm"), at(2026, 9, 26, 22, 0));
+    assert.strictEqual(due("12am"), at(2026, 9, 27, 0, 0));
+    const daily = Yui.remindFrom("every day 11pm|sleep", now);
+    assert.ok(daily.daily && daily.due === at(2026, 9, 26, 23, 0));
+    assert.strictEqual(due("明日 8時"), at(2026, 9, 27, 8, 0));
+    assert.strictEqual(due("明後日 9時半"), at(2026, 9, 28, 9, 30));
+    assert.strictEqual(due("金曜日 午後3時"), at(2026, 9, 30, 15, 0));
+    assert.strictEqual(due("月曜 10:00"), at(2026, 10, 2, 10, 0));
+    assert.strictEqual(due("30分後"), now + 30 * 60000);
+    assert.ok(Yui.remindFrom("毎日 23時|寝る", now).daily);
+    assert.strictEqual(due("明天 下午3点"), at(2026, 9, 27, 15, 0));
+    assert.strictEqual(due("明天 早上8点半"), at(2026, 9, 27, 8, 30));
+    assert.strictEqual(due("晚上10点30分"), at(2026, 9, 26, 22, 30));
+    assert.strictEqual(due("中午12点"), at(2026, 9, 27, 12, 0));
+    assert.strictEqual(due("30分钟后"), now + 30 * 60000);
+    assert.strictEqual(due("9"), undefined);
+    assert.strictEqual(due("tomorrow"), undefined);
+    assert.strictEqual(due("25:00"), undefined);
+    assert.strictEqual(due("someday 9am"), undefined);
+});
+
 test("Tools set aside", () => {
     assert.strictEqual(Yui.TOOLS_ENABLED, false);
     const off = { focus: false, alarm: false, notes: false, skills: [] };

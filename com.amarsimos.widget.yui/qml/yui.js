@@ -979,25 +979,54 @@ function bondDays(title, birthday, meetingDay, today) {
     return days;
 }
 
-// The next time of day "HH:mm" after now (today, or tomorrow when it has passed), in ms; NaN when
-// the time is not one.
+// A time of day in minutes after midnight (0–1439), NaN when not one: "HH:mm", "9am" / "9:30 pm",
+// "9点" / "9点半" / "9点30分", "9時" / "9時半" / "9時30分", each with a part of the day in front or
+// behind when wanted (上午 / 下午 / 晚上 / 中午 / 午前 / 午後 / 朝 / 夜 / am / pm, the afternoon
+// ones taking a 12-hour clock to the afternoon).
+function clockMinutes(time) {
+    var t = String(time).trim().toLowerCase().replace(/\s+/g, " ");
+    var later = /^(下午|晚上|傍晚|夜里|中午|午後|夕方|夜|pm|p\.m\.)\s*/.exec(t) || /\s*(pm|p\.m\.)$/.exec(t);
+    var earlier = /^(上午|早上|凌晨|早晨|午前|朝|am|a\.m\.)\s*/.exec(t) || /\s*(am|a\.m\.)$/.exec(t);
+    t = t.replace(/^(下午|晚上|傍晚|夜里|中午|午後|夕方|夜|上午|早上|凌晨|早晨|午前|朝|pm|p\.m\.|am|a\.m\.)\s*/, "").replace(/\s*(pm|p\.m\.|am|a\.m\.)$/, "").trim();
+    var match = /^(\d{1,2})(?:[:：](\d{2})|\s*[点點時时]\s*(?:(半)|(\d{1,2})\s*分?)?)?$/.exec(t);
+    if (!match || (!later && !earlier && match[2] === undefined && !/[点點時时]/.test(t)))
+        return NaN;
+
+    var hour = Number(match[1]);
+    var minute = match[3] ? 30 : Number(match[2] || match[4] || 0);
+    if (minute > 59 || hour > 23)
+        return NaN;
+
+    if (later && hour < 12 && !(later[1] === "中午" && hour >= 11))
+        hour += 12;
+    else if (earlier && hour === 12)
+        hour = 0;
+    return hour * 60 + minute;
+}
+
+// The next such time of day (clockMinutes) after now (today, or tomorrow when it has passed), in ms;
+// NaN when the time is not one.
 function nextTimeOfDay(time, now) {
-    var match = /^(\d{1,2})[:：](\d{2})$/.exec(String(time).trim());
-    if (!match || Number(match[1]) > 23 || Number(match[2]) > 59)
+    var minutes = clockMinutes(time);
+    if (isNaN(minutes))
         return NaN;
 
     var due = new Date(now);
-    due.setHours(Number(match[1]), Number(match[2]), 0, 0);
+    due.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
     if (due.getTime() <= now)
         due.setDate(due.getDate() + 1);
 
     return due.getTime();
 }
 
-// A <<remind:>> tag's value (Alarm): "yyyy-MM-dd HH:mm|text", "HH:mm|text" (the next such time),
-// "+30|text" (in 30 minutes), "明天 / 后天 HH:mm|text", "周一 … 周日 HH:mm|text" (the next such day;
-// 星期 and 礼拜 too) or "每天 HH:mm|text" / "daily HH:mm|text" (every day) -> {due (ms), text,
-// daily}; null when the time is not understood, already past, or there is no text.
+// A <<remind:>> tag's value or the time typed in Alarm, in Chinese, English or Japanese:
+// "yyyy-MM-dd HH:mm|text"; a time of day (clockMinutes, the next such time); in some minutes ("+30",
+// "30分钟后", "30分後", "in 30 min"); a day then a time (明天 / 后天 / 明日 / 明後日 / tomorrow / day
+// after tomorrow, or the next weekday: 周一 / 星期一 / 礼拜一 / 月曜(日) / mon(day) …); or every day
+// (每天 / 每日 / 毎日 / daily / every day) then a time -> {due (ms), text, daily}; null when the time
+// is not understood, already past, or there is no text.
+var REMIND_WEEKDAYS = [/^(?:(?:周|星期|礼拜)[日天]|日曜日?|sun(?:day)?)$/i, /^(?:(?:周|星期|礼拜)一|月曜日?|mon(?:day)?)$/i, /^(?:(?:周|星期|礼拜)二|火曜日?|tue(?:s(?:day)?)?)$/i, /^(?:(?:周|星期|礼拜)三|水曜日?|wed(?:nesday)?)$/i, /^(?:(?:周|星期|礼拜)四|木曜日?|thu(?:r(?:s(?:day)?)?)?)$/i, /^(?:(?:周|星期|礼拜)五|金曜日?|fri(?:day)?)$/i, /^(?:(?:周|星期|礼拜)六|土曜日?|sat(?:urday)?)$/i];
+
 function remindFrom(value, now) {
     var parts = String(value).split(/[|｜]/);
     var time = parts[0].trim();
@@ -1005,28 +1034,37 @@ function remindFrom(value, now) {
     if (!text)
         return null;
 
-    var daily = /^(每天|每日|daily)\s*/i.test(time);
-    time = time.replace(/^(每天|每日|daily)\s*/i, "");
+    var dailyWord = /^(每天|每日|毎日|daily|every\s*day)\s*/i;
+    var daily = dailyWord.test(time);
+    time = time.replace(dailyWord, "").replace(/^(?:at\s+)/i, "");
     var due = NaN;
-    var minutes = /^\+\s*(\d+)$/.exec(time);
+    var minutes = /^(?:\+\s*(\d+)|in\s+(\d+)\s*(?:min(?:ute)?s?|m)|(\d+)\s*(?:分钟|分鐘|分)\s*(?:后|後|以后|之后|以後))$/i.exec(time);
     var date = /^(\d{4})-(\d{1,2})-(\d{1,2})[ T]+(\d{1,2})[:：](\d{2})$/.exec(time);
-    var relative = /^(明天|后天|(?:周|星期|礼拜)([一二三四五六日天]))\s*(.+)$/.exec(time);
+    var relative = /^(day\s+after\s+tomorrow|tomorrow|明後日|明后天|后天|明天|明日|あさって|あした|(?:周|星期|礼拜)[一二三四五六日天]|[月火水木金土日]曜日?|(?:sun|mon|tue|wed|thu|fri|sat)[a-z]*)(?:\s+at)?[\s,、の]*(.+)$/i.exec(time);
     if (relative && !daily) {
+        var word = relative[1].toLowerCase();
         var day = new Date(now);
         day.setHours(0, 0, 0, 0);
-        if (relative[2]) {
-            // The next such weekday, a week on when it is today.
-            var wanted = "日一二三四五六".indexOf(relative[2] === "天" ? "日" : relative[2]);
-            day.setDate(day.getDate() + ((wanted - day.getDay() + 7) % 7 || 7));
-        } else {
-            day.setDate(day.getDate() + (relative[1] === "明天" ? 1 : 2));
+        var wanted = -1;
+        for (var i = 0; i < 7; ++i) {
+            if (REMIND_WEEKDAYS[i].test(word))
+                wanted = i;
         }
-        var clock = /^(\d{1,2})[:：](\d{2})$/.exec(relative[3].trim());
-        if (clock && Number(clock[1]) <= 23 && Number(clock[2]) <= 59)
-            due = day.getTime() + (Number(clock[1]) * 60 + Number(clock[2])) * 60000;
+        if (wanted >= 0)
+            // The next such weekday, a week on when it is today.
+            day.setDate(day.getDate() + ((wanted - day.getDay() + 7) % 7 || 7));
+        else if (/^(tomorrow|明天|明日|あした)$/.test(word))
+            day.setDate(day.getDate() + 1);
+        else if (/^(day\s+after\s+tomorrow|后天|明后天|明後日|あさって)$/.test(word))
+            day.setDate(day.getDate() + 2);
+        else
+            day = null;
+        var clock = clockMinutes(relative[2]);
+        if (day && !isNaN(clock))
+            due = day.getTime() + clock * 60000;
 
     } else if (minutes && !daily) {
-        due = now + Number(minutes[1]) * 60000;
+        due = now + Number(minutes[1] || minutes[2] || minutes[3]) * 60000;
     } else if (date && !daily) {
         due = new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3]), Number(date[4]), Number(date[5])).getTime();
     } else {
