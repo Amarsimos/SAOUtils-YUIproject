@@ -1227,16 +1227,23 @@ function claimsDone(text) {
     });
 }
 
-// Whether a reply promises to remind or wake the user later ("明天 8 点一定准时叫爸爸起床哦"), which she
-// cannot do while Alarm is set aside. Questions and refusals ("结衣不能提醒爸爸") do not count (pure).
+// Whether a reply promises to remind or wake the user later ("明天 8 点一定准时叫爸爸起床哦", "I'll wake
+// you up at 8!", "8時に起こしてあげるね"), which she cannot do while Alarm is set aside. Questions and
+// refusals ("结衣不能提醒爸爸", "I can't remind you", "起こせません") do not count (pure).
 function promisesReminder(text) {
     var promise = /(?:到时候|到时|明天|明早|今晚|待会儿?|等一下|一会儿|以后|每天|准时|一定|会|就)[^，。！？]{0,8}?(?:叫醒?|提醒|喊|通知|唤醒)(?:爸爸|妈妈|你|您)[^，。！？]{0,6}?(?:起床|起来|休息|睡觉|吃饭|出门|开会|喝水|的|哦|呀|呢|啦|！|。|～|$)/;
-    var sentences = String(text || "").match(/[^。！!？?\n]+[。！!？?\n]?/g) || [];
+    var english = /\b(?:i'll|i will|i'm going to|yui'll|yui will)\b[^.!?]{0,24}?\b(?:remind|wake|call|ping|let)\b[^.!?]{0,6}?\b(?:you|papa|mama|daddy|mommy|dad|mom)\b/i;
+    var japanese = /(?:起こして|お知らせして|知らせて|リマインドして|声をかけて|声かけて|呼んで)(?:あげる|あげます|おく|おきます|ね|よ|！|。|$)|(?:起こし|お知らせし|知らせ|リマインドし|声をかけ)ます(?:ね|よ|から|！|。|$)|(?:起こす|お知らせする|知らせる|リマインドする)(?:ね|よ|から|！|。|$)/;
+    var sentences = String(text || "").match(/[^。！!？?.\n]+(?:[。！!？?\n]|\.(?=\s|$))?|\./g) || [];
     return sentences.some(function(sentence) {
+        sentence = sentence.trim();
         if (/[？?]$/.test(sentence) || /[吗呢吧][～~\s]*[。！!？?]?$/.test(sentence) || /不能|没法|无法|不会|做不到/.test(sentence))
             return false;
 
-        return promise.test(sentence);
+        if (/\b(?:can'?t|cannot|can not|won't be able|unable|not able)\b/i.test(sentence) || /できない|できません|無理|ませんが|られない|せません|ましょうか|かな[。！]?$/.test(sentence))
+            return false;
+
+        return promise.test(sentence) || english.test(sentence) || japanese.test(sentence);
     });
 }
 

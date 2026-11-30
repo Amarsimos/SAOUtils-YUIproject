@@ -701,6 +701,10 @@ test("Claims of actions not done", () => {
         assert.ok(Yui.promisesReminder(said), said);
     for (const said of ["要不要结衣提醒你？", "爸爸记得定闹钟提醒自己哦", "结衣不能提醒爸爸，对不起"])
         assert.ok(!Yui.promisesReminder(said), said);
+    for (const said of ["Okay! I'll wake you up at 8 tomorrow~", "Don't worry, I will remind you to drink water.", "Yui will call papa when it's time!", "明日の朝8時に起こしてあげるね！", "時間になったらお知らせしますね。", "ちゃんとリマインドするよ～"])
+        assert.ok(Yui.promisesReminder(said), said);
+    for (const said of ["Should I remind you?", "Sorry, I can't remind you yet.", "Remember to set an alarm.", "I like this song.", "起こしてあげようか？", "ごめんね、リマインドはできないの。", "アラームをセットしておいてね。"])
+        assert.ok(!Yui.promisesReminder(said), said);
     assert.ok(Yui.priorityRules("爸爸", { alarm: false }, "tags").includes("也不要答应以后提醒、叫醒爸爸"));
     assert.ok(!Yui.priorityRules("爸爸", {}, "tags").includes("也不要答应以后提醒"));
 });
