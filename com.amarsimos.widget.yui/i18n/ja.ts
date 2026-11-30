@@ -62,461 +62,461 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="357"/>
-        <location filename="../qml/CardinalSystem.qml" line="567"/>
+        <location filename="../qml/CardinalSystem.qml" line="360"/>
+        <location filename="../qml/CardinalSystem.qml" line="570"/>
         <source>Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="357"/>
-        <location filename="../qml/CardinalSystem.qml" line="836"/>
+        <location filename="../qml/CardinalSystem.qml" line="360"/>
+        <location filename="../qml/CardinalSystem.qml" line="839"/>
         <source>Core Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="357"/>
-        <location filename="../qml/CardinalSystem.qml" line="1070"/>
+        <location filename="../qml/CardinalSystem.qml" line="360"/>
+        <location filename="../qml/CardinalSystem.qml" line="1073"/>
         <source>Personality</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="371"/>
+        <location filename="../qml/CardinalSystem.qml" line="374"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="382"/>
+        <location filename="../qml/CardinalSystem.qml" line="385"/>
         <source>Seed Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="398"/>
+        <location filename="../qml/CardinalSystem.qml" line="401"/>
         <source>The AI service Yui connects to. Each server keeps its own core, address and access key.</source>
         <translation>ユイが接続する AI サービスです。サーバーごとにコア、アドレス、アクセスキーを保存します。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="406"/>
+        <location filename="../qml/CardinalSystem.qml" line="409"/>
         <source>Server Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="413"/>
+        <location filename="../qml/CardinalSystem.qml" line="416"/>
         <source>The API endpoint URL. Change it only when using a proxy or a self-hosted service.</source>
         <translation>API の Endpoint URL です。プロキシや自前のサービスを使う場合のみ変更してください。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="420"/>
+        <location filename="../qml/CardinalSystem.qml" line="423"/>
         <source>Access Key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="428"/>
+        <location filename="../qml/CardinalSystem.qml" line="431"/>
         <source>The API key of this server. Each server keeps its own key.</source>
         <translation>このサーバーの API Key です。サーバーごとに個別に保存します。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="434"/>
+        <location filename="../qml/CardinalSystem.qml" line="437"/>
         <source>Core</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="445"/>
+        <location filename="../qml/CardinalSystem.qml" line="448"/>
         <source>Core Program</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="452"/>
+        <location filename="../qml/CardinalSystem.qml" line="455"/>
         <source>The AI model that runs Yui.</source>
         <translation>ユイを動かす AI モデルです。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="461"/>
+        <location filename="../qml/CardinalSystem.qml" line="464"/>
         <source>Scan Cores</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="466"/>
+        <location filename="../qml/CardinalSystem.qml" line="469"/>
         <source>Restore Registry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="490"/>
+        <location filename="../qml/CardinalSystem.qml" line="493"/>
         <source>Scan Cores asks the server for its current model list; Restore Registry goes back to the built-in list.</source>
         <translation>「Scan Cores」はサーバーから最新のモデル一覧を取得し、「Restore Registry」は内蔵の一覧に戻します。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="498"/>
+        <location filename="../qml/CardinalSystem.qml" line="501"/>
         <source>Manual Core ID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="500"/>
+        <location filename="../qml/CardinalSystem.qml" line="503"/>
         <source>model id, e.g. gpt-6-sol</source>
         <translation>モデル ID（例：gpt-6-sol）</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="506"/>
+        <location filename="../qml/CardinalSystem.qml" line="509"/>
         <source>When filled in, this model id is used instead of the Core Program selected above.</source>
         <translation>入力すると、上で選んだ Core Program の代わりにこのモデル ID を使います。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="512"/>
+        <location filename="../qml/CardinalSystem.qml" line="515"/>
         <source>Connection Test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="524"/>
+        <location filename="../qml/CardinalSystem.qml" line="527"/>
         <source>Link Start!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="526"/>
+        <location filename="../qml/CardinalSystem.qml" line="529"/>
         <source>Linking...</source>
         <translation>接続中…</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="534"/>
+        <location filename="../qml/CardinalSystem.qml" line="537"/>
         <source>Link established</source>
         <translation>接続しました</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="540"/>
+        <location filename="../qml/CardinalSystem.qml" line="543"/>
         <source>Clear Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="552"/>
+        <location filename="../qml/CardinalSystem.qml" line="555"/>
         <source>Connection Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="554"/>
+        <location filename="../qml/CardinalSystem.qml" line="557"/>
         <source>Press Link Start! to test the connection.</source>
         <translation>「Link Start!」を押して接続をテストします。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="583"/>
+        <location filename="../qml/CardinalSystem.qml" line="586"/>
         <source>Reply</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="597"/>
+        <location filename="../qml/CardinalSystem.qml" line="600"/>
         <source>Thinking Depth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="662"/>
-        <location filename="../qml/CardinalSystem.qml" line="684"/>
-        <location filename="../qml/CardinalSystem.qml" line="754"/>
-        <location filename="../qml/CardinalSystem.qml" line="776"/>
-        <location filename="../qml/CardinalSystem.qml" line="1003"/>
-        <location filename="../qml/CardinalSystem.qml" line="1012"/>
-        <location filename="../qml/CardinalSystem.qml" line="1021"/>
-        <location filename="../qml/CardinalSystem.qml" line="1030"/>
+        <location filename="../qml/CardinalSystem.qml" line="665"/>
+        <location filename="../qml/CardinalSystem.qml" line="687"/>
+        <location filename="../qml/CardinalSystem.qml" line="757"/>
+        <location filename="../qml/CardinalSystem.qml" line="779"/>
+        <location filename="../qml/CardinalSystem.qml" line="1006"/>
+        <location filename="../qml/CardinalSystem.qml" line="1015"/>
+        <location filename="../qml/CardinalSystem.qml" line="1024"/>
+        <location filename="../qml/CardinalSystem.qml" line="1033"/>
         <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="605"/>
+        <location filename="../qml/CardinalSystem.qml" line="608"/>
         <source>How much thinking models think before answering. Off makes them much faster; models that always think (e.g. Claude Opus 5.5, newer Gemini) go as low as they can. Default leaves it to the server; Low, Medium and High ask for more, in each server&apos;s own way (reasoning effort, thinking level or budget).</source>
         <translation>思考型モデルが答える前にどれだけ考えるかです。Off にするとかなり速くなります。常に思考するモデル（Claude Opus 5.5、新しい Gemini など）は可能な最低レベルになります。Default はサーバーに任せます。Low、Medium、High はより多く考えさせ、各サーバーの方式（reasoning effort、思考レベル、思考予算）で設定します。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="614"/>
+        <location filename="../qml/CardinalSystem.qml" line="617"/>
         <source>Reply Length Limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="625"/>
+        <location filename="../qml/CardinalSystem.qml" line="628"/>
         <source>The longest reply Yui may give, in tokens, which also caps its cost. 0 (the default) sets no limit (Claude always gets 1024 then). Thinking models count their thinking too, so a low limit can cut their replies short.</source>
         <translation>ユイの1回の返答の最大長（token 単位）で、1回あたりの費用の上限にもなります。0（既定）は無制限です（その場合も Claude には 1024 を送ります）。思考型モデルは思考も含めて数えるため、上限が低いと返答が途中で切れることがあります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="630"/>
+        <location filename="../qml/CardinalSystem.qml" line="633"/>
         <source>Sampling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="640"/>
+        <location filename="../qml/CardinalSystem.qml" line="643"/>
         <source>Sampling Parameters</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="644"/>
-        <location filename="../qml/CardinalSystem.qml" line="994"/>
+        <location filename="../qml/CardinalSystem.qml" line="647"/>
+        <location filename="../qml/CardinalSystem.qml" line="997"/>
         <source>%1 changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="644"/>
-        <location filename="../qml/CardinalSystem.qml" line="994"/>
+        <location filename="../qml/CardinalSystem.qml" line="647"/>
+        <location filename="../qml/CardinalSystem.qml" line="997"/>
         <source>All default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="648"/>
+        <location filename="../qml/CardinalSystem.qml" line="651"/>
         <source>Randomness</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="658"/>
+        <location filename="../qml/CardinalSystem.qml" line="661"/>
         <source>Temperature</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="670"/>
+        <location filename="../qml/CardinalSystem.qml" line="673"/>
         <source>Higher gives more varied replies, lower more predictable ones. Default leaves it to the server.</source>
         <translation>高いほど返答が多彩に、低いほど安定します。Default はサーバーに任せます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="680"/>
+        <location filename="../qml/CardinalSystem.qml" line="683"/>
         <source>Top P</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="692"/>
+        <location filename="../qml/CardinalSystem.qml" line="695"/>
         <source>Only the most likely words, up to this share of probability, are chosen from; lower is more focused. Use it or Temperature, rarely both. Default leaves it to the server.</source>
         <translation>累積確率がこの割合までの、可能性の高い語からのみ選びます。低いほど集中します。通常は Temperature とどちらか一方を調整します。Default はサーバーに任せます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="701"/>
+        <location filename="../qml/CardinalSystem.qml" line="704"/>
         <source>Top K</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="714"/>
+        <location filename="../qml/CardinalSystem.qml" line="717"/>
         <source>Only the K most likely words are chosen from. 0 (the default) sends nothing. For Claude, Gemini and custom servers such as Ollama (OpenAI and similar servers do not take it).</source>
         <translation>可能性の高い上位 K 語からのみ選びます。0（既定）は送信しません。Claude、Gemini、Ollama などのカスタムサーバー向けです（OpenAI や類似のサーバーは非対応）。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="723"/>
+        <location filename="../qml/CardinalSystem.qml" line="726"/>
         <source>Seed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="736"/>
+        <location filename="../qml/CardinalSystem.qml" line="739"/>
         <source>The same seed gives the same reply to the same message, for trying out a personality. 0 (the default) is random. Not for Claude; not every server keeps to it.</source>
         <translation>同じシードなら同じメッセージに同じ返答を返すので、人格の調整に便利です。0（既定）はランダムです。Claude は非対応で、守らないサーバーもあります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="740"/>
+        <location filename="../qml/CardinalSystem.qml" line="743"/>
         <source>Repetition</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="750"/>
+        <location filename="../qml/CardinalSystem.qml" line="753"/>
         <source>Repetition Penalty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="762"/>
+        <location filename="../qml/CardinalSystem.qml" line="765"/>
         <source>Higher makes Yui repeat herself less (presence penalty). Default leaves it to the server.</source>
         <translation>高いほどユイが同じ話を繰り返しにくくなります（presence penalty）。Default はサーバーに任せます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="772"/>
+        <location filename="../qml/CardinalSystem.qml" line="775"/>
         <source>Frequency Penalty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="784"/>
+        <location filename="../qml/CardinalSystem.qml" line="787"/>
         <source>Higher makes Yui use the same words less often (each repetition counts). Default leaves it to the server. Not for Claude.</source>
         <translation>高いほどユイが同じ言葉を使いにくくなります（繰り返すたびに加算）。Default はサーバーに任せます。Claude は非対応です。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="791"/>
+        <location filename="../qml/CardinalSystem.qml" line="794"/>
         <source>Behavior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="805"/>
+        <location filename="../qml/CardinalSystem.qml" line="808"/>
         <source>Action Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="812"/>
+        <location filename="../qml/CardinalSystem.qml" line="815"/>
         <source>How Yui operates the computer. Tags (the default) writes the actions into her reply, which local models follow best; Tools uses the server&apos;s function calling, for large models that are good at it (for now only OpenAI-compatible servers; others keep Tags). Memories always use tags. A server that rejects tools is switched to Tags automatically.</source>
         <translation>ユイがパソコンを操作する方法です。Tags（既定）は操作を返答の中に書き、ローカルモデルで最も確実に動きます。Tools はサーバーの function calling を使い、それが得意な大型モデル向けです（現在は OpenAI 互換サーバーのみ。他は Tags のまま）。記憶は常にタグを使います。ツールを受け付けないサーバーは自動で Tags に切り替わります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="822"/>
+        <location filename="../qml/CardinalSystem.qml" line="825"/>
         <source>Authority Level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="823"/>
+        <location filename="../qml/CardinalSystem.qml" line="826"/>
         <source>Full</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="823"/>
+        <location filename="../qml/CardinalSystem.qml" line="826"/>
         <source>Limited</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="829"/>
+        <location filename="../qml/CardinalSystem.qml" line="832"/>
         <source>Limited, for small local models: Yui only keeps you company (talk, memories, care) and does nothing on the computer, as small models often say they did something without doing it; every message also carries a short reminder of the expression tag. Full: the actions as set in System Authority, for large models.</source>
         <translation>Limited：小型のローカルモデル向け。ユイは寄り添うこと（会話、記憶、気づかい）だけを行い、パソコンは操作しません。小型モデルは実行していないのに「やった」と言いがちなためです。各メッセージに表情タグの短いリマインドも付きます。Full：大型モデル向け。System Authority の設定どおりに操作を行います。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="855"/>
+        <location filename="../qml/CardinalSystem.qml" line="858"/>
         <source>Identity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="869"/>
+        <location filename="../qml/CardinalSystem.qml" line="872"/>
         <source>Registered Parent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="870"/>
+        <location filename="../qml/CardinalSystem.qml" line="873"/>
         <source>Papa (Kirito)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="870"/>
+        <location filename="../qml/CardinalSystem.qml" line="873"/>
         <source>Mama (Asuna)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="876"/>
+        <location filename="../qml/CardinalSystem.qml" line="879"/>
         <source>How Yui calls you. Replaces {{user_title}} in the personality data.</source>
         <translation>ユイがあなたを呼ぶ呼び名です。人格データ内の {{user_title}} を置き換えます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="881"/>
-        <location filename="../qml/CardinalSystem.qml" line="892"/>
+        <location filename="../qml/CardinalSystem.qml" line="884"/>
+        <location filename="../qml/CardinalSystem.qml" line="895"/>
         <source>MHCP Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="894"/>
+        <location filename="../qml/CardinalSystem.qml" line="897"/>
         <source>Unsaved changes</source>
         <translation>未保存の変更があります</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="905"/>
+        <location filename="../qml/CardinalSystem.qml" line="908"/>
         <source>Yui&apos;s personality. MHCP001 is the built-in one; edit the prompt below and keep it with Save As…, then switch between your profiles here.</source>
         <translation>ユイの人格です。MHCP001 は内蔵の人格です。下のプロンプトを編集して Save As… で保存すると、ここでプロファイルを切り替えられます。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="913"/>
+        <location filename="../qml/CardinalSystem.qml" line="916"/>
         <source>Personality Data</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="921"/>
+        <location filename="../qml/CardinalSystem.qml" line="924"/>
         <source>The system prompt that defines Yui&apos;s personality. {{user_title}} is replaced with the registered parent.</source>
         <translation>ユイの人格を定めるシステムプロンプトです。{{user_title}} は登録された親の呼び名に置き換わります。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="934"/>
+        <location filename="../qml/CardinalSystem.qml" line="937"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="942"/>
+        <location filename="../qml/CardinalSystem.qml" line="945"/>
         <source>Save As…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="949"/>
+        <location filename="../qml/CardinalSystem.qml" line="952"/>
         <source>Rename…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="957"/>
+        <location filename="../qml/CardinalSystem.qml" line="960"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="976"/>
+        <location filename="../qml/CardinalSystem.qml" line="979"/>
         <source>Character Traits</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="989"/>
+        <location filename="../qml/CardinalSystem.qml" line="992"/>
         <source>Fine-Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1001"/>
+        <location filename="../qml/CardinalSystem.qml" line="1004"/>
         <source>Warmth</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1003"/>
-        <location filename="../qml/CardinalSystem.qml" line="1012"/>
-        <location filename="../qml/CardinalSystem.qml" line="1021"/>
-        <location filename="../qml/CardinalSystem.qml" line="1030"/>
+        <location filename="../qml/CardinalSystem.qml" line="1006"/>
+        <location filename="../qml/CardinalSystem.qml" line="1015"/>
+        <location filename="../qml/CardinalSystem.qml" line="1024"/>
+        <location filename="../qml/CardinalSystem.qml" line="1033"/>
         <source>Less</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1003"/>
-        <location filename="../qml/CardinalSystem.qml" line="1012"/>
-        <location filename="../qml/CardinalSystem.qml" line="1021"/>
-        <location filename="../qml/CardinalSystem.qml" line="1030"/>
+        <location filename="../qml/CardinalSystem.qml" line="1006"/>
+        <location filename="../qml/CardinalSystem.qml" line="1015"/>
+        <location filename="../qml/CardinalSystem.qml" line="1024"/>
+        <location filename="../qml/CardinalSystem.qml" line="1033"/>
         <source>More</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1010"/>
+        <location filename="../qml/CardinalSystem.qml" line="1013"/>
         <source>Energy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1019"/>
+        <location filename="../qml/CardinalSystem.qml" line="1022"/>
         <source>Kaomoji</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1028"/>
+        <location filename="../qml/CardinalSystem.qml" line="1031"/>
         <source>Reply Length</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1037"/>
+        <location filename="../qml/CardinalSystem.qml" line="1040"/>
         <source>Format</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1039"/>
+        <location filename="../qml/CardinalSystem.qml" line="1042"/>
         <source>Chat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1039"/>
+        <location filename="../qml/CardinalSystem.qml" line="1042"/>
         <source>Lists</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1047"/>
+        <location filename="../qml/CardinalSystem.qml" line="1050"/>
         <source>Fine-tune how Yui talks without editing the personality: a little more or less of each, or Default to leave it to the personality. Lists lets her use simple lists when it helps.</source>
         <translation>人格を編集せずにユイの話し方を微調整できます。各項目を少し控えめ・少し多めにでき、Default は人格に任せます。Lists にすると、必要なときに簡単な箇条書きを使います。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1055"/>
+        <location filename="../qml/CardinalSystem.qml" line="1058"/>
         <source>Quick Replies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1062"/>
+        <location filename="../qml/CardinalSystem.qml" line="1065"/>
         <source>Under her latest message Yui offers two or three short replies you might say next; click one to send it.</source>
         <translation>ユイの最新メッセージの下に、次に言いそうな短い返答を2〜3個表示します。クリックすると送信します。</translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1104"/>
+        <location filename="../qml/CardinalSystem.qml" line="1107"/>
         <source>Rename Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1104"/>
+        <location filename="../qml/CardinalSystem.qml" line="1107"/>
         <source>Save Profile As</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="1122"/>
+        <location filename="../qml/CardinalSystem.qml" line="1125"/>
         <source>Profile name</source>
         <translation>プロファイル名</translation>
     </message>
@@ -882,223 +882,223 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="249"/>
-        <location filename="../qml/Equipment.qml" line="267"/>
-        <location filename="../qml/Equipment.qml" line="368"/>
+        <location filename="../qml/Equipment.qml" line="252"/>
+        <location filename="../qml/Equipment.qml" line="270"/>
+        <location filename="../qml/Equipment.qml" line="371"/>
         <source>Avatar</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="249"/>
-        <location filename="../qml/Equipment.qml" line="473"/>
+        <location filename="../qml/Equipment.qml" line="252"/>
+        <location filename="../qml/Equipment.qml" line="476"/>
         <source>Forms</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="249"/>
-        <location filename="../qml/Equipment.qml" line="595"/>
+        <location filename="../qml/Equipment.qml" line="252"/>
+        <location filename="../qml/Equipment.qml" line="598"/>
         <source>Interface</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="274"/>
+        <location filename="../qml/Equipment.qml" line="277"/>
         <source>Yui&apos;s main image, shown next to the message window.</source>
         <translation>メッセージウィンドウの横に表示されるユイのメイン画像です。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="283"/>
+        <location filename="../qml/Equipment.qml" line="286"/>
         <source>Field</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="290"/>
+        <location filename="../qml/Equipment.qml" line="293"/>
         <source>The background behind the whole widget.</source>
         <translation>ウィジェット全体の背景です。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="297"/>
+        <location filename="../qml/Equipment.qml" line="300"/>
         <source>Standby Form</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="304"/>
+        <location filename="../qml/Equipment.qml" line="307"/>
         <source>Shown while Yui is asleep. Without it, the avatar is dimmed instead.</source>
         <translation>ユイが眠っている間に表示します。未設定の場合は Avatar を暗くします。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="310"/>
+        <location filename="../qml/Equipment.qml" line="313"/>
         <source>Emotion Display</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="312"/>
+        <location filename="../qml/Equipment.qml" line="315"/>
         <source>%1 / 5 set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="320"/>
+        <location filename="../qml/Equipment.qml" line="323"/>
         <source>Happy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="328"/>
+        <location filename="../qml/Equipment.qml" line="331"/>
         <source>Sad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="336"/>
+        <location filename="../qml/Equipment.qml" line="339"/>
         <source>Surprised</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="344"/>
+        <location filename="../qml/Equipment.qml" line="347"/>
         <source>Angry</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="352"/>
+        <location filename="../qml/Equipment.qml" line="355"/>
         <source>Shy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="360"/>
+        <location filename="../qml/Equipment.qml" line="363"/>
         <source>Yui changes her expression with the mood of each reply. Empty slots use the avatar.</source>
         <translation>ユイは返答ごとの気分に合わせて表情を変えます。空のスロットは Avatar を使います。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="384"/>
+        <location filename="../qml/Equipment.qml" line="387"/>
         <source>Collapsed Form</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="385"/>
+        <location filename="../qml/Equipment.qml" line="388"/>
         <source>Navigation Pixie</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="385"/>
+        <location filename="../qml/Equipment.qml" line="388"/>
         <source>Yui&apos;s Heart Crystal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="402"/>
+        <location filename="../qml/Equipment.qml" line="405"/>
         <source>What Yui turns into while the message window is hidden. The crystal glows green, yellow or red with the CPU, GPU and memory load; the pixie needs a Navigation Pixie Form image, otherwise the avatar is shown.</source>
         <translation>メッセージウィンドウを隠している間のユイの姿です。クリスタルは CPU、GPU、メモリの負荷に応じて緑・黄・赤に光ります。ピクシーには Navigation Pixie Form の画像が必要で、ない場合は Avatar を表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="412"/>
+        <location filename="../qml/Equipment.qml" line="415"/>
         <source>Crystal Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="417"/>
-        <location filename="../qml/Equipment.qml" line="466"/>
+        <location filename="../qml/Equipment.qml" line="420"/>
+        <location filename="../qml/Equipment.qml" line="469"/>
         <source>%1 px</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="426"/>
+        <location filename="../qml/Equipment.qml" line="429"/>
         <source>Crystal Spin</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="431"/>
+        <location filename="../qml/Equipment.qml" line="434"/>
         <source>%1 s per turn</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="431"/>
+        <location filename="../qml/Equipment.qml" line="434"/>
         <source>Off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="437"/>
+        <location filename="../qml/Equipment.qml" line="440"/>
         <source>How slowly the crystal turns: the seconds it takes for a full turn. 0 keeps it still (and saves the little CPU the turning takes).</source>
         <translation>クリスタルの回転の遅さで、1回転にかかる秒数です。0 で静止します（回転にかかるわずかな CPU も節約できます）。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="444"/>
+        <location filename="../qml/Equipment.qml" line="447"/>
         <source>Navigation Pixie Form</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="451"/>
+        <location filename="../qml/Equipment.qml" line="454"/>
         <source>When set, Yui turns into a small pixie while the message window is hidden. Pixie Size is its height.</source>
         <translation>設定すると、メッセージウィンドウを隠している間ユイが小さなピクシーになります。Pixie Size はその高さです。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="461"/>
+        <location filename="../qml/Equipment.qml" line="464"/>
         <source>Pixie Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="487"/>
+        <location filename="../qml/Equipment.qml" line="490"/>
         <source>Message Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="494"/>
+        <location filename="../qml/Equipment.qml" line="497"/>
         <source>Message Font</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="501"/>
+        <location filename="../qml/Equipment.qml" line="504"/>
         <source>Font and size of the text in the message windows.</source>
         <translation>メッセージウィンドウの文字のフォントとサイズです。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="512"/>
+        <location filename="../qml/Equipment.qml" line="515"/>
         <source>Chat Panel Opacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="517"/>
-        <location filename="../qml/Equipment.qml" line="555"/>
+        <location filename="../qml/Equipment.qml" line="520"/>
+        <location filename="../qml/Equipment.qml" line="558"/>
         <source>%1 %</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="523"/>
+        <location filename="../qml/Equipment.qml" line="526"/>
         <source>Speech Bubble</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="534"/>
+        <location filename="../qml/Equipment.qml" line="537"/>
         <source>Bubble Duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="539"/>
+        <location filename="../qml/Equipment.qml" line="542"/>
         <source>%1 s</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="550"/>
+        <location filename="../qml/Equipment.qml" line="553"/>
         <source>Bubble Opacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="560"/>
+        <location filename="../qml/Equipment.qml" line="563"/>
         <source>Sound</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="567"/>
+        <location filename="../qml/Equipment.qml" line="570"/>
         <source>Message Sounds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="574"/>
+        <location filename="../qml/Equipment.qml" line="577"/>
         <source>The sound of Yui&apos;s messages in the chat and in her speech bubble.</source>
         <translation>チャットと吹き出しでのユイのメッセージの通知音です。</translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="581"/>
+        <location filename="../qml/Equipment.qml" line="584"/>
         <source>Interface Sounds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/Equipment.qml" line="588"/>
+        <location filename="../qml/Equipment.qml" line="591"/>
         <source>The sounds of the chat panel opening and closing.</source>
         <translation>チャットパネルを開閉するときの効果音です。</translation>
     </message>
@@ -1139,261 +1139,261 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="49"/>
-        <location filename="../qml/MentalHealthCounseling.qml" line="131"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="54"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="136"/>
         <source>Perception</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="49"/>
-        <location filename="../qml/MentalHealthCounseling.qml" line="374"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="54"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="379"/>
         <source>Care</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="49"/>
-        <location filename="../qml/MentalHealthCounseling.qml" line="425"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="54"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="430"/>
         <source>Bond</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="68"/>
-        <location filename="../qml/MentalHealthCounseling.qml" line="89"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="73"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="94"/>
         <source>Weather</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="75"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="80"/>
         <source>Weather Report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="82"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="87"/>
         <source>Yui always knows the weather now: she mentions it in her morning greeting (and an umbrella when it rains), answers weather questions with it, and may care about it when it fits. Choose the values below, e.g. Weather Data → General Data → Weather Forecast and Current Temperature, and set the place there.</source>
         <translation>ユイはいつでも現在の天気を把握しています。朝の挨拶で触れ（雨なら傘のことも）、天気の質問にはそれをもとに答え、場合によって気づかってくれます。下でデータを選んでください（例：Weather Data → General Data → Weather Forecast と Current Temperature）。場所はそちらで設定します。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="97"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="102"/>
         <source>Temperature</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="102"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="107"/>
         <source>Music</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="109"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="114"/>
         <source>Now Playing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="116"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="121"/>
         <source>Yui knows the song you are listening to and can talk about it, without bringing it up when it does not fit. It reads the system media through the Media Player package (com.gpbeta.media).</source>
         <translation>ユイはあなたが聴いている曲を知っていて話題にできます。場にそぐわないときは持ち出しません。Media Player パッケージ（com.gpbeta.media）を通してシステムのメディア情報を読み取ります。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="123"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="128"/>
         <source>Media Player (com.gpbeta.media) was not found, so this does nothing.</source>
         <translation>Media Player（com.gpbeta.media）が見つからないため、この機能は動作しません。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="148"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="153"/>
         <source>Frequency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="157"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="162"/>
         <source>Care Level</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="158"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="163"/>
         <source>Auto</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="158"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="163"/>
         <source>Quiet</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="158"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="163"/>
         <source>Normal</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="158"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="163"/>
         <source>Chatty</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="164"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="169"/>
         <source>How often Yui speaks up by herself (care, reminders, small talk). Auto learns it from you: answering her or opening the chat makes her talk a little more, closing her bubble or leaving it unanswered a little less, and telling her to be quiet or to talk more counts the most. Greetings, follow-ups and system warnings are always said.</source>
         <translation>ユイが自分から話しかける頻度（気づかい、リマインド、雑談）です。Auto はあなたの反応から学習します。返事をしたりチャットを開いたりすると少し多く、吹き出しを閉じたり返事をしないと少し少なくなり、「静かにして」「もっと話して」と直接言うと最も強く反映されます。挨拶、フォロー、システム警告は常に伝えます。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="179"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="184"/>
         <source>Learned: about %1 a day, at least %2 min apart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="179"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="184"/>
         <source>; you answer most at %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="187"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="192"/>
         <source>Reset Learning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="201"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="206"/>
         <source>Quiet Hours</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="211"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="216"/>
         <source>From</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="220"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="225"/>
         <source>To</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="226"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="231"/>
         <source>In these hours Yui makes no small talk. Late-night care still comes, as it only does while you are at the computer.</source>
         <translation>この時間帯はユイは雑談をしません。深夜の気づかいは、あなたがパソコンを使っているときだけなので、引き続き行います。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="230"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="235"/>
         <source>Greeting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="238"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="243"/>
         <source>Login Greeting</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="244"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="249"/>
         <source>Yui greets you when you return, at start-up or when you wake her up: good morning on the first morning of a day, long time no see after two days or more, otherwise welcome back after half an hour.</source>
         <translation>あなたが戻ったとき（起動時やユイを起こしたとき）にユイが挨拶します。その日最初の朝は「おはよう」、2日以上空いたら「久しぶり」、それ以外は30分以上離れていたら「おかえり」と言います。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="248"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="253"/>
         <source>Small Talk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="256"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="261"/>
         <source>Spontaneous Talk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="262"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="267"/>
         <source>While the chat is closed, Yui sometimes speaks up by herself (uses the API), often starting from something of right now. How often follows Care Level above.</source>
         <translation>チャットを閉じている間、ユイはときどき自分から話しかけます（API を使用）。多くは今この瞬間のことから話し始めます。頻度は上の Care Level に従います。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="270"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="275"/>
         <source>When two things Yui says by herself go unanswered, she takes you to be away and falls asleep (Standby) until you click her or write to her.</source>
         <translation>ユイが自分から話しかけたことに2回続けて返事がないと、あなたが不在と判断して眠り（Standby）、クリックするかメッセージを送るまで起きません。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="274"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="279"/>
         <source>Well-being</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="282"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="287"/>
         <source>Rest Reminders</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="288"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="293"/>
         <source>Yui reminds you to sleep late at night and to rest after long sessions, as often as Care Level allows.</source>
         <translation>深夜には寝るように、長時間の使用後には休むようにユイが促します。頻度は Care Level の範囲内です。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="296"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="301"/>
         <source>Daily Mood Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="302"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="307"/>
         <source>Once a day Yui asks how you feel and records it (Mental Record); after a few low days she cares more.</source>
         <translation>ユイが1日1回気分を尋ねて記録します（Mental Record）。落ち込んだ日が続くと、より気にかけてくれます。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="310"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="315"/>
         <source>Mood Care</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="316"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="321"/>
         <source>When your last three moods were low (Daily Mood Check), Yui gently asks if you want to talk, once a day at most (09:00–22:00).</source>
         <translation>直近3回の気分が落ち込んでいたとき（Daily Mood Check）、ユイが話したいかどうかやさしく尋ねます。1日最大1回です（09:00–22:00）。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="320"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="325"/>
         <source>Your Days</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="328"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="333"/>
         <source>Follow-ups</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="334"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="339"/>
         <source>When Yui remembers something with a date to come (an exam, an interview), she cheers you on that day and asks how it went in the week after (08:00–22:00). See them in Yui&apos;s Heart, Follow-ups.</source>
         <translation>ユイがこれからの日付のあること（試験、面接など）を覚えると、当日に応援し、その後1週間のうちに結果を尋ねます（08:00–22:00）。Yui&apos;s Heart → Follow-ups で確認できます。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="342"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="347"/>
         <source>Weather Changes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="348"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="353"/>
         <source>When it starts to rain or snow, or gets 5° colder within three hours, Yui tells you (an umbrella, something warm; 07:00–22:00). Needs Weather Report&apos;s values (Perception).</source>
         <translation>雨や雪が降り始めたとき、または3時間以内に 5° 以上気温が下がったときにユイが知らせます（傘、防寒など。07:00–22:00）。Weather Report のデータ設定（Perception）が必要です。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="352"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="357"/>
         <source>Reports</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="359"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="364"/>
         <source>Sunday Report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="366"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="371"/>
         <source>Yui looks back on the last seven days (chats, moods, Boss Raids, finished to-dos) and writes you a few words about your week (one request to the AI). Sunday Report writes it by itself on Sunday evenings.</source>
         <translation>ユイが直近7日間（会話、気分、Boss Raid、完了した ToDo）を振り返り、1週間のまとめを書きます（AI へのリクエスト1回）。Sunday Report をオンにすると、毎週日曜の夜に自動で書きます。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="394"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="399"/>
         <source>Player Birthday</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="402"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="407"/>
         <source>On your birthday Yui wishes you a happy birthday (MM-DD, or yyyy-MM-dd).</source>
         <translation>あなたの誕生日に、ユイがお祝いしてくれます（MM-DD または yyyy-MM-dd）。</translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="409"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="414"/>
         <source>Meeting Day</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/MentalHealthCounseling.qml" line="417"/>
+        <location filename="../qml/MentalHealthCounseling.qml" line="422"/>
         <source>The day you met Yui (the first day she ran, unless you set another, yyyy-MM-dd); she remembers each anniversary.</source>
         <translation>あなたがユイと出会った日です（既定は初めて起動した日。別の日も設定可、yyyy-MM-dd）。毎年の記念日をユイは覚えています。</translation>
     </message>
@@ -1573,121 +1573,121 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="49"/>
-        <location filename="../qml/SkillSlots.qml" line="117"/>
+        <location filename="../qml/SkillSlots.qml" line="54"/>
+        <location filename="../qml/SkillSlots.qml" line="122"/>
         <source>Boss Raid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="49"/>
-        <location filename="../qml/SkillSlots.qml" line="137"/>
-        <location filename="../qml/SkillSlots.qml" line="152"/>
+        <location filename="../qml/SkillSlots.qml" line="54"/>
+        <location filename="../qml/SkillSlots.qml" line="142"/>
+        <location filename="../qml/SkillSlots.qml" line="157"/>
         <source>Alarm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="49"/>
-        <location filename="../qml/SkillSlots.qml" line="172"/>
-        <location filename="../qml/SkillSlots.qml" line="187"/>
+        <location filename="../qml/SkillSlots.qml" line="54"/>
+        <location filename="../qml/SkillSlots.qml" line="177"/>
+        <location filename="../qml/SkillSlots.qml" line="192"/>
         <source>Quest Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="49"/>
-        <location filename="../qml/SkillSlots.qml" line="314"/>
+        <location filename="../qml/SkillSlots.qml" line="54"/>
+        <location filename="../qml/SkillSlots.qml" line="319"/>
         <source>Sword Skills</source>
         <translation>ソードスキル</translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="71"/>
+        <location filename="../qml/SkillSlots.qml" line="76"/>
         <source>Raid Duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="84"/>
+        <location filename="../qml/SkillSlots.qml" line="89"/>
         <source>Rest Duration</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="95"/>
+        <location filename="../qml/SkillSlots.qml" line="100"/>
         <source>Boss Raid: focus time with Yui, in minutes, then a rest. Start it here, from her menu or ask her (&quot;stay with me for 25 minutes&quot;); meanwhile the crystal turns violet and she does not speak up by herself.</source>
         <translation>Boss Raid：ユイと一緒に集中する時間（分）で、その後は休憩です。ここやユイのメニューから始めるか、直接頼んでください（「25分付き合って」）。その間クリスタルは紫になり、ユイは自分から話しかけません。</translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="102"/>
+        <location filename="../qml/SkillSlots.qml" line="107"/>
         <source>Raid Banner</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="109"/>
+        <location filename="../qml/SkillSlots.qml" line="114"/>
         <source>A banner on top of the screen shows the time left (drag it anywhere); when the raid is won it says &quot;Congratulations!&quot; across the screen, as when a floor boss falls.</source>
         <translation>画面最前面のバナーに残り時間を表示します（好きな場所にドラッグ可）。レイドに勝つと、フロアボスを倒したときのように画面いっぱいに「Congratulations!」と表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="144"/>
+        <location filename="../qml/SkillSlots.qml" line="149"/>
         <source>Ask Yui to remind you (&quot;remind me of the meeting in 30 minutes&quot;, &quot;every day at 23:00, time to sleep&quot;) or add a reminder here. She tells you when it is time, and missed ones when SAO Utils starts again.</source>
         <translation>ユイにリマインドを頼むか（「30分後に会議って教えて」「毎日23時に寝る時間って教えて」）、ここで追加してください。時間になると知らせ、SAO Utils を閉じていた間に過ぎたものは次回起動時に伝えます。</translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="179"/>
+        <location filename="../qml/SkillSlots.qml" line="184"/>
         <source>Ask Yui to note something down (&quot;note that I need milk&quot;) and tell her when it is done. The notes are kept apart from Yui&apos;s Heart and are sent to her only when you ask about them.</source>
         <translation>ユイにメモを頼み（「牛乳を買うってメモして」）、済んだら伝えてください。メモは Yui&apos;s Heart とは別に保存され、あなたが尋ねたときだけユイに送られます。</translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="205"/>
+        <location filename="../qml/SkillSlots.qml" line="210"/>
         <source>Give a name and a SAO Utils action to a slot; when you tell Yui to do it (&quot;start work&quot;), she runs it after you confirm. To chain several steps (open programs, close a game, start a Boss Raid...), choose a Script Action and put them in its Input Actions.</source>
         <translation>スロットに名前と SAO Utils のアクションを設定します。ユイに頼むと（「仕事を始める」）、確認のあと実行します。複数の手順（プログラムを開く、ゲームを閉じる、Boss Raid を始める…）をつなげるには、Script Action を選んでその Input Actions に入れてください。</translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="212"/>
+        <location filename="../qml/SkillSlots.qml" line="217"/>
         <source>Sword Skill 1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="214"/>
-        <location filename="../qml/SkillSlots.qml" line="230"/>
-        <location filename="../qml/SkillSlots.qml" line="246"/>
-        <location filename="../qml/SkillSlots.qml" line="262"/>
-        <location filename="../qml/SkillSlots.qml" line="278"/>
+        <location filename="../qml/SkillSlots.qml" line="219"/>
+        <location filename="../qml/SkillSlots.qml" line="235"/>
+        <location filename="../qml/SkillSlots.qml" line="251"/>
+        <location filename="../qml/SkillSlots.qml" line="267"/>
+        <location filename="../qml/SkillSlots.qml" line="283"/>
         <source>Name, e.g. Start Work</source>
         <translation>名前（例：仕事を始める）</translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="221"/>
-        <location filename="../qml/SkillSlots.qml" line="237"/>
-        <location filename="../qml/SkillSlots.qml" line="253"/>
-        <location filename="../qml/SkillSlots.qml" line="269"/>
-        <location filename="../qml/SkillSlots.qml" line="285"/>
+        <location filename="../qml/SkillSlots.qml" line="226"/>
+        <location filename="../qml/SkillSlots.qml" line="242"/>
+        <location filename="../qml/SkillSlots.qml" line="258"/>
+        <location filename="../qml/SkillSlots.qml" line="274"/>
+        <location filename="../qml/SkillSlots.qml" line="290"/>
         <source>Action</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="228"/>
+        <location filename="../qml/SkillSlots.qml" line="233"/>
         <source>Sword Skill 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="244"/>
+        <location filename="../qml/SkillSlots.qml" line="249"/>
         <source>Sword Skill 3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="260"/>
+        <location filename="../qml/SkillSlots.qml" line="265"/>
         <source>Sword Skill 4</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="276"/>
+        <location filename="../qml/SkillSlots.qml" line="281"/>
         <source>Sword Skill 5</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="293"/>
+        <location filename="../qml/SkillSlots.qml" line="298"/>
         <source>Test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SkillSlots.qml" line="303"/>
+        <location filename="../qml/SkillSlots.qml" line="308"/>
         <source>Test %1</source>
         <translation>%1 をテスト</translation>
     </message>
@@ -1753,367 +1753,367 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="116"/>
-        <location filename="../qml/SystemAuthority.qml" line="349"/>
+        <location filename="../qml/SystemAuthority.qml" line="121"/>
+        <location filename="../qml/SystemAuthority.qml" line="354"/>
         <source>Monitor</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="116"/>
-        <location filename="../qml/SystemAuthority.qml" line="614"/>
+        <location filename="../qml/SystemAuthority.qml" line="121"/>
+        <location filename="../qml/SystemAuthority.qml" line="619"/>
         <source>Authority</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="116"/>
-        <location filename="../qml/SystemAuthority.qml" line="693"/>
+        <location filename="../qml/SystemAuthority.qml" line="121"/>
+        <location filename="../qml/SystemAuthority.qml" line="698"/>
         <source>Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="132"/>
+        <location filename="../qml/SystemAuthority.qml" line="137"/>
         <source>Load</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="138"/>
+        <location filename="../qml/SystemAuthority.qml" line="143"/>
         <source>The crystal turns yellow or red when a load stays at or above these values (in %) for 5 seconds, and back once it drops 5 points below them. It shows the worst of the three.</source>
         <translation>負荷がこの値（%）以上で5秒続くとクリスタルが黄色または赤になり、値より 5 ポイント下がると元に戻ります。3つのうち最も悪い状態を表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="149"/>
+        <location filename="../qml/SystemAuthority.qml" line="154"/>
         <source>Crystal Thresholds</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="151"/>
+        <location filename="../qml/SystemAuthority.qml" line="156"/>
         <source>%1 changed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="151"/>
+        <location filename="../qml/SystemAuthority.qml" line="156"/>
         <source>All default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="158"/>
+        <location filename="../qml/SystemAuthority.qml" line="163"/>
         <source>Computing Load (CPU)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="161"/>
+        <location filename="../qml/SystemAuthority.qml" line="166"/>
         <source>Visual Engine (GPU)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="164"/>
+        <location filename="../qml/SystemAuthority.qml" line="169"/>
         <source>Memory Capacity (RAM)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="206"/>
+        <location filename="../qml/SystemAuthority.qml" line="211"/>
         <source>Yellow</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="218"/>
+        <location filename="../qml/SystemAuthority.qml" line="223"/>
         <source>Red</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="235"/>
-        <location filename="../qml/SystemAuthority.qml" line="250"/>
+        <location filename="../qml/SystemAuthority.qml" line="240"/>
+        <location filename="../qml/SystemAuthority.qml" line="255"/>
         <source>Navigation Reports</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="256"/>
+        <location filename="../qml/SystemAuthority.qml" line="261"/>
         <source>Yui warns you about low battery and high CPU or memory usage.</source>
         <translation>バッテリー残量の低下や CPU・メモリ使用率の上昇をユイが知らせます。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="263"/>
+        <location filename="../qml/SystemAuthority.qml" line="268"/>
         <source>Report Interval (h)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="274"/>
+        <location filename="../qml/SystemAuthority.qml" line="279"/>
         <source>Each load is reported at most once in this time.</source>
         <translation>各負荷はこの時間内に最大1回だけ知らせます。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="281"/>
+        <location filename="../qml/SystemAuthority.qml" line="286"/>
         <source>Storage Capacity (%)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="292"/>
+        <location filename="../qml/SystemAuthority.qml" line="297"/>
         <source>Yui warns you when the system drive (C:) has less free space than this, at most once a day. 0 turns it off.</source>
         <translation>システムドライブ（C:）の空き容量がこの割合を下回るとユイが知らせます。1日最大1回です。0 でオフ。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="299"/>
+        <location filename="../qml/SystemAuthority.qml" line="304"/>
         <source>Network Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="306"/>
+        <location filename="../qml/SystemAuthority.qml" line="311"/>
         <source>Yui tells you when the network seems lost (no traffic at all for two minutes) and when it is back.</source>
         <translation>ネットワークが切れたようなとき（2分間まったく通信がない）と、復帰したときにユイが知らせます。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="314"/>
+        <location filename="../qml/SystemAuthority.qml" line="319"/>
         <source>Col Ledger</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="329"/>
+        <location filename="../qml/SystemAuthority.qml" line="334"/>
         <source>Monthly Budget (k tokens)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="341"/>
-        <source>Yui tells you once a month when this month&apos;s tokens pass the budget, in thousands. 0: no budget.</source>
-        <translation>今月の token 使用量が予算（千単位）を超えると、月に1回ユイが知らせます。0：予算なし。</translation>
+        <location filename="../qml/SystemAuthority.qml" line="346"/>
+        <source>Yui tells you once a month when this month&apos;s tokens pass the budget, in thousands. 0: no budget. For reference: about 2000 for a few chats a day, 5000 for daily chats with Care on, 15000 or more for chatting all day; local models cost nothing.</source>
+        <translation>今月のトークンが予算を超えると、結衣が月に一度知らせます。単位は千。0：予算なし。目安：一日に少し話すなら約 2000、毎日話してケアもオンなら約 5000、一日中話すなら 15000 以上。ローカルモデルは無料です。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="359"/>
-        <location filename="../qml/SystemAuthority.qml" line="649"/>
+        <location filename="../qml/SystemAuthority.qml" line="364"/>
+        <location filename="../qml/SystemAuthority.qml" line="654"/>
         <source>Actions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="375"/>
+        <location filename="../qml/SystemAuthority.qml" line="380"/>
         <source>Open Web Pages and Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="383"/>
+        <location filename="../qml/SystemAuthority.qml" line="388"/>
         <source>Start Programs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="391"/>
+        <location filename="../qml/SystemAuthority.qml" line="396"/>
         <source>Search Files</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="399"/>
+        <location filename="../qml/SystemAuthority.qml" line="404"/>
         <source>Close Programs</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="407"/>
+        <location filename="../qml/SystemAuthority.qml" line="412"/>
         <source>Control Media</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="416"/>
+        <location filename="../qml/SystemAuthority.qml" line="421"/>
         <source>Actions turned off here are not offered to the AI, and are not carried out even if a reply asks for them.</source>
         <translation>ここでオフにした操作は AI に提示されず、返答で求められても実行されません。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="423"/>
+        <location filename="../qml/SystemAuthority.qml" line="428"/>
         <source>Authority Level is Limited (Cardinal System, Core Tuning), so Yui does none of these actions.</source>
         <translation>Authority Level が Limited（Cardinal System → Core Tuning）のため、ユイはここの操作を一切行いません。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="429"/>
+        <location filename="../qml/SystemAuthority.qml" line="434"/>
         <source>Control Media: Yui plays, pauses, skips tracks and changes the volume without asking. It uses the Media Player package (com.gpbeta.media); without it this does nothing. For Yui to know what is playing, see Now Playing in Mental Health Counseling.</source>
         <translation>Control Media：ユイが確認なしで再生、一時停止、曲送り、音量変更を行います。Media Player パッケージ（com.gpbeta.media）を使い、ない場合は動作しません。再生中の曲をユイに知らせるには、Mental Health Counseling の Now Playing を参照してください。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="434"/>
+        <location filename="../qml/SystemAuthority.qml" line="439"/>
         <source>Browsing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="472"/>
+        <location filename="../qml/SystemAuthority.qml" line="477"/>
         <source>External Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="479"/>
+        <location filename="../qml/SystemAuthority.qml" line="484"/>
         <source>Open the links and searches Yui offers in the system&apos;s default browser instead of SAO Utils&apos; built-in browser.</source>
         <translation>ユイが提示するリンクや検索を、SAO Utils の内蔵ブラウザではなくシステムの既定ブラウザで開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="488"/>
+        <location filename="../qml/SystemAuthority.qml" line="493"/>
         <source>Search Engine</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="489"/>
+        <location filename="../qml/SystemAuthority.qml" line="494"/>
         <source>Baidu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="489"/>
+        <location filename="../qml/SystemAuthority.qml" line="494"/>
         <source>Custom</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="496"/>
+        <location filename="../qml/SystemAuthority.qml" line="501"/>
         <source>Where the searches Yui offers are opened.</source>
         <translation>ユイが提示する検索を開く検索エンジンです。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="505"/>
+        <location filename="../qml/SystemAuthority.qml" line="510"/>
         <source>Custom Search Address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="514"/>
+        <location filename="../qml/SystemAuthority.qml" line="519"/>
         <source>%s is replaced by the search words.</source>
         <translation>%s は検索語に置き換わります。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="520"/>
+        <location filename="../qml/SystemAuthority.qml" line="525"/>
         <source>File Search</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="539"/>
+        <location filename="../qml/SystemAuthority.qml" line="544"/>
         <source>es.exe Path</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="560"/>
+        <location filename="../qml/SystemAuthority.qml" line="565"/>
         <source>File search uses Everything&apos;s command line tool es.exe. When this is empty, Yui looks for it in PATH and the usual install folders and fills it in once found. Everything itself must be running.</source>
         <translation>ファイル検索には Everything のコマンドラインツール es.exe を使います。空欄の場合、ユイが PATH と一般的なインストール先を探し、見つかれば自動で入力します。Everything 本体が起動している必要があります。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="566"/>
+        <location filename="../qml/SystemAuthority.qml" line="571"/>
         <source>Delete Authority</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="572"/>
+        <location filename="../qml/SystemAuthority.qml" line="577"/>
         <source>Yui closes these programs without asking. After closing a program for the first time, Yui asks whether to add it here.</source>
         <translation>ユイはこれらのプログラムを確認なしで閉じます。プログラムを初めて閉じたあと、ここに追加するか尋ねます。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="581"/>
+        <location filename="../qml/SystemAuthority.qml" line="586"/>
         <source>No programs yet.</source>
         <translation>プログラムはまだありません。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="593"/>
+        <location filename="../qml/SystemAuthority.qml" line="598"/>
         <source>Immortal Objects</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="599"/>
+        <location filename="../qml/SystemAuthority.qml" line="604"/>
         <source>Yui never closes these programs. The locked system processes cannot be removed; you can protect more.</source>
         <translation>ユイはこれらのプログラムを決して閉じません。ロックされたシステムプロセスは削除できませんが、保護対象は追加できます。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="627"/>
+        <location filename="../qml/SystemAuthority.qml" line="632"/>
         <source>Test Call</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="635"/>
+        <location filename="../qml/SystemAuthority.qml" line="640"/>
         <source>Run a Test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="643"/>
+        <location filename="../qml/SystemAuthority.qml" line="648"/>
         <source>Actions try each desktop action: every button posts a test message and asks for confirmation like a real action; the protected process must be refused without asking. Care has Yui say what she would say by herself, at once. Display shows the bubble, a streamed reply and the startup effect without asking the AI.</source>
         <translation>Actions は各デスクトップ操作を試します。各ボタンはテストメッセージを送り、本物の操作と同様に確認を求めます。保護されたプロセスは確認なしで拒否されるはずです。Care はユイが自分から言うはずのことを即座に言わせます。Display は AI に問い合わせずに吹き出し、ストリーミング返答、起動エフェクトを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="650"/>
+        <location filename="../qml/SystemAuthority.qml" line="655"/>
         <source>Launch Notepad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="650"/>
+        <location filename="../qml/SystemAuthority.qml" line="655"/>
         <source>Close Notepad</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="650"/>
+        <location filename="../qml/SystemAuthority.qml" line="655"/>
         <source>Find File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="650"/>
+        <location filename="../qml/SystemAuthority.qml" line="655"/>
         <source>Open Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="650"/>
+        <location filename="../qml/SystemAuthority.qml" line="655"/>
         <source>Protected Process</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="650"/>
+        <location filename="../qml/SystemAuthority.qml" line="655"/>
         <source>Test Media</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="653"/>
+        <location filename="../qml/SystemAuthority.qml" line="658"/>
         <source>Test Seedling Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="653"/>
+        <location filename="../qml/SystemAuthority.qml" line="658"/>
         <source>Test Place Seedling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="655"/>
+        <location filename="../qml/SystemAuthority.qml" line="660"/>
         <source>Care</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="656"/>
+        <location filename="../qml/SystemAuthority.qml" line="661"/>
         <source>Care Tick</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="656"/>
+        <location filename="../qml/SystemAuthority.qml" line="661"/>
         <source>Follow-up: Today</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="656"/>
+        <location filename="../qml/SystemAuthority.qml" line="661"/>
         <source>Follow-up: After</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="656"/>
+        <location filename="../qml/SystemAuthority.qml" line="661"/>
         <source>Test Mood Care</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="656"/>
+        <location filename="../qml/SystemAuthority.qml" line="661"/>
         <source>Test Weather Change</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="656"/>
+        <location filename="../qml/SystemAuthority.qml" line="661"/>
         <source>Test Easter Egg Hint</source>
         <translation>イースターエッグのヒントをテスト</translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="700"/>
+        <location filename="../qml/SystemAuthority.qml" line="705"/>
         <source>Log Requests</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="706"/>
+        <location filename="../qml/SystemAuthority.qml" line="711"/>
         <source>Copy Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="716"/>
+        <location filename="../qml/SystemAuthority.qml" line="721"/>
         <source>Clear Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SystemAuthority.qml" line="780"/>
+        <location filename="../qml/SystemAuthority.qml" line="785"/>
         <source>Run a test to see its steps here.</source>
         <translation>テストを実行すると、ここに各ステップが表示されます。</translation>
     </message>
@@ -2307,213 +2307,213 @@
     <name>YuisHeart</name>
     <message>
         <location filename="../qml/YuisHeart.qml" line="29"/>
-        <location filename="../qml/YuisHeart.qml" line="317"/>
-        <location filename="../qml/YuisHeart.qml" line="349"/>
-        <location filename="../qml/YuisHeart.qml" line="350"/>
+        <location filename="../qml/YuisHeart.qml" line="322"/>
+        <location filename="../qml/YuisHeart.qml" line="354"/>
+        <location filename="../qml/YuisHeart.qml" line="355"/>
         <source>Yui&apos;s Heart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="58"/>
-        <location filename="../qml/YuisHeart.qml" line="201"/>
+        <location filename="../qml/YuisHeart.qml" line="63"/>
+        <location filename="../qml/YuisHeart.qml" line="206"/>
         <source>Recall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="58"/>
-        <location filename="../qml/YuisHeart.qml" line="377"/>
+        <location filename="../qml/YuisHeart.qml" line="63"/>
+        <location filename="../qml/YuisHeart.qml" line="382"/>
         <source>Local Memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="77"/>
+        <location filename="../qml/YuisHeart.qml" line="82"/>
         <source>Memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="84"/>
+        <location filename="../qml/YuisHeart.qml" line="89"/>
         <source>Auto Memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="91"/>
+        <location filename="../qml/YuisHeart.qml" line="96"/>
         <source>Yui decides by herself what to remember and forget while chatting. When off, only the memories you add or edit here are kept (and the instructions for it are not sent).</source>
         <translation>会話中に何を覚え何を忘れるかをユイ自身が決めます。オフにすると、ここで追加・編集した記憶だけが保持されます（そのための指示も送信されません）。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="98"/>
+        <location filename="../qml/YuisHeart.qml" line="103"/>
         <source>Heart Core Capacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="109"/>
+        <location filename="../qml/YuisHeart.qml" line="114"/>
         <source>The heart core is sent with every request. When it is full, the memory used longest ago (unless pinned) becomes a fragment.</source>
         <translation>心核は毎回のリクエストで送信されます。いっぱいになると、最も長く使われていない記憶（ピン留めを除く）が欠片になります。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="113"/>
+        <location filename="../qml/YuisHeart.qml" line="118"/>
         <source>Context</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="120"/>
+        <location filename="../qml/YuisHeart.qml" line="125"/>
         <source>Recalled Memories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="131"/>
+        <location filename="../qml/YuisHeart.qml" line="136"/>
         <source>How many memories related to the current topic are sent with each request (the heart core is always sent). Fewer use fewer tokens.</source>
         <translation>各リクエストで送る、現在の話題に関係する記憶の数です（心核は常に送信）。少ないほど token を節約できます。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="139"/>
+        <location filename="../qml/YuisHeart.qml" line="144"/>
         <source>Log Recall</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="151"/>
+        <location filename="../qml/YuisHeart.qml" line="156"/>
         <source>How many older chat messages about the same thing Yui looks up in the recollection log and reads with each request, so she can recall what was said long ago without remembering it. 0 turns it off; fewer use fewer tokens.</source>
         <translation>各リクエストで、ユイが回想ログから同じ話題の古いメッセージを何件探して読むかです。記憶にしていなくても、ずっと前に話したことを思い出せます。0 でオフ。少ないほど token を節約できます。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="158"/>
+        <location filename="../qml/YuisHeart.qml" line="163"/>
         <source>Conversation Memory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="170"/>
+        <location filename="../qml/YuisHeart.qml" line="175"/>
         <source>How many of the latest messages (count) are sent with each request. Fewer use fewer tokens; more let Yui remember more of the conversation.</source>
         <translation>各リクエストで送る最新メッセージの件数です。少ないほど token を節約でき、多いほどユイが会話をよく覚えています。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="174"/>
+        <location filename="../qml/YuisHeart.qml" line="179"/>
         <source>Chat History</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="181"/>
+        <location filename="../qml/YuisHeart.qml" line="186"/>
         <source>Saved Chat</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="193"/>
+        <location filename="../qml/YuisHeart.qml" line="198"/>
         <source>How many chat messages are still shown after a restart. Not sent to the AI.</source>
         <translation>再起動後も表示されるチャットメッセージの件数です。AI には送信されません。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="212"/>
+        <location filename="../qml/YuisHeart.qml" line="217"/>
         <source>Transfer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="218"/>
+        <location filename="../qml/YuisHeart.qml" line="223"/>
         <source>Export Yui&apos;s memories to a file to keep them or move them to another computer; importing adds the memories of such a file. A backup is also made once a day.</source>
         <translation>ユイの記憶をファイルにエクスポートして保管したり、別のパソコンに移したりできます。インポートするとそのファイルの記憶が追加されます。1日1回自動バックアップも行います。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="225"/>
+        <location filename="../qml/YuisHeart.qml" line="230"/>
         <source>Include the chat history (private conversations)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="230"/>
+        <location filename="../qml/YuisHeart.qml" line="235"/>
         <source>Export</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="232"/>
-        <location filename="../qml/YuisHeart.qml" line="329"/>
+        <location filename="../qml/YuisHeart.qml" line="237"/>
+        <location filename="../qml/YuisHeart.qml" line="334"/>
         <source>Exported to %1</source>
         <translation>%1 にエクスポートしました</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="232"/>
-        <location filename="../qml/YuisHeart.qml" line="329"/>
+        <location filename="../qml/YuisHeart.qml" line="237"/>
+        <location filename="../qml/YuisHeart.qml" line="334"/>
         <source>The export could not be written. See the log in System Authority.</source>
         <translation>エクスポートに失敗しました。System Authority のログを確認してください。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="237"/>
+        <location filename="../qml/YuisHeart.qml" line="242"/>
         <source>Import</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="242"/>
+        <location filename="../qml/YuisHeart.qml" line="247"/>
         <source>The file picker is not available. See the log in System Authority.</source>
         <translation>ファイル選択ダイアログを開けません。System Authority のログを確認してください。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="265"/>
+        <location filename="../qml/YuisHeart.qml" line="270"/>
         <source>Backup</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="270"/>
+        <location filename="../qml/YuisHeart.qml" line="275"/>
         <source>Open Backup Folder</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="287"/>
+        <location filename="../qml/YuisHeart.qml" line="292"/>
         <source>Backup Days</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="298"/>
+        <location filename="../qml/YuisHeart.qml" line="303"/>
         <source>How many daily backups are kept (without the chat history).</source>
         <translation>保持する毎日のバックアップの数です（チャット履歴は含みません）。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="304"/>
+        <location filename="../qml/YuisHeart.qml" line="309"/>
         <source>Recollection Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="309"/>
+        <location filename="../qml/YuisHeart.qml" line="314"/>
         <source>%1 messages</source>
         <translation>%1 件のメッセージ</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="315"/>
+        <location filename="../qml/YuisHeart.qml" line="320"/>
         <source>Clear Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="317"/>
+        <location filename="../qml/YuisHeart.qml" line="322"/>
         <source>Delete all chat history?
 This cannot be undone.</source>
         <translation>チャット履歴をすべて削除しますか？
 元に戻せません。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="350"/>
+        <location filename="../qml/YuisHeart.qml" line="355"/>
         <source>Really forget everything?
 A backup is made first.</source>
         <translation>本当にすべて忘れますか？
 先にバックアップします。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="326"/>
+        <location filename="../qml/YuisHeart.qml" line="331"/>
         <source>Export Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="338"/>
+        <location filename="../qml/YuisHeart.qml" line="343"/>
         <source>Every chat message is kept here, only for exports and searching (System Console, Memories). It is never sent to the AI, and Yui&apos;s memories stay when it is cleared.</source>
         <translation>すべてのチャットメッセージがここに保存され、エクスポートと検索（System Console → Memories）にのみ使われます。AI には送信されず、消去してもユイの記憶は残ります。</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="342"/>
         <location filename="../qml/YuisHeart.qml" line="347"/>
+        <location filename="../qml/YuisHeart.qml" line="352"/>
         <source>Forget Everything</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="349"/>
+        <location filename="../qml/YuisHeart.qml" line="354"/>
         <source>Delete all %1 memories of Yui&apos;s Heart?</source>
         <translation>Yui&apos;s Heart の記憶 %1 件をすべて削除しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/YuisHeart.qml" line="361"/>
+        <location filename="../qml/YuisHeart.qml" line="366"/>
         <source>Deletes every memory (heart core and fragments). The recollection log stays. A backup is written first, so the memories can be imported again.</source>
         <translation>すべての記憶（心核と欠片）を削除します。回想ログは残ります。先にバックアップを書き出すので、あとで再インポートできます。</translation>
     </message>
@@ -2540,13 +2540,13 @@ A backup is made first.</source>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="285"/>
-        <location filename="../qml/main-stand.qml" line="6572"/>
+        <location filename="../qml/main-stand.qml" line="6566"/>
         <source>Send</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="292"/>
-        <location filename="../qml/main-stand.qml" line="6572"/>
+        <location filename="../qml/main-stand.qml" line="6566"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3148,7 +3148,7 @@ Seedling をデスクトップへ～</translation>
         <location filename="../qml/main-stand.qml" line="4880"/>
         <location filename="../qml/main-stand.qml" line="4882"/>
         <location filename="../qml/main-stand.qml" line="4887"/>
-        <location filename="../qml/main-stand.qml" line="6685"/>
+        <location filename="../qml/main-stand.qml" line="6679"/>
         <source>Mental Health Counseling</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3158,57 +3158,57 @@ Seedling をデスクトップへ～</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6331"/>
+        <location filename="../qml/main-stand.qml" line="6325"/>
         <source>New messages</source>
         <translation>ここから新着メッセージ</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6381"/>
+        <location filename="../qml/main-stand.qml" line="6375"/>
         <source>YUI is thinking</source>
         <translation>YUI考え中</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6538"/>
+        <location filename="../qml/main-stand.qml" line="6532"/>
         <source>Yui is thinking...</source>
         <translation>ユイが考え中…</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6538"/>
+        <location filename="../qml/main-stand.qml" line="6532"/>
         <source>Yui is growing a widget...</source>
         <translation>ユイがウィジェットを育成中…</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6538"/>
+        <location filename="../qml/main-stand.qml" line="6532"/>
         <source>Message to Yui...</source>
         <translation>ユイにメッセージ…</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6572"/>
+        <location filename="../qml/main-stand.qml" line="6566"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6591"/>
+        <location filename="../qml/main-stand.qml" line="6585"/>
         <source>Reset Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6670"/>
+        <location filename="../qml/main-stand.qml" line="6664"/>
         <source>Cardinal System</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6675"/>
+        <location filename="../qml/main-stand.qml" line="6669"/>
         <source>Equipment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6680"/>
+        <location filename="../qml/main-stand.qml" line="6674"/>
         <source>Yui&apos;s Heart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6693"/>
+        <location filename="../qml/main-stand.qml" line="6687"/>
         <source>System Authority</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3271,306 +3271,306 @@ Seedling をデスクトップへ～</translation>
         <translation>ユイ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1129"/>
+        <location filename="../qml/yui.js" line="1167"/>
         <source>Play / Pause</source>
         <translation>再生 / 一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1130"/>
+        <location filename="../qml/yui.js" line="1168"/>
         <source>Next track</source>
         <translation>次の曲</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1131"/>
+        <location filename="../qml/yui.js" line="1169"/>
         <source>Previous track</source>
         <translation>前の曲</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1132"/>
+        <location filename="../qml/yui.js" line="1170"/>
         <source>Volume +</source>
         <translation>音量 +</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1133"/>
+        <location filename="../qml/yui.js" line="1171"/>
         <source>Volume −</source>
         <translation>音量 −</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1134"/>
+        <location filename="../qml/yui.js" line="1172"/>
         <source>Mute</source>
         <translation>ミュート</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1135"/>
+        <location filename="../qml/yui.js" line="1173"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2122"/>
+        <location filename="../qml/yui.js" line="2191"/>
         <source>Mama</source>
         <translation>ママ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2122"/>
+        <location filename="../qml/yui.js" line="2191"/>
         <source>Papa</source>
         <translation>パパ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2438"/>
+        <location filename="../qml/yui.js" line="2507"/>
         <source>Mm…%1? Yui was just resting~ (｡･ω･｡)</source>
         <translation>うーん……%1？ユイ、ちょっと休んでいました～ (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2438"/>
+        <location filename="../qml/yui.js" line="2507"/>
         <source>Haah—welcome back, %1! Yui has finished rebooting! (≧◡≦)</source>
         <translation>ふぁ——おかえりなさい、%1！ユイ、再起動完了です！(≧◡≦)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2438"/>
+        <location filename="../qml/yui.js" line="2507"/>
         <source>Hm…? It&apos;s %1! Yui wasn&apos;t asleep, just on standby~ (〃▽〃)</source>
         <translation>ん……？%1ですね！ユイは寝てなんかいませんよ、待機していただけです～ (〃▽〃)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2438"/>
+        <location filename="../qml/yui.js" line="2507"/>
         <source>System wake-up complete! %1, is there anything Yui can help with? (o^▽^o)</source>
         <translation>システム起動完了です！%1、ユイにお手伝いできることはありますか？(o^▽^o)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2443"/>
+        <location filename="../qml/yui.js" line="2512"/>
         <source>Luminous</source>
         <translation>光素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2444"/>
+        <location filename="../qml/yui.js" line="2513"/>
         <source>Thermal</source>
         <translation>熱素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2445"/>
+        <location filename="../qml/yui.js" line="2514"/>
         <source>Cryogenic</source>
         <translation>凍素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2446"/>
+        <location filename="../qml/yui.js" line="2515"/>
         <source>Aerial</source>
         <translation>風素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2447"/>
+        <location filename="../qml/yui.js" line="2516"/>
         <source>Aqueous</source>
         <translation>晶素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2448"/>
+        <location filename="../qml/yui.js" line="2517"/>
         <source>Metallic</source>
         <translation>鋼素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2449"/>
+        <location filename="../qml/yui.js" line="2518"/>
         <source>Umbra</source>
         <translation>闇素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2454"/>
+        <location filename="../qml/yui.js" line="2523"/>
         <source>Sacred Arts</source>
         <translation>神聖術</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2456"/>
+        <location filename="../qml/yui.js" line="2525"/>
         <source>Sword Skills</source>
         <translation>ソードスキル</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2456"/>
+        <location filename="../qml/yui.js" line="2525"/>
         <source>Papa · Kirito</source>
         <translation>パパ · キリト</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2456"/>
+        <location filename="../qml/yui.js" line="2525"/>
         <source>Mama · Asuna</source>
         <translation>ママ · アスナ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2473"/>
+        <location filename="../qml/yui.js" line="2542"/>
         <source>Eh? Starburst Stream is Papa&apos;s dual-wielding sword skill… For you, %1, the Mother&apos;s Rosario Yuuki left behind is your sword skill~ (｡•ᴗ-)</source>
         <translation>えっ？Starburst Stream はパパの二刀流ソードスキルですよ……%1には、ユウキさんが遺してくれた Mother&apos;s Rosario がありますよ～ (｡•ᴗ-)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2473"/>
+        <location filename="../qml/yui.js" line="2542"/>
         <source>Eh? Mother&apos;s Rosario is the sword skill Yuuki gave to Mama, only Mama can use it~ %1&apos;s signature move is Starburst Stream, right? (・ω・)</source>
         <translation>えっ？Mother&apos;s Rosario はユウキさんがママに託したソードスキルで、ママにしか使えないんですよ～%1の得意技は Starburst Stream ですよね？(・ω・)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2480"/>
+        <location filename="../qml/yui.js" line="2549"/>
         <source>Starburst Stream——!! ✧ The sixteen-hit dual-wielding combo! In the boss room on the 74th floor, %1 beat The Gleam Eyes all alone with this, right? Yui watched it so many times in Cardinal&apos;s battle records… so cool! (≧▽≦)</source>
         <translation>Starburst Stream——！！✧ 二刀流の十六連撃！第74層のボス部屋で、%1はこの技でひとりで The Gleam Eyes を倒したんですよね？ユイ、カーディナルの戦闘記録で何度も見ました……やっぱりかっこいいです！(≧▽≦)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2480"/>
+        <location filename="../qml/yui.js" line="2549"/>
         <source>Mother&apos;s Rosario——! ✧ Yuuki&apos;s eleven-hit combo… every strike is carved into my heart. %1, please treasure this sword skill (｡•́︿•̀｡)</source>
         <translation>Mother&apos;s Rosario——！✧ ユウキさんの十一連撃……一撃一撃が心に刻まれています。%1、このソードスキル、大切にしてくださいね (｡•́︿•̀｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2493"/>
+        <location filename="../qml/yui.js" line="2562"/>
         <source>Hm? You only said half the spell~ %1, what&apos;s the command after it? (・ω・)</source>
         <translation>ん？呪文が半分だけですよ～%1、そのあとのコマンドは何ですか？(・ω・)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2500"/>
+        <location filename="../qml/yui.js" line="2569"/>
         <source>System command list, open——! ✧ All the spells and sword skills are in the window, take your time, %1~ (๑•̀ㅂ•́)و</source>
         <translation>システムコマンド一覧、展開——！✧ 呪文もソードスキルも全部ウィンドウに出しました、%1、ゆっくり見てくださいね～ (๑•̀ㅂ•́)و</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2510"/>
+        <location filename="../qml/yui.js" line="2579"/>
         <source>Beep——! %1 element generated! ✧ %2&apos;s Sacred Arts are amazing! (≧◡≦)</source>
         <translation>ピッ——！%1因子、生成成功です！✧ %2の神聖術、すごいです！(≧◡≦)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2519"/>
+        <location filename="../qml/yui.js" line="2588"/>
         <source>Discharge——!! ✧✧ Phew… %1, be careful not to hurt yourself~ (｀・ω・´)</source>
         <translation>発射——！！✧✧ ふぅ……%1、ケガしないように気をつけてくださいね～ (｀・ω・´)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2527"/>
+        <location filename="../qml/yui.js" line="2596"/>
         <source>Burst Element——! ✧ Bang! S-so bright… %1, Yui&apos;s eyes are all dazzled (&gt;_&lt;)</source>
         <translation>Burst Element——！✧ パァン！ま、まぶしい……%1、ユイの目がチカチカします (&gt;_&lt;)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2536"/>
+        <location filename="../qml/yui.js" line="2605"/>
         <source>Enhance Armament——! ✧ Armament Full Control Art, activate! Yui feels power filling her whole body~ (ง •̀_•́)ง</source>
         <translation>Enhance Armament——！✧ 武装完全支配術、発動！ユイの全身に力がみなぎってきます～ (ง •̀_•́)ง</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2545"/>
+        <location filename="../qml/yui.js" line="2614"/>
         <source>Release Recollection——!! ✧✧ Memory Release Art! Waah, s-such strong power… %1, Yui can barely stay on her feet (&gt;_&lt;)</source>
         <translation>Release Recollection——！！✧✧ 記憶解放術！うわぁ、す、すごい力……%1、ユイ、立っていられないです (&gt;_&lt;)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2554"/>
+        <location filename="../qml/yui.js" line="2623"/>
         <source>RAM</source>
         <translation>メモリ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2561"/>
+        <location filename="../qml/yui.js" line="2630"/>
         <source>Transfer Durability——! ✧ This computer&apos;s durability used: %1. Yui is sharing a little of her durability with %2, so rest well~ (｡･ω･｡)</source>
         <translation>天命転移——！✧ このパソコンの天命消耗：%1。ユイの天命を%2に少し分けますね、ゆっくり休んでくださいね～ (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2561"/>
+        <location filename="../qml/yui.js" line="2630"/>
         <source>, </source>
         <translation>、</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2561"/>
+        <location filename="../qml/yui.js" line="2630"/>
         <source>Transfer Durability——! ✧ Yui is sharing a little of her durability with %1, so rest well~ (｡･ω･｡)</source>
         <translation>天命転移——！✧ ユイの天命を%1に少し分けますね、ゆっくり休んでくださいね～ (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2569"/>
+        <location filename="../qml/yui.js" line="2638"/>
         <source>Warning! Unrecognized system command… %1, did you get the spell wrong? Try System Call, Inspect Entire Command List (・_・;)</source>
         <translation>警告！認識できないシステムコマンドです……%1、呪文を間違えていませんか？System Call, Inspect Entire Command List を試してみてください (・_・;)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2611"/>
+        <location filename="../qml/yui.js" line="2680"/>
         <source>Waiting for %1 to put Seedling on the desktop~</source>
         <translation>%1が Seedling をデスクトップに置くのを待っていますね～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2611"/>
-        <location filename="../qml/yui.js" line="2653"/>
-        <location filename="../qml/yui.js" line="2678"/>
+        <location filename="../qml/yui.js" line="2680"/>
+        <location filename="../qml/yui.js" line="2722"/>
+        <location filename="../qml/yui.js" line="2747"/>
         <source>you</source>
         <translation>あなた</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2614"/>
+        <location filename="../qml/yui.js" line="2683"/>
         <source>All written, Yui is checking that it runs properly</source>
         <translation>できました、ちゃんと動くかユイが確認しています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2617"/>
+        <location filename="../qml/yui.js" line="2686"/>
         <source>Yui is fixing it</source>
         <translation>ユイが修正しています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2617"/>
+        <location filename="../qml/yui.js" line="2686"/>
         <source>Hmm, something isn&apos;t quite right, Yui is working it out</source>
         <translation>うーん、どこかおかしいです、ユイが考えています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2620"/>
+        <location filename="../qml/yui.js" line="2689"/>
         <source>Yui is thinking how to make it</source>
         <translation>ユイがどう作るか考えています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2622"/>
+        <location filename="../qml/yui.js" line="2691"/>
         <source>Yui is changing it</source>
         <translation>ユイが直しています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2622"/>
+        <location filename="../qml/yui.js" line="2691"/>
         <source>Yui is writing the program</source>
         <translation>ユイがプログラムを書いています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2655"/>
+        <location filename="../qml/yui.js" line="2724"/>
         <source>All done! %1, take a look in Seedling~ If you like it, click ○ to keep it (｡･ω･｡)</source>
         <translation>できました！%1、Seedling で見てみてください～気に入ったら ○ を押して受け取ってくださいね (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2656"/>
+        <location filename="../qml/yui.js" line="2725"/>
         <source>Changed it~ %1, is this how you wanted it? (✿^‿^)</source>
         <translation>直しました～%1、こんな感じでどうですか？(✿^‿^)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2657"/>
+        <location filename="../qml/yui.js" line="2726"/>
         <source>Uu… it didn&apos;t work out this time (T_T) What went wrong is written in Seedling</source>
         <translation>うぅ……今回はうまくできませんでした (T_T) どこがダメだったかは Seedling に書いてあります</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2658"/>
+        <location filename="../qml/yui.js" line="2727"/>
         <source>Okay, Yui has stopped</source>
         <translation>はい、ユイは止まりました</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2659"/>
+        <location filename="../qml/yui.js" line="2728"/>
         <source>Then let&apos;s not make it this time, call Yui whenever you want to~</source>
         <translation>じゃあ今回はやめておきますね、作りたくなったらまたユイを呼んでください～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2662"/>
+        <location filename="../qml/yui.js" line="2731"/>
         <source>Mm… the &quot;Seedling&quot; authority deep in Yui&apos;s core is still asleep, so I can&apos;t plant it (｡･ω･｡)
 %1, install the Seedling package first to awaken it, then drag Seedling from the widget library onto the desktop, and call Yui to start growing~</source>
         <translation>うーん……ユイのコアの奥にある「Seedling（芽吹き）」の権限がまだ眠っていて、植えられないんです (｡･ω･｡)
 %1、まず Seedling のパッケージをインストールして目覚めさせて、Seedling をウィジェットライブラリからデスクトップにドラッグしてから、ユイを呼んでくださいね。そうしたら育て始められます～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2663"/>
+        <location filename="../qml/yui.js" line="2732"/>
         <source>The last widget is still growing, call Yui once it&apos;s grown~</source>
         <translation>前のウィジェットがまだ育っている途中です、育ったらまたユイを呼んでくださいね～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2664"/>
+        <location filename="../qml/yui.js" line="2733"/>
         <source>Seedling doesn&apos;t have an AI for writing code set up yet… take a look at Link in Seedling Settings~</source>
         <translation>Seedling にはまだコードを書く AI が設定されていません……Seedling Settings の Link を見てみてくださいね～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2665"/>
+        <location filename="../qml/yui.js" line="2734"/>
         <source>Going online isn&apos;t allowed, so this widget can&apos;t get data from the internet… if you want it online, turn on Network in Seedling Settings and call Yui again</source>
         <translation>ネット接続が許可されていないので、このウィジェットはネットのデータを取れません……つなげたいときは Seedling Settings で Network をオンにして、もう一度ユイを呼んでくださいね</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2666"/>
+        <location filename="../qml/yui.js" line="2735"/>
         <source>Uu… it didn&apos;t work out this time (T_T)</source>
         <translation>うぅ……今回はうまくできませんでした (T_T)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2675"/>
+        <location filename="../qml/yui.js" line="2744"/>
         <source>It goes online to get its data. </source>
         <translation>このウィジェットはネットからデータを取ってきますよ。</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2678"/>
+        <location filename="../qml/yui.js" line="2747"/>
         <source>But there&apos;s one thing to tell %1: %2</source>
         <translation>でも、%1にひとつお伝えしたいことがあります：%2</translation>
     </message>

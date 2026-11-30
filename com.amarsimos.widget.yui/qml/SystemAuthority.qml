@@ -343,7 +343,7 @@ NVG.Window {
                         SettingNote {
                             visible: authorityWindow.targetWidget.settingsHelp
                             besidePreferences: true
-                            text: qsTr("Yui tells you once a month when this month's tokens pass the budget, in thousands. 0: no budget.")
+                            text: qsTr("Yui tells you once a month when this month's tokens pass the budget, in thousands. 0: no budget. For reference: about 2000 for a few chats a day, 5000 for daily chats with Care on, 15000 or more for chatting all day; local models cost nothing.")
                         }
 
                     }

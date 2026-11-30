@@ -62,7 +62,7 @@
         <translation>要删除人格 %1 吗？</translation>
     </message>
     <message>
-        <location line="+133"/>
+        <location line="+136"/>
         <source>Seed Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -882,7 +882,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <location line="+18"/>
         <location line="+101"/>
         <source>Avatar</source>
@@ -1139,7 +1139,7 @@
         <translation>Mental Health Counseling</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+29"/>
         <location line="+376"/>
         <source>Bond</source>
         <translation>Bond</translation>
@@ -1573,7 +1573,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+29"/>
         <location line="+68"/>
         <source>Boss Raid</source>
         <translation type="unfinished"></translation>
@@ -1753,7 +1753,7 @@
         <translation>System Authority</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+31"/>
         <location line="+233"/>
         <source>Monitor</source>
         <translation type="unfinished"></translation>
@@ -1873,8 +1873,8 @@
     </message>
     <message>
         <location line="+12"/>
-        <source>Yui tells you once a month when this month&apos;s tokens pass the budget, in thousands. 0: no budget.</source>
-        <translation>本月用量超过预算时（单位：千 tokens），结衣每月提醒一次。0 为不设预算。</translation>
+        <source>Yui tells you once a month when this month&apos;s tokens pass the budget, in thousands. 0: no budget. For reference: about 2000 for a few chats a day, 5000 for daily chats with Care on, 15000 or more for chatting all day; local models cost nothing.</source>
+        <translation>本月 token 超出预算时，结衣每月提醒一次，单位是千。0：不设预算。参考：每天聊几句约 2000，每天聊天并开着关怀约 5000，整天聊天 15000 以上；本地模型不花钱。</translation>
     </message>
     <message>
         <location line="+18"/>
@@ -2307,7 +2307,7 @@
     <name>YuisHeart</name>
     <message>
         <location filename="../qml/YuisHeart.qml" line="+29"/>
-        <location line="+288"/>
+        <location line="+293"/>
         <location line="+32"/>
         <location line="+1"/>
         <source>Yui&apos;s Heart</source>
@@ -3109,7 +3109,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>好，那这次先不写了。</translation>
     </message>
     <message>
-        <location line="+1974"/>
+        <location line="+1968"/>
         <source>New messages</source>
         <translation>以下是新消息</translation>
     </message>
@@ -3139,7 +3139,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>System Authority</translation>
     </message>
     <message>
-        <location line="-2104"/>
+        <location line="-2098"/>
         <location line="+10"/>
         <location line="+61"/>
         <location line="+204"/>
@@ -3147,7 +3147,7 @@ Start Everything first, then ask Yui to search again!</source>
         <location line="+11"/>
         <location line="+2"/>
         <location line="+5"/>
-        <location line="+1798"/>
+        <location line="+1792"/>
         <source>Mental Health Counseling</source>
         <translation>Mental Health Counseling</translation>
     </message>
@@ -3157,19 +3157,19 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>对结衣说点什么……</translation>
     </message>
     <message>
-        <location line="-6246"/>
-        <location line="+6280"/>
+        <location line="-6240"/>
+        <location line="+6274"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-6287"/>
-        <location line="+6287"/>
+        <location line="-6281"/>
+        <location line="+6281"/>
         <source>Send</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4553"/>
+        <location line="-4547"/>
         <source>Restore default settings?</source>
         <translation>要恢复默认设置吗？</translation>
     </message>
@@ -3193,7 +3193,7 @@ Drag Seedling onto the desktop~</source>
 把 Seedling 拖到桌面上哦～</translation>
     </message>
     <message>
-        <location line="+2369"/>
+        <location line="+2363"/>
         <source>Reset Log</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3271,7 +3271,7 @@ Drag Seedling onto the desktop~</source>
         <translation>结衣</translation>
     </message>
     <message>
-        <location line="+444"/>
+        <location line="+482"/>
         <source>Play / Pause</source>
         <translation>播放 / 暂停</translation>
     </message>
@@ -3306,7 +3306,7 @@ Drag Seedling onto the desktop~</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+987"/>
+        <location line="+1018"/>
         <source>Mama</source>
         <translation>妈妈</translation>
     </message>
