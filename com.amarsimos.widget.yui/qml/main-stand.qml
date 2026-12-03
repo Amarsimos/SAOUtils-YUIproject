@@ -73,10 +73,13 @@ T.Widget {
         "keyOptional": true,
         "models": ["qwen3.5:9b", "qwen3:30b-a3b", "gemma4:e4b"]
     }, {
+        // Any OpenAI-compatible server, e.g. a local proxy in front of a coding CLI; most local ones
+        // take no key, so the key is optional here too.
         "id": "custom",
         "title": "Custom (OpenAI-compatible)",
         "format": "openai",
         "endpoint": "",
+        "keyOptional": true,
         "models": []
     }]
     // Model list of version 0.0.2, where settings.model was an index into it.
