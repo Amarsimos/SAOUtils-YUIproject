@@ -57,8 +57,8 @@ QtObject {
 
         port = null;
         var going = job;
-        if (going) {
-            going.silent = true;
+        if (going && (going.caller === given || going.connectionPort === given)) {
+            going.silent = going.caller === given;
             stop("MHCP-YUI went away");
 
         }
@@ -293,9 +293,12 @@ QtObject {
 
     // One request through the chosen connection: onDelta(soFar), onFinished(text, isError). Returns
     // {abort()}. timeout: no data for that long ends it.
-    function ask(system, user, onDelta, onFinished) {
-        if (connectionKind() === "yui")
-            return yui.ask(system, user, writingModel(), onDelta, onFinished);
+    function ask(system, user, onDelta, onFinished, connection) {
+        if (!connection && connectionKind() === "yui")
+            connection = { "port": yui, "model": writingModel() };
+
+        if (connection && connection.port)
+            return connection.port.ask(system, user, connection.model, onDelta, onFinished);
 
         var timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 240000 }", bench);
         var finished = false;
@@ -430,6 +433,8 @@ QtObject {
 
     function write(request, onProgress, onDone, options) {
         var isTest = !!options && Object.prototype.hasOwnProperty.call(options, "fakeReplies");
+        var caller = options && options.local === true ? null : port;
+        var fromYui = !!caller;
         var widget = isTest ? options.targetWidget : target();
         if (!widget || widgets.indexOf(widget) === -1) {
             onDone("missing", "no Seedling widget on the desktop", "");
@@ -448,6 +453,9 @@ QtObject {
         // writes only once it is (every way of writing: the workbench, MHCP-YUI, the tests).
         if (!disclaimerAccepted()) {
             askDisclaimer(function(accepted) {
+                if (fromYui && (!caller || caller !== port))
+                    return;
+
                 if (accepted)
                     write(request, onProgress, onDone, options);
                 else
@@ -457,6 +465,8 @@ QtObject {
         }
         var keys = yuiKeys();
         var replies = isTest && Array.isArray(options.fakeReplies) ? options.fakeReplies.slice() : [];
+        var connection = !isTest && connectionKind() === "yui"
+            ? { "port": yui, "model": writingModel() } : {};
         var current = currentCode(widget);
         var editing = current.trim() !== "";
         var extra = Writer.styleNote(writingStyle()) + Writer.templateNote(editing ? "" : templateFor(request));
@@ -477,6 +487,8 @@ QtObject {
             "silent": false,
             "finished": false,
             "finish": null,
+            "caller": caller,
+            "connectionPort": connection.port || null,
             "stopMessage": editing ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench")
         };
         var active = function() {
@@ -653,7 +665,7 @@ QtObject {
             };
             current_job.handle = isTest
                 ? fakeAnswer(replies.shift(), onDelta, onAnswer)
-                : ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing, languageCode), onDelta, onAnswer);
+                : ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing, languageCode), onDelta, onAnswer, connection);
         };
         ticker.triggered.connect(progress);
         ticker.start();
@@ -671,7 +683,7 @@ QtObject {
             if (onDone)
                 onDone(message, kind === "done" || kind === "edited");
 
-        });
+        }, { "local": true });
     }
 
     function register(widget) {

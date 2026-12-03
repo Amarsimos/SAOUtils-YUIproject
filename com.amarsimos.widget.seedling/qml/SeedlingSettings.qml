@@ -62,8 +62,9 @@ NVG.Window {
         if (activeScan)
             return;
 
-        var port = ownConnection ? null : Link.Bench.yui;
-        var config = port ? null : Link.Bench.ownConfig();
+        var usingYui = !ownConnection;
+        var port = usingYui ? Link.Bench.yui : null;
+        var config = usingYui ? null : Link.Bench.ownConfig();
         var scan = { "finished": false, "handle": null, "timer": null };
         activeScan = scan;
         scanning = true;
@@ -73,8 +74,8 @@ NVG.Window {
                 return;
 
             clearScan();
-            if (port) {
-                if (Link.Bench.yui !== port) {
+            if (usingYui) {
+                if (!port || Link.Bench.yui !== port) {
                     scanStatus = "";
                     return;
                 }
@@ -87,7 +88,7 @@ NVG.Window {
             scanStatus = models ? qsTr("Found %1 core(s).").arg(models.length) : qsTr("Scan failed: %1").arg(error);
         };
         try {
-            if (port) {
+            if (usingYui) {
                 scan.handle = port.scanModels(finish);
             } else {
                 scan.handle = Api.listModels(config, finish);
@@ -1220,6 +1221,7 @@ NVG.Window {
         Link.Bench.write("(test) " + kind, null, function(result, message) {
             console.log("Seedling test: " + kind + " - " + result + ", " + message);
         }, {
+            "local": true,
             "targetWidget": targetWidget,
             "fakeReplies": replies
         });
