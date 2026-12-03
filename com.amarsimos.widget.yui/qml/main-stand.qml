@@ -6445,19 +6445,20 @@ T.Widget {
 
                     // "..." (a reply on its way) is not a message: it shows without popping up; the window pops
                     // up with the message sound once the text arrives. The user's own messages pop up the same
-                    // way, without the sound.
+                    // way, without the sound. While the chat is collapsed the bubble next to Yui plays the sound
+                    // instead (only once); with the launcher closed there is no bubble, so the chat plays it.
                     readonly property bool pending: model.pending
 
                     onPendingChanged: {
                         if (!pending && widget.chatReady)
-                            messageWindow.popUp(!messageItem.fromUser && widget.messageSounds);
+                            messageWindow.popUp(!messageItem.fromUser && widget.messageSounds && (widget.showChat || widget.launcherClosed));
 
                     }
                     // Every message added after start-up pops up (several can be added at once, e.g.
                     // the user's message and Yui's "..."); the user's without a sound.
                     Component.onCompleted: {
                         if (widget.chatReady && index >= widget.firstNewMessage && !pending)
-                            messageWindow.popUp(!messageItem.fromUser && widget.messageSounds);
+                            messageWindow.popUp(!messageItem.fromUser && widget.messageSounds && (widget.showChat || widget.launcherClosed));
 
                     }
                 }
