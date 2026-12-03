@@ -3206,381 +3206,366 @@ Seedling をデスクトップにドラッグしてくださいね～</translati
 <context>
     <name>yui</name>
     <message>
-        <location filename="../qml/yui.js" line="338"/>
+        <location filename="../qml/yui.js" line="339"/>
         <source>Input box commands (not sent to Yui):</source>
         <translation>入力欄のコマンド（ユイには送られません）：</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="338"/>
+        <location filename="../qml/yui.js" line="339"/>
         <source>/console: open System Console</source>
         <translation>/console：System Console を開く</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="338"/>
+        <location filename="../qml/yui.js" line="339"/>
         <source>/console page: open it at a page; the page is status, records, memories or operations (or its number 1–5)</source>
         <translation>/console ページ：そのページで開く。ページは status、records、memories、operations（番号 1–5 でも可）</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="338"/>
+        <location filename="../qml/yui.js" line="339"/>
         <source>/help: show this help</source>
         <translation>/help：この説明を表示</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="338"/>
-        <source>Sacred Arts (easter egg, Yui will answer):</source>
-        <translation>神聖術（隠し要素、ユイが応えます）：</translation>
-    </message>
-    <message>
-        <location filename="../qml/yui.js" line="338"/>
-        <source>System Call, Inspect Entire Command List: see every system command</source>
-        <translation>System Call, Inspect Entire Command List：すべてのシステムコマンドを見る</translation>
-    </message>
-    <message>
-        <location filename="../qml/yui.js" line="338"/>
-        <source>For example System Call, Generate Luminous Element</source>
-        <translation>例：System Call, Generate Luminous Element</translation>
-    </message>
-    <message>
-        <location filename="../qml/yui.js" line="338"/>
+        <location filename="../qml/yui.js" line="339"/>
         <source>/seedling: open the workbench of the Seedling widget on the desktop; /seedling 2 opens No. 2 when there are several</source>
         <translation>/seedling：デスクトップ上の Seedling ウィジェットのワークベンチを開く。複数ある場合は /seedling 2 で No. 2 を開く</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="345"/>
+        <location filename="../qml/yui.js" line="346"/>
         <source>There is no Seedling widget No. %1.</source>
         <translation>No. %1 の Seedling ウィジェットはありません。</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="346"/>
+        <location filename="../qml/yui.js" line="347"/>
         <source>Seedling widgets on the desktop:</source>
         <translation>デスクトップ上の Seedling ウィジェット：</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="350"/>
+        <location filename="../qml/yui.js" line="351"/>
         <source>Type /seedling and its number (e.g. /seedling 2) to open its workbench.</source>
         <translation>/seedling と番号（例：/seedling 2）を入力すると、そのワークベンチが開きます。</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="367"/>
+        <location filename="../qml/yui.js" line="368"/>
         <source>Welcome to MHCP-YUI.</source>
         <translation>MHCP-YUI へようこそ。</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="367"/>
+        <location filename="../qml/yui.js" line="368"/>
         <source>Type /console to open System Console and see you and this computer through Yui&apos;s eyes: status, records, memories, operations.</source>
         <translation>/console と入力すると System Console が開き、ユイから見たあなたとこのパソコン（状態、記録、記憶、操作）を確認できます。</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="367"/>
+        <location filename="../qml/yui.js" line="368"/>
         <source>Type /help to see all input box commands.</source>
         <translation>/help と入力すると入力欄のコマンドがすべて表示されます。</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="698"/>
+        <location filename="../qml/yui.js" line="699"/>
         <source>Yui</source>
         <translation>ユイ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1180"/>
+        <location filename="../qml/yui.js" line="1181"/>
         <source>Play / Pause</source>
         <translation>再生 / 一時停止</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1181"/>
+        <location filename="../qml/yui.js" line="1182"/>
         <source>Next track</source>
         <translation>次の曲</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1182"/>
+        <location filename="../qml/yui.js" line="1183"/>
         <source>Previous track</source>
         <translation>前の曲</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1183"/>
+        <location filename="../qml/yui.js" line="1184"/>
         <source>Volume +</source>
         <translation>音量 +</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1184"/>
+        <location filename="../qml/yui.js" line="1185"/>
         <source>Volume −</source>
         <translation>音量 −</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1185"/>
+        <location filename="../qml/yui.js" line="1186"/>
         <source>Mute</source>
         <translation>ミュート</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="1186"/>
+        <location filename="../qml/yui.js" line="1187"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2204"/>
+        <location filename="../qml/yui.js" line="2205"/>
         <source>Mama</source>
         <translation>ママ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2204"/>
+        <location filename="../qml/yui.js" line="2205"/>
         <source>Papa</source>
         <translation>パパ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2520"/>
+        <location filename="../qml/yui.js" line="2521"/>
         <source>Mm…%1? Yui was just resting~ (｡･ω･｡)</source>
         <translation>うーん……%1？ユイ、ちょっと休んでいました～ (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2520"/>
+        <location filename="../qml/yui.js" line="2521"/>
         <source>Haah—welcome back, %1! Yui has finished rebooting! (≧◡≦)</source>
         <translation>ふぁ——おかえりなさい、%1！ユイ、再起動完了です！(≧◡≦)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2520"/>
+        <location filename="../qml/yui.js" line="2521"/>
         <source>Hm…? It&apos;s %1! Yui wasn&apos;t asleep, just on standby~ (〃▽〃)</source>
         <translation>ん……？%1ですね！ユイは寝てなんかいませんよ、待機していただけです～ (〃▽〃)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2520"/>
+        <location filename="../qml/yui.js" line="2521"/>
         <source>System wake-up complete! %1, is there anything Yui can help with? (o^▽^o)</source>
         <translation>システム起動完了です！%1、ユイにお手伝いできることはありますか？(o^▽^o)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2525"/>
+        <location filename="../qml/yui.js" line="2526"/>
         <source>Luminous</source>
         <translation>光素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2526"/>
+        <location filename="../qml/yui.js" line="2527"/>
         <source>Thermal</source>
         <translation>熱素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2527"/>
+        <location filename="../qml/yui.js" line="2528"/>
         <source>Cryogenic</source>
         <translation>凍素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2528"/>
+        <location filename="../qml/yui.js" line="2529"/>
         <source>Aerial</source>
         <translation>風素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2529"/>
+        <location filename="../qml/yui.js" line="2530"/>
         <source>Aqueous</source>
         <translation>晶素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2530"/>
+        <location filename="../qml/yui.js" line="2531"/>
         <source>Metallic</source>
         <translation>鋼素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2531"/>
+        <location filename="../qml/yui.js" line="2532"/>
         <source>Umbra</source>
         <translation>闇素</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2536"/>
+        <location filename="../qml/yui.js" line="2537"/>
         <source>Sacred Arts</source>
         <translation>神聖術</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2538"/>
+        <location filename="../qml/yui.js" line="2539"/>
         <source>Sword Skills</source>
         <translation>ソードスキル</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2538"/>
+        <location filename="../qml/yui.js" line="2539"/>
         <source>Papa · Kirito</source>
         <translation>パパ · キリト</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2538"/>
+        <location filename="../qml/yui.js" line="2539"/>
         <source>Mama · Asuna</source>
         <translation>ママ · アスナ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2555"/>
+        <location filename="../qml/yui.js" line="2556"/>
         <source>Eh? Starburst Stream is Papa&apos;s dual-wielding sword skill… For you, %1, the Mother&apos;s Rosario Yuuki left behind is your sword skill~ (｡•ᴗ-)</source>
         <translation>えっ？Starburst Stream はパパの二刀流ソードスキルですよ……%1には、ユウキさんが遺してくれた Mother&apos;s Rosario がありますよ～ (｡•ᴗ-)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2555"/>
+        <location filename="../qml/yui.js" line="2556"/>
         <source>Eh? Mother&apos;s Rosario is the sword skill Yuuki gave to Mama, only Mama can use it~ %1&apos;s signature move is Starburst Stream, right? (・ω・)</source>
         <translation>えっ？Mother&apos;s Rosario はユウキさんがママに託したソードスキルで、ママにしか使えないんですよ～%1の得意技は Starburst Stream ですよね？(・ω・)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2562"/>
+        <location filename="../qml/yui.js" line="2563"/>
         <source>Starburst Stream——!! ✧ The sixteen-hit dual-wielding combo! In the boss room on the 74th floor, %1 beat The Gleam Eyes all alone with this, right? Yui watched it so many times in Cardinal&apos;s battle records… so cool! (≧▽≦)</source>
         <translation>Starburst Stream——！！✧ 二刀流の十六連撃！第74層のボス部屋で、%1はこの技でひとりで The Gleam Eyes を倒したんですよね？ユイ、カーディナルの戦闘記録で何度も見ました……やっぱりかっこいいです！(≧▽≦)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2562"/>
+        <location filename="../qml/yui.js" line="2563"/>
         <source>Mother&apos;s Rosario——! ✧ Yuuki&apos;s eleven-hit combo… every strike is carved into my heart. %1, please treasure this sword skill (｡•́︿•̀｡)</source>
         <translation>Mother&apos;s Rosario——！✧ ユウキさんの十一連撃……一撃一撃が心に刻まれています。%1、このソードスキル、大切にしてくださいね (｡•́︿•̀｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2575"/>
+        <location filename="../qml/yui.js" line="2576"/>
         <source>Hm? You only said half the spell~ %1, what&apos;s the command after it? (・ω・)</source>
         <translation>ん？呪文が半分だけですよ～%1、そのあとのコマンドは何ですか？(・ω・)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2582"/>
+        <location filename="../qml/yui.js" line="2583"/>
         <source>System command list, open——! ✧ All the spells and sword skills are in the window, take your time, %1~ (๑•̀ㅂ•́)و</source>
         <translation>システムコマンド一覧、展開——！✧ 呪文もソードスキルも全部ウィンドウに出しました、%1、ゆっくり見てくださいね～ (๑•̀ㅂ•́)و</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2592"/>
+        <location filename="../qml/yui.js" line="2593"/>
         <source>Beep——! %1 element generated! ✧ %2&apos;s Sacred Arts are amazing! (≧◡≦)</source>
         <translation>ピッ——！%1因子、生成成功です！✧ %2の神聖術、すごいです！(≧◡≦)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2601"/>
+        <location filename="../qml/yui.js" line="2602"/>
         <source>Discharge——!! ✧✧ Phew… %1, be careful not to hurt yourself~ (｀・ω・´)</source>
         <translation>発射——！！✧✧ ふぅ……%1、ケガしないように気をつけてくださいね～ (｀・ω・´)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2609"/>
+        <location filename="../qml/yui.js" line="2610"/>
         <source>Burst Element——! ✧ Bang! S-so bright… %1, Yui&apos;s eyes are all dazzled (&gt;_&lt;)</source>
         <translation>Burst Element——！✧ パァン！ま、まぶしい……%1、ユイの目がチカチカします (&gt;_&lt;)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2618"/>
+        <location filename="../qml/yui.js" line="2619"/>
         <source>Enhance Armament——! ✧ Armament Full Control Art, activate! Yui feels power filling her whole body~ (ง •̀_•́)ง</source>
         <translation>Enhance Armament——！✧ 武装完全支配術、発動！ユイの全身に力がみなぎってきます～ (ง •̀_•́)ง</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2627"/>
+        <location filename="../qml/yui.js" line="2628"/>
         <source>Release Recollection——!! ✧✧ Memory Release Art! Waah, s-such strong power… %1, Yui can barely stay on her feet (&gt;_&lt;)</source>
         <translation>Release Recollection——！！✧✧ 記憶解放術！うわぁ、す、すごい力……%1、ユイ、立っていられないです (&gt;_&lt;)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2636"/>
+        <location filename="../qml/yui.js" line="2637"/>
         <source>RAM</source>
         <translation>メモリ</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2643"/>
+        <location filename="../qml/yui.js" line="2644"/>
         <source>Transfer Durability——! ✧ This computer&apos;s durability used: %1. Yui is sharing a little of her durability with %2, so rest well~ (｡･ω･｡)</source>
         <translation>天命転移——！✧ このパソコンの天命消耗：%1。ユイの天命を%2に少し分けますね、ゆっくり休んでくださいね～ (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2643"/>
+        <location filename="../qml/yui.js" line="2644"/>
         <source>, </source>
         <translation>、</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2643"/>
+        <location filename="../qml/yui.js" line="2644"/>
         <source>Transfer Durability——! ✧ Yui is sharing a little of her durability with %1, so rest well~ (｡･ω･｡)</source>
         <translation>天命転移——！✧ ユイの天命を%1に少し分けますね、ゆっくり休んでくださいね～ (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2651"/>
+        <location filename="../qml/yui.js" line="2652"/>
         <source>Warning! Unrecognized system command… %1, did you get the spell wrong? Try System Call, Inspect Entire Command List (・_・;)</source>
         <translation>警告！認識できないシステムコマンドです……%1、呪文を間違えていませんか？System Call, Inspect Entire Command List を試してみてください (・_・;)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2693"/>
+        <location filename="../qml/yui.js" line="2694"/>
         <source>Waiting for %1 to put Seedling on the desktop~</source>
         <translation>%1が Seedling をデスクトップに置くのを待っていますね～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2693"/>
-        <location filename="../qml/yui.js" line="2735"/>
-        <location filename="../qml/yui.js" line="2760"/>
+        <location filename="../qml/yui.js" line="2694"/>
+        <location filename="../qml/yui.js" line="2736"/>
+        <location filename="../qml/yui.js" line="2761"/>
         <source>you</source>
         <translation>あなた</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2696"/>
+        <location filename="../qml/yui.js" line="2697"/>
         <source>All written, Yui is checking that it runs properly</source>
         <translation>できました、ちゃんと動くかユイが確認しています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2699"/>
+        <location filename="../qml/yui.js" line="2700"/>
         <source>Yui is fixing it</source>
         <translation>ユイが修正しています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2699"/>
+        <location filename="../qml/yui.js" line="2700"/>
         <source>Hmm, something isn&apos;t quite right, Yui is working it out</source>
         <translation>うーん、どこかおかしいです、ユイが考えています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2702"/>
+        <location filename="../qml/yui.js" line="2703"/>
         <source>Yui is thinking how to make it</source>
         <translation>ユイがどう作るか考えています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2704"/>
+        <location filename="../qml/yui.js" line="2705"/>
         <source>Yui is changing it</source>
         <translation>ユイが直しています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2704"/>
+        <location filename="../qml/yui.js" line="2705"/>
         <source>Yui is writing the program</source>
         <translation>ユイがプログラムを書いています</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2737"/>
+        <location filename="../qml/yui.js" line="2738"/>
         <source>All done! %1, take a look in Seedling~ If you like it, click ○ to keep it (｡･ω･｡)</source>
         <translation>できました！%1、Seedling で見てみてください～気に入ったら ○ を押して受け取ってくださいね (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2738"/>
+        <location filename="../qml/yui.js" line="2739"/>
         <source>Changed it~ %1, is this how you wanted it? (✿^‿^)</source>
         <translation>直しました～%1、こんな感じでどうですか？(✿^‿^)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2739"/>
+        <location filename="../qml/yui.js" line="2740"/>
         <source>Uu… it didn&apos;t work out this time (T_T) What went wrong is written in Seedling</source>
         <translation>うぅ……今回はうまくできませんでした (T_T) どこがダメだったかは Seedling に書いてあります</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2740"/>
+        <location filename="../qml/yui.js" line="2741"/>
         <source>Okay, Yui has stopped</source>
         <translation>はい、ユイは止まりました</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2741"/>
+        <location filename="../qml/yui.js" line="2742"/>
         <source>Then let&apos;s not make it this time, call Yui whenever you want to~</source>
         <translation>じゃあ今回はやめておきますね、作りたくなったらまたユイを呼んでください～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2744"/>
+        <location filename="../qml/yui.js" line="2745"/>
         <source>Mm… the &quot;Seedling&quot; authority deep in Yui&apos;s core is still asleep, so I can&apos;t plant it (｡･ω･｡)
 %1, install the Seedling package first to awaken it, then drag Seedling from the widget library onto the desktop, and call Yui to start growing~</source>
         <translation>うーん……ユイのコアの奥にある「Seedling（芽吹き）」の権限がまだ眠っていて、植えられないんです (｡･ω･｡)
 %1、まず Seedling のパッケージをインストールして目覚めさせて、Seedling をウィジェットライブラリからデスクトップにドラッグしてから、ユイを呼んでくださいね。そうしたら育て始められます～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2745"/>
+        <location filename="../qml/yui.js" line="2746"/>
         <source>The last widget is still growing, call Yui once it&apos;s grown~</source>
         <translation>前のウィジェットがまだ育っている途中です、育ったらまたユイを呼んでくださいね～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2746"/>
+        <location filename="../qml/yui.js" line="2747"/>
         <source>Seedling doesn&apos;t have an AI for writing code set up yet… take a look at Link in Seedling Settings~</source>
         <translation>Seedling にはまだコードを書く AI が設定されていません……Seedling Settings の Link を見てみてくださいね～</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2747"/>
+        <location filename="../qml/yui.js" line="2748"/>
         <source>Going online isn&apos;t allowed, so this widget can&apos;t get data from the internet… if you want it online, turn on Network in Seedling Settings and call Yui again</source>
         <translation>ネット接続が許可されていないので、このウィジェットはネットのデータを取れません……つなげたいときは Seedling Settings で Network をオンにして、もう一度ユイを呼んでくださいね</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2748"/>
+        <location filename="../qml/yui.js" line="2749"/>
         <source>Uu… it didn&apos;t work out this time (T_T)</source>
         <translation>うぅ……今回はうまくできませんでした (T_T)</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2757"/>
+        <location filename="../qml/yui.js" line="2758"/>
         <source>It goes online to get its data. </source>
         <translation>このウィジェットはネットからデータを取ってきますよ。</translation>
     </message>
     <message>
-        <location filename="../qml/yui.js" line="2760"/>
+        <location filename="../qml/yui.js" line="2761"/>
         <source>But there&apos;s one thing to tell %1: %2</source>
         <translation>でも、%1にひとつお伝えしたいことがあります：%2</translation>
     </message>

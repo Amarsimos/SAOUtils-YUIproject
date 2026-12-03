@@ -3206,7 +3206,7 @@ Drag Seedling onto the desktop~</source>
 <context>
     <name>yui</name>
     <message>
-        <location filename="../qml/yui.js" line="+338"/>
+        <location filename="../qml/yui.js" line="+339"/>
         <source>Input box commands (not sent to Yui):</source>
         <translation>输入框命令（不会发给结衣）：</translation>
     </message>
@@ -3224,21 +3224,6 @@ Drag Seedling onto the desktop~</source>
         <location line="+0"/>
         <source>/help: show this help</source>
         <translation>/help：显示这份说明</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>Sacred Arts (easter egg, Yui will answer):</source>
-        <translation>神圣术（彩蛋，结衣会回应）：</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>System Call, Inspect Entire Command List: see every system command</source>
-        <translation>System Call, Inspect Entire Command List：查看全部系统指令</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>For example System Call, Generate Luminous Element</source>
-        <translation>例如 System Call, Generate Luminous Element</translation>
     </message>
     <message>
         <location line="+0"/>
