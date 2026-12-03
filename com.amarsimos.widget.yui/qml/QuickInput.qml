@@ -36,7 +36,7 @@ NVG.Window {
         if (done)
             close();
         else
-            message.text = mode === "alarm" ? qsTr("Write what to remind of, and the time as 08:00, 明天 08:00, 周五 15:00, 每天 23:00 or +30.") : qsTr("Write something first.");
+            message.text = mode === "alarm" ? qsTr("Write what to remind of, and the time as 08:00, tomorrow 08:00, Fri 15:00, daily 23:00 or +30.") : qsTr("Write something first.");
     }
 
     function addAlarm(time) {
@@ -118,7 +118,7 @@ NVG.Window {
                     id: alarmTime
 
                     Layout.fillWidth: true
-                    placeholderText: qsTr("08:00 / 明天 8:00 / 周五 15:00")
+                    placeholderText: qsTr("08:00 / tomorrow 8:00 / Fri 15:00")
                     selectByMouse: true
                     onAccepted: quick.addAlarm(text.trim())
                 }

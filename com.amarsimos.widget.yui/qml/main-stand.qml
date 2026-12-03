@@ -3432,8 +3432,15 @@ T.Widget {
     // Seedling's Send to Yui (its port's fixWidget): the chat opens with the request in it, and the
     // code flow fixes the widget (no chat request deciding it). While a widget is being written: sent
     // as a message.
-    function seedlingFix(problems) {
+    // options (optional, from Seedling's port): its Writing test, {fakeReplies, targetWidget}. A test
+    // only ever uses its built-in replies: when Seedling is missing or busy it ends here, never sent to
+    // the chat as an ordinary message (that would be a real AI request).
+    function seedlingFix(problems, options) {
+        var test = !!(options && options.fakeReplies);
         var text = Yui.SEEDLING_FIX_PREFIX + "\n" + String(problems || "").trim();
+        if (test && (!seedlingBench() || seedlingJob || seedlingWaiting))
+            return ;
+
         if (!seedlingBench() || seedlingJob)
             return sendToChat(text);
 
@@ -3442,7 +3449,7 @@ T.Widget {
 
         appendMessage("user", text, false, true);
         afterUserMessage(function() {
-            seedlingStart("修好这些问题：\n" + String(problems || "").trim());
+            seedlingStart("修好这些问题：\n" + String(problems || "").trim(), undefined, options);
         });
     }
 
@@ -4063,14 +4070,18 @@ T.Widget {
     // written (the chat's Send turns into Stop).
     property var seedlingJob: null
 
-    function seedlingWrite(request, onDone, onProgress, retried) {
+    // options (optional): Seedling's Writing test (seedlingFix), handed to Bench.write as is. A test is
+    // not retried while Seedling loads and never asks for a widget to be placed: it ends "missing", also
+    // when its target widget is no longer on the desktop.
+    function seedlingWrite(request, onDone, onProgress, retried, options) {
+        var test = !!(options && options.fakeReplies);
         var bench = seedlingBench();
         // Installed but still loading (enabled again a moment ago): asked once more a second later.
-        if (!bench && !retried && seedlingLoading) {
+        if (!bench && !retried && seedlingLoading && !test) {
             var later = Qt.createQmlObject("import QtQuick 2.12; Timer { interval: 1000 }", widget);
             later.triggered.connect(function() {
                 later.destroy();
-                seedlingWrite(request, onDone, onProgress, true);
+                seedlingWrite(request, onDone, onProgress, true, options);
             });
             later.start();
             return ;
@@ -4078,6 +4089,17 @@ T.Widget {
         if (!bench || !bench.write)
             return onDone("Seedling 没有安装", false, "missing");
 
+        if (test) {
+            var placed = false;
+            for (var i = 0; i < bench.widgets.length; i++) {
+                if (bench.widgets[i] === options.targetWidget)
+                    placed = true;
+
+            }
+            if (!placed)
+                return onDone("Seedling 的测试目标不在了", false, "missing");
+
+        }
         if (bench.widgets.length === 0)
             return seedlingAskPlace(request, onDone, onProgress);
 
@@ -4095,7 +4117,7 @@ T.Widget {
             logOperation("seedling", request, ok ? "done" : "failed");
             // What Seedling made of the code (info), never read from the code here.
             onDone(message, ok, kind, ok ? Yui.seedlingExtra(info, userTitle()) : "");
-        });
+        }, options);
     }
 
     // Seedling was set up before Yui (its own Link settings) and Yui has no connection yet: she takes
@@ -4338,7 +4360,8 @@ T.Widget {
         return seedlingBench() || NVG.Resources.resolve(seedlingAddress) ? "" : "missing";
     }
 
-    function seedlingStart(request, at) {
+    // options (optional): Seedling's Writing test, passed on to seedlingWrite (seedlingFix).
+    function seedlingStart(request, at, options) {
         var said = seedlingSay(at);
         if (seedlingJob || seedlingWaiting)
             return said.end(Yui.seedlingChatLine("busy", userTitle()));
@@ -4347,7 +4370,7 @@ T.Widget {
             said.end(Yui.seedlingChatLine(kind, userTitle()) + (extra ? "\n" + extra : ""));
         }, function(state) {
             said.update(Yui.seedlingNoteLine(state, userTitle()));
-        });
+        }, false, options);
     }
 
     // Stop (Seedling's workbench): ends the request being written; what was written stays.

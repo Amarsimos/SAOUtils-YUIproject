@@ -13,6 +13,9 @@ QtObject {
     // MHCP-YUI (main-stand.qml); null (or destroyed) once she is gone.
     property var yui: null
     readonly property int linkVersion: 1
+    // fixWidget takes Seedling's test options (built-in replies; never a real AI request). Seedling runs
+    // its Writing test through Yui only when this is true, so an older Yui never turns a test real.
+    readonly property bool supportsSeedlingTestOptions: true
 
     // Runs call(yui) while she is there, else (or when it throws) returns fallback.
     function withYui(call, fallback) {
@@ -95,9 +98,10 @@ QtObject {
     }
 
     // Send to Yui: the chat opens and she fixes the widget (problems: the workbench's list).
-    function fixWidget(problems) {
+    // options (optional): Seedling's test, {fakeReplies, targetWidget}, passed on to Bench.write.
+    function fixWidget(problems, options) {
         withYui(function(her) {
-            her.seedlingFix(problems);
+            her.seedlingFix(problems, options);
         });
     }
 
