@@ -209,21 +209,35 @@ NVG.Window {
 
     // SAO Utils' alert box (OK / Cancel), as Reset's.
     function askStyle(text, onOk, onCancel) {
+        var done = false;
+        var finish = function(accepted) {
+            if (done)
+                return;
+
+            done = true;
+            if (accepted)
+                onOk();
+            else if (onCancel)
+                onCancel();
+        };
         try {
             var answer = NVG.SystemCall.messageBox({
                 "title": "Alert",
                 "text": text,
                 "modal": true
             });
-            if (answer && typeof answer.then === "function")
+            if (answer && typeof answer.then === "function") {
                 answer.then(function(result) {
-                if (result !== false && result !== 0)
-                    onOk();
-                else if (onCancel)
-                    onCancel();
-            });
+                    finish(result !== false && result !== 0);
+                }, function() {
+                    finish(false);
+                });
+            } else {
+                finish(false);
+            }
         } catch (e) {
             console.log("Seedling: cannot ask:", e);
+            finish(false);
         }
     }
 
