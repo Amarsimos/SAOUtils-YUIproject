@@ -272,12 +272,16 @@ function request(config, system, user, maxTokens, onDelta, onFinished) {
             finish("the answer could not be read: " + e.message, true);
         }
     };
-    http.open("POST", parts.url);
-    http.setRequestHeader("Content-Type", "application/json");
-    parts.headers.forEach(function(h) {
-        http.setRequestHeader(h[0], h[1]);
-    });
-    http.send(JSON.stringify(parts.body));
+    try {
+        http.open("POST", parts.url);
+        http.setRequestHeader("Content-Type", "application/json");
+        parts.headers.forEach(function(h) {
+            http.setRequestHeader(h[0], h[1]);
+        });
+        http.send(JSON.stringify(parts.body));
+    } catch (e) {
+        finish(qsTr("The request could not be started: %1").arg(e.message), true);
+    }
     return {
         "abort": function() {
             if (done)
@@ -364,23 +368,31 @@ function listModels(config, onFinished) {
             finish(null, "the answer could not be read: " + e.message);
         }
     };
-    http.open("GET", modelsUrl(config));
-    if (p.format === "gemini") {
-        http.setRequestHeader("x-goog-api-key", key);
-    } else if (p.format === "anthropic") {
-        http.setRequestHeader("x-api-key", key);
-        http.setRequestHeader("anthropic-version", "2023-06-01");
-    } else if (key) {
-        http.setRequestHeader("Authorization", "Bearer " + key);
+    try {
+        http.open("GET", modelsUrl(config));
+        if (p.format === "gemini") {
+            http.setRequestHeader("x-goog-api-key", key);
+        } else if (p.format === "anthropic") {
+            http.setRequestHeader("x-api-key", key);
+            http.setRequestHeader("anthropic-version", "2023-06-01");
+        } else if (key) {
+            http.setRequestHeader("Authorization", "Bearer " + key);
+        }
+        http.send();
+    } catch (e) {
+        finish(null, qsTr("The request could not be started: %1").arg(e.message));
     }
-    http.send();
     return {
         "abort": function() {
             if (done)
                 return ;
 
-            http.abort();
-            finish(null, "timed out");
+            http.onreadystatechange = null;
+            try {
+                http.abort();
+            } finally {
+                finish(null, "timed out");
+            }
         }
     };
 }

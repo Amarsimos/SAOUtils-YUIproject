@@ -311,10 +311,12 @@ QtObject {
             timer.destroy();
             onFinished(text, isError);
         });
-        timer.triggered.connect(function() {
-            handle.abort();
-        });
-        timer.start();
+        if (!finished) {
+            timer.triggered.connect(function() {
+                handle.abort();
+            });
+            timer.start();
+        }
         return handle;
     }
 

@@ -53,43 +53,81 @@ NVG.Window {
     readonly property var scanned: (scannedRevision, Link.Bench.setting("scanned_models", {}))
     property bool scanning: false
     property string scanStatus: ""
+    property var activeScan: null
 
     // "Same as Yui's chat": the first core with MHCP-YUI (stored as "").
     readonly property string sameAsChat: qsTr("Same as Yui's chat") + (yuiModels && yuiModels.chatModel ? " (" + yuiModels.chatModel + ")" : "")
 
     function scanCores() {
-        if (!ownConnection) {
-            scanning = true;
-            scanStatus = qsTr("Scanning...");
-            Link.Bench.yui.scanModels(function(models, error) {
-                scanning = false;
-                yuiRevision++;
-                scanStatus = models ? qsTr("Found %1 core(s).").arg(models.length) : qsTr("Scan failed: %1").arg(error);
-            });
-            return ;
-        }
-        var config = Link.Bench.ownConfig();
-        var id = config.provider;
+        if (activeScan)
+            return;
+
+        var port = ownConnection ? null : Link.Bench.yui;
+        var config = port ? null : Link.Bench.ownConfig();
+        var scan = { "finished": false, "handle": null, "timer": null };
+        activeScan = scan;
         scanning = true;
         scanStatus = qsTr("Scanning...");
-        var timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 30000 }", settingsWindow);
-        var handle = Api.listModels(config, function(models, error) {
-            timer.stop();
-            timer.destroy();
-            scanning = false;
-            if (!models) {
-                scanStatus = qsTr("Scan failed: %1").arg(error);
-                return ;
+        var finish = function(models, error) {
+            if (scan.finished)
+                return;
+
+            clearScan();
+            if (port) {
+                if (Link.Bench.yui !== port) {
+                    scanStatus = "";
+                    return;
+                }
+                yuiRevision++;
+            } else if (models) {
+                var all = JSON.parse(JSON.stringify(scanned));
+                all[config.provider] = models;
+                Link.Bench.setSetting("scanned_models", all);
             }
-            var all = JSON.parse(JSON.stringify(scanned));
-            all[id] = models;
-            Link.Bench.setSetting("scanned_models", all);
-            scanStatus = qsTr("Found %1 core(s).").arg(models.length);
-        });
-        timer.triggered.connect(function() {
-            handle.abort();
-        });
-        timer.start();
+            scanStatus = models ? qsTr("Found %1 core(s).").arg(models.length) : qsTr("Scan failed: %1").arg(error);
+        };
+        try {
+            if (port) {
+                scan.handle = port.scanModels(finish);
+            } else {
+                scan.handle = Api.listModels(config, finish);
+                if (!scan.finished) {
+                    scan.timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 30000 }", settingsWindow);
+                    scan.timer.triggered.connect(function() {
+                        scan.handle.abort();
+                    });
+                    scan.timer.start();
+                }
+            }
+        } catch (e) {
+            finish(null, e.message);
+        }
+    }
+
+    function clearScan() {
+        var scan = activeScan;
+        if (!scan)
+            return;
+
+        scan.finished = true;
+        activeScan = null;
+        scanning = false;
+        if (scan.timer) {
+            scan.timer.stop();
+            scan.timer.destroy();
+        }
+    }
+
+    function cancelScan() {
+        var scan = activeScan;
+        clearScan();
+        if (scan && scan.handle && typeof scan.handle.abort === "function") {
+            try {
+                scan.handle.abort();
+            } catch (e) {
+                console.log("Seedling: cannot cancel the scan:", e);
+            }
+        }
     }
 
     function restoreRegistry() {
@@ -385,9 +423,11 @@ NVG.Window {
     // A value typed but not yet entered (a number or text box still being edited) is committed first:
     // focus taken by the title bar, as gpbeta's own dialogs do.
     onClosing: {
+        cancelScan();
         titleBar.forceActiveFocus();
         destroy();
     }
+    Component.onDestruction: cancelScan()
 
     // As MHCP-YUI's settings windows: tabs (the last one shown is remembered), SAO Utils' own
     // preferences, notes under them, the test buttons in centered rows.
