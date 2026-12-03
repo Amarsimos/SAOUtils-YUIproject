@@ -53,43 +53,82 @@ NVG.Window {
     readonly property var scanned: (scannedRevision, Link.Bench.setting("scanned_models", {}))
     property bool scanning: false
     property string scanStatus: ""
+    property var activeScan: null
 
     // "Same as Yui's chat": the first core with MHCP-YUI (stored as "").
     readonly property string sameAsChat: qsTr("Same as Yui's chat") + (yuiModels && yuiModels.chatModel ? " (" + yuiModels.chatModel + ")" : "")
 
     function scanCores() {
-        if (!ownConnection) {
-            scanning = true;
-            scanStatus = qsTr("Scanning...");
-            Link.Bench.yui.scanModels(function(models, error) {
-                scanning = false;
-                yuiRevision++;
-                scanStatus = models ? qsTr("Found %1 core(s).").arg(models.length) : qsTr("Scan failed: %1").arg(error);
-            });
-            return ;
-        }
-        var config = Link.Bench.ownConfig();
-        var id = config.provider;
+        if (activeScan)
+            return;
+
+        var usingYui = !ownConnection;
+        var port = usingYui ? Link.Bench.yui : null;
+        var config = usingYui ? null : Link.Bench.ownConfig();
+        var scan = { "finished": false, "handle": null, "timer": null };
+        activeScan = scan;
         scanning = true;
         scanStatus = qsTr("Scanning...");
-        var timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 30000 }", settingsWindow);
-        var handle = Api.listModels(config, function(models, error) {
-            timer.stop();
-            timer.destroy();
-            scanning = false;
-            if (!models) {
-                scanStatus = qsTr("Scan failed: %1").arg(error);
-                return ;
+        var finish = function(models, error) {
+            if (scan.finished)
+                return;
+
+            clearScan();
+            if (usingYui) {
+                if (!port || Link.Bench.yui !== port) {
+                    scanStatus = "";
+                    return;
+                }
+                yuiRevision++;
+            } else if (models) {
+                var all = JSON.parse(JSON.stringify(scanned));
+                all[config.provider] = models;
+                Link.Bench.setSetting("scanned_models", all);
             }
-            var all = JSON.parse(JSON.stringify(scanned));
-            all[id] = models;
-            Link.Bench.setSetting("scanned_models", all);
-            scanStatus = qsTr("Found %1 core(s).").arg(models.length);
-        });
-        timer.triggered.connect(function() {
-            handle.abort();
-        });
-        timer.start();
+            scanStatus = models ? qsTr("Found %1 core(s).").arg(models.length) : qsTr("Scan failed: %1").arg(error);
+        };
+        try {
+            if (usingYui) {
+                scan.handle = port.scanModels(finish);
+            } else {
+                scan.handle = Api.listModels(config, finish);
+                if (!scan.finished) {
+                    scan.timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 30000 }", settingsWindow);
+                    scan.timer.triggered.connect(function() {
+                        scan.handle.abort();
+                    });
+                    scan.timer.start();
+                }
+            }
+        } catch (e) {
+            finish(null, e.message);
+        }
+    }
+
+    function clearScan() {
+        var scan = activeScan;
+        if (!scan)
+            return;
+
+        scan.finished = true;
+        activeScan = null;
+        scanning = false;
+        if (scan.timer) {
+            scan.timer.stop();
+            scan.timer.destroy();
+        }
+    }
+
+    function cancelScan() {
+        var scan = activeScan;
+        clearScan();
+        if (scan && scan.handle && typeof scan.handle.abort === "function") {
+            try {
+                scan.handle.abort();
+            } catch (e) {
+                console.log("Seedling: cannot cancel the scan:", e);
+            }
+        }
     }
 
     function restoreRegistry() {
@@ -170,21 +209,35 @@ NVG.Window {
 
     // SAO Utils' alert box (OK / Cancel), as Reset's.
     function askStyle(text, onOk, onCancel) {
+        var done = false;
+        var finish = function(accepted) {
+            if (done)
+                return;
+
+            done = true;
+            if (accepted)
+                onOk();
+            else if (onCancel)
+                onCancel();
+        };
         try {
             var answer = NVG.SystemCall.messageBox({
                 "title": "Alert",
                 "text": text,
                 "modal": true
             });
-            if (answer && typeof answer.then === "function")
+            if (answer && typeof answer.then === "function") {
                 answer.then(function(result) {
-                if (result !== false && result !== 0)
-                    onOk();
-                else if (onCancel)
-                    onCancel();
-            });
+                    finish(result !== false && result !== 0);
+                }, function() {
+                    finish(false);
+                });
+            } else {
+                finish(false);
+            }
         } catch (e) {
             console.log("Seedling: cannot ask:", e);
+            finish(false);
         }
     }
 
@@ -325,9 +378,9 @@ NVG.Window {
     // Reset (title bar): the settings back to their defaults (Code Editor and Network off).
     function reset() {
         codePreference.value = false;
+        targetWidget.setNetworkAllowed(false);
         networkPreference.value = false;
         targetWidget.settings.show_code = false;
-        targetWidget.settings.allow_network = false;
         // The Link settings (server, key, core) stay: Reset does not lose an access key. The style goes
         // back to SAO; saved style profiles are kept.
         showStyle(0);
@@ -385,9 +438,11 @@ NVG.Window {
     // A value typed but not yet entered (a number or text box still being edited) is committed first:
     // focus taken by the title bar, as gpbeta's own dialogs do.
     onClosing: {
+        cancelScan();
         titleBar.forceActiveFocus();
         destroy();
     }
+    Component.onDestruction: cancelScan()
 
     // As MHCP-YUI's settings windows: tabs (the last one shown is remembered), SAO Utils' own
     // preferences, notes under them, the test buttons in centered rows.
@@ -473,7 +528,7 @@ NVG.Window {
                                 if (!ready || settingsWindow.targetWidget.settings.allow_network === (value === true))
                                     return ;
 
-                                settingsWindow.targetWidget.settings.allow_network = value === true;
+                                settingsWindow.targetWidget.setNetworkAllowed(value === true);
                                 var workbench = settingsWindow.targetWidget.workbench;
                                 if (workbench)
                                     workbench.render(true);
@@ -996,7 +1051,7 @@ NVG.Window {
 
                         Button {
                             text: "Send to Yui"
-                            enabled: Link.Bench.yui !== null
+                            enabled: !!Link.Bench.yui && Link.Bench.yui.supportsSeedlingTestOptions === true
                             onClicked: settingsWindow.sendToYuiFake()
                         }
 
@@ -1148,7 +1203,8 @@ NVG.Window {
 
     // Send to Yui with a made-up reply: her chat opens and she fixes this widget (no request).
     function sendToYuiFake() {
-        if (!Link.Bench.yui)
+        var yui = Link.Bench.yui;
+        if (!yui || yui.supportsSeedlingTestOptions !== true)
             return ;
 
         // Busy: she would send it as a chat message, which makes a real request.
@@ -1156,27 +1212,32 @@ NVG.Window {
             testResult = "A widget is being written; try again when it is done.";
             return ;
         }
-        Link.Bench.used(targetWidget);
-        Link.Bench.fakeReplies = Fakes.replies("write", "");
-        Link.Bench.yui.fixWidget("Line 3, column 5: (test) a made-up problem");
+        yui.fixWidget("Line 3, column 5: (test) a made-up problem", {
+            "targetWidget": targetWidget,
+            "fakeReplies": Fakes.replies("write", "")
+        });
         testResult = "Sent: watch MHCP-YUI's chat (the fix runs with a made-up reply).";
     }
 
     // Test, Writing: Bench.write with replies from fakes.js (no request), in this widget's workbench.
     function writeFake(kind) {
-        var replies = Fakes.replies(kind, Link.Bench.currentCode());
+        if (Link.Bench.job)
+            return;
+
+        var replies = Fakes.replies(kind, Link.Bench.currentCode(targetWidget));
         if (replies.length === 0) {
             console.log("Seedling test: no code with a color to change; Write first");
             return ;
         }
         if (kind === "network")
-            targetWidget.settings.allow_network = false;
+            targetWidget.setNetworkAllowed(false);
 
-        Link.Bench.used(targetWidget);
-        Link.Bench.fakeReplies = replies;
         Link.Bench.write("(test) " + kind, null, function(result, message) {
-            Link.Bench.fakeReplies = [];
             console.log("Seedling test: " + kind + " - " + result + ", " + message);
+        }, {
+            "local": true,
+            "targetWidget": targetWidget,
+            "fakeReplies": replies
         });
     }
 
@@ -1196,7 +1257,7 @@ NVG.Window {
             load(propsCode);
         else if (tag === "network") {
             // Network off, so the question comes (as for code Yui brings).
-            targetWidget.settings.allow_network = false;
+            targetWidget.setNetworkAllowed(false);
             load(networkCode);
         }
     }

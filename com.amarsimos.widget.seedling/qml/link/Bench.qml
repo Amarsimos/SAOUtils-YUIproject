@@ -57,22 +57,17 @@ QtObject {
 
         port = null;
         var going = job;
-        if (going) {
-            going.silent = true;
-            stop();
-            if (going.finish)
-                going.finish("stopped", "MHCP-YUI went away");
+        if (going && (going.caller === given || going.connectionPort === given)) {
+            going.silent = going.caller === given;
+            stop("MHCP-YUI went away");
 
         }
     }
 
     // The code being worked on: the target widget's open workbench's, else its saved code ("" when none).
-    function currentCode() {
-        if (widgets.length === 0)
-            return "";
-
-        var widget = target();
-        return widget.workbench ? widget.workbench.currentCode() : (widget.code || "");
+    function currentCode(widget) {
+        widget = widget || target();
+        return widget ? (widget.workbench ? widget.workbench.currentCode() : (widget.code || "")) : "";
     }
 
     // What Yui's writing follows, set in the target widget's Seedling Settings (kept in Seedling, so
@@ -185,8 +180,9 @@ QtObject {
     }
 
     // Whether the target widget may go online (its Network).
-    function allowNetwork() {
-        return widgets.length > 0 && target().settings.allow_network === true;
+    function allowNetwork(widget) {
+        widget = widget || target();
+        return !!widget && widget.settings.allow_network === true;
     }
 
     // The widget Yui writes for (beginWriting), or null. Its workbench is looked up each time, not
@@ -202,11 +198,11 @@ QtObject {
 
     // Opens the target widget's workbench in its writing state; returns it, or null. keep: the code
     // stays (Yui changes it with edits) instead of being written anew.
-    function beginWriting(title, keep) {
+    function beginWriting(title, keep, widget) {
         if (widgets.length === 0)
             return null;
 
-        writingWidget = target();
+        writingWidget = widget || target();
         var bench = openFor(writingWidget);
         if (bench)
             bench.beginWriting(String(title || ""), keep === true);
@@ -297,12 +293,12 @@ QtObject {
 
     // One request through the chosen connection: onDelta(soFar), onFinished(text, isError). Returns
     // {abort()}. timeout: no data for that long ends it.
-    function ask(system, user, onDelta, onFinished) {
-        if (fakeReplies.length > 0)
-            return fakeAnswer(onDelta, onFinished);
+    function ask(system, user, onDelta, onFinished, connection) {
+        if (!connection && connectionKind() === "yui")
+            connection = { "port": yui, "model": writingModel() };
 
-        if (connectionKind() === "yui")
-            return yui.ask(system, user, writingModel(), onDelta, onFinished);
+        if (connection && connection.port)
+            return connection.port.ask(system, user, connection.model, onDelta, onFinished);
 
         var timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 240000 }", bench);
         var finished = false;
@@ -318,22 +314,17 @@ QtObject {
             timer.destroy();
             onFinished(text, isError);
         });
-        timer.triggered.connect(function() {
-            handle.abort();
-        });
-        timer.start();
+        if (!finished) {
+            timer.triggered.connect(function() {
+                handle.abort();
+            });
+            timer.start();
+        }
         return handle;
     }
 
-    // Seedling Settings' Test, Writing: the next replies, made up (fakes.js); no request is made while
-    // there are some. Not saved.
-    property var fakeReplies: []
-
     // The next made-up reply, streamed in a few pieces like a real one. Returns {abort()}.
-    function fakeAnswer(onDelta, onFinished) {
-        var queued = fakeReplies.slice();
-        var text = queued.shift();
-        fakeReplies = queued;
+    function fakeAnswer(text, onDelta, onFinished) {
         var timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 120; repeat: true }", bench);
         var shown = 0;
         var done = false;
@@ -365,20 +356,22 @@ QtObject {
     property var job: null
 
     // Stop (the workbench, Yui's chat): the request ends; what was written stays.
-    function stop() {
-        if (!job)
+    function stop(message) {
+        var current = job;
+        if (!current || current.stopped)
             return ;
 
-        job.stopped = true;
+        current.stopped = true;
         // The request may be MHCP-YUI's, already gone with her.
         try {
-            if (job.handle)
-                job.handle.abort();
+            if (current.handle)
+                current.handle.abort();
 
         } catch (e) {
             console.log("Seedling: stop:", e);
         }
 
+        current.finish("stopped", message || current.stopMessage, "");
     }
 
     // Writes request (or changes the code there to it) for the target widget, live in its workbench.
@@ -438,8 +431,12 @@ QtObject {
         answered(false);
     }
 
-    function write(request, onProgress, onDone) {
-        if (widgets.length === 0) {
+    function write(request, onProgress, onDone, options) {
+        var isTest = !!options && Object.prototype.hasOwnProperty.call(options, "fakeReplies");
+        var caller = options && options.local === true ? null : port;
+        var fromYui = !!caller;
+        var widget = isTest ? options.targetWidget : target();
+        if (!widget || widgets.indexOf(widget) === -1) {
             onDone("missing", "no Seedling widget on the desktop", "");
             return "missing";
         }
@@ -447,7 +444,7 @@ QtObject {
             onDone("busy", "a widget is being written", "");
             return "busy";
         }
-        var why = fakeReplies.length > 0 ? "" : cannotWrite();
+        var why = isTest ? "" : cannotWrite();
         if (why) {
             onDone("unset", why, "");
             return why;
@@ -456,18 +453,24 @@ QtObject {
         // writes only once it is (every way of writing: the workbench, MHCP-YUI, the tests).
         if (!disclaimerAccepted()) {
             askDisclaimer(function(accepted) {
+                if (fromYui && (!caller || caller !== port))
+                    return;
+
                 if (accepted)
-                    write(request, onProgress, onDone);
+                    write(request, onProgress, onDone, options);
                 else
                     onDone("declined", qsTr("The disclaimer was not accepted, so nothing was written."), "");
             });
             return "";
         }
         var keys = yuiKeys();
-        var current = currentCode();
+        var replies = isTest && Array.isArray(options.fakeReplies) ? options.fakeReplies.slice() : [];
+        var connection = !isTest && connectionKind() === "yui"
+            ? { "port": yui, "model": writingModel() } : {};
+        var current = currentCode(widget);
         var editing = current.trim() !== "";
         var extra = Writer.styleNote(writingStyle()) + Writer.templateNote(editing ? "" : templateFor(request));
-        var network = allowNetwork();
+        var network = allowNetwork(widget);
         var state = {
             "stage": editing ? "editing" : "writing",
             "lines": 0,
@@ -483,7 +486,13 @@ QtObject {
             "stopped": false,
             "silent": false,
             "finished": false,
-            "finish": null
+            "finish": null,
+            "caller": caller,
+            "connectionPort": connection.port || null,
+            "stopMessage": editing ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench")
+        };
+        var active = function() {
+            return job === current_job && !current_job.stopped && !current_job.finished;
         };
         // The last way out was taken: the whole code asked for once after the edits did not fit.
         var wholeTaken = false;
@@ -522,6 +531,9 @@ QtObject {
         // Asks again with what went wrong (twice at most); when editing, after that once more for the
         // whole code.
         var retry = function(problem, code, whole) {
+            if (!active())
+                return;
+
             if (state.attempt >= 2) {
                 if (editing && !whole && !wholeTaken) {
                     wholeTaken = true;
@@ -544,10 +556,19 @@ QtObject {
             askFor(code, problem, whole);
         };
         var show = function(code, changes, whole) {
+            if (!active())
+                return;
+
             state.stage = "checking";
             setPhase(qsTr("Checking and rendering..."));
             progress();
+            if (!active())
+                return;
+
             var refused = preview(code, request, function(result) {
+                if (!active())
+                    return;
+
                 console.log("Seedling: " + result.result + " " + result.status);
                 // Shown, but some @setting / @keep declarations do not take effect: asked to fix them
                 // once (while a fix is left); otherwise it is done as it is.
@@ -565,16 +586,26 @@ QtObject {
 
                 retry("上面这段代码没有通过（下面是检查程序的英文原文）：
 " + result.status + (editing && !whole ? "\n请用 SEARCH/REPLACE 块改正。" : "\n请改正后输出完整代码。"), code, whole);
-            }, changes);
+            }, changes, active);
             if (refused)
                 finish("failed", refused, code);
 
         };
         askFor = function(code, problem, whole) {
+            if (!active())
+                return;
+
             var edits = editing && !whole;
+            current_job.stopMessage = edits ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench");
             // The whole code asked for: the edit format is left out of the rules.
             var system = Writer.codePrompt(network, editing, keys, editing && whole) + extra;
-            current_job.handle = ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing, languageCode), function(soFar) {
+            if (isTest && replies.length === 0)
+                return finish("failed", qsTr("The test has no more replies."), "");
+
+            var onDelta = function(soFar) {
+                if (!active())
+                    return;
+
                 var count = edits ? Writer.editCount(soFar) : 0;
                 if (count > 0) {
                     if (count !== state.edits) {
@@ -597,9 +628,10 @@ QtObject {
                     setPhase(qsTr("Writing · %1 lines").arg(lines));
                     progress();
                 }
-            }, function(text, isError) {
-                if (current_job.stopped)
-                    return finish("stopped", (edits ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench")), "");
+            };
+            var onAnswer = function(text, isError) {
+                if (!active())
+                    return;
 
                 if (isError)
                     return finish("failed", qsTr("The request to write the code failed: %1").arg(String(text).split("\n")[0]), "");
@@ -630,12 +662,15 @@ QtObject {
                     return finish("failed", qsTr("The model gave no code"), "");
                 }
                 show(qml, null, true);
-            });
+            };
+            current_job.handle = isTest
+                ? fakeAnswer(replies.shift(), onDelta, onAnswer)
+                : ask(system, Writer.codeRequest(request, code, problem, editing && whole, !editing, languageCode), onDelta, onAnswer, connection);
         };
         ticker.triggered.connect(progress);
         ticker.start();
         job = current_job;
-        beginWriting(request, editing);
+        beginWriting(request, editing, widget);
         progress();
         askFor(current, "", false);
         return "";
@@ -648,7 +683,7 @@ QtObject {
             if (onDone)
                 onDone(message, kind === "done" || kind === "edited");
 
-        });
+        }, { "local": true });
     }
 
     function register(widget) {
@@ -700,7 +735,7 @@ QtObject {
 
     // Returns "" when it was shown, or why not.
     // changes (optional, Yui's edits): {lines: changed line numbers (0-based), added, removed, count}.
-    function preview(code, title, onResult, changes) {
+    function preview(code, title, onResult, changes, active) {
         if (widgets.length === 0)
             return "no Seedling widget on the desktop";
 
@@ -717,7 +752,7 @@ QtObject {
         if (!bench)
             return "the workbench could not be opened";
 
-        bench.loadExternal(String(code || ""), String(title || ""), onResult, changes || null);
+        bench.loadExternal(String(code || ""), String(title || ""), onResult, changes || null, active);
         return "";
     }
 }

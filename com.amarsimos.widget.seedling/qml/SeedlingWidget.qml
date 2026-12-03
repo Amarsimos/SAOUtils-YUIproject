@@ -32,6 +32,13 @@ T.Widget {
     // Kept as the widget's own settings: code, draft, versions, allow_network.
     readonly property string code: settings.code || ""
 
+    function setNetworkAllowed(allowed) {
+        var revoked = settings.allow_network === true && !allowed;
+        settings.allow_network = allowed;
+        if (revoked)
+            show(code);
+    }
+
     // Renders code into this widget; returns "" or what went wrong.
     function show(source) {
         clearShown();
