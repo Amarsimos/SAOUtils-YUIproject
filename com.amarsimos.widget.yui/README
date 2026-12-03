@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Local models (Ollama and other OpenAI-compatible servers): Temperature, Repetition Penalty and the
   **Ollama (local)** server preset (local address filled in, no access key, Scan Cores lists the
   installed models).
+- **Custom (OpenAI-compatible)**: Access Key may be left empty (local servers / proxies).
 - **Core Tuning**: Top P, Top K, Frequency Penalty, Seed and Context Window, each sent only where the
   server takes it; **Thinking Depth** (Off / Default / Low / Medium / High, Off by default) for
   OpenAI-compatible servers, Claude and Gemini, in each server's current way.
