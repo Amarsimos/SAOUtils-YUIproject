@@ -36,6 +36,23 @@ The interface is in English, Chinese and Japanese, and follows SAO Utils' langua
 2. Restart SAO Utils, and add the widgets from the widget library.
 3. Open **Cardinal System** from Yui's menu, and set up your AI service and API key.
 
+## Using a local proxy (Custom provider)
+
+If you want to connect MHCP-YUI through a local OpenAI-compatible proxy (for example, in front of a coding CLI subscription), Yui does not ship a proxy—run your own and point Yui at it:
+
+1. Start your local OpenAI-compatible proxy.
+2. Open **Cardinal System** from Yui's menu (on the **Link** tab).
+3. Set **Seed Server** to **Custom (OpenAI-compatible)**.
+4. Set **Server Address** to the proxy's full chat completions URL, for example `http://127.0.0.1:PORT/v1/chat/completions`.
+5. Enter the model name your proxy expects in **Manual Core ID** (or use **Scan Cores** and pick it in **Core Program**).
+6. Leave **Access Key** empty unless your proxy requires one, then click **Link Start!** to test.
+
+Notes:
+- **Server Address** must be the full `/v1/chat/completions` URL, not just the host or `/v1`.
+- Streaming replies work if your proxy supports SSE (`text/event-stream`).
+- Yui sends the conversation history with each request.
+- Using a subscription through a proxy may be subject to the provider's terms of service; please check those yourself.
+
 ## Repository layout
 
 | Path | What it holds |
@@ -74,5 +91,7 @@ SAO Utils 2 的两个挂件：
 - **Seedling**：用一句话描述想要的桌面挂件，AI 就会用 QML 把它写出来，在工作台预览后再保存。
 
 安装方法：把两个文件夹复制到 SAO Utils 2 的 `Packages` 目录，重启 SAO Utils，然后在 Cardinal System 里设置 AI 服务和 API Key。
+
+如需通过本地 OpenAI 兼容代理连接，可在 **Cardinal System** 中将 **Seed Server** 设为 **Custom (OpenAI-compatible)**，填写完整的 `/v1/chat/completions` 地址（**Server Address**）与模型名（**Manual Core ID**），**Access Key** 留空即可（除非代理要求填写）。本挂件不附带任何代理工具，请自行确认相关服务的使用条款。
 
 本项目是同人作品，与《刀剑神域》官方无关，相关名称和角色的权利归原作者及版权方所有。代码以 MIT 协议开源。
