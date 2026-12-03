@@ -282,14 +282,14 @@ T.Widget {
         id: sendLabelMetrics
 
         font: sendButton.font
-        text: qsTr("Send")
+        text: "Send"
     }
 
     TextMetrics {
         id: cancelLabelMetrics
 
         font: sendButton.font
-        text: qsTr("Cancel")
+        text: "Cancel"
     }
     // Driven by YuiView's open / close animation (as the mail box message panel): the character's
     // fade, the chat panel's horizontal scale and fade, how far its message area is unfolded
@@ -6586,7 +6586,9 @@ T.Widget {
                     // Turns into a stop button while a reply is being generated, and while Yui writes a
                     // Seedling widget (as the workbench's Stop, which is small and may be closed) or waits
                     // for one to be placed.
-                    text: widget.busy ? qsTr("Cancel") : (widget.seedlingJob || widget.seedlingWaiting) ? qsTr("Stop") : qsTr("Send")
+                    // Always English, in SAO UI (as SAO's own buttons), whatever the UI language.
+                    text: widget.busy ? "Cancel" : (widget.seedlingJob || widget.seedlingWaiting) ? "Stop" : "Send"
+                    font.family: "SAO UI"
                     enabled: widget.busy || widget.seedlingJob !== null || widget.seedlingWaiting !== null || textInput.text.trim().length > 0
                     onClicked: {
                         if (widget.busy)
@@ -6605,7 +6607,8 @@ T.Widget {
                     Layout.minimumWidth: implicitWidth
                     Layout.preferredHeight: 40
                     Layout.alignment: Qt.AlignBottom
-                    text: qsTr("Reset Log")
+                    text: "Reset Log"
+                    font.family: "SAO UI"
                     onClicked: clearChat()
                 }
 
