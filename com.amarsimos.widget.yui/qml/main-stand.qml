@@ -6589,6 +6589,17 @@ T.Widget {
                     // Always English, in SAO UI (as SAO's own buttons), whatever the UI language.
                     text: widget.busy ? "Cancel" : (widget.seedlingJob || widget.seedlingWaiting) ? "Stop" : "Send"
                     font.family: "SAO UI"
+                    // SAO Utils' button style draws its label without the button's font: the label is
+                    // drawn here, the style's background stays.
+                    contentItem: Text {
+                        text: sendButton.text
+                        font: sendButton.font
+                        color: sendButton.palette.buttonText
+                        opacity: sendButton.enabled ? 1 : 0.4
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                    }
                     enabled: widget.busy || widget.seedlingJob !== null || widget.seedlingWaiting !== null || textInput.text.trim().length > 0
                     onClicked: {
                         if (widget.busy)
@@ -6609,6 +6620,15 @@ T.Widget {
                     Layout.alignment: Qt.AlignBottom
                     text: "Reset Log"
                     font.family: "SAO UI"
+                    contentItem: Text {
+                        text: clearButton.text
+                        font: clearButton.font
+                        color: clearButton.palette.buttonText
+                        opacity: clearButton.enabled ? 1 : 0.4
+                        horizontalAlignment: Text.AlignHCenter
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                    }
                     onClicked: clearChat()
                 }
 
