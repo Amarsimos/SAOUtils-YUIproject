@@ -504,7 +504,9 @@ Item {
 
                                     anchors.centerIn: parent
                                     text: modelData[0]
-                                    font.family: messageWindow.fontFamily
+                                    // SAO UI for English (Say Again; Confirm / Done / Cancelled in English),
+                                    // the Message Font for Chinese or Japanese (as Yui.fontFor).
+                                    font.family: /[　-ヿ㐀-鿿豈-﫿＀-￯]/.test(text) ? messageWindow.fontFamily : "SAO UI"
                                     color: parent.isButton && buttonArea.containsMouse ? "#FFFFFF" : "#BB333333"
                                     font.pixelSize: 12
                                 }
