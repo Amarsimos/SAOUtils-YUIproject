@@ -996,7 +996,7 @@ NVG.Window {
 
                         Button {
                             text: "Send to Yui"
-                            enabled: Link.Bench.yui !== null
+                            enabled: !!Link.Bench.yui && Link.Bench.yui.supportsSeedlingTestOptions === true
                             onClicked: settingsWindow.sendToYuiFake()
                         }
 
@@ -1148,7 +1148,8 @@ NVG.Window {
 
     // Send to Yui with a made-up reply: her chat opens and she fixes this widget (no request).
     function sendToYuiFake() {
-        if (!Link.Bench.yui)
+        var yui = Link.Bench.yui;
+        if (!yui || yui.supportsSeedlingTestOptions !== true)
             return ;
 
         // Busy: she would send it as a chat message, which makes a real request.
@@ -1156,15 +1157,19 @@ NVG.Window {
             testResult = "A widget is being written; try again when it is done.";
             return ;
         }
-        Link.Bench.used(targetWidget);
-        Link.Bench.fakeReplies = Fakes.replies("write", "");
-        Link.Bench.yui.fixWidget("Line 3, column 5: (test) a made-up problem");
+        yui.fixWidget("Line 3, column 5: (test) a made-up problem", {
+            "targetWidget": targetWidget,
+            "fakeReplies": Fakes.replies("write", "")
+        });
         testResult = "Sent: watch MHCP-YUI's chat (the fix runs with a made-up reply).";
     }
 
     // Test, Writing: Bench.write with replies from fakes.js (no request), in this widget's workbench.
     function writeFake(kind) {
-        var replies = Fakes.replies(kind, Link.Bench.currentCode());
+        if (Link.Bench.job)
+            return;
+
+        var replies = Fakes.replies(kind, Link.Bench.currentCode(targetWidget));
         if (replies.length === 0) {
             console.log("Seedling test: no code with a color to change; Write first");
             return ;
@@ -1172,11 +1177,11 @@ NVG.Window {
         if (kind === "network")
             targetWidget.setNetworkAllowed(false);
 
-        Link.Bench.used(targetWidget);
-        Link.Bench.fakeReplies = replies;
         Link.Bench.write("(test) " + kind, null, function(result, message) {
-            Link.Bench.fakeReplies = [];
             console.log("Seedling test: " + kind + " - " + result + ", " + message);
+        }, {
+            "targetWidget": targetWidget,
+            "fakeReplies": replies
         });
     }
 
