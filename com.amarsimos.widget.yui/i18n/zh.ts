@@ -1438,7 +1438,7 @@
     <message>
         <location line="+459"/>
         <source>Confirm...</source>
-        <translation type="unfinished">确认……</translation>
+        <translation>确认……</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -1461,7 +1461,7 @@
     <message>
         <location filename="../qml/ProcessListEditor.qml" line="+122"/>
         <source>Add</source>
-        <translation type="unfinished">添加</translation>
+        <translation>添加</translation>
     </message>
 </context>
 <context>
@@ -1554,7 +1554,7 @@
     <message>
         <location line="+11"/>
         <source>Add</source>
-        <translation type="unfinished">添加</translation>
+        <translation>添加</translation>
     </message>
 </context>
 <context>
