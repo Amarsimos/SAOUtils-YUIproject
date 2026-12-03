@@ -356,7 +356,7 @@
     <message>
         <location filename="../qml/CardinalSystem.qml" line="832"/>
         <source>Limited, for small local models: Yui only keeps you company (talk, memories, care) and does nothing on the computer, as small models often say they did something without doing it; every message also carries a short reminder of the expression tag. Full: the actions as set in System Authority, for large models.</source>
-        <translation>Limited：小型のローカルモデル向け。ユイは寄り添うこと（会話、記憶、気づかい）だけを行い、パソコンは操作しません。小型モデルは実行していないのに「やった」と言いがちなためです。各メッセージに表情タグの短いリマインドも付きます。Full：大型モデル向け。System Authority の設定どおりに操作を行います。</translation>
+        <translation>Limited：小型のローカルモデル向け。ユイは寄り添うこと（会話、記憶、気づかい）だけを行い、パソコンは操作しません。小型モデルは実行していないのに「やった」と言いがちなためです。各メッセージに表情タグの短いリマインダーも付きます。Full：大型モデル向け。System Authority の設定どおりに操作を行います。</translation>
     </message>
     <message>
         <location filename="../qml/CardinalSystem.qml" line="858"/>
@@ -668,7 +668,7 @@
     <message>
         <location filename="../qml/ConsoleQuests.qml" line="45"/>
         <source>Write the time as HH:mm, yyyy-MM-dd HH:mm or +minutes, in the future, and what to remind of.</source>
-        <translation>時刻を HH:mm、yyyy-MM-dd HH:mm または +分数（未来の時刻）で書き、リマインド内容を入力してください。</translation>
+        <translation>時刻を HH:mm、yyyy-MM-dd HH:mm または +分数（未来の時刻）で書き、リマインダーの内容を入力してください。</translation>
     </message>
     <message>
         <location filename="../qml/ConsoleQuests.qml" line="85"/>
@@ -703,12 +703,12 @@
     <message>
         <location filename="../qml/ConsoleQuests.qml" line="148"/>
         <source>next reminder</source>
-        <translation>次のリマインド</translation>
+        <translation>次のリマインダー</translation>
     </message>
     <message>
         <location filename="../qml/ConsoleQuests.qml" line="150"/>
         <source>No reminders.</source>
-        <translation>リマインドはありません。</translation>
+        <translation>リマインダーはありません。</translation>
     </message>
     <message>
         <location filename="../qml/ConsoleQuests.qml" line="150"/>
@@ -734,7 +734,7 @@
     <message>
         <location filename="../qml/ConsoleQuests.qml" line="185"/>
         <source>Remind me of…</source>
-        <translation>リマインド内容…</translation>
+        <translation>リマインダーの内容…</translation>
     </message>
     <message>
         <location filename="../qml/ConsoleQuests.qml" line="239"/>
@@ -1230,7 +1230,7 @@
     <message>
         <location filename="../qml/MentalHealthCounseling.qml" line="169"/>
         <source>How often Yui speaks up by herself (care, reminders, small talk). Auto learns it from you: answering her or opening the chat makes her talk a little more, closing her bubble or leaving it unanswered a little less, and telling her to be quiet or to talk more counts the most. Greetings, follow-ups and system warnings are always said.</source>
-        <translation>ユイが自分から話しかける頻度（気づかい、リマインド、雑談）です。Auto はあなたの反応から学習します。返事をしたりチャットを開いたりすると少し多く、吹き出しを閉じたり返事をしないと少し少なくなり、「静かにして」「もっと話して」と直接言うと最も強く反映されます。挨拶、フォロー、システム警告は常に伝えます。</translation>
+        <translation>ユイが自分から話しかける頻度（気づかい、リマインダー、雑談）です。Auto はあなたの反応から学習します。返事をしたりチャットを開いたりすると少し多く、吹き出しを閉じたり返事をしないと少し少なくなり、「静かにして」「もっと話して」と直接言うと最も強く反映されます。挨拶、フォロー、システム警告は常に伝えます。</translation>
     </message>
     <message>
         <location filename="../qml/MentalHealthCounseling.qml" line="184"/>
@@ -1479,7 +1479,7 @@
     <message>
         <location filename="../qml/QuickInput.qml" line="48"/>
         <source>Remind me </source>
-        <translation>リマインドして </translation>
+        <translation>リマインド：</translation>
     </message>
     <message>
         <location filename="../qml/QuickInput.qml" line="49"/>
@@ -1494,7 +1494,7 @@
     <message>
         <location filename="../qml/QuickInput.qml" line="51"/>
         <source>Focus with me </source>
-        <translation>一緒に集中して </translation>
+        <translation>一緒に集中：</translation>
     </message>
     <message>
         <location filename="../qml/QuickInput.qml" line="58"/>
@@ -1524,7 +1524,7 @@
     <message>
         <location filename="../qml/QuickInput.qml" line="98"/>
         <source>Remind me of…</source>
-        <translation>リマインド内容…</translation>
+        <translation>リマインダーの内容…</translation>
     </message>
     <message>
         <location filename="../qml/QuickInput.qml" line="121"/>
@@ -1626,7 +1626,7 @@
     <message>
         <location filename="../qml/SkillSlots.qml" line="149"/>
         <source>Ask Yui to remind you (&quot;remind me of the meeting in 30 minutes&quot;, &quot;every day at 23:00, time to sleep&quot;) or add a reminder here. She tells you when it is time, and missed ones when SAO Utils starts again.</source>
-        <translation>ユイにリマインドを頼むか（「30分後に会議って教えて」「毎日23時に寝る時間って教えて」）、ここで追加してください。時間になると知らせ、SAO Utils を閉じていた間に過ぎたものは次回起動時に伝えます。</translation>
+        <translation>ユイにリマインダーを頼むか（「30分後に会議って教えて」「毎日23時に寝る時間って教えて」）、ここで追加してください。時間になると知らせ、SAO Utils を閉じていた間に過ぎたものは次回起動時に伝えます。</translation>
     </message>
     <message>
         <location filename="../qml/SkillSlots.qml" line="184"/>
@@ -1920,7 +1920,7 @@
     <message>
         <location filename="../qml/SystemAuthority.qml" line="434"/>
         <source>Control Media: Yui plays, pauses, skips tracks and changes the volume without asking. It uses the Media Player package (com.gpbeta.media); without it this does nothing. For Yui to know what is playing, see Now Playing in Mental Health Counseling.</source>
-        <translation>Control Media：ユイが確認なしで再生、一時停止、曲送り、音量変更を行います。Media Player パッケージ（com.gpbeta.media）を使い、ない場合は動作しません。再生中の曲をユイに知らせるには、Mental Health Counseling の Now Playing を参照してください。</translation>
+        <translation>Control Media：ユイが確認なしで再生、一時停止、曲送り、音量変更を行います。Media Player パッケージ（com.gpbeta.media）を使い、ない場合は動作しません。再生中の曲をユイに知らせるには、Mental Health Counseling の Now Playing をオンにしてください。</translation>
     </message>
     <message>
         <location filename="../qml/SystemAuthority.qml" line="439"/>
@@ -2628,7 +2628,7 @@ How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself 
     <message>
         <location filename="../qml/main-stand.qml" line="1042"/>
         <source>Data retrieval failed… Yui ran into an unknown error (T_T)</source>
-        <translation>データ検索に失敗しました……ユイは不明なエラーに出会いました (T_T)</translation>
+        <translation>データ検索に失敗しました……ユイは原因不明のエラーにぶつかりました (T_T)</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="1160"/>
@@ -2932,7 +2932,7 @@ Start Everything first, then ask Yui to search again!</source>
     <message>
         <location filename="../qml/main-stand.qml" line="2811"/>
         <source>Yui&apos;s Heart · Core: %1</source>
-        <translation>Yui&apos;s Heart・コア：%1</translation>
+        <translation>Yui&apos;s Heart・心核：%1</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="2811"/>
@@ -3126,8 +3126,8 @@ Start Everything first, then ask Yui to search again!</source>
         <location filename="../qml/main-stand.qml" line="4222"/>
         <source>Open the widget library?
 Drag Seedling onto the desktop~</source>
-        <translation>ライブラリを開きますか？
-Seedling をデスクトップへ～</translation>
+        <translation>ウィジェットライブラリを開きますか？
+Seedling をデスクトップにドラッグしてくださいね～</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="4243"/>
@@ -3170,7 +3170,7 @@ Seedling をデスクトップへ～</translation>
     <message>
         <location filename="../qml/main-stand.qml" line="6532"/>
         <source>Yui is thinking...</source>
-        <translation>ユイが考え中…</translation>
+        <translation>ユイ、考え中…</translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="6532"/>

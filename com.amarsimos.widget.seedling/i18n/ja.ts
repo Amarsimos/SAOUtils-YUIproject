@@ -516,7 +516,7 @@ Allow it to go online and save?</source>
     <message>
         <location filename="../qml/templates.js" line="78"/>
         <source>%1 has passed</source>
-        <translation>%1から経過</translation>
+        <translation>%1 経過</translation>
     </message>
     <message>
         <location filename="../qml/templates.js" line="79"/>
@@ -571,7 +571,7 @@ Allow it to go online and save?</source>
     <message>
         <location filename="../qml/templates.js" line="89"/>
         <source>The darker the color, the better the mood that day</source>
-        <translation>色が濃いほど、その日の気分が良かった日です</translation>
+        <translation>色が濃いほど、その日の気分が良かったことを表します</translation>
     </message>
     <message>
         <location filename="../qml/templates.js" line="98"/>

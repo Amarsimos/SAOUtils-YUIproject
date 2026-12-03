@@ -24,7 +24,7 @@ Preview it first; use it at your own risk.</source>
     <message>
         <location filename="../qml/link/Bench.qml" line="531"/>
         <source>The edits did not fit · Thinking about the whole code...</source>
-        <translation>修改没能对上 · 正在重新思考整段代码...</translation>
+        <translation>修改没能对上 · 正在重新思考整段代码……</translation>
     </message>
     <message>
         <location filename="../qml/link/Bench.qml" line="535"/>
@@ -39,7 +39,7 @@ Preview it first; use it at your own risk.</source>
     <message>
         <location filename="../qml/link/Bench.qml" line="548"/>
         <source>Checking and rendering...</source>
-        <translation>正在检查并渲染...</translation>
+        <translation>正在检查并渲染……</translation>
     </message>
     <message>
         <location filename="../qml/link/Bench.qml" line="559"/>
@@ -103,19 +103,19 @@ Preview it first; use it at your own risk.</source>
         <location filename="../qml/SeedlingSettings.qml" line="63"/>
         <location filename="../qml/SeedlingSettings.qml" line="74"/>
         <source>Scanning...</source>
-        <translation>查询中……</translation>
+        <translation>扫描中……</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="67"/>
         <location filename="../qml/SeedlingSettings.qml" line="81"/>
         <source>Scan failed: %1</source>
-        <translation>查询失败：%1</translation>
+        <translation>扫描失败：%1</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="67"/>
         <location filename="../qml/SeedlingSettings.qml" line="87"/>
         <source>Found %1 core(s).</source>
-        <translation>找到 %1 个模型。</translation>
+        <translation>找到 %1 个核心。</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="120"/>
@@ -438,7 +438,7 @@ Allow it to go online and save?</source>
         <location filename="../qml/Workbench.qml" line="546"/>
         <location filename="../qml/Workbench.qml" line="577"/>
         <source>Thinking...</source>
-        <translation>思考中...</translation>
+        <translation>思考中……</translation>
     </message>
     <message>
         <location filename="../qml/Workbench.qml" line="659"/>

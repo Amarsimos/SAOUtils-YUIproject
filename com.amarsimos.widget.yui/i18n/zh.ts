@@ -508,7 +508,7 @@
     <message>
         <location line="+8"/>
         <source>Fine-tune how Yui talks without editing the personality: a little more or less of each, or Default to leave it to the personality. Lists lets her use simple lists when it helps.</source>
-        <translation>不用改人设，就能微调结衣说话的方式：每项可以少一点、多一点，Default 表示照人设来。Format 选「列表」时，她在需要条理时可以用简单的列表。</translation>
+        <translation>不用改人设，就能微调结衣说话的方式：每项可以少一点、多一点，Default 表示照人设来。Format 选 Lists 时，她在需要条理时可以用简单的列表。</translation>
     </message>
     <message>
         <location line="+8"/>
