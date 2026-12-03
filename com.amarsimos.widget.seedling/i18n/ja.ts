@@ -13,7 +13,7 @@
         <location filename="../qml/link/Bench.qml" line="394"/>
         <source>Widget code is written by AI and may be wrong or unsafe.
 Preview it first; use it at your own risk.</source>
-        <translation>コードは AI が書いたもので、安全とは限りません。
+        <translation>ウィジェットのコードは AI が書いたもので、正しく安全であるとは限りません。
 先にプレビューし、自己責任で使ってください。</translation>
     </message>
     <message>
