@@ -508,7 +508,7 @@
     <message>
         <location line="+8"/>
         <source>Fine-tune how Yui talks without editing the personality: a little more or less of each, or Default to leave it to the personality. Lists lets her use simple lists when it helps.</source>
-        <translation>不用改人设，就能微调结衣说话的方式：每项可以少一点、多一点，Default 表示照人设来。Format 选「列表」时，她在需要条理时可以用简单的列表。</translation>
+        <translation>不用改人设，就能微调结衣说话的方式：每项可以少一点、多一点，Default 表示照人设来。Format 选 Lists 时，她在需要条理时可以用简单的列表。</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -1438,7 +1438,7 @@
     <message>
         <location line="+459"/>
         <source>Confirm...</source>
-        <translation type="unfinished">确认……</translation>
+        <translation>确认……</translation>
     </message>
     <message>
         <location line="+0"/>
@@ -1461,7 +1461,7 @@
     <message>
         <location filename="../qml/ProcessListEditor.qml" line="+122"/>
         <source>Add</source>
-        <translation type="unfinished">添加</translation>
+        <translation>添加</translation>
     </message>
 </context>
 <context>
@@ -1554,7 +1554,7 @@
     <message>
         <location line="+11"/>
         <source>Add</source>
-        <translation type="unfinished">添加</translation>
+        <translation>添加</translation>
     </message>
 </context>
 <context>
