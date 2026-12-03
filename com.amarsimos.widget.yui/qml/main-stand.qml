@@ -5166,6 +5166,12 @@ T.Widget {
             appendMessage("system", Yui.commandHelp(), false, true);
             return true;
         }
+        var seed = /^\/seedling(?:\s+(\S+))?$/i.exec(line);
+        if (seed) {
+            diag("command: " + line);
+            openSeedlingWorkbench(seed[1]);
+            return true;
+        }
         var m = /^\/console(?:\s+(\S+))?$/i.exec(line);
         if (!m)
             return false;
@@ -5175,6 +5181,34 @@ T.Widget {
         // Quests only while the small tools are not set aside.
         openConsole(!page || (page === "quests" && !toolsEnabled) ? -1 : Yui.CONSOLE_PAGES.indexOf(page));
         return true;
+    }
+
+    // /seedling [number]: opens a Seedling widget's workbench, as the user opening it (Yui then writes
+    // for that widget). The number is the one in the workbench's title ("No. 2", the order the widgets
+    // were placed in); none: the only widget, or the list of them (also for a number not there). No
+    // widget on the desktop: the widget library is offered, as when Yui is asked to write one.
+    function openSeedlingWorkbench(which) {
+        var bench = seedlingBench();
+        if (!bench) {
+            appendMessage("system", seedlingLoading ? qsTr("Seedling is still loading; try again in a moment.") : qsTr("Seedling is not installed."), false, true);
+            return ;
+        }
+        var widgets = bench.widgets || [];
+        if (widgets.length === 0) {
+            askConfirm(qsTr("Navigation"), qsTr("Open the widget library?\nDrag Seedling onto the desktop~"), function() {
+                NVG.SystemCall.manageWidgets();
+            });
+            return ;
+        }
+        var number = which === undefined ? (widgets.length === 1 ? 1 : 0) : (/^\d+$/.test(which) ? parseInt(which, 10) : -1);
+        if (number >= 1 && number <= widgets.length) {
+            widgets[number - 1].openWorkbench();
+            return ;
+        }
+        var names = [];
+        for (var i = 0; i < widgets.length; i++)
+            names.push(widgets[i].title || "Seedling");
+        appendMessage("system", Yui.seedlingList(names, which === undefined ? "" : which), false, true);
     }
 
     // Opens System Console (or brings it to the front), at a page when one is given (-1: as it was).

@@ -335,7 +335,20 @@ function consolePage(value) {
 
 // What the input commands are, for /help, and how to find the System Call easter egg (systemCall).
 function commandHelp() {
-    return [qsTr("Input box commands (not sent to Yui):"), qsTr("/console: open System Console"), qsTr("/console page: open it at a page; the page is status, records, memories or operations (or its number 1–5)"), qsTr("/help: show this help"), "", qsTr("Sacred Arts (easter egg, Yui will answer):"), qsTr("System Call, Inspect Entire Command List: see every system command"), qsTr("For example System Call, Generate Luminous Element")].join("\n");
+    return [qsTr("Input box commands (not sent to Yui):"), qsTr("/console: open System Console"), qsTr("/console page: open it at a page; the page is status, records, memories or operations (or its number 1–5)"), qsTr("/seedling: open the workbench of the Seedling widget on the desktop; /seedling 2 opens No. 2 when there are several"), qsTr("/help: show this help"), "", qsTr("Sacred Arts (easter egg, Yui will answer):"), qsTr("System Call, Inspect Entire Command List: see every system command"), qsTr("For example System Call, Generate Luminous Element")].join("\n");
+}
+
+// /seedling with several Seedling widgets (or a number that is not one of them): the widgets on the
+// desktop by name (names: their titles, the code's @name), numbered as their workbenches' titles
+// ("No. 2", the order they were placed in). missing: the number asked for that is not there, or "".
+function seedlingList(names, missing) {
+    var lines = missing ? [qsTr("There is no Seedling widget No. %1.").arg(missing)] : [];
+    lines.push(qsTr("Seedling widgets on the desktop:"));
+    names.forEach(function(name, i) {
+        lines.push("No. " + (i + 1) + " · " + name);
+    });
+    lines.push(qsTr("Type /seedling and its number (e.g. /seedling 2) to open its workbench."));
+    return lines.join("\n");
 }
 
 // The line put at the very end of each request (after the user's last message) so a model reads the
