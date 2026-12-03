@@ -2544,19 +2544,20 @@ A backup is made first.</source>
         <translation>结衣将为你打开这个页面：</translation>
     </message>
     <message>
-        <location line="+3240"/>
+        <location line="+3274"/>
         <source>MHCP-YUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3223"/>
+        <location line="-3257"/>
         <location line="+2255"/>
-        <location line="+1082"/>
+        <location line="+954"/>
+        <location line="+162"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5090"/>
+        <location line="-5124"/>
         <source>Warning! System load too high: %1… %2, shall we see which program is using it? (・_・;)</source>
         <translation>警告！系统负荷过高：%1……%2，要不要看看是什么程序在占用呢？(・_・;)</translation>
     </message>
@@ -3109,7 +3110,17 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>好，那这次先不写了。</translation>
     </message>
     <message>
-        <location line="+1968"/>
+        <location line="+813"/>
+        <source>Seedling is still loading; try again in a moment.</source>
+        <translation>Seedling 还在加载中，请稍后再试。</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Seedling is not installed.</source>
+        <translation>未安装 Seedling。</translation>
+    </message>
+    <message>
+        <location line="+1189"/>
         <source>New messages</source>
         <translation>以下是新消息</translation>
     </message>
@@ -3129,17 +3140,12 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>结衣正在培育挂件……</translation>
     </message>
     <message>
-        <location line="+34"/>
-        <source>Stop</source>
-        <translation>停止</translation>
-    </message>
-    <message>
-        <location line="+121"/>
+        <location line="+178"/>
         <source>System Authority</source>
         <translation>System Authority</translation>
     </message>
     <message>
-        <location line="-2098"/>
+        <location line="-2155"/>
         <location line="+10"/>
         <location line="+61"/>
         <location line="+204"/>
@@ -3147,26 +3153,14 @@ Start Everything first, then ask Yui to search again!</source>
         <location line="+11"/>
         <location line="+2"/>
         <location line="+5"/>
-        <location line="+1792"/>
+        <location line="+1849"/>
         <source>Mental Health Counseling</source>
         <translation>Mental Health Counseling</translation>
     </message>
     <message>
-        <location line="-147"/>
+        <location line="-170"/>
         <source>Message to Yui...</source>
         <translation>对结衣说点什么……</translation>
-    </message>
-    <message>
-        <location line="-6263"/>
-        <location line="+6297"/>
-        <source>Cancel</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="-6304"/>
-        <location line="+6304"/>
-        <source>Send</source>
-        <translation type="unfinished"></translation>
     </message>
     <message>
         <location line="-4570"/>
@@ -3187,18 +3181,14 @@ You can change this in System Authority.</source>
     </message>
     <message>
         <location line="+1491"/>
+        <location line="+954"/>
         <source>Open the widget library?
 Drag Seedling onto the desktop~</source>
         <translation>要打开挂件库吗？
 把 Seedling 拖到桌面上哦～</translation>
     </message>
     <message>
-        <location line="+2364"/>
-        <source>Reset Log</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location line="+79"/>
+        <location line="+1546"/>
         <source>Cardinal System</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3216,7 +3206,7 @@ Drag Seedling onto the desktop~</source>
 <context>
     <name>yui</name>
     <message>
-        <location filename="../qml/yui.js" line="+338"/>
+        <location filename="../qml/yui.js" line="+339"/>
         <source>Input box commands (not sent to Yui):</source>
         <translation>输入框命令（不会发给结衣）：</translation>
     </message>
@@ -3237,21 +3227,26 @@ Drag Seedling onto the desktop~</source>
     </message>
     <message>
         <location line="+0"/>
-        <source>Sacred Arts (easter egg, Yui will answer):</source>
-        <translation>神圣术（彩蛋，结衣会回应）：</translation>
+        <source>/seedling: open the workbench of the Seedling widget on the desktop; /seedling 2 opens No. 2 when there are several</source>
+        <translation>/seedling：打开桌面上 Seedling 挂件的工作台；有多个时，/seedling 2 打开 No. 2</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>System Call, Inspect Entire Command List: see every system command</source>
-        <translation>System Call, Inspect Entire Command List：查看全部系统指令</translation>
+        <location line="+7"/>
+        <source>There is no Seedling widget No. %1.</source>
+        <translation>没有 No. %1 号 Seedling 挂件。</translation>
     </message>
     <message>
-        <location line="+0"/>
-        <source>For example System Call, Generate Luminous Element</source>
-        <translation>例如 System Call, Generate Luminous Element</translation>
+        <location line="+1"/>
+        <source>Seedling widgets on the desktop:</source>
+        <translation>桌面上的 Seedling 挂件：</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+4"/>
+        <source>Type /seedling and its number (e.g. /seedling 2) to open its workbench.</source>
+        <translation>输入 /seedling 和编号（例如 /seedling 2）打开对应的工作台。</translation>
+    </message>
+    <message>
+        <location line="+17"/>
         <source>Welcome to MHCP-YUI.</source>
         <translation>欢迎使用 MHCP-YUI。</translation>
     </message>
