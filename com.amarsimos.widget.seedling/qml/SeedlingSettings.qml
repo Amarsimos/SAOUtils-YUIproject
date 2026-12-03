@@ -325,9 +325,9 @@ NVG.Window {
     // Reset (title bar): the settings back to their defaults (Code Editor and Network off).
     function reset() {
         codePreference.value = false;
+        targetWidget.setNetworkAllowed(false);
         networkPreference.value = false;
         targetWidget.settings.show_code = false;
-        targetWidget.settings.allow_network = false;
         // The Link settings (server, key, core) stay: Reset does not lose an access key. The style goes
         // back to SAO; saved style profiles are kept.
         showStyle(0);
@@ -473,7 +473,7 @@ NVG.Window {
                                 if (!ready || settingsWindow.targetWidget.settings.allow_network === (value === true))
                                     return ;
 
-                                settingsWindow.targetWidget.settings.allow_network = value === true;
+                                settingsWindow.targetWidget.setNetworkAllowed(value === true);
                                 var workbench = settingsWindow.targetWidget.workbench;
                                 if (workbench)
                                     workbench.render(true);
@@ -1170,7 +1170,7 @@ NVG.Window {
             return ;
         }
         if (kind === "network")
-            targetWidget.settings.allow_network = false;
+            targetWidget.setNetworkAllowed(false);
 
         Link.Bench.used(targetWidget);
         Link.Bench.fakeReplies = replies;
@@ -1196,7 +1196,7 @@ NVG.Window {
             load(propsCode);
         else if (tag === "network") {
             // Network off, so the question comes (as for code Yui brings).
-            targetWidget.settings.allow_network = false;
+            targetWidget.setNetworkAllowed(false);
             load(networkCode);
         }
     }

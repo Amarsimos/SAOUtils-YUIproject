@@ -278,7 +278,7 @@ NVG.View {
         var answered = function(allowed) {
             networkAsking = false;
             if (allowed) {
-                settings.allow_network = true;
+                targetWidget.setNetworkAllowed(true);
                 render(true);
             }
             var waiting = networkWaiting;
