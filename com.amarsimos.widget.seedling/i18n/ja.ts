@@ -10,7 +10,7 @@
         <translation>ja</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="394"/>
+        <location filename="../qml/link/Bench.qml" line="387"/>
         <source>Widget code is written by AI and may be wrong or unsafe.
 Preview it first; use it at your own risk.</source>
         <translation>ウィジェットのコードは AI が書いたもので、正しく安全であるとは限りません。
@@ -22,67 +22,74 @@ Preview it first; use it at your own risk.</source>
         <translation>免責事項に同意されなかったため、ウィジェットは書かれていません。</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="531"/>
+        <location filename="../qml/link/Bench.qml" line="543"/>
         <source>The edits did not fit · Thinking about the whole code...</source>
         <translation>修正が合いませんでした · コード全体を考え直しています…</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="535"/>
+        <location filename="../qml/link/Bench.qml" line="547"/>
         <source>Still not working after several fixes: %1</source>
         <translation>何度か直してもうまくいきませんでした：%1</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="542"/>
+        <location filename="../qml/link/Bench.qml" line="554"/>
         <source>Thinking about the fix (%1 / 2): %2</source>
         <translation>修正方法を考え中（%1 / 2）：%2</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="548"/>
+        <location filename="../qml/link/Bench.qml" line="563"/>
         <source>Checking and rendering...</source>
         <translation>チェックしてレンダリング中…</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="559"/>
+        <location filename="../qml/link/Bench.qml" line="580"/>
         <source>Changed %1 places (+%2 −%3 lines); press ○ to save if you like it</source>
         <translation>%1 か所を変更しました（+%2 −%3 行）。よければ ○ で保存してください</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="559"/>
+        <location filename="../qml/link/Bench.qml" line="580"/>
         <source>Done · %1 × %2; press ○ to save if you like it</source>
         <translation>完成 · %1 × %2。よければ ○ で保存してください</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="564"/>
+        <location filename="../qml/link/Bench.qml" line="585"/>
         <source>Going online was not allowed</source>
         <translation>ネット接続が許可されていません</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="582"/>
+        <location filename="../qml/link/Bench.qml" line="603"/>
+        <source>The test has no more replies.</source>
+        <translation>テスト用の返答がもうありません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="613"/>
         <source>Changing · %1 place(s)</source>
         <translation>修正中 · %1 か所</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="597"/>
+        <location filename="../qml/link/Bench.qml" line="628"/>
         <source>Writing · %1 lines</source>
         <translation>作成中 · %1 行</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="602"/>
+        <location filename="../qml/link/Bench.qml" line="492"/>
+        <location filename="../qml/link/Bench.qml" line="599"/>
         <source>Stopped; the code was not changed</source>
         <translation>停止しました。コードは変更されていません</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="602"/>
+        <location filename="../qml/link/Bench.qml" line="492"/>
+        <location filename="../qml/link/Bench.qml" line="599"/>
         <source>Stopped; the half-written code is left in the workbench</source>
         <translation>停止しました。書きかけのコードはワークベンチに残っています</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="605"/>
+        <location filename="../qml/link/Bench.qml" line="637"/>
         <source>The request to write the code failed: %1</source>
         <translation>コードを書くリクエストが失敗しました：%1</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="630"/>
+        <location filename="../qml/link/Bench.qml" line="662"/>
         <source>The model gave no code</source>
         <translation>モデルがコードを返しませんでした</translation>
     </message>
@@ -90,221 +97,218 @@ Preview it first; use it at your own risk.</source>
 <context>
     <name>SeedlingSettings</name>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="58"/>
+        <location filename="../qml/SeedlingSettings.qml" line="59"/>
         <source>Same as Yui&apos;s chat</source>
         <translation>ユイのチャットと同じ</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="63"/>
-        <location filename="../qml/SeedlingSettings.qml" line="74"/>
+        <location filename="../qml/SeedlingSettings.qml" line="71"/>
         <source>Scanning...</source>
         <translation>取得中…</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="67"/>
-        <location filename="../qml/SeedlingSettings.qml" line="87"/>
+        <location filename="../qml/SeedlingSettings.qml" line="88"/>
         <source>Found %1 core(s).</source>
         <translation>%1 個のモデルが見つかりました。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="67"/>
-        <location filename="../qml/SeedlingSettings.qml" line="81"/>
+        <location filename="../qml/SeedlingSettings.qml" line="88"/>
         <source>Scan failed: %1</source>
         <translation>取得失敗：%1</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="120"/>
+        <location filename="../qml/SeedlingSettings.qml" line="159"/>
         <source>Linking...</source>
         <translation>接続中…</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="122"/>
+        <location filename="../qml/SeedlingSettings.qml" line="161"/>
         <source>Yui&apos;s chat model</source>
         <translation>ユイのチャットのモデル</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="126"/>
+        <location filename="../qml/SeedlingSettings.qml" line="165"/>
         <source>Link established</source>
         <translation>接続しました</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="201"/>
+        <location filename="../qml/SeedlingSettings.qml" line="254"/>
         <source>Discard the unsaved changes to %1?</source>
         <translation>%1 の未保存の変更を破棄しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="222"/>
+        <location filename="../qml/SeedlingSettings.qml" line="275"/>
         <source>Enter a name.</source>
         <translation>名前を入力してください。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="226"/>
+        <location filename="../qml/SeedlingSettings.qml" line="279"/>
         <source>%1 is already taken.</source>
         <translation>%1 はすでに使われています。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="242"/>
-        <location filename="../qml/SeedlingSettings.qml" line="263"/>
+        <location filename="../qml/SeedlingSettings.qml" line="295"/>
+        <location filename="../qml/SeedlingSettings.qml" line="316"/>
         <source>Saved.</source>
         <translation>保存しました。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="266"/>
+        <location filename="../qml/SeedlingSettings.qml" line="319"/>
         <source>Replace the profile %1?</source>
         <translation>プロファイル %1 を上書きしますか？</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="295"/>
+        <location filename="../qml/SeedlingSettings.qml" line="348"/>
         <source>Delete the profile %1?</source>
         <translation>プロファイル %1 を削除しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="344"/>
+        <location filename="../qml/SeedlingSettings.qml" line="397"/>
         <source>Restore default settings?</source>
         <translation>設定を既定に戻しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="404"/>
+        <location filename="../qml/SeedlingSettings.qml" line="464"/>
         <source>General</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="404"/>
+        <location filename="../qml/SeedlingSettings.qml" line="464"/>
         <source>Test</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="446"/>
+        <location filename="../qml/SeedlingSettings.qml" line="506"/>
         <source>Advanced: shows the code beside the preview in the workbench, to read or change what Yui wrote. Off, the workbench shows the widget only.</source>
         <translation>上級者向け：ワークベンチのプレビューの横にコードを表示し、AI が書いたコードを読んだり変更したりできます。オフにするとウィジェットだけを表示します。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="492"/>
+        <location filename="../qml/SeedlingSettings.qml" line="552"/>
         <source>Lets this widget go online (weather, exchange rates, pictures from the Internet). Off by default: the safety check refuses code that goes online, and Yui writes widgets that do not. When a widget is refused only for going online, the workbench asks whether to allow it.</source>
         <translation>このウィジェットのオンライン接続を許可します（天気、為替レート、ネット上の画像など）。既定はオフで、安全チェックはオンライン接続するコードを拒否し、ユイも接続しないウィジェットを書きます。オンライン接続だけが理由で拒否された場合、ワークベンチが許可するか尋ねます。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="510"/>
+        <location filename="../qml/SeedlingSettings.qml" line="570"/>
         <source>Unsaved changes</source>
         <translation>未保存の変更があります</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="521"/>
+        <location filename="../qml/SeedlingSettings.qml" line="581"/>
         <source>How the widgets look. SAO is the built-in style; edit the style below and keep it with Save As…, then switch between your profiles here.</source>
         <translation>ウィジェットの見た目です。SAO は内蔵のスタイルです。下のスタイルを編集して Save As… で保存すると、ここで自分のプロファイルを切り替えられます。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="536"/>
+        <location filename="../qml/SeedlingSettings.qml" line="596"/>
         <source>What the widgets the AI writes look like (colors, fonts, mood), sent with every widget, for all Seedling widgets; what is asked for comes first. Reset brings back the SAO style.</source>
         <translation>AI が書くウィジェットの見た目（色、フォント、雰囲気）です。毎回送信され、すべての Seedling ウィジェットで共通です。依頼で指定した内容が優先されます。Reset で SAO スタイルに戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="549"/>
+        <location filename="../qml/SeedlingSettings.qml" line="609"/>
         <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="557"/>
+        <location filename="../qml/SeedlingSettings.qml" line="617"/>
         <source>Save As…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="564"/>
+        <location filename="../qml/SeedlingSettings.qml" line="624"/>
         <source>Rename…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="572"/>
+        <location filename="../qml/SeedlingSettings.qml" line="632"/>
         <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="603"/>
+        <location filename="../qml/SeedlingSettings.qml" line="663"/>
         <source>Rename Profile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="603"/>
+        <location filename="../qml/SeedlingSettings.qml" line="663"/>
         <source>Save Profile As</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="621"/>
+        <location filename="../qml/SeedlingSettings.qml" line="681"/>
         <source>Profile name</source>
         <translation>プロファイル名</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="645"/>
+        <location filename="../qml/SeedlingSettings.qml" line="705"/>
         <source>Yui&apos;s server: %1. Widgets are written through it, with the access key set in her Cardinal System.</source>
         <translation>ユイのサーバー：%1。ウィジェットはこのサーバーで書かれ、ユイの Cardinal System で設定した Access Key を使います。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="677"/>
+        <location filename="../qml/SeedlingSettings.qml" line="737"/>
         <source>The AI service that writes the widgets.</source>
         <translation>ウィジェットを書く AI サービスです。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="703"/>
+        <location filename="../qml/SeedlingSettings.qml" line="763"/>
         <source>The API endpoint URL. Change it only when using a proxy or a self-hosted service; empty uses the server&apos;s own.</source>
         <translation>API の Endpoint URL です。プロキシや自前のサービスを使う場合のみ変更してください。空欄ならサーバー既定のものを使います。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="715"/>
+        <location filename="../qml/SeedlingSettings.qml" line="775"/>
         <source>not needed</source>
         <translation>不要</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="730"/>
+        <location filename="../qml/SeedlingSettings.qml" line="790"/>
         <source>The API key of this server. It stays on this computer, in Seedling&apos;s own data.</source>
         <translation>このサーバーの API Key です。このパソコン内の Seedling 自身のデータにだけ保存されます。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="835"/>
+        <location filename="../qml/SeedlingSettings.qml" line="895"/>
         <source>The AI model that writes the widgets. MHCP-YUI&apos;s AI and Seedling&apos;s own AI each keep their own choice; this is the one used now.</source>
         <translation>ウィジェットを書く AI モデルです。ユイの AI と Seedling 自身の AI はそれぞれ選択を保存します。ここに表示されているのが現在使用中のものです。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="868"/>
+        <location filename="../qml/SeedlingSettings.qml" line="928"/>
         <source>Scan Cores asks the server for its current model list; Restore Registry goes back to the built-in list.</source>
         <translation>Scan Cores はサーバーから最新のモデル一覧を取得し、Restore Registry は内蔵の一覧に戻します。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="887"/>
+        <location filename="../qml/SeedlingSettings.qml" line="947"/>
         <source>model id, e.g. gpt-6-sol</source>
         <translation>モデル ID（例：gpt-6-sol）</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="900"/>
+        <location filename="../qml/SeedlingSettings.qml" line="960"/>
         <source>When filled in, this model id is used instead of the Core Program selected above.</source>
         <translation>入力すると、上で選んだ Core Program の代わりにこのモデル ID を使います。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="933"/>
+        <location filename="../qml/SeedlingSettings.qml" line="993"/>
         <source>Press Link Start! to test the connection.</source>
         <translation>「Link Start!」を押して接続をテストします。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="949"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1009"/>
         <source>Test tries the workbench without the AI: nothing here makes a request. Each button opens the workbench (or uses the open one).</source>
         <translation>テストでは AI なしでワークベンチを試せます。ここのボタンはリクエストを送りません。各ボタンはワークベンチを開きます（開いていればそれを使います）。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="978"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1038"/>
         <source>What Seedling gets of MHCP-YUI. Link Status: whether she is there, the Link version, which AI writes. Yui&apos;s Data: what @yui reads now. Send to Yui: she fixes this widget in her chat with a made-up reply (no request).</source>
         <translation>Seedling がユイから受け取るものです。Link Status：ユイがいるか、Link のバージョン、どの AI が書くか。Yui&apos;s Data：@yui が今読み取っている値。Send to Yui：ユイがチャットで用意された返答を使ってこのウィジェットを直します（リクエストなし）。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="1023"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1083"/>
         <source>Code put in the editor and rendered: a widget, a compile error (red marks, RENDER FAILED), refused by the safety check, one that needs to go online (Network is turned off first; the question comes as for code Yui brings, and on Save when typed in), and one larger than the preview (Fit, − / +).</source>
         <translation>エディタにコードを入れてレンダリングします：正常なウィジェット、コンパイルエラー（赤い印、RENDER FAILED）、安全チェックで拒否されるもの、オンライン接続が必要なもの（先に Network をオフにします。ユイが持ってきたコードと同様に確認が出て、手入力の場合は Save 時に確認します）、プレビューより大きいもの（Fit、− / +）。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="1027"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1087"/>
         <source>The whole writing flow with made-up replies (no request): progress, edits, a fix after an error, the network question, Yui&apos;s data. Edit changes a color of the code there (Write first).</source>
         <translation>用意された返答で作成の流れをひととおり試します（リクエストなし）：進捗、修正、エラー後の修正、ネットワークの確認、ユイのデータ。Edit は今あるコードの色を1つ変えます（先に Write を押してください）。</translation>
     </message>
     <message>
-        <location filename="../qml/SeedlingSettings.qml" line="1031"/>
+        <location filename="../qml/SeedlingSettings.qml" line="1091"/>
         <source>A todo list with its own settings and memory (@name, @setting, @keep): save it with ○, then right-click the widget: Settings... and the Show Done switch. Add a few todos (Enter), restart SAO Utils: they are still there. The preview does not keep them.</source>
         <translation>独自の設定と記憶を持つ ToDo リスト（@name、@setting、@keep）です。○ で保存したあとウィジェットを右クリックすると、Settings... と Show Done スイッチがあります。ToDo をいくつか追加し（Enter）、SAO Utils を再起動しても残っています。プレビューでは保持されません。</translation>
     </message>
@@ -312,7 +316,7 @@ Preview it first; use it at your own risk.</source>
 <context>
     <name>SeedlingWidget</name>
     <message>
-        <location filename="../qml/SeedlingWidget.qml" line="483"/>
+        <location filename="../qml/SeedlingWidget.qml" line="492"/>
         <source>Right-click: Workbench</source>
         <translation>右クリック：Workbench</translation>
     </message>
@@ -320,29 +324,29 @@ Preview it first; use it at your own risk.</source>
 <context>
     <name>WidgetSettings</name>
     <message>
-        <location filename="../qml/WidgetSettings.qml" line="159"/>
+        <location filename="../qml/WidgetSettings.qml" line="164"/>
         <source>This widget has no settings.</source>
         <translation>このウィジェットには設定項目がありません。</translation>
     </message>
     <message>
-        <location filename="../qml/WidgetSettings.qml" line="159"/>
+        <location filename="../qml/WidgetSettings.qml" line="164"/>
         <source>The widget&apos;s code does not run: its settings come back once it does.</source>
         <translation>ウィジェットのコードが実行できません。実行できるようになると設定項目が戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/WidgetSettings.qml" line="166"/>
+        <location filename="../qml/WidgetSettings.qml" line="171"/>
         <source>Reads from Yui: %1. A widget that reads Yui&apos;s data never goes online.</source>
         <translation>ユイから読み取り：%1。ユイのデータを読むウィジェットはオンライン接続しません。</translation>
     </message>
     <message>
-        <location filename="../qml/WidgetSettings.qml" line="177"/>
+        <location filename="../qml/WidgetSettings.qml" line="182"/>
         <source>Clear what this widget remembers?
 It starts over from its defaults.</source>
         <translation>このウィジェットの記憶を消去しますか？
 初期状態に戻ります。</translation>
     </message>
     <message>
-        <location filename="../qml/WidgetSettings.qml" line="193"/>
+        <location filename="../qml/WidgetSettings.qml" line="200"/>
         <source>Restore default settings?</source>
         <translation>設定を既定に戻しますか？</translation>
     </message>
@@ -355,110 +359,119 @@ It starts over from its defaults.</source>
         <translation>%1 件の問題をコピーしました。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="326"/>
+        <location filename="../qml/Workbench.qml" line="333"/>
         <source>This widget needs to go online.
 Let it go online?</source>
         <translation>このウィジェットはオンライン接続が必要です。
 接続を許可しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="327"/>
+        <location filename="../qml/Workbench.qml" line="334"/>
         <source>This widget goes online, and Network is off.
 Allow it to go online and save?</source>
         <translation>このウィジェットはオンライン接続しますが、Network がオフです。
 接続を許可して保存しますか？</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="358"/>
+        <location filename="../qml/Workbench.qml" line="365"/>
         <source>Write QML on the left, or pick one of the Examples.</source>
         <translation>左側に QML を書くか、Examples から1つ選んでください。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="361"/>
+        <location filename="../qml/Workbench.qml" line="368"/>
         <source>Tell Yui in her chat what widget you want, or pick one of the Examples first; she writes it here.</source>
         <translation>ユイのチャットで欲しいウィジェットを伝えるか、先に Examples から1つ選んでください。ユイがここに書きます。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="363"/>
+        <location filename="../qml/Workbench.qml" line="370"/>
         <source>Describe the widget you want below, or pick one of the Examples first.</source>
         <translation>下に欲しいウィジェットを書くか、先に Examples から1つ選んでください。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="363"/>
+        <location filename="../qml/Workbench.qml" line="370"/>
         <source>Set up the AI in Seedling Settings to have widgets written (or turn on Code Editor to write one yourself).</source>
         <translation>Seedling Settings で AI を設定するとウィジェットを書いてもらえます（Code Editor をオンにすれば自分で書くこともできます）。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="372"/>
+        <location filename="../qml/Workbench.qml" line="379"/>
         <source>%1 · %2 · Tell the AI how to change it.</source>
         <translation>%1 · %2 · どう変えたいか AI に伝えてください。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="402"/>
-        <location filename="../qml/Workbench.qml" line="431"/>
+        <location filename="../qml/Workbench.qml" line="409"/>
+        <location filename="../qml/Workbench.qml" line="438"/>
         <source>Line %1: %2</source>
         <translation>%1 行目：%2</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="405"/>
+        <location filename="../qml/Workbench.qml" line="412"/>
         <source>Refused by the safety check · </source>
         <translation>安全チェックで拒否 · </translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="434"/>
+        <location filename="../qml/Workbench.qml" line="441"/>
         <source>Rendered, %1 × %2 · safety check passed</source>
         <translation>レンダリング完了 %1 × %2 · 安全チェック合格</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="434"/>
+        <location filename="../qml/Workbench.qml" line="441"/>
         <source> · %1 declaration(s) not used</source>
         <translation> · %1 件の宣言が未使用</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="444"/>
+        <location filename="../qml/Workbench.qml" line="451"/>
         <source>Line %1, column %2: %3</source>
         <translation>%1 行 %2 列目：%3</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="470"/>
+        <location filename="../qml/Workbench.qml" line="477"/>
         <source>Not saved: this widget goes online, and going online was not allowed.</source>
         <translation>保存されていません：このウィジェットはオンライン接続しますが、許可されませんでした。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="497"/>
+        <location filename="../qml/Workbench.qml" line="505"/>
         <source>Saved to the widget (version %1).</source>
         <translation>ウィジェットに保存しました（バージョン %1）。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="537"/>
+        <location filename="../qml/Workbench.qml" line="545"/>
         <source>Set up the AI in Seedling Settings first (General, AI).</source>
         <translation>先に Seedling Settings で AI を設定してください（General → AI）。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="546"/>
-        <location filename="../qml/Workbench.qml" line="577"/>
+        <location filename="../qml/Workbench.qml" line="554"/>
+        <location filename="../qml/Workbench.qml" line="585"/>
         <source>Thinking...</source>
         <translation>考え中…</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="659"/>
+        <location filename="../qml/Workbench.qml" line="667"/>
         <source>Changed %1 place(s) · +%2 −%3 lines · %4</source>
         <translation>%1 か所を修正 · +%2 −%3 行 · %4</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="1363"/>
+        <location filename="../qml/Workbench.qml" line="1374"/>
         <source>%1 saved</source>
         <translation>%1 を保存しました</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="1734"/>
+        <location filename="../qml/Workbench.qml" line="1745"/>
         <source>Describe the widget, then Enter</source>
         <translation>ウィジェットを説明して Enter</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="1734"/>
+        <location filename="../qml/Workbench.qml" line="1745"/>
         <source>Set up the AI in Seedling Settings to have widgets written</source>
         <translation>Seedling Settings で AI を設定するとウィジェットを書いてもらえます</translation>
+    </message>
+</context>
+<context>
+    <name>api</name>
+    <message>
+        <location filename="../qml/api.js" line="283"/>
+        <location filename="../qml/api.js" line="383"/>
+        <source>The request could not be started: %1</source>
+        <translation>リクエストを開始できませんでした：%1</translation>
     </message>
 </context>
 <context>
