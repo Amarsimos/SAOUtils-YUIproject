@@ -156,12 +156,12 @@ Preview it first; use it at your own risk.</source>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="266"/>
         <source>Replace the profile %1?</source>
-        <translation>要覆盖人格 %1 吗？</translation>
+        <translation>要覆盖配置 %1 吗？</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="295"/>
         <source>Delete the profile %1?</source>
-        <translation>要删除人格 %1 吗？</translation>
+        <translation>要删除配置 %1 吗？</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="344"/>
@@ -231,7 +231,7 @@ Preview it first; use it at your own risk.</source>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="621"/>
         <source>Profile name</source>
-        <translation>人格名称</translation>
+        <translation>配置名称</translation>
     </message>
     <message>
         <location filename="../qml/SeedlingSettings.qml" line="645"/>
