@@ -483,6 +483,12 @@ NVG.View {
         }
 
         var code = editor.text;
+        var problem = targetWidget.apply(code);
+        if (problem) {
+            saveFailed(problem);
+            return;
+        }
+
         var list = versions.slice();
         if (list.length === 0 || list[list.length - 1].code !== code) {
             list.push({
@@ -496,11 +502,6 @@ NVG.View {
             versions = list;
         }
         versionIndex = versions.length - 1;
-        var problem = targetWidget.apply(code);
-        if (problem) {
-            saveFailed(problem);
-            return ;
-        }
         status = qsTr("Saved to the widget (version %1).").arg(versionIndex + 1);
         NVG.SystemCall.playSound(NVG.SFX.ProgramReady);
         stamp.show(true);
