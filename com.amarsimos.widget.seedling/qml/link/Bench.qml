@@ -59,9 +59,7 @@ QtObject {
         var going = job;
         if (going) {
             going.silent = true;
-            stop();
-            if (going.finish)
-                going.finish("stopped", "MHCP-YUI went away");
+            stop("MHCP-YUI went away");
 
         }
     }
@@ -353,20 +351,22 @@ QtObject {
     property var job: null
 
     // Stop (the workbench, Yui's chat): the request ends; what was written stays.
-    function stop() {
-        if (!job)
+    function stop(message) {
+        var current = job;
+        if (!current || current.stopped)
             return ;
 
-        job.stopped = true;
+        current.stopped = true;
         // The request may be MHCP-YUI's, already gone with her.
         try {
-            if (job.handle)
-                job.handle.abort();
+            if (current.handle)
+                current.handle.abort();
 
         } catch (e) {
             console.log("Seedling: stop:", e);
         }
 
+        current.finish("stopped", message || current.stopMessage, "");
     }
 
     // Writes request (or changes the code there to it) for the target widget, live in its workbench.
@@ -474,7 +474,11 @@ QtObject {
             "stopped": false,
             "silent": false,
             "finished": false,
-            "finish": null
+            "finish": null,
+            "stopMessage": editing ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench")
+        };
+        var active = function() {
+            return job === current_job && !current_job.stopped && !current_job.finished;
         };
         // The last way out was taken: the whole code asked for once after the edits did not fit.
         var wholeTaken = false;
@@ -513,6 +517,9 @@ QtObject {
         // Asks again with what went wrong (twice at most); when editing, after that once more for the
         // whole code.
         var retry = function(problem, code, whole) {
+            if (!active())
+                return;
+
             if (state.attempt >= 2) {
                 if (editing && !whole && !wholeTaken) {
                     wholeTaken = true;
@@ -535,10 +542,19 @@ QtObject {
             askFor(code, problem, whole);
         };
         var show = function(code, changes, whole) {
+            if (!active())
+                return;
+
             state.stage = "checking";
             setPhase(qsTr("Checking and rendering..."));
             progress();
+            if (!active())
+                return;
+
             var refused = preview(code, request, function(result) {
+                if (!active())
+                    return;
+
                 console.log("Seedling: " + result.result + " " + result.status);
                 // Shown, but some @setting / @keep declarations do not take effect: asked to fix them
                 // once (while a fix is left); otherwise it is done as it is.
@@ -556,19 +572,26 @@ QtObject {
 
                 retry("上面这段代码没有通过（下面是检查程序的英文原文）：
 " + result.status + (editing && !whole ? "\n请用 SEARCH/REPLACE 块改正。" : "\n请改正后输出完整代码。"), code, whole);
-            }, changes);
+            }, changes, active);
             if (refused)
                 finish("failed", refused, code);
 
         };
         askFor = function(code, problem, whole) {
+            if (!active())
+                return;
+
             var edits = editing && !whole;
+            current_job.stopMessage = edits ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench");
             // The whole code asked for: the edit format is left out of the rules.
             var system = Writer.codePrompt(network, editing, keys, editing && whole) + extra;
             if (isTest && replies.length === 0)
                 return finish("failed", qsTr("The test has no more replies."), "");
 
             var onDelta = function(soFar) {
+                if (!active())
+                    return;
+
                 var count = edits ? Writer.editCount(soFar) : 0;
                 if (count > 0) {
                     if (count !== state.edits) {
@@ -593,8 +616,8 @@ QtObject {
                 }
             };
             var onAnswer = function(text, isError) {
-                if (current_job.stopped)
-                    return finish("stopped", (edits ? qsTr("Stopped; the code was not changed") : qsTr("Stopped; the half-written code is left in the workbench")), "");
+                if (!active())
+                    return;
 
                 if (isError)
                     return finish("failed", qsTr("The request to write the code failed: %1").arg(String(text).split("\n")[0]), "");
@@ -698,7 +721,7 @@ QtObject {
 
     // Returns "" when it was shown, or why not.
     // changes (optional, Yui's edits): {lines: changed line numbers (0-based), added, removed, count}.
-    function preview(code, title, onResult, changes) {
+    function preview(code, title, onResult, changes, active) {
         if (widgets.length === 0)
             return "no Seedling widget on the desktop";
 
@@ -715,7 +738,7 @@ QtObject {
         if (!bench)
             return "the workbench could not be opened";
 
-        bench.loadExternal(String(code || ""), String(title || ""), onResult, changes || null);
+        bench.loadExternal(String(code || ""), String(title || ""), onResult, changes || null, active);
         return "";
     }
 }

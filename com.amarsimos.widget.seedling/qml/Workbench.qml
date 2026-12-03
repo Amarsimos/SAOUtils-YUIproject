@@ -265,27 +265,34 @@ NVG.View {
     // Asked while another network question is open: called with that answer.
     property var networkWaiting: []
 
-    function askNetwork(then, question) {
+    function askNetwork(then, question, active) {
+        if (active && !active())
+            return;
+
         if (settings.allow_network === true)
             return then(false);
 
-        // A question already open: this one waits for its answer (not taken as a no).
-        if (networkAsking) {
-            networkWaiting = networkWaiting.concat([then]);
+        networkWaiting = networkWaiting.concat([{ "then": then, "active": active }]);
+        if (networkAsking)
             return ;
-        }
+
         networkAsking = true;
         var answered = function(allowed) {
+            if (!networkAsking)
+                return;
+
             networkAsking = false;
-            if (allowed) {
+            var waiting = networkWaiting;
+            networkWaiting = [];
+            if (allowed && waiting.some(function(waiter) {
+                return !waiter.active || waiter.active();
+            })) {
                 targetWidget.setNetworkAllowed(true);
                 render(true);
             }
-            var waiting = networkWaiting;
-            networkWaiting = [];
-            then(allowed);
             waiting.forEach(function(waiter) {
-                waiter(allowed);
+                if (!waiter.active || waiter.active())
+                    waiter.then(allowed);
             });
         };
         try {
@@ -639,7 +646,7 @@ NVG.View {
     }
 
     // Code from another extension (Bench.preview): shown and rendered at once, the result sent back.
-    function loadExternal(code, title, onResult, changes) {
+    function loadExternal(code, title, onResult, changes, active) {
         showVersions = false;
         // Yui's edit: the code before it is kept as a version, so ◀ goes back to it.
         if (changes)
@@ -681,7 +688,7 @@ NVG.View {
             ok = allowed && result === "ok";
             declined = !allowed;
             tell();
-        });
+        }, undefined, active);
         else
             tell();
     }
