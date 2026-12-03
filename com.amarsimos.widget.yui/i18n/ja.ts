@@ -1468,13 +1468,13 @@
     <name>QuickInput</name>
     <message>
         <location filename="../qml/QuickInput.qml" line="39"/>
-        <source>Write what to remind of, and the time as 08:00, 明天 08:00, 周五 15:00, 每天 23:00 or +30.</source>
-        <translation>リマインド内容と時刻を書いてください。時刻は 08:00、明天 08:00、周五 15:00、每天 23:00 または +30 のように書けます。</translation>
+        <source>Write something first.</source>
+        <translation>まず何か書いてください。</translation>
     </message>
     <message>
         <location filename="../qml/QuickInput.qml" line="39"/>
-        <source>Write something first.</source>
-        <translation>まず何か書いてください。</translation>
+        <source>Write what to remind of, and the time as 08:00, tomorrow 08:00, Fri 15:00, daily 23:00 or +30.</source>
+        <translation>リマインダーの内容と時刻を書いてください。時刻は 08:00、明日 08:00、金曜 15:00、毎日 23:00 または +30 のように書けます。</translation>
     </message>
     <message>
         <location filename="../qml/QuickInput.qml" line="48"/>
@@ -1528,8 +1528,8 @@
     </message>
     <message>
         <location filename="../qml/QuickInput.qml" line="121"/>
-        <source>08:00 / 明天 8:00 / 周五 15:00</source>
-        <translation type="unfinished"></translation>
+        <source>08:00 / tomorrow 8:00 / Fri 15:00</source>
+        <translation>08:00 / 明日 8:00 / 金曜 15:00</translation>
     </message>
     <message>
         <location filename="../qml/QuickInput.qml" line="134"/>
@@ -2540,13 +2540,13 @@ A backup is made first.</source>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="285"/>
-        <location filename="../qml/main-stand.qml" line="6566"/>
+        <location filename="../qml/main-stand.qml" line="6589"/>
         <source>Send</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="292"/>
-        <location filename="../qml/main-stand.qml" line="6566"/>
+        <location filename="../qml/main-stand.qml" line="6589"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2779,8 +2779,8 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
     </message>
     <message>
         <location filename="../qml/main-stand.qml" line="1989"/>
-        <location filename="../qml/main-stand.qml" line="4222"/>
-        <location filename="../qml/main-stand.qml" line="5303"/>
+        <location filename="../qml/main-stand.qml" line="4244"/>
+        <location filename="../qml/main-stand.qml" line="5326"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3023,192 +3023,192 @@ Start Everything first, then ask Yui to search again!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3584"/>
+        <location filename="../qml/main-stand.qml" line="3591"/>
         <source>Boss Raid start! ✧ Yui will quietly stay with %1 for %2 minutes. You can do it~ (ง •̀_•́)ง</source>
         <translation>Boss Raid 開始！✧ ユイは %2 分間、静かに%1のそばにいますね。がんばってください～ (ง •̀_•́)ง</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3679"/>
+        <location filename="../qml/main-stand.qml" line="3686"/>
         <source>%1, this week&apos;s summary is ready~ It&apos;s in Records in System Console, take a look when you have time (｡･ω･｡)</source>
         <translation>%1、今週のまとめができましたよ～ System Console の Records にあるので、時間があるときに見てくださいね (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3680"/>
+        <location filename="../qml/main-stand.qml" line="3687"/>
         <source>Weekly Report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3680"/>
+        <location filename="../qml/main-stand.qml" line="3687"/>
         <source>This week&apos;s summary is ready~</source>
         <translation>今週のまとめができましたよ～</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3732"/>
+        <location filename="../qml/main-stand.qml" line="3739"/>
         <source>Boss Raid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3749"/>
+        <location filename="../qml/main-stand.qml" line="3756"/>
         <source>Boss defeated! ✧ Good work, %1~ Rest for %2 minutes: drink some water and look into the distance (｡･ω･｡)</source>
         <translation>Boss 討伐成功！✧ %1、おつかれさまです～ %2 分休憩しましょう。お水を飲んで、遠くを見てくださいね (｡･ω･｡)</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3752"/>
+        <location filename="../qml/main-stand.qml" line="3759"/>
         <source>Break&apos;s over~ %1, ready for the next battle? (・ω・)</source>
         <translation>休憩時間おしまいです～ %1、次の戦いの準備はいいですか？(・ω・)</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3761"/>
+        <location filename="../qml/main-stand.qml" line="3768"/>
         <source>Navigation Report</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3914"/>
+        <location filename="../qml/main-stand.qml" line="3921"/>
         <source>%1 widgets growing</source>
         <translation>%1 個のウィジェットを育成中</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3914"/>
+        <location filename="../qml/main-stand.qml" line="3921"/>
         <source>Not installed: the widgets Yui grows need it</source>
         <translation>未インストール：ユイが育てるウィジェットに必要です</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3922"/>
+        <location filename="../qml/main-stand.qml" line="3929"/>
         <source>Now Playing and Control Media are off</source>
         <translation>Now Playing と Control Media はオフです</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3922"/>
+        <location filename="../qml/main-stand.qml" line="3929"/>
         <source>Not installed (com.gpbeta.media)</source>
         <translation>未インストール（com.gpbeta.media）</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3922"/>
+        <location filename="../qml/main-stand.qml" line="3929"/>
         <source>Nothing playing</source>
         <translation>再生中の曲はありません</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3933"/>
+        <location filename="../qml/main-stand.qml" line="3940"/>
         <source>Weather Report is off</source>
         <translation>Weather Report はオフです</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3933"/>
+        <location filename="../qml/main-stand.qml" line="3940"/>
         <source>No weather source chosen (Mental Health Counseling, Perception)</source>
         <translation>天気のデータソースが未選択です（Mental Health Counseling → Perception）</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3933"/>
+        <location filename="../qml/main-stand.qml" line="3940"/>
         <source>Nothing read yet</source>
         <translation>まだデータを読み取っていません</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3940"/>
+        <location filename="../qml/main-stand.qml" line="3947"/>
         <source>Search Files is off (System Authority)</source>
         <translation>Search Files はオフです（System Authority）</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="3940"/>
+        <location filename="../qml/main-stand.qml" line="3947"/>
         <source>es.exe not found yet: looked for on the first search</source>
         <translation>es.exe はまだ見つかっていません：最初の検索時に探します</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="4137"/>
+        <location filename="../qml/main-stand.qml" line="4159"/>
         <source>Seedling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="4137"/>
+        <location filename="../qml/main-stand.qml" line="4159"/>
         <source>Yui is now using the AI set up in Seedling (%1 · %2)~ To change it, just do so in Cardinal System.</source>
         <translation>ユイは Seedling で設定された AI（%1 · %2）を使うことにしました～ 変えたいときは Cardinal System で変更してくださいね。</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="4222"/>
+        <location filename="../qml/main-stand.qml" line="4244"/>
         <source>Open the widget library?
 Drag Seedling onto the desktop~</source>
         <translation>ウィジェットライブラリを開きますか？
 Seedling をデスクトップにドラッグしてくださいね～</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="4243"/>
+        <location filename="../qml/main-stand.qml" line="4265"/>
         <source>Seedling has nowhere to plant, so no growing this time. When you want one, put a Seedling on the desktop first, then call Yui</source>
         <translation>Seedling を植える場所がないので、今回は育てるのをやめておきますね。欲しくなったら、まずデスクトップに Seedling を置いてから、ユイを呼んでください</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="4357"/>
+        <location filename="../qml/main-stand.qml" line="4380"/>
         <source>Okay, then no writing this time.</source>
         <translation>わかりました、今回は書くのをやめておきますね。</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="4589"/>
-        <location filename="../qml/main-stand.qml" line="4599"/>
-        <location filename="../qml/main-stand.qml" line="4660"/>
-        <location filename="../qml/main-stand.qml" line="4864"/>
-        <location filename="../qml/main-stand.qml" line="4869"/>
-        <location filename="../qml/main-stand.qml" line="4880"/>
-        <location filename="../qml/main-stand.qml" line="4882"/>
+        <location filename="../qml/main-stand.qml" line="4612"/>
+        <location filename="../qml/main-stand.qml" line="4622"/>
+        <location filename="../qml/main-stand.qml" line="4683"/>
         <location filename="../qml/main-stand.qml" line="4887"/>
-        <location filename="../qml/main-stand.qml" line="6679"/>
+        <location filename="../qml/main-stand.qml" line="4892"/>
+        <location filename="../qml/main-stand.qml" line="4903"/>
+        <location filename="../qml/main-stand.qml" line="4905"/>
+        <location filename="../qml/main-stand.qml" line="4910"/>
+        <location filename="../qml/main-stand.qml" line="6702"/>
         <source>Mental Health Counseling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="5189"/>
+        <location filename="../qml/main-stand.qml" line="5212"/>
         <source>MHCP-YUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6325"/>
+        <location filename="../qml/main-stand.qml" line="6348"/>
         <source>New messages</source>
         <translation>ここから新着メッセージ</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6375"/>
+        <location filename="../qml/main-stand.qml" line="6398"/>
         <source>YUI is thinking</source>
         <translation>YUI考え中</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6532"/>
+        <location filename="../qml/main-stand.qml" line="6555"/>
         <source>Yui is thinking...</source>
         <translation>ユイ、考え中…</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6532"/>
+        <location filename="../qml/main-stand.qml" line="6555"/>
         <source>Yui is growing a widget...</source>
         <translation>ユイがウィジェットを育成中…</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6532"/>
+        <location filename="../qml/main-stand.qml" line="6555"/>
         <source>Message to Yui...</source>
         <translation>ユイにメッセージ…</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6566"/>
+        <location filename="../qml/main-stand.qml" line="6589"/>
         <source>Stop</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6585"/>
+        <location filename="../qml/main-stand.qml" line="6608"/>
         <source>Reset Log</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6664"/>
+        <location filename="../qml/main-stand.qml" line="6687"/>
         <source>Cardinal System</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6669"/>
+        <location filename="../qml/main-stand.qml" line="6692"/>
         <source>Equipment</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6674"/>
+        <location filename="../qml/main-stand.qml" line="6697"/>
         <source>Yui&apos;s Heart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../qml/main-stand.qml" line="6687"/>
+        <location filename="../qml/main-stand.qml" line="6710"/>
         <source>System Authority</source>
         <translation type="unfinished"></translation>
     </message>

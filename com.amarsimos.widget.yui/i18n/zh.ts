@@ -1468,13 +1468,13 @@
     <name>QuickInput</name>
     <message>
         <location filename="../qml/QuickInput.qml" line="+39"/>
-        <source>Write what to remind of, and the time as 08:00, 明天 08:00, 周五 15:00, 每天 23:00 or +30.</source>
-        <translation>请写上提醒内容，时间可以写 08:00、明天 08:00、周五 15:00、每天 23:00 或 +30。</translation>
+        <source>Write something first.</source>
+        <translation>先写点内容吧。</translation>
     </message>
     <message>
         <location line="+0"/>
-        <source>Write something first.</source>
-        <translation>先写点内容吧。</translation>
+        <source>Write what to remind of, and the time as 08:00, tomorrow 08:00, Fri 15:00, daily 23:00 or +30.</source>
+        <translation>请写上提醒内容，时间可以写 08:00、明天 08:00、周五 15:00、每天 23:00 或 +30。</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -1528,7 +1528,7 @@
     </message>
     <message>
         <location line="+23"/>
-        <source>08:00 / 明天 8:00 / 周五 15:00</source>
+        <source>08:00 / tomorrow 8:00 / Fri 15:00</source>
         <translation>08:00 / 明天 8:00 / 周五 15:00</translation>
     </message>
     <message>
@@ -2544,19 +2544,19 @@ A backup is made first.</source>
         <translation>结衣将为你打开这个页面：</translation>
     </message>
     <message>
-        <location line="+3217"/>
+        <location line="+3240"/>
         <source>MHCP-YUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3200"/>
-        <location line="+2233"/>
-        <location line="+1081"/>
+        <location line="-3223"/>
+        <location line="+2255"/>
+        <location line="+1082"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5067"/>
+        <location line="-5090"/>
         <source>Warning! System load too high: %1… %2, shall we see which program is using it? (・_・;)</source>
         <translation>警告！系统负荷过高：%1……%2，要不要看看是什么程序在占用呢？(・_・;)</translation>
     </message>
@@ -2999,7 +2999,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+169"/>
+        <location line="+176"/>
         <source>Boss Raid start! ✧ Yui will quietly stay with %1 for %2 minutes. You can do it~ (ง •̀_•́)ง</source>
         <translation>Boss Raid 开始！✧ 结衣会安静地陪着%1 %2 分钟，加油哦～ (ง •̀_•́)ง</translation>
     </message>
@@ -3089,7 +3089,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>还没找到 es.exe：第一次检索时会自动查找</translation>
     </message>
     <message>
-        <location line="+197"/>
+        <location line="+212"/>
         <source>Seedling</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3104,7 +3104,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>Seedling 没有能种下的地方，这次就先不培育了。想要的时候，先在桌面放一个 Seedling，再叫结衣一声吧</translation>
     </message>
     <message>
-        <location line="+114"/>
+        <location line="+115"/>
         <source>Okay, then no writing this time.</source>
         <translation>好，那这次先不写了。</translation>
     </message>
@@ -3157,19 +3157,19 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>对结衣说点什么……</translation>
     </message>
     <message>
-        <location line="-6240"/>
-        <location line="+6274"/>
+        <location line="-6263"/>
+        <location line="+6297"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-6281"/>
-        <location line="+6281"/>
+        <location line="-6304"/>
+        <location line="+6304"/>
         <source>Send</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-4547"/>
+        <location line="-4570"/>
         <source>Restore default settings?</source>
         <translation>要恢复默认设置吗？</translation>
     </message>
@@ -3186,14 +3186,14 @@ You can change this in System Authority.</source>
         <translation>备份写入失败，所以没有删除任何内容。请查看 System Authority 的日志。</translation>
     </message>
     <message>
-        <location line="+1469"/>
+        <location line="+1491"/>
         <source>Open the widget library?
 Drag Seedling onto the desktop~</source>
         <translation>要打开挂件库吗？
 把 Seedling 拖到桌面上哦～</translation>
     </message>
     <message>
-        <location line="+2363"/>
+        <location line="+2364"/>
         <source>Reset Log</source>
         <translation type="unfinished"></translation>
     </message>
