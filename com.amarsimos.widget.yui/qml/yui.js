@@ -333,9 +333,10 @@ function consolePage(value) {
     return other[word] || "status";
 }
 
-// What the input commands are, for /help, and how to find the System Call easter egg (systemCall).
+// What the input commands are, for /help. The System Call easter egg (systemCall) is left out: it is
+// there to be found.
 function commandHelp() {
-    return [qsTr("Input box commands (not sent to Yui):"), qsTr("/console: open System Console"), qsTr("/console page: open it at a page; the page is status, records, memories or operations (or its number 1–5)"), qsTr("/seedling: open the workbench of the Seedling widget on the desktop; /seedling 2 opens No. 2 when there are several"), qsTr("/help: show this help"), "", qsTr("Sacred Arts (easter egg, Yui will answer):"), qsTr("System Call, Inspect Entire Command List: see every system command"), qsTr("For example System Call, Generate Luminous Element")].join("\n");
+    return [qsTr("Input box commands (not sent to Yui):"), qsTr("/console: open System Console"), qsTr("/console page: open it at a page; the page is status, records, memories or operations (or its number 1–5)"), qsTr("/seedling: open the workbench of the Seedling widget on the desktop; /seedling 2 opens No. 2 when there are several"), qsTr("/help: show this help")].join("\n");
 }
 
 // /seedling with several Seedling widgets (or a number that is not one of them): the widgets on the
