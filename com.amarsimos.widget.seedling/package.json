@@ -1,20 +1,29 @@
 {
     "name": "com.amarsimos.widget.seedling",
-    "version": "0.1.0",
+    "version": "1.0.0",
 
     "title": {
         "en": "Seedling",
-        "zh": "Seedling 萌芽"
+        "zh": "Seedling 萌芽",
+        "zh_TW": "Seedling 萌芽",
+        "ja": "Seedling"
     },
 
     "description": {
-        "en": "Seedling\nWrite a small widget in QML, preview it and save it to the widget. Describe it and an AI writes it (set it up in Seedling Settings); with MHCP-YUI installed, just ask Yui.",
-        "zh": "Seedling 萌芽\n用 QML 写一个小挂件，预览，保存到挂件。描述一下，AI 就会写出来（在 Seedling Settings 里设置）；装了 MHCP-YUI 时，直接跟结衣说就行。"
+        "en": "Seedling\nWrite a small widget in QML, preview it and save it to the widget. Describe it and an AI writes it (set it up in Seedling Settings); with MHCP-YUI installed, just ask Yui.\n\n1.0.0:\n- Describe a widget and an AI writes it in QML; preview it in the workbench, save it to the widget when you like it\n- Works on its own (OpenAI-compatible servers, Claude, Gemini, Ollama), or through MHCP-YUI's connection: just ask Yui in her chat\n- Workbench: the last 20 versions, a problem list with Send to Yui, a code editor, a preview you can zoom\n- A widget's own settings, memory and name (@setting, @keep, @name), and Yui's data, read only (@yui)\n- Eight templates: SAO Clock, Countdown, Todo, Habit, Pomodoro, Year Progress, Weather, Mood Calendar\n- Safety: a sandbox and a check of the code before it runs; going online is off by default and allowed per widget\n- Widget Style profiles; English, Chinese and Japanese interface\n\nWidget code written by an AI is not guaranteed to be correct or safe. Preview it before you save it.\n",
+        "zh": "Seedling 萌芽\n用 QML 写一个小挂件，预览，保存到挂件。描述一下，AI 就会写出来（在 Seedling Settings 里设置）；装了 MHCP-YUI 时，直接跟结衣说就行。\n\n1.0.0 更新：\n- 描述想要的挂件，AI 用 QML 写出来；在工作台预览，满意后保存到挂件\n- 可以单独使用（OpenAI 兼容服务、Claude、Gemini、Ollama），也可以用 MHCP-YUI 的连接：在结衣的聊天里直接说就行\n- 工作台：最近 20 个版本、带 Send to Yui 的问题列表、代码编辑器、可缩放的预览\n- 挂件自己的设置、记忆和名字（@setting、@keep、@name），还可以只读结衣的数据（@yui）\n- 八个模板：SAO Clock、Countdown、Todo、Habit、Pomodoro、Year Progress、Weather、Mood Calendar\n- 安全：沙盒，代码运行前先检查；联网默认关闭，按挂件单独允许\n- Widget Style 配置；界面支持中文、英文、日文\n\nAI 写的挂件代码不保证正确或安全，请先预览再保存。\n",
+        "zh_TW": "Seedling 萌芽\n用 QML 寫一個小掛件，預覽，儲存到掛件。描述一下，AI 就會寫出來（在 Seedling Settings 裡設定）；裝了 MHCP-YUI 時，直接跟結衣說就行。\n\n1.0.0 更新：\n- 描述想要的掛件，AI 用 QML 寫出來；在工作台預覽，滿意後儲存到掛件\n- 可以單獨使用（OpenAI 相容服務、Claude、Gemini、Ollama），也可以用 MHCP-YUI 的連線：在結衣的聊天裡直接說就行\n- 工作台：最近 20 個版本、帶 Send to Yui 的問題列表、程式碼編輯器、可縮放的預覽\n- 掛件自己的設定、記憶和名字（@setting、@keep、@name），還可以唯讀結衣的資料（@yui）\n- 八個範本：SAO Clock、Countdown、Todo、Habit、Pomodoro、Year Progress、Weather、Mood Calendar\n- 安全：沙盒，程式碼執行前先檢查；連網預設關閉，按掛件單獨允許\n- Widget Style 設定檔；介面語言為簡體中文、英文、日文\n\nAI 寫的掛件程式碼不保證正確或安全，請先預覽再儲存。\n",
+        "ja": "Seedling\nQML で小さなウィジェットを書き、プレビューしてウィジェットに保存します。作りたいものを説明すると AI が書きます（Seedling Settings で設定）。MHCP-YUI があれば、ユイに頼むだけです。\n\n1.0.0:\n- 作りたいウィジェットを説明すると AI が QML で書きます。ワークベンチでプレビューし、気に入ったらウィジェットに保存\n- 単体で使えます（OpenAI 互換サーバー、Claude、Gemini、Ollama）。MHCP-YUI の接続を使い、ユイのチャットで頼むこともできます\n- ワークベンチ：直近 20 バージョン、Send to Yui 付きの問題一覧、コードエディタ、拡大縮小できるプレビュー\n- ウィジェットごとの設定・記憶・名前（@setting、@keep、@name）と、ユイのデータの読み取り（@yui）\n- 8 つのテンプレート：SAO Clock、Countdown、Todo、Habit、Pomodoro、Year Progress、Weather、Mood Calendar\n- 安全対策：サンドボックスと、実行前のコードチェック。ネットワークは初期状態でオフ、ウィジェットごとに許可\n- Widget Style のプロファイル。英語・中国語・日本語のインターフェース\n\nAI が書いたウィジェットのコードは、正しさも安全性も保証されません。保存する前にプレビューで確認してください。\n"
     },
 
     "homepage": "https://moe.amarsimos.top",
 
     "main": "module.qml",
+
+    "bugs": {
+        "email": "amarsimoss@gmail.com",
+        "url": "https://moe.amarsimos.top"
+    },
 
     "author": {
         "name": "Amarsimos",
@@ -30,7 +39,12 @@
         {
             "location": "/widget/seedling",
             "catalog": "widget",
-            "title": "Seedling",
+            "title": {
+                "en": "Seedling",
+                "zh": "Seedling 萌芽",
+                "zh_TW": "Seedling 萌芽",
+                "ja": "Seedling"
+            },
             "preview": "Presets/widget-seedling.png",
             "entry": "qml/SeedlingWidget.qml"
         },
