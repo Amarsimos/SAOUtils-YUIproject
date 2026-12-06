@@ -75,10 +75,31 @@ const refuse = {
     "children parent by string": widget("    id: root\n    Component.onCompleted: { var p = root[\"children\"][0][\"parent\"]; }"),
     "this parent by string": script("var p = this[\"parent\"]"),
     "anchors fill read": widget("    id: root\n    Component.onCompleted: { var item = root.anchors.fill; }"),
+    "anchors alias read": widget("    id: root\n    Component.onCompleted: { var a = root.anchors; var p = a.fill; }"),
+    "anchors bracket alias read": widget("    id: root\n    Component.onCompleted: { var a = root[\"anchors\"]; var p = a[\"fill\"]; }"),
+    "anchors destructuring": widget("    id: root\n    Component.onCompleted: { var { anchors: a } = root; var { fill: p } = a; }"),
+    "anchors passed to function": widget("    id: root\n    Component.onCompleted: { function f(a) { return a.fill; } var p = f(root.anchors); }"),
     "anchors centerIn read": widget("    id: root\n    Component.onCompleted: { var item = root.anchors.centerIn; }"),
     "anchors fill bracket read": widget("    id: root\n    Component.onCompleted: { var item = root[\"anchors\"][\"fill\"]; }"),
     "anchors fill mixed read": widget("    id: root\n    Component.onCompleted: { var item = root[\"anchors\"].fill; }"),
     "anchors fill second mixed read": widget("    id: root\n    Component.onCompleted: { var item = root.anchors[\"fill\"]; }"),
+    "with root": widget("    id: root\n    Component.onCompleted: { with (root) { var a = anchors; } }"),
+    "Object.values": script("var vs = Object.values(root);"),
+    "Object.entries": script("var es = Object.entries(root);"),
+    "Object.assign": script("var o = Object.assign({}, root);"),
+    "Object.getOwnPropertyDescriptor": script("var d = Object.getOwnPropertyDescriptor(root, \"parent\");"),
+    "Object.getOwnPropertyDescriptors": script("var d = Object.getOwnPropertyDescriptors(root);"),
+    "Object.getOwnPropertyNames": script("var n = Object.getOwnPropertyNames(root);"),
+    "Object.defineProperty": script("Object.defineProperty(root, \"x\", { value: 1 });"),
+    "Object.defineProperties": script("Object.defineProperties(root, {});"),
+    "Object.create": script("var o = Object.create(root);"),
+    "Object blocked method by string": script("var vs = Object[\"values\"](root);"),
+    "Object alias blocked": script("var O = Object; var vs = O.values(root);"),
+    "for in dynamic property": script("for (var key in root) { var value = root[key]; }"),
+    "for of item values": script("for (var value of root) { console.log(value); }"),
+    "parent destructuring": widget("    id: root\n    Component.onCompleted: { var { parent: outside } = root; }"),
+    "object spread": script("var copy = { ...root };"),
+    "Object.entries through alias": script("var O = Object; var es = O[\"entries\"](root);"),
     "parent.children": widget("    Component.onCompleted: { var c = parent.children; }"),
     "parent.openWorkbench": widget("    Component.onCompleted: { parent.openWorkbench(); }"),
     "file:": widget("    Image { source: \"file:///C:/Windows/win.ini\" }"),
@@ -159,6 +180,13 @@ const allow = {
     "anchors and parent's size": widget("    Rectangle { anchors.left: parent.left; anchors.top: parent.top; width: parent.width * 0.5; height: parent.height / 2 }\n    Text { anchors.horizontalCenter: parent.horizontalCenter; text: \"hi\" }"),
     "anchors.fill on one line with others": widget("    Rectangle { anchors.fill: parent; anchors.margins: 4; color: \"red\" }"),
     "anchors group fill": widget("    Rectangle { anchors { fill: parent } }"),
+    "anchors group centerIn": widget("    Rectangle { anchors { centerIn: parent } }"),
+    "anchors margins": widget("    Rectangle { anchors.margins: 8 }"),
+    "anchors offset read": widget("    id: root\n    Component.onCompleted: { var margin = root.anchors.leftMargin; }"),
+    "anchors offset assignment": widget("    id: root\n    Component.onCompleted: { root.anchors.leftMargin = 4; }"),
+    "Object.keys values": script("var keys = Object.keys(obj); var count = Object.keys(obj).length;"),
+    "for in keys without reading values": script("for (var key in root) { console.log(key); }"),
+    "root child reference stays inside widget": widget("    id: root\n    Item { id: child }\n    Component.onCompleted: { var item = root.children[0]; }"),
     "parent width": widget("    Component.onCompleted: { var w = parent.width; }"),
     "Repeater with index": widget("    Row { Repeater { model: 5; Rectangle { width: 10; height: 10; color: index % 2 ? \"red\" : \"blue\" } } }"),
     "list[i] in a loop": script("var list = [1, 2, 3]; var sum = 0; for (var i = 0; i < list.length; i++) sum += list[i];"),
@@ -199,6 +227,7 @@ expect("XHR nested async expression in URL", script("var r = new XMLHttpRequest(
 const Y = {};
 qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
 const prompt = Y.codePrompt(false, false, KEYS);
+assert.ok(prompt.indexOf("不要读取 anchors 对象") !== -1 && prompt.indexOf("Object.values / Object.entries / Object.assign") !== -1, "the prompt warns against unsafe object references");
 const importRule = prompt.split("\n").find((line) => line.indexOf("1. 模块：只能 import") === 0);
 const promptModules = importRule.split("。")[0].replace("1. 模块：只能 import ", "").split("、").map((m) => m.trim().split(" ")[0]);
 assert.deepStrictEqual(promptModules.slice().sort(), Array.from(S.ALLOWED_MODULES).sort(), "the prompt's modules: " + promptModules.join(", "));

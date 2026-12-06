@@ -44,6 +44,7 @@ var FORBIDDEN_NAMES = {
     "arguments": "reaches the caller",
     "caller": "reaches the caller",
     "callee": "reaches the caller",
+    "with": "opens unrestricted access to an object's members",
     "LocalStorage": "uses a database",
     "openDatabaseSync": "uses a database",
     "Loader": "loads other code",
@@ -73,6 +74,10 @@ var FORBIDDEN_NAMES = {
 
 // What may follow "parent.": its size, place, anchor lines and look.
 var PARENT_MEMBERS = ["width", "height", "x", "y", "z", "left", "right", "top", "bottom", "horizontalCenter", "verticalCenter", "baseline", "implicitWidth", "implicitHeight", "opacity", "visible", "color", "radius", "scale", "rotation", "enabled", "clip"];
+
+// These anchors members are scalar measurements; fill / centerIn and anchor lines refer to Items.
+var ANCHOR_VALUE_MEMBERS = ["leftMargin", "rightMargin", "topMargin", "bottomMargin", "margins", "horizontalCenterOffset", "verticalCenterOffset", "baselineOffset"];
+var OBJECT_BLOCKED_METHODS = ["values", "entries", "assign", "getOwnPropertyDescriptor", "getOwnPropertyDescriptors", "getOwnPropertyNames", "defineProperty", "defineProperties", "create"];
 
 // QML properties that take an address.
 var URL_PROPERTIES = ["source", "url", "baseUrl", "fontSource"];
@@ -401,6 +406,31 @@ function check(code, allowNetwork) {
 
                 continue;
             }
+            // Object.keys returns names only. Other Object members can return/copy object references,
+            // and Object itself may not be aliased to get around this check.
+            if (t.value === "Object" && !memberOf) {
+                var objectMethod = isPunct(after, ".") ? T(j + 2) : null;
+                if (!objectMethod || objectMethod.type !== "name" || OBJECT_BLOCKED_METHODS.indexOf(objectMethod.value) !== -1 || objectMethod.value !== "keys")
+                    add(t.line, "Object: only Object.keys is allowed");
+
+                continue;
+            }
+            // The anchors object is never a value: only bindings/groups, assignment targets, and scalar
+            // margin/offset reads are needed by a widget.
+            if (t.value === "anchors") {
+                if (isPunct(after, "{"))
+                    continue;
+                if (isPunct(after, ".")) {
+                    var anchorMember = T(j + 2);
+                    var anchorTail = T(j + 3);
+                    var isAnchorName = anchorMember && anchorMember.type === "name";
+                    var isAssignment = isPunct(anchorTail, "=") || isPunct(anchorTail, "+=") || isPunct(anchorTail, "-=") || isPunct(anchorTail, "*=") || isPunct(anchorTail, "/=") || isPunct(anchorTail, "%=");
+                    if (isAnchorName && (isPunct(anchorTail, ":") || isAssignment || ANCHOR_VALUE_MEMBERS.indexOf(anchorMember.value) !== -1))
+                        continue;
+                }
+                add(t.line, "anchors: may only be a binding/group, an assignment target, or a margin/offset value");
+                continue;
+            }
             // ---- parent: never climbed
             if (t.value === "parent") {
                 if (isPunct(before, ".")) {
@@ -499,13 +529,6 @@ function check(code, allowNetwork) {
                 checkFor(tokens, j, add);
                 continue;
             }
-            if (t.value === "anchors" && (isPunct(after, ".") || isPunct(after, "["))) {
-                var anchorMember = T(j + 2);
-                var anchorAfter = isPunct(after, ".") ? T(j + 3) : T(j + 4);
-                var anchorName = anchorMember && anchorMember.type === "string" ? anchorMember.value : anchorMember && anchorMember.value;
-                if ((anchorName === "fill" || anchorName === "centerIn") && !(isPunct(anchorAfter, ":") || isPunct(anchorAfter, "=") || isPunct(anchorAfter, "+=")))
-                    add(t.line, "anchors." + anchorName + ": may only be used as a binding or assignment target");
-            }
             if ((t.value === "fill" || t.value === "centerIn") && isPunct(before, ".") && isName(T(j - 2), "anchors") && !(isPunct(after, ":") || isPunct(after, "=") || isPunct(after, "+=")))
                 add(t.line, "anchors." + t.value + ": may only be used as a binding or assignment target");
         }
@@ -522,6 +545,10 @@ function check(code, allowNetwork) {
 
             if ((FORBIDDEN_NAMES.hasOwnProperty(t.value) || t.value === "parent") && isPunct(before, "["))
                 add(t.line, "[\"" + t.value + "\"]: " + (FORBIDDEN_NAMES[t.value] || "climbs out of the widget"));
+            if (t.value === "anchors" && isPunct(before, "["))
+                add(t.line, "[\"anchors\"]: the anchors object may not be accessed by key");
+            if (OBJECT_BLOCKED_METHODS.indexOf(t.value) !== -1 && isPunct(before, "[") && isName(T(j - 2), "Object"))
+                add(t.line, "Object[\"" + t.value + "\"]: only Object.keys is allowed");
             // x["open"], x["source"]: the address checks look for .open( and source: / .source =
             if (DOTTED_ONLY.indexOf(t.value) !== -1 && isPunct(before, "["))
                 add(t.line, "[\"" + t.value + "\"]: write ." + t.value + " instead");
@@ -536,6 +563,8 @@ function check(code, allowNetwork) {
 
             continue;
         }
+        if (isPunct(t, "..."))
+            add(t.line, "...: object and array spread are not allowed");
         // ---- [ ] after a value: what is inside must be a number, a plain string or a counter. After
         // anything that can end a value (a name, a string, a number, ")", "]", "}") it is a member, not
         // a list: function() {}[...] and 0[...] too.
@@ -702,6 +731,12 @@ function checkFor(tokens, j, add) {
             continue;
         }
         parts[parts.length - 1].push(u);
+    }
+    if ((parts[0] || []).some(function(token) {
+        return token.type === "name" && token.value === "of";
+    })) {
+        add(tokens[j].line, "for...of: iterating object values is not allowed");
+        return ;
     }
     if (parts.length === 1)
         return ;
