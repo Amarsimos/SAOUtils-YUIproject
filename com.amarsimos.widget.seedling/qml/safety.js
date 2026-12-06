@@ -78,6 +78,13 @@ var PARENT_MEMBERS = ["width", "height", "x", "y", "z", "left", "right", "top", 
 // These anchors members are scalar measurements; fill / centerIn and anchor lines refer to Items.
 var ANCHOR_VALUE_MEMBERS = ["leftMargin", "rightMargin", "topMargin", "bottomMargin", "margins", "horizontalCenterOffset", "verticalCenterOffset", "baselineOffset"];
 var OBJECT_BLOCKED_METHODS = ["values", "entries", "assign", "getOwnPropertyDescriptor", "getOwnPropertyDescriptors", "getOwnPropertyNames", "defineProperty", "defineProperties", "create"];
+var OUTSIDE_ATTACHED_REFERENCES = {
+    "ListView": "view",
+    "GridView": "view",
+    "PathView": "view",
+    "StackView": "view",
+    "Overlay": "overlay"
+};
 
 // QML properties that take an address.
 var URL_PROPERTIES = ["source", "url", "baseUrl", "fontSource"];
@@ -413,6 +420,19 @@ function check(code, allowNetwork) {
                 if (!objectMethod || objectMethod.type !== "name" || OBJECT_BLOCKED_METHODS.indexOf(objectMethod.value) !== -1 || objectMethod.value !== "keys")
                     add(t.line, "Object: only Object.keys is allowed");
 
+                continue;
+            }
+            // These attached properties can hand out their enclosing view or the window overlay.
+            // Keep the QML types usable, but do not allow the attached object to be aliased.
+            if (OUTSIDE_ATTACHED_REFERENCES.hasOwnProperty(t.value) && !memberOf) {
+                if (isPunct(after, "{"))
+                    continue;
+                if (isPunct(after, ".") && isName(T(j + 2))) {
+                    if (T(j + 2).value === OUTSIDE_ATTACHED_REFERENCES[t.value])
+                        add(t.line, t.value + "." + T(j + 2).value + ": reaches an object outside the widget");
+                    continue;
+                }
+                add(t.line, t.value + ": only QML type declarations and named attached properties may be used");
                 continue;
             }
             // The anchors object is never a value: only bindings/groups, assignment targets, and scalar
