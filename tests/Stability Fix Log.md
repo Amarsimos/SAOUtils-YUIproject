@@ -22,3 +22,4 @@
 | 2026-12-07 | 发布前安全审查：Server Address 在 Advanced 关闭时隐藏，但保存过的自定义地址照样生效，Key 和聊天会发到看不见的地址 | 保存的地址不是该服务器自己的地址时，这一项始终显示 | `CardinalSystem.qml` | |
 | 2026-12-07 | 发布前安全审查：Tools 模式下动作标签和回复下的提示按富文本显示，工具参数里的 `<img>` 会让界面去加载远程图片 | 两处文字设为纯文本 | `MessageWindow.qml` | |
 | 2026-12-07 | 发布前安全审查：Seedling 的安全检查禁了 `.parent`，但 `root["parent"]`、读 `root.anchors.fill` 都能通过，AI 写的挂件可以爬出沙盒；同步 XHR 也能通过 | 方括号里的 `parent` 和点号一样拒绝；`anchors.fill` / `anchors.centerIn` 只能作绑定或赋值目标，不能读；`open()` 第三个参数只能省略或写 `true`（Codex）。别名、解构、`Object.values` 等写法还没堵，另派 | `seedling/qml/safety.js`、`tests/seedling/test_seedling_safety.js` | |
+| 2026-12-07 | 发布前审查：Seedling 把模型回复按段落去重时也处理了代码，第二个相同的代码块（分隔线、占位块）被删掉 | 去掉思考内容和段落去重分开，代码和 SEARCH/REPLACE 块不再去重（Codex） | `seedling/qml/writer.js`、`tests/seedling/test_seedling_writer.js` | |

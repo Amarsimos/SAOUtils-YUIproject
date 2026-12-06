@@ -62,6 +62,9 @@ test("SEARCH / REPLACE edits", () => {
     // nearest lines are offered when it is missing
     r = W.applyEdits(code, [{ "search": "    width: 200; height: 90\n    color: \"#E61F2630\"", "replace": "x" }]);
     assert.ok(r.failed[0].nearest.indexOf("width: 200; height: 84") !== -1);
+    const repeated = "Rectangle { width: 1; height: 1 }\n\nRectangle { width: 1; height: 1 }";
+    const repeatedEdit = W.edits(block("old line", repeated));
+    assert.strictEqual(repeatedEdit[0].replace, repeated);
 });
 
 test("the prompt: edit rules only when editing; rule 15 (Yui's data) only with MHCP-YUI; its keys are props.js's", () => {
@@ -116,6 +119,8 @@ test("code out of a reply: thinking dropped, the first block, partial while stre
     assert.strictEqual(W.codeFrom("<think>x</think>Here:\n```qml\nimport QtQuick 2.12\nItem {}\n```\nbye"), "import QtQuick 2.12\nItem {}\n");
     assert.strictEqual(W.codeFrom("import QtQuick 2.12\nItem {}"), "import QtQuick 2.12\nItem {}\n");
     assert.strictEqual(W.codeFrom("no code here"), "");
+    const repeatedCode = "import QtQuick 2.12\nRectangle {}\n\nRectangle {}";
+    assert.strictEqual(W.codeFrom("```qml\n" + repeatedCode + "\n```"), repeatedCode + "\n");
     assert.strictEqual(W.partialCode("```qml\nimport QtQuick 2.12\nIte"), "import QtQuick 2.12\nIte");
     assert.ok(W.codeCut("```qml\nimport QtQuick 2.12\nItem {"));
     assert.ok(!W.codeCut("```qml\nItem {}\n```"));

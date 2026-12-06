@@ -6,14 +6,19 @@
 // Pure functions; the flow is Writer.qml, the connection api.js or MHCP-YUI's.
 // (Moved from MHCP-YUI's yui.js, where Seedling's writing began.)
 
-// A reply without its thinking (<think>...</think>) and without paragraphs said twice.
-function cleanReply(text) {
+// A reply without its thinking (<think>...</think>).
+function stripThinking(text) {
     var value = String(text || "");
     var end = value.lastIndexOf("</think>");
     if (end !== -1)
         value = value.slice(end + "</think>".length);
 
-    value = value.replace(/<think>[\s\S]*?(<\/think>|$)/g, "");
+    return value.replace(/<think>[\s\S]*?(<\/think>|$)/g, "").trim();
+}
+
+// A prose reply without paragraphs said twice. Code parsers use stripThinking so repeated code stays exact.
+function cleanReply(text) {
+    var value = stripThinking(text);
     var seen = [];
     return value.split(/\n\s*\n/).filter(function(paragraph) {
         var key = paragraph.trim();
@@ -129,7 +134,7 @@ function codeRequest(request, currentCode, problem, whole, fresh, language) {
 // The QML in a reply of that request: the first ```qml (or ```) block, else the whole text when it
 // looks like QML; "" when there is none.
 function codeFrom(text) {
-    var value = cleanReply(text);
+    var value = stripThinking(text);
     var block = /```(?:qml|QML|javascript|js)?[ \t]*\n([\s\S]*?)```/.exec(value);
     if (block)
         return block[1].trim() + "\n";
@@ -151,14 +156,14 @@ function partialCode(text) {
 
 // The reply of the code request was cut off: a ```qml block opened and never closed.
 function codeCut(text) {
-    var value = cleanReply(text);
+    var value = stripThinking(text);
     return /```(?:qml|QML|javascript|js)?[ \t]*\n/.test(value) && !/```(?:qml|QML|javascript|js)?[ \t]*\n[\s\S]*?```/.test(value);
 }
 
 // ---- SEARCH / REPLACE edits (Seedling)
 // The blocks in a reply: [{search, replace}], in order ([] when there are none).
 function edits(text) {
-    var value = cleanReply(text).replace(/\r\n/g, "\n");
+    var value = stripThinking(text).replace(/\r\n/g, "\n");
     var re = /<{5,9} ?SEARCH[^\n]*\n([\s\S]*?)\n?={5,9}[ \t]*\n([\s\S]*?)\n?>{5,9} ?REPLACE/g;
     var blocks = [];
     var m;
