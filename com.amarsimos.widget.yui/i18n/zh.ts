@@ -4,7 +4,7 @@
 <context>
     <name>CardinalSystem</name>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="+53"/>
+        <location filename="../qml/CardinalSystem.qml" line="+57"/>
         <source>Scanning...</source>
         <translation>扫描中……</translation>
     </message>
@@ -72,7 +72,7 @@
         <translation>结衣连接的 AI 服务商。每个服务器分别保存自己的核心、地址和密钥。</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+49"/>
         <source>Core Program</source>
         <translation type="unfinished"></translation>
     </message>
@@ -264,20 +264,20 @@
         <translation>结衣对你的称呼，会替换人格数据中的 {{user_title}}。</translation>
     </message>
     <message>
-        <location line="-519"/>
-        <location line="+210"/>
+        <location line="-521"/>
+        <location line="+212"/>
         <source>Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-210"/>
-        <location line="+479"/>
+        <location line="-212"/>
+        <location line="+481"/>
         <source>Core Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-479"/>
-        <location line="+713"/>
+        <location line="-481"/>
+        <location line="+715"/>
         <source>Personality</source>
         <translation type="unfinished"></translation>
     </message>
@@ -327,12 +327,12 @@
         <translation>Seed</translation>
     </message>
     <message>
-        <location line="-352"/>
+        <location line="-354"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+65"/>
         <source>Core</source>
         <translation type="unfinished"></translation>
     </message>
@@ -584,12 +584,7 @@
         <translation>跟进已关闭（Mental Health Counseling → Care）</translation>
     </message>
     <message>
-        <location line="+114"/>
-        <source>Every chat message is kept here, only for exports and searching. It is never sent to the AI. Exporting and clearing it are in Yui&apos;s Heart, Local Memory.</source>
-        <translation>每条聊天消息都保存在这里，只用于导出和搜索，不会发给 AI。导出和清空在 Yui&apos;s Heart → Local Memory。</translation>
-    </message>
-    <message>
-        <location line="-8"/>
+        <location line="+106"/>
         <source>%1 messages</source>
         <translation>%1 条消息</translation>
     </message>
@@ -620,7 +615,12 @@
         <translation>想起过 %1 次</translation>
     </message>
     <message>
-        <location line="+628"/>
+        <location line="+618"/>
+        <source>Every chat message is kept here, for exports, searching and Log Recall (a few related older messages go to the AI with a request). Exporting and clearing it are in Yui&apos;s Heart, Local Memory.</source>
+        <translation>每条聊天消息都保存在这里，用于导出、搜索和 Log Recall（几条相关的旧消息会随请求发给 AI）。导出和清空在 Yui&apos;s Heart → Local Memory。</translation>
+    </message>
+    <message>
+        <location line="+10"/>
         <source>Search the log</source>
         <translation>搜索回忆日志</translation>
     </message>
@@ -1436,7 +1436,7 @@
         <translation>正在翻阅结衣之心里的记忆……</translation>
     </message>
     <message>
-        <location line="+459"/>
+        <location line="+462"/>
         <source>Confirm...</source>
         <translation>确认……</translation>
     </message>
@@ -2453,12 +2453,7 @@ This cannot be undone.</source>
 无法撤销。</translation>
     </message>
     <message>
-        <location line="+21"/>
-        <source>Every chat message is kept here, only for exports and searching (System Console, Memories). It is never sent to the AI, and Yui&apos;s memories stay when it is cleared.</source>
-        <translation>每条聊天消息都保存在这里，只用于导出和搜索（System Console → Memories），不会发给 AI；清空后结衣的记忆仍会保留。</translation>
-    </message>
-    <message>
-        <location line="+12"/>
+        <location line="+33"/>
         <source>Really forget everything?
 A backup is made first.</source>
         <translation>真的要忘记一切吗？
@@ -2470,7 +2465,12 @@ A backup is made first.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+12"/>
+        <source>Every chat message is kept here, for exports, searching (System Console, Memories) and Log Recall, which sends a few related older messages to the AI with a request (Recall tab; 0 turns it off). Yui&apos;s memories stay when it is cleared.</source>
+        <translation>每条聊天消息都保存在这里，用于导出、搜索（System Console → Memories）和 Log Recall：Log Recall 会把几条相关的旧消息随请求发给 AI（在 Recall 页设置，设为 0 即关闭）。清空它不会影响结衣的记忆。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <location line="+5"/>
         <source>Forget Everything</source>
         <translation type="unfinished"></translation>
@@ -2534,7 +2534,7 @@ A backup is made first.</source>
 <context>
     <name>main-stand</name>
     <message>
-        <location filename="../qml/main-stand.qml" line="+1973"/>
+        <location filename="../qml/main-stand.qml" line="+1982"/>
         <source>Yui will search for:</source>
         <translation>结衣将为你搜索：</translation>
     </message>
@@ -2544,20 +2544,20 @@ A backup is made first.</source>
         <translation>结衣将为你打开这个页面：</translation>
     </message>
     <message>
-        <location line="+3274"/>
+        <location line="+3309"/>
         <source>MHCP-YUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3257"/>
-        <location line="+2255"/>
+        <location line="-3292"/>
+        <location line="+2290"/>
         <location line="+954"/>
         <location line="+162"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5124"/>
+        <location line="-5165"/>
         <source>Warning! System load too high: %1… %2, shall we see which program is using it? (・_・;)</source>
         <translation>警告！系统负荷过高：%1……%2，要不要看看是什么程序在占用呢？(・_・;)</translation>
     </message>
@@ -2606,13 +2606,13 @@ How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself 
     </message>
     <message>
         <location line="+1"/>
-        <location line="+2487"/>
+        <location line="+2528"/>
         <location line="+49"/>
         <source>Alarm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2369"/>
+        <location line="-2410"/>
         <source>Warning! Yui can&apos;t reach the network… Please check your connection and the Endpoint address (&gt;_&lt;)</source>
         <translation>警告！结衣连接不上网络……请检查一下网络和 Endpoint 地址哦 (&gt;_&lt;)</translation>
     </message>
@@ -2695,31 +2695,36 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
         <translation>解析失败: %1</translation>
     </message>
     <message>
-        <location line="+212"/>
-        <location line="+1728"/>
+        <location line="+209"/>
+        <source>Yui&apos;s Heart could not be saved. See the log in System Authority.</source>
+        <translation>结衣之心没能保存。请查看 System Authority 的日志。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <location line="+1763"/>
         <source>Mood noted: %1/5</source>
         <translation>心情记录：%1/5</translation>
     </message>
     <message>
-        <location line="-1724"/>
-        <location line="+1706"/>
+        <location line="-1759"/>
+        <location line="+1741"/>
         <source>Reminder set: </source>
         <translation>已设提醒：</translation>
     </message>
     <message>
-        <location line="-1706"/>
-        <location line="+1706"/>
+        <location line="-1741"/>
+        <location line="+1741"/>
         <source>daily </source>
         <translation>每天 </translation>
     </message>
     <message>
-        <location line="-1702"/>
-        <location line="+1711"/>
+        <location line="-1737"/>
+        <location line="+1746"/>
         <source>Noted: %1</source>
         <translation>已记下：%1</translation>
     </message>
     <message>
-        <location line="-1702"/>
+        <location line="-1737"/>
         <source>Sword skill: %1</source>
         <translation>剑技：%1</translation>
     </message>
@@ -2730,18 +2735,18 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+5"/>
-        <location line="+1648"/>
+        <location line="+1683"/>
         <source>Done: %1</source>
         <translation>已完成：%1</translation>
     </message>
     <message>
-        <location line="-1615"/>
-        <location line="+420"/>
+        <location line="-1650"/>
+        <location line="+433"/>
         <source>This kind of action is turned off in System Authority; nothing was done</source>
         <translation>已在 System Authority 中关闭这类代行，没有执行</translation>
     </message>
     <message>
-        <location line="-414"/>
+        <location line="-427"/>
         <source>Yui said she did it, but nothing was actually done this time</source>
         <translation>结衣说做了，但这次什么都没有执行</translation>
     </message>
@@ -2752,12 +2757,12 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+5"/>
-        <location line="+404"/>
+        <location line="+417"/>
         <source>Blocked: %1 is a protected system process and can&apos;t be closed</source>
         <translation>已拦截：%1 是受保护的系统进程，不能关闭</translation>
     </message>
     <message>
-        <location line="-326"/>
+        <location line="-339"/>
         <source>Welcome back, %1! (≧◡≦) But… Yui can&apos;t connect to the network yet (&gt;_&lt;)
 Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill in the Access Key, and Yui can talk with you!</source>
         <translation>%1，欢迎回来！(≧◡≦) 不过……结衣还连接不上网络呢 (&gt;_&lt;)
@@ -2784,7 +2789,7 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+89"/>
+        <location line="+98"/>
         <source>That&apos;s an important system program, Yui can&apos;t close it (&gt;_&lt;)</source>
         <translation>这个是系统的重要程序，结衣不能关掉哦 (&gt;_&lt;)</translation>
     </message>
@@ -2799,7 +2804,7 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <translation>嗯嗯，结衣记住啦～ (✿^‿^)</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+44"/>
         <source>Test</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2902,12 +2907,12 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>检索完成……但是没有找到和「%1」有关的文件呢。换个关键词试试？</translation>
     </message>
     <message>
-        <location line="+366"/>
+        <location line="+367"/>
         <source>All memories were deleted. Backup: %1</source>
         <translation>已删除全部记忆。备份：%1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+59"/>
         <source>Yui&apos;s Heart · Core: %1</source>
         <translation>结衣之心·心核：%1</translation>
     </message>
@@ -2915,11 +2920,12 @@ Start Everything first, then ask Yui to search again!</source>
         <location line="+0"/>
         <location line="+3"/>
         <location line="+3"/>
+        <location line="+3"/>
         <source>; </source>
         <translation>；</translation>
     </message>
     <message>
-        <location line="-3"/>
+        <location line="-6"/>
         <source>Yui&apos;s Heart: %1</source>
         <translation>结衣之心：%1</translation>
     </message>
@@ -2929,7 +2935,12 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>已忘记：%1</translation>
     </message>
     <message>
-        <location line="+244"/>
+        <location line="+3"/>
+        <source>Pinned, not forgotten (delete it in Yui&apos;s Heart): %1</source>
+        <translation>已置顶，没有忘记（要删除请到 Yui&apos;s Heart）：%1</translation>
+    </message>
+    <message>
+        <location line="+256"/>
         <source>This file could not be read as Yui&apos;s Heart.</source>
         <translation>无法把这个文件读取为结衣之心。</translation>
     </message>
@@ -3130,7 +3141,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>YUI正在思考</translation>
     </message>
     <message>
-        <location line="+157"/>
+        <location line="+158"/>
         <source>Yui is thinking...</source>
         <translation>结衣正在思考……</translation>
     </message>
@@ -3145,7 +3156,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>System Authority</translation>
     </message>
     <message>
-        <location line="-2155"/>
+        <location line="-2156"/>
         <location line="+10"/>
         <location line="+61"/>
         <location line="+204"/>
@@ -3153,7 +3164,7 @@ Start Everything first, then ask Yui to search again!</source>
         <location line="+11"/>
         <location line="+2"/>
         <location line="+5"/>
-        <location line="+1849"/>
+        <location line="+1850"/>
         <source>Mental Health Counseling</source>
         <translation>Mental Health Counseling</translation>
     </message>
@@ -3163,24 +3174,24 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>对结衣说点什么……</translation>
     </message>
     <message>
-        <location line="-4570"/>
+        <location line="-4606"/>
         <source>Restore default settings?</source>
         <translation>要恢复默认设置吗？</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+286"/>
         <source>Close %1 without asking from now on?
 You can change this in System Authority.</source>
         <translation>以后关闭 %1 时不再询问吗？
 可以在 System Authority 中修改。</translation>
     </message>
     <message>
-        <location line="+461"/>
+        <location line="+462"/>
         <source>The backup could not be written, so nothing was deleted. See the log in System Authority.</source>
         <translation>备份写入失败，所以没有删除任何内容。请查看 System Authority 的日志。</translation>
     </message>
     <message>
-        <location line="+1491"/>
+        <location line="+1512"/>
         <location line="+954"/>
         <source>Open the widget library?
 Drag Seedling onto the desktop~</source>
@@ -3188,7 +3199,7 @@ Drag Seedling onto the desktop~</source>
 把 Seedling 拖到桌面上哦～</translation>
     </message>
     <message>
-        <location line="+1546"/>
+        <location line="+1547"/>
         <source>Cardinal System</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3206,7 +3217,7 @@ Drag Seedling onto the desktop~</source>
 <context>
     <name>yui</name>
     <message>
-        <location filename="../qml/yui.js" line="+339"/>
+        <location filename="../qml/yui.js" line="+369"/>
         <source>Input box commands (not sent to Yui):</source>
         <translation>输入框命令（不会发给结衣）：</translation>
     </message>
@@ -3301,7 +3312,7 @@ Drag Seedling onto the desktop~</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+1018"/>
+        <location line="+1060"/>
         <source>Mama</source>
         <translation>妈妈</translation>
     </message>
