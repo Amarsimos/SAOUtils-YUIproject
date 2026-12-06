@@ -56,6 +56,60 @@ test("memory keywords and similarity", () => {
     assert.ok(Yui.memorySimilarity("爸爸喜欢猫", "妈妈的生日是五月") < 0.2);
 });
 
+test("memory keywords stay bounded and use safe deduplication keys", () => {
+    const started = Date.now();
+    const keywords = Yui.memoryKeywords("甲乙丙丁戊己庚辛壬癸".repeat(10000));
+    assert.ok(Date.now() - started < 1000, "100,000 characters should be scanned in under one second");
+    assert.ok(keywords.length <= 4000);
+    assert.deepStrictEqual(Array.from(Yui.memoryKeywords("constructor __proto__ constructor")), ["constructor", "proto"]);
+    assert.strictEqual(Yui.memorySimilarity("猫", "猫"), 1);
+});
+
+test("forgetMemory requires a close match, caps removals, and preserves pinned entries", () => {
+    let heart = [];
+    ["爸爸喜欢猫", "爸爸的生日是五月三日", "爸爸在学吉他", "爸爸讨厌下雨天", "妈妈的猫叫小白"].forEach((text, i) => {
+        heart = Yui.rememberMemory(heart, text, "fragment", i);
+    });
+    ["爸爸", "猫", "的"].forEach((query) => {
+        const result = Yui.forgetMemory(heart, query);
+        assert.strictEqual(result.removed.length, 0, query);
+        assert.strictEqual(result.entries.length, 5, query);
+    });
+    let result = Yui.forgetMemory(heart, "爸爸在学吉他");
+    assert.deepStrictEqual(Array.from(result.removed, (entry) => entry.text), ["爸爸在学吉他"]);
+    result = Yui.forgetMemory(heart, "爸爸喜欢猫咪");
+    assert.deepStrictEqual(Array.from(result.removed, (entry) => entry.text), ["爸爸喜欢猫"]);
+
+    heart = [];
+    for (let i = 0; i < 5; i++) heart = Yui.rememberMemory(heart, "爸爸喜欢猫和" + "甲乙丙丁戊"[i], "fragment", i);
+    result = Yui.forgetMemory(heart, "爸爸喜欢猫");
+    assert.strictEqual(result.removed.length, 3);
+    assert.strictEqual(result.entries.length, 2);
+
+    heart[0].pinned = true;
+    result = Yui.forgetMemory(heart, "爸爸喜欢猫");
+    assert.ok(result.pinned.some((entry) => entry.text === heart[0].text));
+    assert.ok(!result.removed.some((entry) => entry.text === heart[0].text));
+});
+
+test("rememberMemory adds short fragments and keeps the longer contained memory", () => {
+    let heart = Yui.rememberMemory([], "爸爸喜欢猫和狗，尤其是橘猫", "fragment", 1);
+    heart = Yui.rememberMemory(heart, "猫", "fragment", 2);
+    assert.strictEqual(heart.length, 2);
+    assert.ok(heart.some((entry) => entry.text === "爸爸喜欢猫和狗，尤其是橘猫"));
+    assert.ok(heart.some((entry) => entry.text === "猫"));
+
+    heart = Yui.rememberMemory([], "爸爸喜欢猫和狗", "fragment", 1);
+    heart = Yui.rememberMemory(heart, "爸爸喜欢猫", "fragment", 2);
+    assert.strictEqual(heart.length, 1);
+    assert.strictEqual(heart[0].text, "爸爸喜欢猫和狗");
+
+    heart = Yui.rememberMemory([], "爸爸喜欢猫", "fragment", 1);
+    heart = Yui.rememberMemory(heart, "爸爸喜欢猫和狗", "fragment", 2);
+    assert.strictEqual(heart.length, 1);
+    assert.strictEqual(heart[0].text, "爸爸喜欢猫和狗");
+});
+
 test("rememberMemory dedupes, promotes and caps the core", () => {
     let heart = Yui.rememberMemory([], "爸爸喜欢猫", "fragment", 1);
     heart = Yui.rememberMemory(heart, "爸爸喜欢猫", "fragment", 2);
@@ -152,11 +206,39 @@ test("launch action takes a program name or path, not quotes", () => {
     assert.strictEqual(Yui.parseReply('<<launch:cmd" /c del>>').action, null);
 });
 
+test("launch action rejects traversal, network paths, hidden characters, and long targets", () => {
+    ["C:\\Windows\\System32\\notepad.exe\\..\\..\\..\\x.exe", "..\\x.exe", "\\\\host\\share\\x.exe", "//host/share/x.exe", "x\u202e.exe", "x\u2028.exe", "x\u200b.exe", "x".repeat(261), '"notepad"'].forEach((target) => {
+        assert.strictEqual(Yui.parseReply("<<launch:" + target + ">>").action, null, target);
+    });
+    assert.strictEqual(Yui.parseReply("<<launch:my..app.exe>>").action.target, "my..app.exe");
+    assert.strictEqual(Yui.toolCallToAction("launch_program", { program: "..\\x.exe" }, [], { allowed: { launch: true } }).kind, "error");
+});
+
 test("find action strips quotes", () => {
     const a = Yui.parseReply('<<find:"report" 2026.docx>>').action;
     assert.strictEqual(a.type, "find");
     assert.strictEqual(a.target, "report 2026.docx");
     assert.strictEqual(Yui.parseReply('<<find:"">>').action, null);
+});
+
+test("find actions sanitize command metacharacters, options, and length", () => {
+    ["a&echo RAN&rem", "a|echo RAN", "a^&echo RAN", "x%USERNAME%y", "a!b", '"a\u2028&echo RAN"'].forEach((query) => {
+        const action = Yui.parseReply("<<find:" + query + ">>").action;
+        assert.ok(action && !/[\"&|<>^%!\u0000-\u001f\u007f\u0085\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/.test(action.target), query);
+    });
+    assert.strictEqual(Yui.parseReply("<<find:-exit>>").action.target, "exit");
+    assert.strictEqual(Yui.parseReply("<<find:/exit>>").action.target, "exit");
+    assert.strictEqual(Yui.parseReply("<<find:report (1).docx>>").action.target, "report (1).docx");
+    assert.strictEqual(Yui.parseReply("<<find:日本語 メモ.txt>>").action.target, "日本語 メモ.txt");
+    assert.strictEqual(Yui.parseReply('<<find:"report" 2026.docx>>').action.target, "report 2026.docx");
+    assert.strictEqual(Yui.parseReply("<<find:&&&>>").action, null);
+    assert.ok(Yui.parseReply("<<find:" + "x".repeat(200) + ">>").action.target.length <= 120);
+
+    const command = Yui.actionCommand({ type: "find", target: "a&calc" }, "f", "", "s", "b");
+    assert.ok(!/[&|<>^%!]/.test(command));
+    const tool = Yui.toolCallToAction("find_file", { query: "a&calc" }, [], { allowed: { find: true } });
+    assert.strictEqual(tool.kind, "action");
+    assert.ok(!/[&|<>^%!]/.test(tool.action.target));
 });
 
 test("kill action normalizes names and refuses protected processes", () => {
