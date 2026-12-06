@@ -134,8 +134,12 @@ const refuse = {
     "Drag target read": widget("    id: root\n    Component.onCompleted: { var target = root.Drag.target; }"),
     "drop source read": widget("    DropArea { onDropped: { var source = drop.source; } }"),
     "drag source read": script("var source = drag.source;"),
+    "drop source alias": script("var event = drop; var source = event.source;"),
+    "drag source alias": script("var event = drag; var source = event.source;"),
     "DropArea drag source read": widget("    DropArea { id: da; onEntered: { var source = da.drag.source; } }"),
     "DropArea drag alias": widget("    DropArea { id: da; Component.onCompleted: { var d = da.drag; var source = d.source; } }"),
+    "drop source by string": script("var source = drop[\"source\"];"),
+    "drag source by string": script("var source = drag[\"source\"];"),
     "parentChanged signal": widget("    id: root\n    Component.onCompleted: { root.parentChanged.connect(function(p) { var x = p; }); }"),
     "onParentChanged handler": widget("    onParentChanged: { var x = parent; }"),
     "ListView attached view": widget("    Component.onCompleted: { var view = ListView.view; }"),
@@ -287,7 +291,7 @@ const Y = {};
 qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
 const prompt = Y.codePrompt(false, false, KEYS);
 assert.ok(prompt.indexOf("不要读取 anchors 对象") !== -1 && prompt.indexOf("Object.values / Object.entries / Object.assign") !== -1, "the prompt warns against unsafe object references");
-assert.ok(prompt.indexOf("JSON.stringify 不要传 replacer") !== -1 && prompt.indexOf("Drag.source / Drag.target") !== -1 && prompt.indexOf("parentChanged / onParentChanged") !== -1 && prompt.indexOf("附加类型名字符串") !== -1, "the prompt warns against serialization and attached-reference bypasses");
+assert.ok(prompt.indexOf("JSON.stringify 不要传 replacer") !== -1 && prompt.indexOf("Drag.source / Drag.target") !== -1 && prompt.indexOf("drop / drag 对象存成别名") !== -1 && prompt.indexOf("parentChanged / onParentChanged") !== -1 && prompt.indexOf("附加类型名字符串") !== -1, "the prompt warns against serialization and attached-reference bypasses");
 const importRule = prompt.split("\n").find((line) => line.indexOf("1. 模块：只能 import") === 0);
 const promptModules = importRule.split("。")[0].replace("1. 模块：只能 import ", "").split("、").map((m) => m.trim().split(" ")[0]);
 assert.deepStrictEqual(promptModules.slice().sort(), Array.from(S.ALLOWED_MODULES).sort(), "the prompt's modules: " + promptModules.join(", "));

@@ -500,6 +500,12 @@ function check(code, allowNetwork) {
                 add(t.line, "anchors: may only be a binding/group, an assignment target, or a margin/offset value");
                 continue;
             }
+            // Keep DropArea's event and drag objects inline; aliases could hide a later .source read.
+            if ((t.value === "drop" || t.value === "drag") && !memberOf) {
+                if (!isPunct(after, "."))
+                    add(t.line, t.value + ": may only be used inline with safe drag properties");
+                continue;
+            }
             // ---- parent: never climbed
             if (t.value === "parent") {
                 if (isPunct(before, ".")) {
