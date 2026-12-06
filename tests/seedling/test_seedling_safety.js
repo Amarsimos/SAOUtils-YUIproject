@@ -71,6 +71,14 @@ const refuse = {
     "parent kept": widget("    Component.onCompleted: { var p = parent; }"),
     "parent passed": widget("    Component.onCompleted: { console.log(parent); }"),
     "parent by string": widget("    Component.onCompleted: { var p = parent[\"parent\"]; }"),
+    "root parent by string": widget("    id: root\n    Component.onCompleted: { var p = root[\"parent\"]; }"),
+    "children parent by string": widget("    id: root\n    Component.onCompleted: { var p = root[\"children\"][0][\"parent\"]; }"),
+    "this parent by string": script("var p = this[\"parent\"]"),
+    "anchors fill read": widget("    id: root\n    Component.onCompleted: { var item = root.anchors.fill; }"),
+    "anchors centerIn read": widget("    id: root\n    Component.onCompleted: { var item = root.anchors.centerIn; }"),
+    "anchors fill bracket read": widget("    id: root\n    Component.onCompleted: { var item = root[\"anchors\"][\"fill\"]; }"),
+    "anchors fill mixed read": widget("    id: root\n    Component.onCompleted: { var item = root[\"anchors\"].fill; }"),
+    "anchors fill second mixed read": widget("    id: root\n    Component.onCompleted: { var item = root.anchors[\"fill\"]; }"),
     "parent.children": widget("    Component.onCompleted: { var c = parent.children; }"),
     "parent.openWorkbench": widget("    Component.onCompleted: { parent.openWorkbench(); }"),
     "file:": widget("    Image { source: \"file:///C:/Windows/win.ini\" }"),
@@ -83,6 +91,8 @@ const refuse = {
     "source glued": widget("    property string c: \":\"\n    Image { source: \"file\" + c + \"///C:/x\" }"),
     "xhr address computed": script("var r = new XMLHttpRequest(); var u = \"x\"; r.open(\"GET\", u);"),
     "xhr address glued": script("var r = new XMLHttpRequest(); r.open(\"GET\", \"fi\" + \"le:///C:/x\");"),
+    "xhr synchronous": script("var r = new XMLHttpRequest(); r.open(\"GET\", \"https://example.com/\", false);"),
+    "xhr computed async": script("var r = new XMLHttpRequest(); var async = true; r.open(\"GET\", \"https://example.com/\", async);"),
     "import NERvGear": "import QtQuick 2.12\nimport NERvGear 1.0 as NVG\nItem {}\n",
     "import file": "import QtQuick 2.12\nimport \"../link\" 1.0 as Link\nItem {}\n",
     "import QtQuick.Window": "import QtQuick 2.12\nimport QtQuick.Window 2.12\nItem {}\n",
@@ -148,10 +158,13 @@ const allow = {
     "animation": "import QtQuick 2.12\n\nItem {\n    width: 140; height: 140\n\n    Rectangle {\n        anchors.centerIn: parent\n        width: 70; height: 70\n        color: \"#2CE67C\"\n        border.color: \"white\"; border.width: 2\n        RotationAnimation on rotation {\n            from: 0; to: 360; duration: 4000; loops: Animation.Infinite\n        }\n    }\n}\n",
     "anchors and parent's size": widget("    Rectangle { anchors.left: parent.left; anchors.top: parent.top; width: parent.width * 0.5; height: parent.height / 2 }\n    Text { anchors.horizontalCenter: parent.horizontalCenter; text: \"hi\" }"),
     "anchors.fill on one line with others": widget("    Rectangle { anchors.fill: parent; anchors.margins: 4; color: \"red\" }"),
+    "anchors group fill": widget("    Rectangle { anchors { fill: parent } }"),
+    "parent width": widget("    Component.onCompleted: { var w = parent.width; }"),
     "Repeater with index": widget("    Row { Repeater { model: 5; Rectangle { width: 10; height: 10; color: index % 2 ? \"red\" : \"blue\" } } }"),
     "list[i] in a loop": script("var list = [1, 2, 3]; var sum = 0; for (var i = 0; i < list.length; i++) sum += list[i];"),
     "list[i + 1]": script("var list = [1, 2, 3]; for (var i = 0; i < 2; i++) console.log(list[i + 1]);"),
     "JSON fields": script("var data = JSON.parse(\"{}\"); var t = data[\"main\"]; var w = data.weather;"),
+    "ordinary bracket key": script("var obj = { written: 1 }; var x = obj[\"written\"]"),
     "numbers in [ ]": script("var a = [[1, 2], [3, 4]]; var x = a[0][1];"),
     "for in": script("var o = {a: 1}; for (var k in o) console.log(k);"),
     "Qt colors and constants": widget("    color: Qt.rgba(0.1, 0.2, 0.3, 0.8)\n    Text { horizontalAlignment: Text.AlignHCenter; font.capitalization: Font.AllUppercase; text: Qt.formatDate(new Date(), \"yyyy-MM-dd\") }\n    MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton }"),
@@ -178,6 +191,8 @@ const allow = {
     "function returning a list": script("var f = function() { return [1, 2]; }; var x = f()[0];")
 };
 Object.keys(allow).forEach((name) => expect(name, allow[name], false, "pass"));
+expect("XHR explicit async", script("var r = new XMLHttpRequest(); r.open(\"GET\", \"https://example.com/\", true);"), true, "pass");
+expect("XHR nested async expression in URL", script("var r = new XMLHttpRequest(); r.open(\"GET\", \"https://example.com/\" + String(Math.max(1, 2)), true);"), true, "pass");
 
 // ---- The code prompt (Seedling's writer.js, codePrompt) says the same as the check (S6): the modules it
 // allows are exactly the check's, the Qt functions it names are allowed, and its examples pass.

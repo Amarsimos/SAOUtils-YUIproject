@@ -407,6 +407,10 @@ function check(code, allowNetwork) {
                     add(t.line, ".parent: a widget may not climb out of itself");
                     continue;
                 }
+                if (isPunct(after, "[")) {
+                    add(t.line, "parent: a widget may not access a member through parent");
+                    continue;
+                }
                 if (isPunct(after, ".")) {
                     var pm = T(j + 2);
                     if (!pm || pm.type !== "name" || PARENT_MEMBERS.indexOf(pm.value) === -1)
@@ -416,7 +420,7 @@ function check(code, allowNetwork) {
                 }
                 // As a value: "anchors.fill: parent", "anchors.centerIn: parent", "anchors.left: parent.left"
                 var bindingOf = isPunct(before, ":") ? T(j - 2) : null;
-                var isAnchor = bindingOf && bindingOf.type === "name" && ["fill", "centerIn"].indexOf(bindingOf.value) !== -1 && isPunct(T(j - 3), ".") && isName(T(j - 4), "anchors");
+                var isAnchor = bindingOf && bindingOf.type === "name" && ["fill", "centerIn"].indexOf(bindingOf.value) !== -1 && ((isPunct(T(j - 3), ".") && isName(T(j - 4), "anchors")) || (isPunct(T(j - 3), "{") && isName(T(j - 4), "anchors")));
                 var endsHere = !after || isPunct(after, ";") || isPunct(after, "}") || after.line > t.line;
                 if (!(isAnchor && endsHere))
                     add(t.line, "parent: may only be used as parent.<size or anchor> or as an anchor");
@@ -454,22 +458,26 @@ function check(code, allowNetwork) {
             }
             // ---- XMLHttpRequest's open(method, address): the address starts written out
             if (t.value === "open" && isPunct(before, ".") && isPunct(after, "(") && !isPunct(T(j + 2), ")")) {
-                var comma = j + 2;
-                var level = 0;
-                while (T(comma) && !(level === 0 && isPunct(T(comma), ","))) {
-                    if (isPunct(T(comma), "("))
-                        level++;
-
-                    if (isPunct(T(comma), ")")) {
-                        if (level === 0)
-                            break;
-
-                        level--;
-                    }
-                    comma++;
+                var commas = [];
+                var nesting = [];
+                var close = j + 2;
+                for (; T(close); close++) {
+                    if (isPunct(T(close), ")") && nesting.length === 0)
+                        break;
+                    if (isPunct(T(close), ",") && nesting.length === 0)
+                        commas.push(close);
+                    if (isPunct(T(close), "(") || isPunct(T(close), "[") || isPunct(T(close), "{"))
+                        nesting.push(T(close).value);
+                    else if (isPunct(T(close), ")") || isPunct(T(close), "]") || isPunct(T(close), "}"))
+                        nesting.pop();
                 }
-                if (isPunct(T(comma), ",") && !startsWithAddress(T(comma + 1), false))
+                if (commas.length && !startsWithAddress(T(commas[0] + 1), false))
                     add(t.line, "open(): the address must start written out (\"https://host/...\"), not computed");
+                if (commas.length > 1) {
+                    var asyncArg = commas[1] + 1;
+                    if (!(isName(T(asyncArg), "true") && asyncArg + 1 === close))
+                        add(t.line, "open(): synchronous or computed async mode is not allowed");
+                }
 
                 continue;
             }
@@ -491,6 +499,15 @@ function check(code, allowNetwork) {
                 checkFor(tokens, j, add);
                 continue;
             }
+            if (t.value === "anchors" && (isPunct(after, ".") || isPunct(after, "["))) {
+                var anchorMember = T(j + 2);
+                var anchorAfter = isPunct(after, ".") ? T(j + 3) : T(j + 4);
+                var anchorName = anchorMember && anchorMember.type === "string" ? anchorMember.value : anchorMember && anchorMember.value;
+                if ((anchorName === "fill" || anchorName === "centerIn") && !(isPunct(anchorAfter, ":") || isPunct(anchorAfter, "=") || isPunct(anchorAfter, "+=")))
+                    add(t.line, "anchors." + anchorName + ": may only be used as a binding or assignment target");
+            }
+            if ((t.value === "fill" || t.value === "centerIn") && isPunct(before, ".") && isName(T(j - 2), "anchors") && !(isPunct(after, ":") || isPunct(after, "=") || isPunct(after, "+=")))
+                add(t.line, "anchors." + t.value + ": may only be used as a binding or assignment target");
         }
         if (t.type === "string") {
             var kind = addressKind(t.value);
@@ -503,11 +520,19 @@ function check(code, allowNetwork) {
             if (/^[a-z]+$/i.test(t.value) && isPunct(after, "+") && T(j + 2) && T(j + 2).type === "string" && /^[a-z0-9+.\-]*:/i.test(T(j + 2).value))
                 add(t.line, "\"" + t.value + "\" + \"" + T(j + 2).value.slice(0, 20) + "\": an address glued from pieces");
 
-            if (FORBIDDEN_NAMES.hasOwnProperty(t.value) && isPunct(before, "["))
-                add(t.line, "[\"" + t.value + "\"]: " + FORBIDDEN_NAMES[t.value]);
+            if ((FORBIDDEN_NAMES.hasOwnProperty(t.value) || t.value === "parent") && isPunct(before, "["))
+                add(t.line, "[\"" + t.value + "\"]: " + (FORBIDDEN_NAMES[t.value] || "climbs out of the widget"));
             // x["open"], x["source"]: the address checks look for .open( and source: / .source =
             if (DOTTED_ONLY.indexOf(t.value) !== -1 && isPunct(before, "["))
                 add(t.line, "[\"" + t.value + "\"]: write ." + t.value + " instead");
+
+            // Bracketed anchors objects can expose Item references just like dotted access.
+            if (t.value === "anchors" && isPunct(before, "[") && isPunct(T(j + 1), "]") && (isPunct(T(j + 2), ".") || isPunct(T(j + 2), "["))) {
+                var nextMember = T(j + 3);
+                var afterMember = isPunct(T(j + 2), ".") ? T(j + 4) : T(j + 5);
+                if (nextMember && (nextMember.type === "string" || nextMember.type === "name") && (nextMember.value === "fill" || nextMember.value === "centerIn") && !(isPunct(afterMember, ":") || isPunct(afterMember, "=") || isPunct(afterMember, "+=")))
+                    add(t.line, "anchors." + nextMember.value + ": may only be used as a binding or assignment target");
+            }
 
             continue;
         }
