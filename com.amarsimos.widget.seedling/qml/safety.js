@@ -45,6 +45,8 @@ var FORBIDDEN_NAMES = {
     "caller": "reaches the caller",
     "callee": "reaches the caller",
     "with": "opens unrestricted access to an object's members",
+    "parentChanged": "receives the parent object when it changes",
+    "onParentChanged": "receives the parent object when it changes",
     "LocalStorage": "uses a database",
     "openDatabaseSync": "uses a database",
     "Loader": "loads other code",
@@ -78,13 +80,8 @@ var PARENT_MEMBERS = ["width", "height", "x", "y", "z", "left", "right", "top", 
 // These anchors members are scalar measurements; fill / centerIn and anchor lines refer to Items.
 var ANCHOR_VALUE_MEMBERS = ["leftMargin", "rightMargin", "topMargin", "bottomMargin", "margins", "horizontalCenterOffset", "verticalCenterOffset", "baselineOffset"];
 var OBJECT_BLOCKED_METHODS = ["values", "entries", "assign", "getOwnPropertyDescriptor", "getOwnPropertyDescriptors", "getOwnPropertyNames", "defineProperty", "defineProperties", "create"];
-var OUTSIDE_ATTACHED_REFERENCES = {
-    "ListView": "view",
-    "GridView": "view",
-    "PathView": "view",
-    "StackView": "view",
-    "Overlay": "overlay"
-};
+var ATTACHED_TYPE_NAMES = ["ListView", "GridView", "PathView", "TableView", "SwipeView", "SplitView", "StackView", "TabBar", "Tumbler", "ToolTip", "Overlay", "ScrollBar", "Layout", "Component", "Keys", "Drag", "DropArea"];
+var ATTACHED_OBJECT_MEMBERS = ["view", "tabBar", "tumbler", "toolTip", "overlay", "window", "contentItem", "source", "target", "vertical", "horizontal", "layout", "group"];
 
 // QML properties that take an address.
 var URL_PROPERTIES = ["source", "url", "baseUrl", "fontSource"];
@@ -295,6 +292,33 @@ function isPunct(t, v) {
     return t && t.type === "punct" && (v === undefined || t.value === v);
 }
 
+// The top-level arguments of a call; nesting in calls, arrays, and objects does not split an argument.
+function callArguments(tokens, open) {
+    var args = [];
+    var start = open + 1;
+    var nesting = [];
+    var close = -1;
+    for (var i = open + 1; tokens[i]; i++) {
+        var t = tokens[i];
+        if (isPunct(t, ")") && nesting.length === 0) {
+            close = i;
+            if (i > start)
+                args.push(tokens.slice(start, i));
+            break;
+        }
+        if (isPunct(t, ",") && nesting.length === 0) {
+            args.push(tokens.slice(start, i));
+            start = i + 1;
+            continue;
+        }
+        if (isPunct(t, "(") || isPunct(t, "[") || isPunct(t, "{"))
+            nesting.push(t.value);
+        else if (isPunct(t, ")") || isPunct(t, "]") || isPunct(t, "}"))
+            nesting.pop();
+    }
+    return { "args": args, "close": close };
+}
+
 // An address: http(s) written out up to the host and a "/", or anything with a scheme.
 function addressKind(value) {
     var s = String(value).trim();
@@ -422,17 +446,42 @@ function check(code, allowNetwork) {
 
                 continue;
             }
-            // These attached properties can hand out their enclosing view or the window overlay.
-            // Keep the QML types usable, but do not allow the attached object to be aliased.
-            if (OUTSIDE_ATTACHED_REFERENCES.hasOwnProperty(t.value) && !memberOf) {
+            // JSON.parse creates a new data-only tree. JSON.stringify with a replacer can instead walk
+            // every reachable property, so only a no-replacer call (and literal indentation) is safe.
+            if (t.value === "JSON" && !memberOf) {
+                var jsonMethod = isPunct(after, ".") ? T(j + 2) : null;
+                if (!jsonMethod || jsonMethod.type !== "name" || !isPunct(T(j + 3), "(")) {
+                    add(t.line, "JSON: only direct JSON.parse(...) or checked JSON.stringify(...) calls are allowed");
+                    continue;
+                }
+                if (jsonMethod.value === "stringify") {
+                    var stringifyArgs = callArguments(tokens, j + 3);
+                    var args = stringifyArgs.args;
+                    var oneArg = args.length === 1;
+                    var safeIndent = args.length === 3 && args[1].length === 1 && isName(args[1][0], "null") && args[2].length === 1 && (args[2][0].type === "number" || args[2][0].type === "string");
+                    if (!(oneArg || safeIndent) || stringifyArgs.close < 0)
+                        add(t.line, "JSON.stringify(): only one argument, or null plus a literal indentation, is allowed");
+                } else if (jsonMethod.value !== "parse") {
+                    add(t.line, "JSON: only parse and checked stringify calls are allowed");
+                }
+                continue;
+            }
+            // Attached types often expose their owner (or a window-wide object). Permit type syntax and
+            // scalar/event attached members, but refuse the attached type as a value and object members.
+            var attachedType = ATTACHED_TYPE_NAMES.indexOf(t.value) !== -1;
+            var attachedMemberAccess = !!memberOf && /^[A-Z]/.test(t.value) && isPunct(after, ".");
+            if (attachedType || attachedMemberAccess) {
                 if (isPunct(after, "{"))
                     continue;
                 if (isPunct(after, ".") && isName(T(j + 2))) {
-                    if (T(j + 2).value === OUTSIDE_ATTACHED_REFERENCES[t.value])
-                        add(t.line, t.value + "." + T(j + 2).value + ": reaches an object outside the widget");
+                    var attachedMember = T(j + 2);
+                    var attachedTail = T(j + 3);
+                    var attachedWrite = isPunct(attachedTail, ":") || isPunct(attachedTail, "=") || isPunct(attachedTail, "+=") || isPunct(attachedTail, "-=") || isPunct(attachedTail, "*=") || isPunct(attachedTail, "/=") || isPunct(attachedTail, "%=");
+                    if (ATTACHED_OBJECT_MEMBERS.indexOf(attachedMember.value) !== -1 && !attachedWrite)
+                        add(t.line, t.value + "." + attachedMember.value + ": may expose an object outside the widget");
                     continue;
                 }
-                add(t.line, t.value + ": only QML type declarations and named attached properties may be used");
+                add(t.line, t.value + ": an attached type may not be used as a value");
                 continue;
             }
             // The anchors object is never a value: only bindings/groups, assignment targets, and scalar
@@ -482,6 +531,19 @@ function check(code, allowNetwork) {
                 if (!allowNetwork)
                     add(t.line, "XMLHttpRequest: goes online (Network is off)", true);
 
+                continue;
+            }
+            if ((t.value === "source" || t.value === "target") && isPunct(before, ".") && (isName(memberOf, "drop") || isName(memberOf, "drag"))) {
+                var dragWrite = isPunct(after, ":") || isPunct(after, "=") || isPunct(after, "+=") || isPunct(after, "-=") || isPunct(after, "*=") || isPunct(after, "/=") || isPunct(after, "%=");
+                if (!dragWrite)
+                    add(t.line, memberOf.value + "." + t.value + ": reading drag object references is not allowed");
+                continue;
+            }
+            if (t.value === "drag" && isPunct(before, ".")) {
+                var dragMember = T(j + 2);
+                var dragTail = T(j + 3);
+                if (!(isName(dragMember, "target") && (isPunct(dragTail, ":") || isPunct(dragTail, "=") || isPunct(dragTail, "+=") || isPunct(dragTail, "-=") || isPunct(dragTail, "*=") || isPunct(dragTail, "/=") || isPunct(dragTail, "%="))))
+                    add(t.line, ".drag: may only be used directly as a target binding");
                 continue;
             }
             // ---- QML properties that take an address: the value must be a string, written out
@@ -567,6 +629,12 @@ function check(code, allowNetwork) {
                 add(t.line, "[\"" + t.value + "\"]: " + (FORBIDDEN_NAMES[t.value] || "climbs out of the widget"));
             if (t.value === "anchors" && isPunct(before, "["))
                 add(t.line, "[\"anchors\"]: the anchors object may not be accessed by key");
+            if (ATTACHED_TYPE_NAMES.indexOf(t.value) !== -1 && isPunct(before, "["))
+                add(t.line, "[\"" + t.value + "\"]: attached types may not be accessed by key");
+            if (t.value === "stringify" && isPunct(before, "[") && isName(T(j - 2), "JSON"))
+                add(t.line, "JSON[\"stringify\"]: call JSON.stringify directly with safe arguments");
+            if ((t.value === "source" || t.value === "target") && isPunct(before, "[") && (isName(T(j - 2), "drop") || isName(T(j - 2), "drag")))
+                add(t.line, "[\"" + t.value + "\"]: drag object references may not be read");
             if (OBJECT_BLOCKED_METHODS.indexOf(t.value) !== -1 && isPunct(before, "[") && isName(T(j - 2), "Object"))
                 add(t.line, "Object[\"" + t.value + "\"]: only Object.keys is allowed");
             // x["open"], x["source"]: the address checks look for .open( and source: / .source =
