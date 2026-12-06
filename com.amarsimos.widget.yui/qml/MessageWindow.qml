@@ -415,6 +415,8 @@ Item {
                 Text {
                     visible: messageWindow.note !== ""
                     width: parent.width
+                    // Plain: it can hold a tool call's arguments, and markup there would load images.
+                    textFormat: Text.PlainText
                     text: messageWindow.note
                     font.family: messageWindow.fontFamily
                     color: "#888888"
@@ -473,6 +475,7 @@ Item {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - buttons.width - 8
+                        textFormat: Text.PlainText
                         text: messageWindow.actionLabel
                         font.family: messageWindow.fontFamily
                         color: "#666666"
