@@ -15,6 +15,9 @@ NVG.Window {
     })
     // Index of the provider whose fields are currently shown.
     property int shownProvider: -1
+    // Its saved Server Address is not the server's own (set when its fields are filled, so the field
+    // does not disappear while the address is being typed).
+    property bool shownCustomAddress: false
     // Models in the model dropdown: the list fetched from the provider, or its preset list.
     property var shownModels: []
     // List fetched with "Refresh Model List" for the shown provider (null: use the preset list).
@@ -36,6 +39,7 @@ NVG.Window {
         modelStatus.text = "";
         customModelPreference.value = saved.custom_model || "";
         apiEndpointPreference.value = saved.api_endpoint || provider.endpoint;
+        shownCustomAddress = String(saved.api_endpoint || "").trim() !== "" && String(saved.api_endpoint).trim() !== provider.endpoint;
         apiKeyPreference.value = saved.api_key || "";
     }
 
@@ -403,7 +407,9 @@ NVG.Window {
 
                         P.TextFieldPreference {
                             id: apiEndpointPreference
-                            visible: targetWidget.settingsAdvanced
+                            // Always shown when it is not the server's own address: the key and the chat go
+                            // there, also with Advanced off (a proxy set earlier, or a preset from someone).
+                            visible: targetWidget.settingsAdvanced || coreSettings.shownCustomAddress
 
                             name: "api_endpoint"
                             label: qsTr("Server Address")
