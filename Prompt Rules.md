@@ -128,6 +128,8 @@ tools                         只在 Tools 模式（toolDefinitions）
 * **标签**：`emotion memory core forget open search launch find kill focus mood remind note done skill suggest media`。允许单个 `>` 收尾（小模型），其后只能是空白、行尾或下一个标签。
 * 关掉的功能：标签被丢弃且不执行，聊天显示「🚫 已在 System Authority 中关闭这类代行，没有执行」。
 * 拼错 / 全角括号的标签：从文字中去掉，记进 Log（`tags not understood`）。
+* **代行目标的清理**（模型写的内容按不可信处理）：`<<find:>>` 的搜索词去掉 `" & | < > ^ % !` 和不可见字符、开头的 `-` `/`，最长 120 字（`Yui.findQuery`，命令行里这些字符会被 cmd 当成命令）；`<<launch:>>` 不接受引号、不可见字符、`..` 路径段、网络路径 `\\host\share`，最长 260 字（`Yui.launchTarget`）。工具调用走同一套。
+* **`<<forget:>>` 的范围**：一个标签最多删 3 条（最接近的），置顶的记忆不删（提示「📌 Pinned, not forgotten」）；「包含」只在较短的一方至少 4 个字、且不短于另一方的三分之一时才算同一条（`Yui.memorySimilarity`），所以 `<<forget:爸爸>>` 不会删掉所有带「爸爸」的记忆。`<<memory:>>` 写的内容如果已经被一条更长的记忆包含，旧记忆的文字保留。
 * `cleanReply`：只保留最后一个 `</think>` 之后的内容，去掉 `<think>…</think>`，同一段落只留一次。
 * **只说不做**：回复声称做了（`Yui.claimsDone`：「已经 / 这就 / 帮你 + 动作动词 + 了 / 好了」、「音乐已经重新动起来」，问句和说用户做的不算），但这一轮没有执行任何动作、媒体、剑技、专注、提醒，也没有被关闭或拦截时，消息下加「⚠ 结衣说做了，但这次什么都没有执行」，Log 记 `claimed an action, none carried out`。不改她的原话。
 * **快捷回复只聊天**：说明里要求不要替用户想请结衣操作电脑、设提醒的回复；`suggestionsFrom` 再在本地去掉这类选项（`SUGGESTED_ACTION`：帮我打开…、下一首、音量、闹钟、提醒我等）。
@@ -166,7 +168,7 @@ tools                         只在 Tools 模式（toolDefinitions）
 15. 本文档和代码一起改；提示词原文不手抄：改完提示词跑 `node tests/yui/prompt_doc.js`，重新生成文末的附录。
 
 **排查**
-16. System Authority → Log 打开 **Log Requests**，看完整的 system 和消息；先确认信息有没有进请求，再判断是模型没用上还是没发出去。Seedling 的请求和结果在 SAO Utils 日志里以 `Seedling:` 开头。
+16. System Authority → Log 打开 **Log Requests**（默认关闭：请求里有记忆和聊天，日志还会进 SAO Utils 的控制台和崩溃转储），看完整的 system 和消息；先确认信息有没有进请求，再判断是模型没用上还是没发出去。Seedling 的请求和结果在 SAO Utils 日志里以 `Seedling:` 开头。
 
 ---
 

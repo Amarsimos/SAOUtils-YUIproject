@@ -1317,7 +1317,7 @@ T.Widget {
                     regenerating = regenerate;
                     retry = requestCompletion(asAsked, onFinished, tagConfig, onDelta);
                 } else {
-                    finish(httpErrorHint(http.status) + "\n[Error: " + http.status + " " + http.statusText + (http.responseText ? ": " + http.responseText : "") + "]", true);
+                    finish(httpErrorHint(http.status) + "\n[Error: " + http.status + " " + http.statusText + errorBody(http.responseText) + "]", true);
                 }
             } catch (e) {
                 finish(qsTr("Data parsing failed… Yui can't make sense of this data (T_T)") + "\n[Error parsing response: " + e.message + "]", true);
@@ -1446,7 +1446,7 @@ T.Widget {
 
             try {
                 if (http.status !== 200) {
-                    finish(null, "HTTP " + http.status + " " + http.statusText + (http.responseText ? ": " + http.responseText : ""));
+                    finish(null, "HTTP " + http.status + " " + http.statusText + errorBody(http.responseText));
                     return ;
                 }
                 var response = JSON.parse(http.responseText);
@@ -1679,7 +1679,13 @@ T.Widget {
                 // No <<emotion:>>: guessed from the reply's kaomoji and words.
                 setEmotion(reply.emotion || Yui.guessEmotion(text));
 
-                note = applyMemoryTags(reply);
+                try {
+                    note = applyMemoryTags(reply);
+                } catch (e) {
+                    // A failed write (disk full, locked database) used to leave her busy for good.
+                    diag("memory tags not applied: " + e);
+                    note = "⚠ " + qsTr("Yui's Heart could not be saved. See the log in System Authority.");
+                }
                 // Bond: today's celebration was asked for in this request, so it is done.
                 if (widget.bondPending) {
                     widget.settings.bond_celebrated = widget.bondPending;
@@ -2061,8 +2067,17 @@ T.Widget {
 
     // Requests in the System Authority log: a summary line always, the full body (system prompt and
     // messages; the access key is only in a header and never logged) and the raw reply with its tags
-    // while "Log Requests" is on.
-    readonly property bool logRequests: widget.settings.log_requests !== false
+    // while "Log Requests" is on. Off unless turned on: the body holds memories and the chat, and
+    // the log also goes to SAO Utils' console and from there into its crash dumps.
+    readonly property bool logRequests: widget.settings.log_requests === true
+
+    // What a server answered with an error, for the chat and the log: ": " and the start of it on one
+    // line ("" when empty). A proxy's error page is thousands of characters of HTML, and some servers
+    // repeat the request in it.
+    function errorBody(text) {
+        text = String(text || "").replace(/\s+/g, " ").trim();
+        return text ? ": " + (text.length > 300 ? text.slice(0, 300) + "…" : text) : "";
+    }
 
     // The body is shown as readable text: the parameters, then the system prompt and every message
     // with their line breaks (the system prompt is the personality followed by the feature
@@ -2124,7 +2139,11 @@ T.Widget {
             var made = Yui.toolCallToAction(call.name, call.arguments, widget.settings.kill_protected, replyOptions());
             var outcome = made.kind;
             if (made.kind === "media") {
-                reply.media.push(made.command);
+                // At most 5, as with tags (Yui.parseReply).
+                if (reply.media.length < 5)
+                    reply.media.push(made.command);
+                else
+                    outcome = "not done: too many media commands";
             } else if (made.kind === "blocked") {
                 reply.blocked = made.blocked;
             } else if (made.kind === "action") {
@@ -2472,7 +2491,8 @@ T.Widget {
     // ---------------------------------------------------------------- Yui's Heart (SQLite)
     // Tables:
     //   memories(id, text, kind, created, updated, last_used, uses, pinned)  Yui's Heart (see yui.js)
-    //   messages(id, author, message, created)  every finished chat message (complete history, never sent)
+    //   messages(id, author, message, created)  every finished chat message (complete history; Log Recall
+    //                                           sends a few related ones with a request)
     function openDatabase() {
         try {
             database = LocalStorage.openDatabaseSync("MHCP001-Yui", "1.0", "MHCP001 Yui's Heart", 5000000);
@@ -2784,12 +2804,18 @@ T.Widget {
 
         var entries = heartCache;
         var forgotten = [];
+        // Pinned memories a <<forget:>> named: kept (only the user deletes those), and said so.
+        var keptPinned = [];
         reply.forgets.forEach(function(text) {
             var result = Yui.forgetMemory(entries, text);
             entries = result.entries;
             forgotten = forgotten.concat(result.removed.map(function(entry) {
                 return entry.text;
             }));
+            result.pinned.forEach(function(entry) {
+                if (keptPinned.indexOf(entry.text) === -1)
+                    keptPinned.push(entry.text);
+            });
         });
         var now = Date.now();
         // Relative days become dates, and a bare date or time is not kept (Yui.datedMemory).
@@ -2818,6 +2844,9 @@ T.Widget {
 
         if (forgotten.length > 0)
             notes.push("💭 " + qsTr("Forgotten: %1").arg(forgotten.join(qsTr("; "))));
+
+        if (keptPinned.length > 0)
+            notes.push("📌 " + qsTr("Pinned, not forgotten (delete it in Yui's Heart): %1").arg(keptPinned.join(qsTr("; "))));
 
         return notes.join("\n");
     }
@@ -2881,15 +2910,27 @@ T.Widget {
         if (!database)
             openDatabase();
 
+        // Merged like a file import, never replaced: the database is shared by every MHCP-YUI widget,
+        // so adding one from an older preset (or someone else's) would delete what Yui remembers now.
+        var imported = null;
         if (Array.isArray(data.yui_heart_entries))
-            saveHeart(Yui.copyEntries(data.yui_heart_entries).map(function(entry) {
-            entry.id = null;
-            return entry;
-        }));
+            imported = data.yui_heart_entries;
         else if (Array.isArray(data.yui_heart))
-            setHeartEntries(data.yui_heart.map(function(entry) {
-            return String(entry);
-        }));
+            imported = data.yui_heart.map(function(entry) {
+            return {
+                "text": String(entry),
+                "kind": "fragment",
+                "created": Date.now()
+            };
+        });
+        if (!imported)
+            return ;
+
+        var result = Yui.mergeHeart(heartCache, imported, heartCoreCapacity);
+        diag("widget data import: " + result.added + " memories added");
+        if (result.added > 0)
+            saveHeart(result.entries);
+
     }
 
     // ---------------------------------------------------------------- Yui's Heart files

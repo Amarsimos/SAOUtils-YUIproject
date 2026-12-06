@@ -13,7 +13,7 @@ var EMOTIONS = ["normal", "happy", "sad", "surprised", "angry", "shy"];
 //                    can cache that part of the prompt).
 //   kind "fragment"  everything else, unlimited; only the RECALL_COUNT fragments that share the most
 //                    keywords with the user's message are sent.
-// The complete chat history is kept separately and never sent.
+// The complete chat history is kept separately; Log Recall sends a few related messages of it.
 var MAX_CORE = 20;
 var RECALL_COUNT = 5;
 // Two memories at least this similar (see memorySimilarity) are the same memory: the newer text
@@ -142,6 +142,36 @@ function processListHas(names, name) {
     return processList(names).indexOf(processName(name).toLowerCase()) !== -1;
 }
 
+// Characters that could hide what a confirmation shows: control characters, line and paragraph
+// separators, zero-width and direction marks.
+var HIDDEN_CHARACTERS = /[\u0000-\u001f\u007f\u0085\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/;
+
+// The text of a file search, safe inside find.bat's command line. The line starts with "" (cmd /c
+// ""script" "es" "text" ...), so cmd.exe reads & | < > ^ % ! in the text as its own although it looks
+// quoted: "a&calc" would run calc. They are taken out with the quotes and the hidden characters; a
+// leading "-" or "/" (an es.exe option) too; at most MAX_FIND_QUERY characters.
+var MAX_FIND_QUERY = 120;
+
+function findQuery(value) {
+    return String(value || "").replace(/["&|<>^%!]/g, " ").replace(new RegExp(HIDDEN_CHARACTERS.source, "g"), " ").replace(/\s+/g, " ").trim().replace(/^[\-\/\s]+/, "").slice(0, MAX_FIND_QUERY).trim();
+}
+
+// The target of <<launch:>>, or "" when it is not accepted: a program name or path without quotes,
+// hidden characters (above), ".." steps (C:\Windows\notepad.exe\..\..\x.exe shows one program and
+// starts another) or a network path (\\host\share), at most MAX_LAUNCH_TARGET characters.
+var MAX_LAUNCH_TARGET = 260;
+
+function launchTarget(value) {
+    value = String(value || "").trim();
+    if (!value || value.length > MAX_LAUNCH_TARGET || value.indexOf('"') !== -1 || HIDDEN_CHARACTERS.test(value))
+        return "";
+
+    if (/^[\\\/]{2}/.test(value) || /(^|[\\\/])\.\.([\\\/]|$)/.test(value))
+        return "";
+
+    return value;
+}
+
 // Command lines run with NVG.SystemCall.command(). kill asks the program to close (no /F). find runs
 // the package's scripts/find.bat (scriptFile): it uses esPath (System Authority) or looks for es.exe in
 // PATH and the usual install folders, writes up to 20 results as UTF-8 text to resultFile and its exit
@@ -149,7 +179,7 @@ function processListHas(names, name) {
 function actionCommand(action, resultFile, esPath, statusFile, scriptFile) {
     if (action.type === "find") {
         var es = String(esPath || "").replace(/"/g, "").trim();
-        return 'cmd /c ""' + scriptFile + '" "' + es + '" "' + action.target + '" "' + resultFile + '" "' + statusFile + '""';
+        return 'cmd /c ""' + scriptFile + '" "' + es + '" "' + findQuery(action.target) + '" "' + resultFile + '" "' + statusFile + '""';
     }
 
     if (action.type === "kill")
@@ -406,15 +436,15 @@ function actionFrom(kind, value, userProtected, options) {
             "url": searchUrl(options.searchEngine, options.searchCustom, value)
         };
     } else if (kind === "launch") {
-        // A program name or path only: no quotes or line breaks.
-        if (!/["\r\n]/.test(value))
+        // A program name or path only (launchTarget).
+        if (launchTarget(value))
             result.action = {
                 "type": "launch",
-                "target": value
+                "target": launchTarget(value)
             };
 
     } else if (kind === "find") {
-        var query = value.replace(/"/g, "").trim();
+        var query = findQuery(value);
         if (query)
             result.action = {
                 "type": "find",
@@ -1911,11 +1941,15 @@ function displayText(partial) {
     return text.replace(tagPattern(), "").replace(anyTagPattern(), "").replace(bareTagPattern(), "").trim();
 }
 
+// Only the start of a very long text is searched for keywords (recall and dedupe need no more).
+var MAX_KEYWORD_TEXT = 4000;
+
 // Keywords of a text for recall and dedupe: Latin words and numbers whole, Chinese / Japanese runs
 // as overlapping two-character pieces ("喜欢猫" -> 喜欢, 欢猫), so no word list is needed.
 function memoryKeywords(text) {
     var keywords = [];
-    (String(text || "").toLowerCase().match(/[a-z0-9]+|[\u3040-\u30ff\u3400-\u9fff]+/g) || []).forEach(function(run) {
+    var seen = {};
+    (String(text || "").slice(0, MAX_KEYWORD_TEXT).toLowerCase().match(/[a-z0-9]+|[\u3040-\u30ff\u3400-\u9fff]+/g) || []).forEach(function(run) {
         var pieces = [];
         if (/^[a-z0-9]/.test(run))
             pieces = [run];
@@ -1925,21 +1959,36 @@ function memoryKeywords(text) {
             for (var i = 0; i + 1 < run.length; i++)
                 pieces.push(run.substr(i, 2));
         pieces.forEach(function(piece) {
-            if (keywords.indexOf(piece) === -1)
-                keywords.push(piece);
+            // A table, not keywords.indexOf: a pasted text of 20,000 characters froze SAO Utils.
+            if (seen["k:" + piece])
+                return ;
+
+            seen["k:" + piece] = true;
+            keywords.push(piece);
         });
     });
     return keywords;
 }
 
 // 0..1: shared keywords over all keywords of both texts (1 when one text contains the other).
+// A text inside another is the same memory when it has at least CONTAINED_MIN characters and is at
+// least 1 / CONTAINED_SHARE of the other's length.
+var CONTAINED_MIN = 4;
+var CONTAINED_SHARE = 3;
+
 function memorySimilarity(a, b) {
     a = String(a || "").trim();
     b = String(b || "").trim();
     if (!a || !b)
         return 0;
 
-    if (a.indexOf(b) !== -1 || b.indexOf(a) !== -1)
+    if (a === b)
+        return 1;
+
+    // One inside the other counts as the same only when the shorter is a real part of the longer:
+    // "猫" or "爸爸" is inside most memories, and <<forget:爸爸>> deleted them all.
+    var shorter = Math.min(a.length, b.length);
+    if ((a.indexOf(b) !== -1 || b.indexOf(a) !== -1) && shorter >= CONTAINED_MIN && shorter * CONTAINED_SHARE >= Math.max(a.length, b.length))
         return 1;
 
     var ka = memoryKeywords(a);
@@ -1982,7 +2031,10 @@ function rememberMemory(entries, text, kind, now, capacity) {
     });
     var written;
     if (best && bestScore >= SAME_MEMORY) {
-        best.text = text;
+        // The old memory already says it, and more ("爸爸喜欢猫和狗" against "爸爸喜欢猫"): its text stays.
+        if (!(best.text.length > text.length && best.text.indexOf(text) !== -1))
+            best.text = text;
+
         best.updated = now;
         best.lastUsed = now;
         if (kind === "core")
@@ -2019,19 +2071,39 @@ function fitCore(entries, capacity, keep) {
     return entries;
 }
 
-// Yui's Heart without the memories <<forget:>> names (pure). Returns the removed entries too.
+// Yui's Heart without the memories <<forget:>> names (pure). Returns the removed entries too. One tag
+// removes at most MAX_FORGET memories (the closest), and never a pinned one: those are returned as
+// pinned, for the note under the reply. The user deletes them in Yui's Heart.
+var MAX_FORGET = 3;
+
 function forgetMemory(entries, text) {
-    var kept = [];
-    var removed = [];
-    copyEntries(entries).forEach(function(entry) {
-        if (memorySimilarity(entry.text, text) >= 0.5)
-            removed.push(entry);
+    text = String(text || "").trim();
+    var all = copyEntries(entries);
+    var matches = [];
+    var pinned = [];
+    all.forEach(function(entry) {
+        if (memorySimilarity(entry.text, text) < 0.5)
+            return ;
+
+        if (entry.pinned)
+            pinned.push(entry);
         else
-            kept.push(entry);
+            matches.push(entry);
     });
+    // The closest first: the nearer in length, the nearer to what was named.
+    var distance = function(entry) {
+        return Math.abs(String(entry.text).trim().length - text.length);
+    };
+    matches.sort(function(x, y) {
+        return distance(x) - distance(y);
+    });
+    var removed = matches.slice(0, MAX_FORGET);
     return {
-        "entries": kept,
-        "removed": removed
+        "entries": all.filter(function(entry) {
+            return removed.indexOf(entry) === -1;
+        }),
+        "removed": removed,
+        "pinned": pinned
     };
 }
 
