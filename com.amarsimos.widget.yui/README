@@ -140,6 +140,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   own; their data is kept.
 - The built-in widget lab is gone; the Seedling package replaces it. Widgets saved from it are no
   longer shown.
+- **Log Requests** (System Authority) is off by default, as full requests include memories and chat
+  history; turn it on when troubleshooting.
+- Error response bodies returned by servers are truncated to the first 300 characters.
+- Recollection Log descriptions now state that **Log Recall** sends related older messages to the AI
+  (previously stated it was never sent).
+- **Server Address** is always shown when it differs from the server's default address, even with
+  Advanced turned off.
 
 ### Fixed
 
@@ -156,6 +163,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The System Console log's scroll bar is at the right, as tall as the log, and can be dragged.
 - The newest message no longer ends under the bottom fade of the chat.
 - Local files are read without freezing SAO Utils.
+- Short `<<forget:>>` queries no longer delete every memory containing them; at most 3 memories are
+  forgotten at once, and pinned memories are never forgotten (a note appears under the reply).
+- Very short memories no longer overwrite longer memories that contain them.
+- File search strips shell metacharacters (`& | < > ^ % !`) from search terms; launching programs
+  rejects `..`, network paths and control/invisible characters.
+- Pasting long Chinese or Japanese text no longer freezes SAO Utils.
+- Importing widget data (presets) from SAO Utils merges memories instead of replacing them all.
+- Yui no longer stays stuck in the thinking state when saving memories fails.
 
 ## [1.1.0] - 2026-10-20
 
