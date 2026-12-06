@@ -688,7 +688,7 @@ ColumnLayout {
                     font.family: Yui.fontFor(text)
                     font.pixelSize: 12
                     color: "#7A7A7A"
-                    text: qsTr("Every chat message is kept here, only for exports and searching. It is never sent to the AI. Exporting and clearing it are in Yui's Heart, Local Memory.")
+                    text: qsTr("Every chat message is kept here, for exports, searching and Log Recall (a few related older messages go to the AI with a request). Exporting and clearing it are in Yui's Heart, Local Memory.")
                 }
 
                 // Searching the log as you type.

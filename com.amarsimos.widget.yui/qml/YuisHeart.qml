@@ -340,7 +340,7 @@ NVG.Window {
                     SettingNote {
                         visible: heartWindow.targetWidget.settingsHelp
                         besidePreferences: true
-                        text: qsTr("Every chat message is kept here, only for exports and searching (System Console, Memories). It is never sent to the AI, and Yui's memories stay when it is cleared.")
+                        text: qsTr("Every chat message is kept here, for exports, searching (System Console, Memories) and Log Recall, which sends a few related older messages to the AI with a request (Recall tab; 0 turns it off). Yui's memories stay when it is cleared.")
                     }
 
                     Heading {
