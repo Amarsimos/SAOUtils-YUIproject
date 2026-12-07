@@ -147,6 +147,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (previously stated it was never sent).
 - **Server Address** is always shown when it differs from the server's default address, even with
   Advanced turned off.
+- API keys and saved chat history are now stored in the local database on this computer rather than
+  in widget settings, so shared presets and configurations no longer carry them; existing keys and
+  chat move over automatically on first start.
+- Presets no longer carry Yui's Heart (memories)—use **Export / Import** in Yui's Heart to move
+  memories to another computer (older presets containing memories can still be imported).
+- The **Link Start!** connection test sends only the personality and "你好", without memories, mood,
+  current track or weather.
+- The log masks keys and passwords inside server addresses, and is copied to SAO Utils' own log only
+  while **Log Requests** is on.
+- Track names, artists and weather text are cleaned to a single line with tag brackets removed before
+  being sent to the AI.
+- Safety limits: at most 5 memory tags of each kind per reply (300 characters each), up to 2000
+  memories per import, and up to 8000 characters sent per chat message.
+- More system processes are protected from being closed (**Immortal Object**).
 
 ### Fixed
 
@@ -171,6 +185,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Pasting long Chinese or Japanese text no longer freezes SAO Utils.
 - Importing widget data (presets) from SAO Utils merges memories instead of replacing them all.
 - Yui no longer stays stuck in the thinking state when saving memories fails.
+- Turning off **Now Playing** now also applies to **Say Again**; **Recalled Memories** set to 0 also
+  applies to **Spontaneous Talk**; turning off **Daily Mood** also applies to the **Weekly Report**.
+- **Forget Everything** now also clears **Through Yui's Eyes**.
+- Confirmation answers now apply only to the action they were asked for and cannot run the same
+  action twice; long or disguised URLs show the real site in the confirmation prompt.
+- When Yui speaks on her own, she never starts a Seedling widget and always asks before closing a
+  program, even a whitelisted one.
+- **Quick Replies** are only ever sent as chat messages.
+- A reply cut off mid-tag no longer displays the half tag, and a cut-off emoji no longer leaves Yui
+  stuck in the busy state.
+- A February 29 birthday or meeting day is celebrated on February 28 in non-leap years.
+- Daily backups are also made when SAO Utils stays open past midnight, and time spent asleep no
+  longer counts as time at the computer.
 
 ## [1.1.0] - 2026-10-20
 
