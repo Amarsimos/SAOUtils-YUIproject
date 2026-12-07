@@ -87,6 +87,13 @@ const refuse = {
     "ToolTip type": widget("    ToolTip { text: \"hello\" }"),
     "Shortcut type": "import QtQuick 2.12\nShortcut { sequence: \"Ctrl+X\" }\n",
     "Text rich image": widget("    Text { textFormat: Text.RichText; text: \"<img src='https://host/p.png?d='>\" + root.someValue }"),
+    "Text rich format": widget("    Text { textFormat: Text.RichText; text: \"hello\" }"),
+    "Text styled format": widget("    Text { textFormat: Text.StyledText; text: \"hello\" }"),
+    "Text format changed in JS": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: t.textFormat = Text.RichText"),
+    "Text format read in JS": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: console.log(t.textFormat)"),
+    "Text format read by key": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: console.log(t[\"textFormat\"] )"),
+    "Text format changed by Binding": widget("    Text { id: t; textFormat: Text.PlainText }\n    Binding { target: t; property: \"textFormat\"; value: Text.RichText }"),
+    "Text format changed by PropertyChanges": widget("    Text { id: t; textFormat: Text.PlainText }\n    states: State { PropertyChanges { target: t; textFormat: Text.RichText } }"),
     "computed Text without plain format": widget("    Text { text: root.value }"),
     "multiline computed Text without plain format": widget("    Text { text: \"before\"\n            + root.value }"),
     "computed Label without plain format": widget("    Label { text: root.value }"),
@@ -94,6 +101,12 @@ const refuse = {
     "computed TextArea without plain format": widget("    TextArea { text: root.value }"),
     "computed CheckBox without plain content item": widget("    CheckBox { text: root.value }"),
     "computed GroupBox title without plain label": widget("    GroupBox { title: root.value }"),
+    "Binding text unknown object": widget("    Binding { target: root.children[0]; property: \"text\"; value: root.value }"),
+    "Binding text target without plain format": widget("    Text { id: t }\n    Binding { target: t; property: \"text\"; value: root.value }"),
+    "PropertyChanges text target without plain format": widget("    Text { id: t }\n    states: State { PropertyChanges { target: t; text: root.value } }"),
+    "JS text target without plain format": widget("    Text { id: t }\n    Component.onCompleted: t.text = root.value"),
+    "bracket text write to unknown target": widget("    Component.onCompleted: root.children[0][\"text\"] = root.value"),
+    "alias to unknown target": widget("    property alias shown: children[0].text"),
     "Text rich link": widget("    Text { text: \"<link href='https://host/'>x</link>\" }"),
     "CSS import in string": script("var css = \"@import url(https://host/a.css);\";"),
     "external CSS URL in string": script("var css = \"background: URL ( 'https://host/a.png' )\";"),
@@ -261,9 +274,9 @@ expect("picture from the Internet, Network on", picture, true, "pass");
 // ---- allowed: what widgets do
 const allow = {
     "clock": "import QtQuick 2.12\n\nRectangle {\n    width: 200; height: 84; radius: 10\n    color: \"#E61F2630\"\n\n    Text {\n        id: time\n        anchors.centerIn: parent\n        color: \"white\"\n        font.pixelSize: 36\n        textFormat: Text.PlainText\n        text: Qt.formatTime(new Date(), \"hh:mm:ss\")\n    }\n\n    Timer {\n        interval: 1000; running: true; repeat: true\n        onTriggered: time.text = Qt.formatTime(new Date(), \"hh:mm:ss\")\n    }\n}\n",
-    "color block": "import QtQuick 2.12\n\nRectangle {\n    width: 180; height: 110; radius: 12\n    gradient: Gradient {\n        GradientStop { position: 0; color: \"#F1AA03\" }\n        GradientStop { position: 1; color: \"#F8BBD0\" }\n    }\n\n    Text {\n        anchors.centerIn: parent\n        text: \"MHCP001\"\n        color: \"white\"\n        font.pixelSize: 24\n        font.bold: true\n    }\n}\n",
+    "color block": "import QtQuick 2.12\n\nRectangle {\n    width: 180; height: 110; radius: 12\n    gradient: Gradient {\n        GradientStop { position: 0; color: \"#F1AA03\" }\n        GradientStop { position: 1; color: \"#F8BBD0\" }\n    }\n\n    Text {\n        anchors.centerIn: parent\n        textFormat: Text.PlainText\n        text: \"MHCP001\"\n        color: \"white\"\n        font.pixelSize: 24\n        font.bold: true\n    }\n}\n",
     "animation": "import QtQuick 2.12\n\nItem {\n    width: 140; height: 140\n\n    Rectangle {\n        anchors.centerIn: parent\n        width: 70; height: 70\n        color: \"#2CE67C\"\n        border.color: \"white\"; border.width: 2\n        RotationAnimation on rotation {\n            from: 0; to: 360; duration: 4000; loops: Animation.Infinite\n        }\n    }\n}\n",
-    "anchors and parent's size": widget("    Rectangle { anchors.left: parent.left; anchors.top: parent.top; width: parent.width * 0.5; height: parent.height / 2 }\n    Text { anchors.horizontalCenter: parent.horizontalCenter; text: \"hi\" }"),
+    "anchors and parent's size": widget("    Rectangle { anchors.left: parent.left; anchors.top: parent.top; width: parent.width * 0.5; height: parent.height / 2 }\n    Text { anchors.horizontalCenter: parent.horizontalCenter; textFormat: Text.PlainText; text: \"hi\" }"),
     "anchors.fill on one line with others": widget("    Rectangle { anchors.fill: parent; anchors.margins: 4; color: \"red\" }"),
     "anchors group fill": widget("    Rectangle { anchors { fill: parent } }"),
     "anchors group centerIn": widget("    Rectangle { anchors { centerIn: parent } }"),
@@ -271,7 +284,7 @@ const allow = {
     "anchors offset read": widget("    id: root\n    Component.onCompleted: { var margin = root.anchors.leftMargin; }"),
     "anchors offset assignment": widget("    id: root\n    Component.onCompleted: { root.anchors.leftMargin = 4; }"),
     "Object.keys values": script("var keys = Object.keys(obj); var count = Object.keys(obj).length;"),
-    "ordinary text may mention host-like punctuation": widget("    Text { text: \"// host is a comment-like phrase\" }"),
+    "ordinary text may mention host-like punctuation": widget("    Text { textFormat: Text.PlainText; text: \"// host is a comment-like phrase\" }"),
     "JSON stringify one arg": script("var s = JSON.stringify(obj);"),
     "JSON stringify literal indent": script('var s = JSON.stringify(obj, null, 2); var t = JSON.stringify(obj, null, " ");'),
     "JSON parse no reviver": script("var parsed = JSON.parse(text);"),
@@ -299,18 +312,23 @@ const allow = {
     "Qt colors and constants": widget("    color: Qt.rgba(0.1, 0.2, 0.3, 0.8)\n    Text { horizontalAlignment: Text.AlignHCenter; font.capitalization: Font.AllUppercase; textFormat: Text.PlainText; text: Qt.formatDate(new Date(), \"yyyy-MM-dd\") }\n    MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton }"),
     "Math and Date": script("var r = Math.round(Math.random() * 10); var d = new Date(); var s = String(r) + d.getHours();"),
     "states": widget("    states: [ State { name: \"on\" } ]\n    transitions: [ Transition { NumberAnimation { duration: 200 } } ]"),
-    "a word with a colon in a string": widget("    Text { text: \"Temp: 20\" }\n    Text { text: \"note: hello\" }"),
-    "plain https word": widget("    Text { text: \"https 这个词\" }"),
-    "comments with forbidden words": widget("    // Qt.quit() eval this file:///C:/x\n    /* parent.parent constructor */\n    Text { text: \"ok\" }"),
+    "a word with a colon in a string": widget("    Text { textFormat: Text.PlainText; text: \"Temp: 20\" }\n    Text { textFormat: Text.PlainText; text: \"note: hello\" }"),
+    "plain https word": widget("    Text { textFormat: Text.PlainText; text: \"https 这个词\" }"),
+    "comments with forbidden words": widget("    // Qt.quit() eval this file:///C:/x\n    /* parent.parent constructor */\n    Text { textFormat: Text.PlainText; text: \"ok\" }"),
     "Canvas": widget("    Canvas { anchors.fill: parent; onPaint: { var ctx = getContext(\"2d\"); ctx.fillStyle = \"red\"; ctx.fillRect(0, 0, width, height); } }"),
     "Shapes and effects": "import QtQuick 2.12\nimport QtQuick.Shapes 1.12\nimport QtGraphicalEffects 1.0\nItem { width: 100; height: 100\n Shape { ShapePath { strokeColor: \"red\"; startX: 0; startY: 0; PathLine { x: 100; y: 100 } } }\n Rectangle { id: r; width: 50; height: 50; color: \"blue\" }\n DropShadow { anchors.fill: r; source: r; radius: 8 } }\n",
     "Particles within limits": "import QtQuick 2.12\nimport QtQuick.Particles 2.12\nItem { width: 100; height: 100\n ParticleSystem { id: s }\n Emitter { system: s; emitRate: 50; lifeSpan: 1000 } }\n",
     "division": script("var a = 10; var b = a / 2; var c = (a + 1) / 3;"),
     "empty source": widget("    Image { source: \"\" }"),
     "time format": widget("    Text { textFormat: Text.PlainText; text: Qt.formatTime(new Date(), \"hh:mm\") }"),
-    "plain literal Text": widget("    Text { text: \"Just words\" }"),
-    "literal bold Text": widget("    Text { text: \"<b>Bold</b>\" }"),
+    "plain literal Text": widget("    Text { textFormat: Text.PlainText; text: \"Just words\" }"),
+    "literal bold Text": widget("    Text { textFormat: Text.PlainText; text: \"<b>Bold</b>\" }"),
     "computed Text with PlainText": widget("    Text { textFormat: Text.PlainText; text: root.value }"),
+    "plain Text code assignment": widget("    id: root\n    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: t.text = root.value"),
+    "plain Text literal code assignment": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: t.text = \"literal\""),
+    "plain Text Binding assignment": widget("    Text { id: t; textFormat: Text.PlainText }\n    Binding { target: t; property: \"text\"; value: root.value }"),
+    "plain Text PropertyChanges assignment": widget("    Text { id: t; textFormat: Text.PlainText }\n    states: State { PropertyChanges { target: t; text: root.value } }"),
+    "plain Text alias assignment": widget("    id: root\n    property alias shown: t.text\n    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: root.shown = root.value"),
     "computed Label with PlainText": widget("    Label { textFormat: Text.PlainText; text: root.value }"),
     "computed TextEdit with PlainText": widget("    TextEdit { textFormat: TextEdit.PlainText; text: root.value }"),
     "computed TextArea with Text PlainText": widget("    TextArea { textFormat: Text.PlainText; text: root.value }"),
@@ -331,11 +349,9 @@ const allow = {
 Object.keys(allow).forEach((name) => expect(name, allow[name], false, "pass"));
 expect("XHR explicit async", script("var r = new XMLHttpRequest(); r.open(\"GET\", \"https://example.com/\", true);"), true, "pass");
 expect("XHR nested async expression in URL", script("var r = new XMLHttpRequest(); r.open(\"GET\", \"https://example.com/\" + String(Math.max(1, 2)), true);"), true, "pass");
-const richImage = widget("    Text { text: \"<img src='https://example.com/p.png'>\" }");
-const richImageOff = expect("rich image with Network off", richImage, false, "refuse");
-assert.ok(S.onlyNetwork(richImageOff), "a literal rich image is refused only because Network is off");
-expect("rich image with Network on and a literal host", richImage, true, "pass");
-assert.deepStrictEqual(Array.from(S.networkHosts(richImage)), ["example.com"]);
+const richImage = widget("    Text { textFormat: Text.PlainText; text: \"<img src='https://example.com/p.png'>\" }");
+expect("remote image markup remains plain text with Network off", richImage, false, "pass");
+expect("remote image markup remains plain text with Network on", richImage, true, "pass");
 
 // ---- The code prompt (Seedling's writer.js, codePrompt) says the same as the check (S6): the modules it
 // allows are exactly the check's, the Qt functions it names are allowed, and its examples pass.
@@ -343,7 +359,7 @@ const Y = {};
 qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
 const prompt = Y.codePrompt(false, false, KEYS);
 assert.ok(prompt.indexOf("不要读取 anchors 对象") !== -1 && prompt.indexOf("Object.values / Object.entries / Object.assign") !== -1, "the prompt warns against unsafe object references");
-assert.ok(prompt.indexOf("textFormat: Text.PlainText") !== -1 && prompt.indexOf("contentItem: Text") !== -1 && prompt.indexOf("label: Text") !== -1, "the prompt requires plain text rendering for computed labels");
+assert.ok(prompt.indexOf("所有 Text、Label、TextEdit、TextArea 都必须") !== -1 && prompt.indexOf("contentItem") !== -1 && prompt.indexOf("label") !== -1 && prompt.indexOf("富文本一律禁用") !== -1, "the prompt requires plain text rendering for every label and disables rich text");
 assert.ok(prompt.indexOf("String.fromCharCode") !== -1 && prompt.indexOf("String.fromCodePoint") !== -1 && prompt.indexOf("decodeURIComponent") !== -1 && prompt.indexOf("unescape") !== -1 && prompt.indexOf("Qt.atob") !== -1, "the prompt bans text and address decoders");
 assert.ok(prompt.indexOf("JSON.stringify 不要传 replacer") !== -1 && prompt.indexOf("Drag.source / Drag.target") !== -1 && prompt.indexOf("drop / drag 对象存成别名") !== -1 && prompt.indexOf("parentChanged / onParentChanged") !== -1 && prompt.indexOf("附加类型名字符串") !== -1, "the prompt warns against serialization and attached-reference bypasses");
 const importRule = prompt.split("\n").find((line) => line.indexOf("1. 模块：只能 import") === 0);
@@ -359,7 +375,7 @@ expect("prompt example: address + city", script("var city = \"Tokyo\"; var r = n
 expect("prompt example: for in", script("var obj = {a: 1}; for (var k in obj) console.log(k);"), false, "pass");
 assert.ok(prompt.indexOf("QtQuick.Window") !== -1 && importRule.indexOf("包括 QtQuick.Window") !== -1, "the prompt says QtQuick.Window is not allowed");
 const onlinePrompt = Y.codePrompt(true, false, KEYS);
-assert.ok(onlinePrompt.indexOf("只有 Network 已开启时，图片才能使用写全的静态 http(s) 地址") !== -1, "the prompt limits rich image URLs to explicit hosts when Network is on");
+assert.ok(onlinePrompt.indexOf("富文本一律禁用") !== -1, "the prompt disables rich text when Network is on");
 
 // Sizes that freeze SAO Utils, each part within its own limit (checkSizes)
 expect("size: Repeater of 100000000", widget("    Repeater { model: 100000000; Rectangle { width: 1; height: 1 } }"), false, "refuse");
