@@ -186,3 +186,10 @@ First version, split out of MHCP-YUI's built-in widget lab.
 - Workbench and link fixes: the workbench fits on the screen it opens on; **Stop** keeps working
   after reopening the workbench; **Generate** keeps the input while busy; the link to Yui refreshes
   quickly after reconnecting; slow but active replies no longer time out.
+- Plain-text rendering: text drawn by a generated widget can no longer be interpreted as rich text,
+  preventing hidden network image or link loads. `Text`, `Label`, `TextEdit` and `TextArea` must
+  use plain text, and `CheckBox`, `RadioButton`, `Switch`, `GroupBox`, `Tumbler` items and
+  placeholders are shown as plain text too; the format cannot be switched back later from code, a
+  `Binding`, a `State` or an alias. Inline markup such as `<b>` is shown literally (widgets use
+  `font.bold` and similar properties instead), and images go through `Image`, which asks per host
+  when Network is on.
