@@ -21,9 +21,10 @@ ColumnLayout {
     property int side: 0
     property string filter: ""
     property int editingId: -1
+    property var editingEntries: []
     property string message: ""
     property bool portraitOpen: false
-    readonly property var portrait: yui.settings.heart_portrait || null
+    readonly property var portrait: yui.heartPortrait
     readonly property var core: Yui.coreMemories(yui.heartCache)
     readonly property var fragments: yui.heartCache.filter(function(entry) {
         return entry.kind !== "core";
@@ -313,7 +314,7 @@ ColumnLayout {
 
                 // The memories.
                 Repeater {
-                    model: memories.shown
+                    model: memories.editingId !== -1 ? memories.editingEntries : memories.shown
 
                     Rectangle {
                         id: item
@@ -326,7 +327,11 @@ ColumnLayout {
                         // of the row is used after it.
                         function save() {
                             var id = memory.id, text = editor.text, page = memories;
+                            if (!text.trim())
+                                return;
+
                             page.editingId = -1;
+                            page.editingEntries = [];
                             page.change(id, {
                                 "text": text
                             });
@@ -395,6 +400,7 @@ ColumnLayout {
                                 small: true
                                 text: "Edit"
                                 onClicked: {
+                                    memories.editingEntries = memories.shown.slice();
                                     memories.editingId = item.memory.id;
                                     editor.text = item.memory.text;
                                     editor.forceActiveFocus();
@@ -450,7 +456,10 @@ ColumnLayout {
                                     else
                                         event.accepted = false;
                                 }
-                                Keys.onEscapePressed: memories.editingId = -1
+                                Keys.onEscapePressed: {
+                                    memories.editingId = -1;
+                                    memories.editingEntries = [];
+                                }
                             }
 
                             RowLayout {
@@ -473,7 +482,10 @@ ColumnLayout {
                                 ConsoleChip {
                                     small: true
                                     text: "Cancel"
-                                    onClicked: memories.editingId = -1
+                                    onClicked: {
+                                        memories.editingId = -1;
+                                        memories.editingEntries = [];
+                                    }
                                 }
 
                             }

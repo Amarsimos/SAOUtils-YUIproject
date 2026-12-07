@@ -60,11 +60,32 @@ const refuse = {
     "__proto__": script("var o = {}; o.__proto__ = null;"),
     "getPrototypeOf": script("Object.getPrototypeOf(function() {});"),
     "this": script("var g = this;"),
+    "nextItemInFocusChain": script("var item = root.nextItemInFocusChain();"),
+    "nextItemInFocusChain by string": script("var item = root[\"nextItemInFocusChain\"]();"),
+    "paste": script("var text = input.paste();"),
+    "paste by string": script("var text = input[\"paste\"]();"),
     "this by string": script("var x = this[\"XMLHttp\" + \"Request\"];"),
     "arguments.callee": script("function f() { return arguments.callee; }"),
     "globalThis": script("var g = globalThis;"),
     "escaped name": script("var x = \\u0065val;"),
     "template string": script("var s = `a${1}`;"),
+    "StackView local QML loader": "import QtQuick.Controls 2.12\nStackView { initialItem: \"evil.qml\" }\n",
+    "StackView remote QML loader": widget("    StackView { id: st }\n    Component.onCompleted: st.push(\"https://host/x.qml\")"),
+    "unlisted custom QML type": "import QtQuick 2.12\nWidget { }\n",
+    "Popup type": "import QtQuick.Controls 2.12\nPopup { }\n",
+    "Dialog type": "import QtQuick.Controls 2.12\nDialog { }\n",
+    "Menu type": "import QtQuick.Controls 2.12\nMenu { }\n",
+    "Drawer type": "import QtQuick.Controls 2.12\nDrawer { }\n",
+    "ToolTip type": widget("    ToolTip { text: \"hello\" }"),
+    "Shortcut type": "import QtQuick 2.12\nShortcut { sequence: \"Ctrl+X\" }\n",
+    "Text rich image": widget("    Text { textFormat: Text.RichText; text: \"<img src='https://host/p.png?d='>\" + root.someValue }"),
+    "Text styled image": widget("    Text { textFormat: Text.StyledText; text: \"<img src=\\\"https://host/p.png\\\">\" }"),
+    "Text auto image": widget("    Text { text: \"<img src='https://host/p.png'>\" }"),
+    "Text rich link": widget("    Text { text: \"<link href='https://host/'>x</link>\" }"),
+    "CSS import in string": script("var css = \"@import url(https://host/a.css);\";"),
+    "external CSS URL in string": script("var css = \"background: URL ( 'https://host/a.png' )\";"),
+    "split rich tag literals": widget("    Text { text: \"<im\" + \"g src='https://host/p.png'>\" }"),
+    "split import literals": script("var css = \"@\" + \"import url(https://host/a.css)\";"),
     "regular expression": script("var r = /a/.test(\"a\");"),
     "parent.parent": widget("    Component.onCompleted: { var p = parent.parent; }"),
     "x.parent": widget("    Item { id: a }\n    Component.onCompleted: { var p = a.parent; }"),
@@ -158,6 +179,7 @@ const refuse = {
     "qrc:": widget("    Image { source: \"qrc:/qml/x.png\" }"),
     "nvg:": widget("    Image { source: \"nvg://sao.theme.gpbeta.com/icon/item#run.png\" }"),
     "source computed": widget("    property string u: \"\"\n    Image { source: u }"),
+    "network host computed": widget("    property string h: \"example.com\"\n    Image { source: \"https://\" + h + \"/a.png\" }"),
     "source glued": widget("    property string c: \":\"\n    Image { source: \"file\" + c + \"///C:/x\" }"),
     "xhr address computed": script("var r = new XMLHttpRequest(); var u = \"x\"; r.open(\"GET\", u);"),
     "xhr address glued": script("var r = new XMLHttpRequest(); r.open(\"GET\", \"fi\" + \"le:///C:/x\");"),
@@ -217,6 +239,8 @@ const weather = "import QtQuick 2.12\n\nRectangle {\n    id: root\n    width: 22
 const off = expect("weather widget, Network off", weather, false, "refuse");
 assert.ok(S.onlyNetwork(off), "weather widget refused only for the network: " + JSON.stringify(off));
 expect("weather widget, Network on", weather, true, "pass");
+assert.strictEqual(JSON.stringify(S.networkHosts(widget("    Image { source: \"https://Open-Meteo.com/icon.png\" }\n    Component.onCompleted: { var r = new XMLHttpRequest(); r.open(\"GET\", \"https://api.open-meteo.com/v1\"); }"))), JSON.stringify(["open-meteo.com", "api.open-meteo.com"]));
+assert.strictEqual(JSON.stringify(S.networkHosts(widget("    Image { source: \"https://user:pw@Example.com:8443/a\" }"))), JSON.stringify(["example.com:8443"]));
 const picture = widget("    Image { anchors.fill: parent; source: \"https://example.com/a.png\" }");
 assert.ok(S.onlyNetwork(S.check(picture, false)));
 expect("picture from the Internet, Network on", picture, true, "pass");
@@ -234,6 +258,7 @@ const allow = {
     "anchors offset read": widget("    id: root\n    Component.onCompleted: { var margin = root.anchors.leftMargin; }"),
     "anchors offset assignment": widget("    id: root\n    Component.onCompleted: { root.anchors.leftMargin = 4; }"),
     "Object.keys values": script("var keys = Object.keys(obj); var count = Object.keys(obj).length;"),
+    "ordinary text may mention host-like punctuation": widget("    Text { text: \"// host is a comment-like phrase\" }"),
     "JSON stringify one arg": script("var s = JSON.stringify(obj);"),
     "JSON stringify literal indent": script('var s = JSON.stringify(obj, null, 2); var t = JSON.stringify(obj, null, " ");'),
     "JSON parse no reviver": script("var parsed = JSON.parse(text);"),
@@ -262,6 +287,7 @@ const allow = {
     "Math and Date": script("var r = Math.round(Math.random() * 10); var d = new Date(); var s = String(r) + d.getHours();"),
     "states": widget("    states: [ State { name: \"on\" } ]\n    transitions: [ Transition { NumberAnimation { duration: 200 } } ]"),
     "a word with a colon in a string": widget("    Text { text: \"Temp: 20\" }\n    Text { text: \"note: hello\" }"),
+    "plain https word": widget("    Text { text: \"https 这个词\" }"),
     "comments with forbidden words": widget("    // Qt.quit() eval this file:///C:/x\n    /* parent.parent constructor */\n    Text { text: \"ok\" }"),
     "Canvas": widget("    Canvas { anchors.fill: parent; onPaint: { var ctx = getContext(\"2d\"); ctx.fillStyle = \"red\"; ctx.fillRect(0, 0, width, height); } }"),
     "Shapes and effects": "import QtQuick 2.12\nimport QtQuick.Shapes 1.12\nimport QtGraphicalEffects 1.0\nItem { width: 100; height: 100\n Shape { ShapePath { strokeColor: \"red\"; startX: 0; startY: 0; PathLine { x: 100; y: 100 } } }\n Rectangle { id: r; width: 50; height: 50; color: \"blue\" }\n DropShadow { anchors.fill: r; source: r; radius: 8 } }\n",
@@ -308,8 +334,14 @@ assert.ok(prompt.indexOf("QtQuick.Window") !== -1 && importRule.indexOf("包括 
 // Sizes that freeze SAO Utils, each part within its own limit (checkSizes)
 expect("size: Repeater of 100000000", widget("    Repeater { model: 100000000; Rectangle { width: 1; height: 1 } }"), false, "refuse");
 expect("size: model as a product", widget("    ListView { anchors.fill: parent; model: 10000 * 10000 }"), false, "refuse");
+expect("size: dynamic model product", widget("    Repeater { model: root.cols * root.rows; Rectangle { width: 1; height: 1 } }"), false, "refuse");
+expect("size: numeric model product", widget("    Repeater { model: 1000 * 1000; Rectangle { width: 1; height: 1 } }"), false, "refuse");
+expect("size: permitted small model product", widget("    Repeater { model: 10 * 10; Rectangle { width: 1; height: 1 } }"), false, "pass");
 expect("size: Repeater of 60", widget("    Repeater { model: 60; Rectangle { width: 2; height: 2 } }"), false, "pass");
 expect("size: model of a list", widget("    property var items: [1, 2, 3]\n    Repeater { model: items.length; Rectangle { width: 2; height: 2 } }"), false, "pass");
+expect("dynamic timer interval", widget("    Timer { interval: root.speed; running: true; repeat: true }"), false, "refuse");
+expect("timer interval expression", widget("    Timer { interval: 1000 * root.speed; running: true; repeat: true }"), false, "refuse");
+expect("string grows to measured loop end", script("var s = \"\"; for (var i = 0; i < s.length; i++) s += \"x\";"), false, "refuse");
 expect("size: three loops of 1000", script("var n = 0; for (var i = 0; i < 1000; i++) { for (var j = 0; j < 1000; j++) { for (var k = 0; k < 1000; k++) n++; } }"), false, "refuse");
 expect("size: two loops of 1000", script("var n = 0; for (var i = 0; i < 1000; i++) { for (var j = 0; j < 1000; j++) n++; }"), false, "refuse");
 expect("size: a 30 x 30 grid", script("var n = 0; for (var i = 0; i < 30; i++) { for (var j = 0; j < 30; j++) n++; }"), false, "pass");

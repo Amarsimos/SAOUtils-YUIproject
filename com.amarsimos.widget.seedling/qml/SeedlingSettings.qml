@@ -528,7 +528,7 @@ NVG.Window {
                                 if (!ready || settingsWindow.targetWidget.settings.allow_network === (value === true))
                                     return ;
 
-                                settingsWindow.targetWidget.setNetworkAllowed(value === true);
+                                settingsWindow.targetWidget.setNetworkAllowed(value === true, value ? settingsWindow.targetWidget.networkHosts(settingsWindow.targetWidget.code) : []);
                                 var workbench = settingsWindow.targetWidget.workbench;
                                 if (workbench)
                                     workbench.render(true);

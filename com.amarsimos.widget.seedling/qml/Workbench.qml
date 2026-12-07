@@ -114,7 +114,7 @@ NVG.View {
 
     // Yui is writing (Bench.beginWriting ... endWriting): the code streams into the read-only editor,
     // phase says the step, an orange strip breathes under the title band and Stop ends it.
-    property bool writing: false
+    property bool writing: Link.Bench.job !== null && Link.Bench.writingWidget === targetWidget
     // Lines Yui changed in her last edit (0-based), marked in the editor until the code is typed in.
     property var changedLines: []
     // Lines the last render found wrong (0-based): compile errors or what the safety check refused.
@@ -180,10 +180,10 @@ NVG.View {
         placing = true;
         anchorRect = anchor;
         var saved = settings.bench_offset;
-        width = Math.max(leastWidth, saved ? saved.width : 900);
-        height = Math.max(leastHeight, saved ? saved.height : 620);
         var area = areaAt(anchor.x + anchor.width / 2, anchor.y + anchor.height / 2) || areaAt(0, 0) || Qt.application.screens[0];
         var left = area.virtualX, top = area.virtualY, right = left + area.width, bottom = top + area.height;
+        width = Math.min(Math.max(leastWidth, saved ? saved.width : 900), area.width);
+        height = Math.min(Math.max(leastHeight, saved ? saved.height : 620), area.height);
         if (saved) {
             x = anchor.x + saved.dx;
             y = anchor.y + saved.dy;
@@ -255,6 +255,21 @@ NVG.View {
     // Checks and renders the editor text into the preview; true when it is shown.
     // The problems of the last refusal by the safety check ([] when it was not refused).
     property var refusedProblems: []
+    property bool renderPaused: !!targetWidget && targetWidget.settings.render_incomplete === true
+
+    function syncKeepWarning() {
+        var list = problemList.filter(function(problem) {
+            return problem.keepWarning !== true;
+        });
+        if (targetWidget.keepWarning)
+            list.push({ "line": 0, "text": targetWidget.keepWarning, "keepWarning": true });
+        problemList = list;
+    }
+
+    Connections {
+        target: targetWidget
+        onKeepWarningChanged: bench.syncKeepWarning()
+    }
     // A question about going online is open (not asked twice at once). Asked only on Save (○) and for
     // code Yui brings; typing renders live and never asks (it asked again with every key).
     property bool networkAsking: false
@@ -269,10 +284,11 @@ NVG.View {
         if (active && !active())
             return;
 
-        if (settings.allow_network === true)
-            return then(false);
+        var requestedHosts = targetWidget.missingNetworkHosts(editor.text);
+        if (requestedHosts.length === 0)
+            return then(true);
 
-        networkWaiting = networkWaiting.concat([{ "then": then, "active": active }]);
+        networkWaiting = networkWaiting.concat([{ "then": then, "active": active, "hosts": requestedHosts }]);
         if (networkAsking)
             return ;
 
@@ -284,10 +300,18 @@ NVG.View {
             networkAsking = false;
             var waiting = networkWaiting;
             networkWaiting = [];
+            var hosts = targetWidget.networkHosts(editor.text);
+            waiting.forEach(function(waiter) {
+                if (!waiter.active || waiter.active())
+                    waiter.hosts.forEach(function(host) {
+                        if (hosts.indexOf(host) === -1)
+                            hosts.push(host);
+                    });
+            });
             if (allowed && waiting.some(function(waiter) {
                 return !waiter.active || waiter.active();
             })) {
-                targetWidget.setNetworkAllowed(true);
+                targetWidget.setNetworkAllowed(true, hosts);
                 render(true);
             }
             waiting.forEach(function(waiter) {
@@ -299,7 +323,7 @@ NVG.View {
             var answer = NVG.SystemCall.messageBox({
                 // "Alert": SAO Utils' alert box and sound (as MHCP-YUI's confirmations).
                 "title": "Alert",
-                "text": question || askOnlineText,
+                "text": (question || askOnlineText) + "\n" + qsTr("Hosts: %1").arg(requestedHosts.join(", ")),
                 "modal": true
             });
             if (answer && typeof answer.then === "function")
@@ -331,7 +355,7 @@ NVG.View {
 
     // The network questions (properties: lupdate misses qsTr inside those calls).
     readonly property string askOnlineText: qsTr("This widget needs to go online.\nLet it go online?")
-    readonly property string askSaveOnlineText: qsTr("This widget goes online, and Network is off.\nAllow it to go online and save?")
+    readonly property string askSaveOnlineText: qsTr("This widget goes online to a new host.\nAllow it to go online and save?")
 
     // The last render's @setting / @keep declarations that do not take effect (props.js notes).
     property var declNotes: []
@@ -394,8 +418,16 @@ NVG.View {
             status = emptyHint();
             return false;
         }
+        if (targetWidget.settings.render_incomplete === true) {
+            renderPaused = true;
+            result = "error";
+            status = qsTr("The last widget render did not finish; it is paused.");
+            problemList = [{ "line": 0, "text": status }];
+            return false;
+        }
         // A widget reading Yui's data (@yui) may not go online, Network or not (refused, not asked).
-        var problems = Props.guard(Safety.check(code, Props.networkAllowed(Props.parse(code, Link.Bench.yuiKeys()), settings.allow_network === true)), Props.parse(code, Link.Bench.yuiKeys()));
+        var decl = Props.parse(code, Link.Bench.yuiKeys());
+        var problems = Props.guard(Safety.check(code, targetWidget.networkAllowedFor(code, decl)), decl);
         refusedProblems = problems;
 
         if (problems.length > 0) {
@@ -413,6 +445,11 @@ NVG.View {
             return false;
         }
         try {
+            targetWidget.settings.render_incomplete = true;
+            var renderSettings = targetWidget.settings;
+            Qt.callLater(function() {
+                renderSettings.render_incomplete = false;
+            });
             // In the sandbox (sandbox.js): the code cannot see this file's names (S1, P1).
             var made = Sandbox.create(code, previewStage, Qt.resolvedUrl("Sandbox.qml"), "Seedling");
             if (made.error)
@@ -420,13 +457,13 @@ NVG.View {
 
             preview = made.item;
             previewSandbox = made.sandbox;
+            renderPaused = false;
             errorLines = [];
             showProblems = false;
             result = "ok";
             // @setting / @keep (props.js): the widget's settings given to the preview (kept values are
             // not: the preview starts from the defaults); declarations that do not take effect are
             // listed in Problems as notes (they do not stop it).
-            var decl = Props.parse(code, Link.Bench.yuiKeys());
             Props.apply(preview, decl.settings, Props.carry(settings.prop_settings, decl.settings));
             // Yui's values too (read only, so the preview shows them as the widget will).
             previewYuis = decl.yuis;
@@ -438,6 +475,7 @@ NVG.View {
                     "text": qsTr("Line %1: %2").arg(n.line).arg(n.message)
                 };
             });
+            syncKeepWarning();
             status = qsTr("Rendered, %1 × %2 · safety check passed").arg(Math.round(preview.width)).arg(Math.round(preview.height)) + (decl.notes.length ? qsTr(" · %1 declaration(s) not used").arg(decl.notes.length) : "");
             return true;
         } catch (e) {
@@ -460,6 +498,12 @@ NVG.View {
             status = problemSummary("");
             return false;
         }
+    }
+
+    function retryPausedRender() {
+        targetWidget.settings.render_incomplete = false;
+        renderPaused = false;
+        render(true);
     }
 
     // Saves the code to the widget, and as a new version when it changed.
@@ -548,8 +592,6 @@ NVG.View {
 
             return ;
         }
-        requestField.text = "";
-
         result = "ok";
         status = qsTr("Thinking...");
         var refused = Link.Bench.generate(request, function(message, ok) {
@@ -561,7 +603,8 @@ NVG.View {
         if (refused) {
             result = "error";
             status = refused;
-        }
+        } else
+            requestField.text = "";
     }
 
     function beginWriting(title, keep) {
@@ -1530,6 +1573,27 @@ NVG.View {
 
                                 }
 
+                            }
+
+                            Column {
+                                anchors.centerIn: parent
+                                width: parent.width - 32
+                                visible: bench.renderPaused
+                                spacing: 8
+
+                                Text {
+                                    width: parent.width
+                                    text: qsTr("The last widget render did not finish; it is paused.")
+                                    font.family: bench.fontFor(text)
+                                    wrapMode: Text.Wrap
+                                    horizontalAlignment: Text.AlignHCenter
+                                }
+
+                                Button {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: qsTr("Try again")
+                                    onClicked: bench.retryPausedRender()
+                                }
                             }
 
                             ListView {

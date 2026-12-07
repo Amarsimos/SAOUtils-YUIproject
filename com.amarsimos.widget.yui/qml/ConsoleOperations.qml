@@ -21,7 +21,7 @@ ConsolePage {
     }
 
     function refresh() {
-        entries = yui.settings.operation_log || [];
+        entries = yui.operationLog;
     }
 
     function when(time) {

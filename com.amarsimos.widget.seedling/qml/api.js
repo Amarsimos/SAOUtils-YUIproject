@@ -215,7 +215,7 @@ function readStream(format, body, from, atEnd) {
 
 // Sends the request. onDelta(textSoFar) while it streams; onFinished(text, isError) once.
 // Returns {abort()} (keeps what came so far, as an error "stopped").
-function request(config, system, user, maxTokens, onDelta, onFinished) {
+function request(config, system, user, maxTokens, onDelta, onFinished, onActivity) {
     var lacking = missing(config);
     if (lacking) {
         onFinished("Seedling Settings: " + lacking + " is not set", true);
@@ -231,6 +231,7 @@ function request(config, system, user, maxTokens, onDelta, onFinished) {
     var streamed = "";
     var parsed = 0;
     var events = 0;
+    var observedLength = 0;
     var finish = function(text, isError) {
         if (done)
             return ;
@@ -252,6 +253,12 @@ function request(config, system, user, maxTokens, onDelta, onFinished) {
             return ;
 
         try {
+            var responseLength = (http.responseText || "").length;
+            if (responseLength > observedLength) {
+                observedLength = responseLength;
+                if (onActivity)
+                    onActivity();
+            }
             if (http.readyState === XMLHttpRequest.LOADING && http.status === 200) {
                 take(false);
                 return ;

@@ -18,7 +18,7 @@
 
 var MAX_SETTINGS = 20;
 var MAX_KEEPS = 20;
-var MAX_TEXT = 500;
+var MAX_TEXT = 20000;
 var MAX_KEEP_BYTES = 65536;
 var MAX_NAME = 40;
 
@@ -240,7 +240,7 @@ function parse(code, yuiKeys) {
     return result;
 }
 
-// A value made to fit its declaration: {ok, value}. Strings cut to MAX_TEXT, numbers to their range,
+// A value made to fit its declaration: {ok, value}. Strings over MAX_TEXT are rejected, numbers to their range,
 // a choice only one of them, a color only #RGB / #RRGGBB / #AARRGGBB or a color name, var only JSON.
 function coerce(decl, value) {
     var bad = {
@@ -252,7 +252,9 @@ function coerce(decl, value) {
 
     var type = decl.type;
     if (type === "string") {
-        var s = String(value).slice(0, MAX_TEXT);
+        var s = String(value);
+        if (s.length > MAX_TEXT)
+            return bad;
         if (decl.choices && decl.choices.indexOf(s) === -1)
             return bad;
 
@@ -340,15 +342,59 @@ function carry(stored, decls) {
 function snapshot(item, keeps) {
     var out = {};
     for (var i = 0; i < keeps.length; i++) {
-        var fit = coerce(keeps[i], item[keeps[i].name]);
+        var value = item[keeps[i].name];
+        var fit = coerce(keeps[i], value);
         if (fit.ok)
             out[keeps[i].name] = {
             "t": keeps[i].type,
             "v": fit.value
         };
+        else if (value !== undefined)
+            return null;
 
     }
-    return JSON.stringify(out).length > MAX_KEEP_BYTES ? null : out;
+    return utf8Length(JSON.stringify(out)) > MAX_KEEP_BYTES ? null : out;
+}
+
+function utf8Length(text) {
+    var bytes = 0;
+    for (var i = 0; i < text.length; i++) {
+        var c = text.charCodeAt(i);
+        if (c < 0x80)
+            bytes++;
+        else if (c < 0x800)
+            bytes += 2;
+        else if (c >= 0xd800 && c <= 0xdbff && i + 1 < text.length && text.charCodeAt(i + 1) >= 0xdc00 && text.charCodeAt(i + 1) <= 0xdfff) {
+            bytes += 4;
+            i++;
+        } else
+            bytes += 3;
+    }
+    return bytes;
+}
+
+// A warning code when old kept values cannot be restored or current values exceed a storage limit.
+function keepWarning(item, keeps, stored) {
+    stored = stored || {};
+    var names = Object.keys(stored);
+    for (var i = 0; i < names.length; i++) {
+        var entry = stored[names[i]];
+        var decl = keeps.filter(function(k) { return k.name === names[i]; })[0];
+        if (!decl || !entry || entry.t !== decl.type)
+            return "changed";
+        if (decl.type === "string" && String(entry.v || "").length > MAX_TEXT)
+            return "text";
+    }
+    if (utf8Length(JSON.stringify(stored)) > MAX_KEEP_BYTES)
+        return "size";
+    if (item) {
+        for (i = 0; i < keeps.length; i++)
+            if (keeps[i].type === "string" && String(item[keeps[i].name] || "").length > MAX_TEXT)
+                return "text";
+        if (snapshot(item, keeps) === null)
+            return "size";
+    }
+    return "";
 }
 
 // Gives the stored values to item (as their declarations allow). Returns how many were given.
@@ -371,8 +417,17 @@ function apply(item, decls, stored) {
 // A widget that reads Yui's data (@yui) may not go online, Network or not: what it knows of you must
 // not leave. Check it with allowNetwork false; this turns its "goes online" problems into refusals
 // that are not about Network (so nothing asks to allow it).
-function networkAllowed(decl, allowNetwork) {
-    return allowNetwork === true && decl.yuis.length === 0;
+function networkAllowed(decl, allowNetwork, hosts, allowedHosts) {
+    if (allowNetwork !== true || decl.yuis.length > 0)
+        return false;
+
+    hosts = hosts || [];
+    allowedHosts = allowedHosts || [];
+    for (var i = 0; i < hosts.length; i++)
+        if (allowedHosts.indexOf(hosts[i]) === -1)
+            return false;
+
+    return true;
 }
 
 function guard(problems, decl) {

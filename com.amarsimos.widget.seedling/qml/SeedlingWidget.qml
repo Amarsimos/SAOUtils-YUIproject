@@ -29,12 +29,48 @@ T.Widget {
     property var created: null
     // Why the code is not shown ("" when it is).
     property string problem: ""
-    // Kept as the widget's own settings: code, draft, versions, allow_network.
+    property bool renderPaused: false
+    property string keepWarning: ""
+    property string keepWarningKind: ""
+    // Kept as the widget's own settings: code, draft, versions and per-host network grants.
     readonly property string code: settings.code || ""
 
-    function setNetworkAllowed(allowed) {
+    function networkHosts(source) {
+        return Safety.networkHosts(source);
+    }
+
+    Connections {
+        target: Link.Bench
+        onYuiRevisionChanged: widget.show(widget.code)
+    }
+
+    function networkHostsFor(source) {
+        var hosts = settings.allow_network_hosts;
+        if (!Array.isArray(hosts)) {
+            hosts = [];
+            if (settings.allow_network === true) {
+                hosts = Safety.networkHosts(source);
+                settings.allow_network_hosts = hosts;
+            }
+        }
+        return hosts;
+    }
+
+    function networkAllowedFor(source, decl) {
+        return Props.networkAllowed(decl, settings.allow_network === true, Safety.networkHosts(source), networkHostsFor(source));
+    }
+
+    function missingNetworkHosts(source) {
+        var granted = networkHostsFor(source);
+        return Safety.networkHosts(source).filter(function(host) {
+            return granted.indexOf(host) === -1;
+        });
+    }
+
+    function setNetworkAllowed(allowed, hosts) {
         var revoked = settings.allow_network === true && !allowed;
-        settings.allow_network = allowed;
+        settings.allow_network_hosts = allowed ? (hosts || []) : [];
+        settings.allow_network = allowed === true;
         if (revoked)
             show(code);
     }
@@ -43,17 +79,28 @@ T.Widget {
     function show(source) {
         clearShown();
         problem = "";
+        renderPaused = false;
+        if (settings.render_incomplete === true) {
+            renderPaused = true;
+            problem = qsTr("The last widget render did not finish; it is paused.");
+            return problem;
+        }
         if (!source)
             return "";
 
         // A widget reading Yui's data (@yui) may not go online, Network or not.
         var decl = Props.parse(source, Link.Bench.yuiKeys());
-        var problems = Props.guard(Safety.check(source, Props.networkAllowed(decl, settings.allow_network === true)), decl);
+        var problems = Props.guard(Safety.check(source, networkAllowedFor(source, decl)), decl);
         if (problems.length > 0) {
             problem = Safety.describe(problems);
             return problem;
         }
         try {
+            settings.render_incomplete = true;
+            var renderSettings = settings;
+            Qt.callLater(function() {
+                renderSettings.render_incomplete = false;
+            });
             // In the sandbox (sandbox.js): the code cannot see this file's names (S1, P1).
             var made = Sandbox.create(source, content, Qt.resolvedUrl("Sandbox.qml"), "Seedling");
             if (made.error)
@@ -70,6 +117,12 @@ T.Widget {
         return problem;
     }
 
+    function retryRender() {
+        settings.render_incomplete = false;
+        renderPaused = false;
+        show(code);
+    }
+
     // The sandbox of what is shown (it goes with it).
     property var sandboxShown: null
 
@@ -77,6 +130,15 @@ T.Widget {
     // declaration is gone or changed type are dropped.
     function giveValues(source) {
         var decl = Props.parse(source, Link.Bench.yuiKeys());
+        var oldKept = settings.prop_keep || {};
+        var warning = Props.keepWarning(null, decl.keeps, oldKept);
+        keepWarningKind = warning;
+        if (warning === "changed")
+            keepWarning = qsTr("Some saved @keep data could not be restored because its declaration changed or was renamed.");
+        else if (warning === "text")
+            keepWarning = qsTr("A saved @keep value exceeds the %1 character limit and was not truncated.").arg(Props.MAX_TEXT);
+        else if (warning === "size")
+            keepWarning = qsTr("Saved @keep data exceeds the %1 byte limit and could not be saved.").arg(Props.MAX_KEEP_BYTES);
         shownDecl = decl;
         var given = Props.carry(settings.prop_settings, decl.settings);
         settings.prop_settings = given;
@@ -108,11 +170,20 @@ T.Widget {
 
         var snap = Props.snapshot(created, shownDecl.keeps);
         if (snap === null) {
+            var warning = Props.keepWarning(created, shownDecl.keeps, settings.prop_keep);
+            keepWarningKind = warning;
+            keepWarning = warning === "text"
+                ? qsTr("A saved @keep value exceeds the %1 character limit and was not truncated.").arg(Props.MAX_TEXT)
+                : qsTr("Saved @keep data exceeds the %1 byte limit and could not be saved.").arg(Props.MAX_KEEP_BYTES);
             if (keptTooLarge === false)
                 console.log("Seedling: kept values are larger than " + Props.MAX_KEEP_BYTES + " bytes, not saved");
 
             keptTooLarge = true;
             return ;
+        }
+        if (keptTooLarge) {
+            keepWarning = "";
+            keepWarningKind = "";
         }
         keptTooLarge = false;
         var json = JSON.stringify(snap);
@@ -285,8 +356,8 @@ T.Widget {
     resizable: !applyingFrameSize
     // The frame's minimum: the widget's own size (the frame takes it when saved, fitFrame), else the
     // empty card's.
-    implicitWidth: created ? Math.max(20, Math.ceil(created.width)) : (code ? 20 : 250)
-    implicitHeight: created ? Math.max(20, Math.ceil(created.height)) : (code ? 20 : 72)
+    implicitWidth: created ? Math.max(20, Math.ceil(created.width)) : (renderPaused ? 250 : (code ? 20 : 250))
+    implicitHeight: created ? Math.max(20, Math.ceil(created.height)) : (renderPaused ? 104 : (code ? 20 : 72))
     Component.onCompleted: {
         show(code);
         Link.Bench.register(widget);
@@ -300,6 +371,27 @@ T.Widget {
         id: content
 
         anchors.fill: parent
+    }
+
+    Rectangle {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        z: 20
+        height: visible ? 24 : 0
+        visible: !!widget.created && widget.keepWarning !== ""
+        color: "#FFFFD9A6"
+
+        Text {
+            anchors.fill: parent
+            anchors.leftMargin: 5
+            anchors.rightMargin: 5
+            verticalAlignment: Text.AlignVCenter
+            text: widget.keepWarning
+            font.family: /[　-鿿＀-￯]/.test(text) ? Qt.application.font.family : "SAO UI"
+            font.pixelSize: 11
+            elide: Text.ElideRight
+        }
     }
 
     // Inside the widget's bounds (drawn outside them it was cut off, so nothing showed): a soft glow
@@ -424,7 +516,7 @@ T.Widget {
             anchors.verticalCenter: parent.verticalCenter
             x: icon.width / 2
             width: parent.width - x - 4
-            height: 46
+            height: widget.renderPaused ? 78 : 46
             layer.enabled: true
             layer.samples: 4
 
@@ -495,6 +587,14 @@ T.Widget {
                 color: card.failed ? card.accent : "#8A8A8A"
                 elide: Text.ElideRight
                 maximumLineCount: 1
+            }
+
+            Button {
+                visible: widget.renderPaused
+                text: qsTr("Try again")
+                font.family: "SAO UI"
+                font.pixelSize: 11
+                onClicked: widget.retryRender()
             }
 
         }

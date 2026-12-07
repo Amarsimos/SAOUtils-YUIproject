@@ -24,6 +24,7 @@ QtObject {
     // MHCP-YUI's YuiPort while she is running (attach): her connection can be borrowed (ask), her data
     // read (@yui, value). Never Yui herself.
     property var port: null
+    property int yuiRevision: 0
     // MHCP-YUI as Seedling sees her: null while Pretend No Yui is on (Seedling Settings' Test, for
     // trying Seedling on its own; not saved).
     property bool hideYui: false
@@ -36,6 +37,7 @@ QtObject {
             return false;
         }
         port = given;
+        yuiRevision++;
         return true;
     }
 
@@ -56,6 +58,7 @@ QtObject {
             return ;
 
         port = null;
+        yuiRevision++;
         var going = job;
         if (going && (going.caller === given || going.connectionPort === given)) {
             going.silent = going.caller === given;
@@ -88,6 +91,7 @@ QtObject {
     // Seedling itself uses it: the safety check refuses LocalStorage in widget code). The API key is
     // never written to a widget's settings or to the log.
     property var database: null
+    property bool databaseAttempted: false
     property var cache: ({})
     // Changes with every setSetting, for bindings; settingChanged(key) says which.
     property int settingsRevision: 0
@@ -97,10 +101,14 @@ QtObject {
     Component.onCompleted: openDatabase()
 
     function openDatabase() {
-        if (database)
+        if (database || databaseAttempted)
             return database;
 
+        databaseAttempted = true;
         openDatabaseOnce();
+        if (!database)
+            return null;
+
         // "model" was Seedling Model (a model id typed in) before Core Program / Manual Core ID:
         // moved to Manual Core ID once.
         if (cache.models_split !== true) {
@@ -121,8 +129,14 @@ QtObject {
                 tx.executeSql("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)");
                 var rows = tx.executeSql("SELECT key, value FROM settings").rows;
                 var all = {};
-                for (var i = 0; i < rows.length; i++)
-                    all[rows.item(i).key] = JSON.parse(rows.item(i).value);
+                for (var i = 0; i < rows.length; i++) {
+                    var row = rows.item(i);
+                    try {
+                        all[row.key] = JSON.parse(row.value);
+                    } catch (e) {
+                        console.log("Seedling: skipping unreadable setting:", row.key);
+                    }
+                }
                 cache = all;
             });
         } catch (e) {
@@ -302,8 +316,8 @@ QtObject {
 
         var timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 240000 }", bench);
         var finished = false;
+        var timedOut = false;
         var handle = Api.request(ownConfig(), system, user, 16384, function(soFar) {
-            timer.restart();
             onDelta(soFar);
         }, function(text, isError) {
             if (finished)
@@ -312,10 +326,13 @@ QtObject {
             finished = true;
             timer.stop();
             timer.destroy();
-            onFinished(text, isError);
+            onFinished(timedOut ? qsTr("No response activity for four minutes. Please try again.") : text, isError);
+        }, function() {
+            timer.restart();
         });
         if (!finished) {
             timer.triggered.connect(function() {
+                timedOut = true;
                 handle.abort();
             });
             timer.start();
