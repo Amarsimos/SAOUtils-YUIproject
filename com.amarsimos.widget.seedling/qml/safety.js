@@ -66,6 +66,8 @@ var FORBIDDEN_NAMES = {
     "with": "opens unrestricted access to an object's members",
     "parentChanged": "receives the parent object when it changes",
     "onParentChanged": "receives the parent object when it changes",
+    "nextItemInFocusChain": "walks to other items outside the widget",
+    "paste": "can read clipboard contents",
     "Popup": "attaches content to the window overlay",
     "Dialog": "attaches content to the window overlay",
     "Menu": "attaches content to the window overlay",
