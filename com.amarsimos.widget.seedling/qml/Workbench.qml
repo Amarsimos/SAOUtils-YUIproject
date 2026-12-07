@@ -180,10 +180,10 @@ NVG.View {
         placing = true;
         anchorRect = anchor;
         var saved = settings.bench_offset;
-        width = Math.max(leastWidth, saved ? saved.width : 900);
-        height = Math.max(leastHeight, saved ? saved.height : 620);
         var area = areaAt(anchor.x + anchor.width / 2, anchor.y + anchor.height / 2) || areaAt(0, 0) || Qt.application.screens[0];
         var left = area.virtualX, top = area.virtualY, right = left + area.width, bottom = top + area.height;
+        width = Math.min(Math.max(leastWidth, saved ? saved.width : 900), area.width);
+        height = Math.min(Math.max(leastHeight, saved ? saved.height : 620), area.height);
         if (saved) {
             x = anchor.x + saved.dx;
             y = anchor.y + saved.dy;
