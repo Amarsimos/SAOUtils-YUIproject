@@ -535,8 +535,12 @@ NVG.Window {
                                 onClicked: {
                                     apiResponseArea.value = qsTr("Linking...");
                                     var config = targetWidget.providerConfig(targetWidget.providers[shownProvider], shownSettings());
-                                    config.systemPrompt = systemPromptPreference.value;
                                     config.userTitle = Yui.titleOf(userTitlePreference.ids[userTitlePreference.value]);
+                                    // A test, maybe of a server not trusted yet: the personality and
+                                    // "你好" only. No memories, mood, track, weather or Log Recall
+                                    // (rawSystem), and no tools.
+                                    config.rawSystem = Yui.withTitle(systemPromptPreference.value || targetWidget.defaultSystemPrompt, config.userTitle);
+                                    config.textOnly = true;
                                     targetWidget.requestCompletion([{
                                         "role": "user",
                                         "content": "你好"

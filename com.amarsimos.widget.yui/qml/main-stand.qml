@@ -798,8 +798,8 @@ T.Widget {
         if (widget.settings.weather_report === false || !weatherSource.configuration)
             return "";
 
-        var text = weatherSource.value && weatherSource.value.status === 1 ? weatherText.result : "";
-        var temperature = temperatureSource.configuration && temperatureSource.value && temperatureSource.value.status === 1 ? temperatureText.result + (temperatureSource.suffix || temperatureText.unit || "") : "";
+        var text = weatherSource.value && weatherSource.value.status === 1 ? Yui.outsideText(weatherText.result, 60) : "";
+        var temperature = temperatureSource.configuration && temperatureSource.value && temperatureSource.value.status === 1 ? Yui.outsideText(temperatureText.result + (temperatureSource.suffix || temperatureText.unit || ""), 20) : "";
         return [text, temperature].filter(function(part) {
             return part;
         }).join("，");
@@ -844,15 +844,16 @@ T.Widget {
                 return undefined;
             }
         };
-        var title = String(read("title") || "").trim();
+        // Named by whatever plays (a web page's video too), so cleaned before the AI reads them.
+        var title = Yui.outsideText(read("title"), 120);
         if (!title)
             return null;
 
         var state = read("state");
         return {
             "title": title,
-            "artist": String(read("artist") || "").trim(),
-            "player": String(read("player") || "").trim(),
+            "artist": Yui.outsideText(read("artist"), 80),
+            "player": Yui.outsideText(read("player"), 40),
             "playing": state === undefined ? undefined : Number(state) === 2,
             "state": state
         };
@@ -865,8 +866,10 @@ T.Widget {
 
     function mediaExtras() {
         widget.mediaNote = "";
-        if (widget.settings.now_playing === false)
+        if (widget.settings.now_playing === false) {
+            widget.mediaSentTrack = "";
             return null;
+        }
 
         var info = mediaInfo();
         // A new track (or the first one sent) is also said beside the latest message: small models
@@ -1276,7 +1279,7 @@ T.Widget {
             };
         }
         // Say Again: asked to answer differently, gemma changed the song too, so the track is said again.
-        if (!raw && regenerate && !widget.mediaNote && widget.mediaSentTrack)
+        if (!raw && regenerate && !widget.mediaNote && widget.mediaSentTrack && widget.settings.now_playing !== false)
             widget.mediaNote = Yui.mediaChangeNote(mediaInfo());
 
         if (!raw && widget.mediaNote && messages.length > 0 && messages[messages.length - 1].role === "user") {
@@ -1449,7 +1452,7 @@ T.Widget {
                 } else if (tools.length > 0 && http.status >= 400 && http.status < 500 && /tool|function/i.test(http.responseText || "")) {
                     // The server (or model) does not take tools: the same request with tags, and tags for
                     // this server for the rest of the session.
-                    diag("tools rejected by " + config.endpoint + " (" + http.status + "), sending with tags instead");
+                    diag("tools rejected by " + Yui.maskedEndpoint(config.endpoint) + " (" + http.status + "), sending with tags instead");
                     toolsRejected[config.endpoint] = true;
                     done = true;
                     timer.stop();
@@ -2235,7 +2238,7 @@ T.Widget {
     // with their line breaks (the system prompt is the personality followed by the feature
     // instructions, heart core, time and recalled memories).
     function logRequest(config, data, systemPrompt, messages) {
-        diag("→ request: " + config.provider.title + " · " + (config.model || "?") + " · " + messages.length + " messages · " + config.endpoint);
+        diag("→ request: " + config.provider.title + " · " + (config.model || "?") + " · " + messages.length + " messages · " + Yui.maskedEndpoint(config.endpoint));
         if (!logRequests)
             return ;
 
@@ -2312,7 +2315,11 @@ T.Widget {
 
     function diag(message) {
         var line = Qt.formatTime(new Date(), "hh:mm:ss.zzz") + "  " + message;
-        console.log("[diag]", message);
+        // SAO Utils' own log (a file, and what a crash report carries) gets the lines only while Log
+        // Requests is on: they name what was searched, opened and played.
+        if (logRequests)
+            console.log("[diag]", message);
+
         diagLog = diagLog.concat([line]).slice(-200);
         diagTotal++;
     }
@@ -2533,11 +2540,25 @@ T.Widget {
                     return reportFind(action, status, [], esSetting);
 
                 readUrl(resultUrl, function(results) {
+                    // The paths found are shown in the chat; the file is emptied, not left in the
+                    // package folder until the next search.
+                    blankFile(resultUrl);
                     reportFind(action, status, Yui.parseSearchResults(results), esSetting);
                 }, true);
             }, true);
         });
         timer.start();
+    }
+
+    // Overwrites a file of the package with a blank (QML cannot delete one).
+    function blankFile(url) {
+        try {
+            var put = new XMLHttpRequest();
+            put.open("PUT", String(url));
+            put.send(" ");
+        } catch (e) {
+            diag("could not empty " + url + ": " + e);
+        }
     }
 
     // Yui's message for a finished <<find:>>; a found es.exe is saved to the Option setting.
@@ -2938,6 +2959,15 @@ T.Widget {
             }
             diag("forgot everything, backup " + path);
             saveHeart([]);
+            // What was written from the memories goes too: Through Yui's Eyes, and the copies older
+            // versions left in the settings.
+            widget.settings.heart_portrait = false;
+            if (widget.settings.yui_heart)
+                widget.settings.yui_heart = [];
+
+            if (widget.settings.yui_heart_entries)
+                widget.settings.yui_heart_entries = [];
+
             onDone(qsTr("All memories were deleted. Backup: %1").arg(path));
         });
     }
@@ -2966,7 +2996,7 @@ T.Widget {
         var forgotten = [];
         // Pinned memories a <<forget:>> named: kept (only the user deletes those), and said so.
         var keptPinned = [];
-        reply.forgets.forEach(function(text) {
+        reply.forgets.slice(0, Yui.MAX_MEMORY_TAGS).forEach(function(text) {
             var result = Yui.forgetMemory(entries, text);
             entries = result.entries;
             forgotten = forgotten.concat(result.removed.map(function(entry) {
@@ -2979,12 +3009,13 @@ T.Widget {
         });
         var now = Date.now();
         // Relative days become dates, and a bare date or time is not kept (Yui.datedMemory).
+        // One line each, capped in length and number (Yui.memoryText): a reply cannot fill the heart.
         var dated = function(texts) {
             return texts.map(function(text) {
-                return Yui.datedMemory(text, now, languageCode);
+                return Yui.datedMemory(Yui.memoryText(text), now, languageCode);
             }).filter(function(text) {
                 return text !== "";
-            });
+            }).slice(0, Yui.MAX_MEMORY_TAGS);
         };
         reply.cores = dated(reply.cores);
         reply.memories = dated(reply.memories);
@@ -3856,7 +3887,7 @@ T.Widget {
             "messages": (readSql("counting the messages", "SELECT COUNT(*) AS n FROM messages WHERE author = 'user' AND created >= ?", [from.getTime()])[0] || {
                 "n": 0
             }).n,
-            "moods": moodsSince(7),
+            "moods": featureEnabled("daily_mood") ? moodsSince(7) : [],
             "raids": toolsEnabled ? {
                 "count": raids.length,
                 "minutes": raids.reduce(function(sum, raid) {
@@ -4670,7 +4701,7 @@ T.Widget {
     property double busySince: 0
 
     function weatherNow(now) {
-        var text = weatherSource.configuration && weatherSource.value && weatherSource.value.status === 1 ? String(weatherText.result || "") : "";
+        var text = weatherSource.configuration && weatherSource.value && weatherSource.value.status === 1 ? Yui.outsideText(weatherText.result, 60) : "";
         var temp = temperatureSource.configuration && temperatureSource.value && temperatureSource.value.status === 1 ? parseFloat(temperatureText.result) : NaN;
         return {
             "at": now,
@@ -4740,10 +4771,11 @@ T.Widget {
         var lastYear = new Date(now);
         lastYear.setFullYear(lastYear.getFullYear() - 1);
         var yearAgoDay = Yui.dayKey(lastYear.getTime());
-        var older = heartCache.filter(function(entry) {
+        // Recalled Memories 0 (Yui's Heart): no fragment is sent, so none is brought up here either.
+        var older = recallCount <= 0 ? [] : heartCache.filter(function(entry) {
             return entry.kind !== "core" && now - (entry.created || now) > 7 * 86400000;
         });
-        var yearAgo = heartCache.filter(function(entry) {
+        var yearAgo = recallCount <= 0 ? null : heartCache.filter(function(entry) {
             return entry.created && Yui.dayKey(entry.created) === yearAgoDay;
         })[0];
         var info = widget.settings.now_playing !== false && mediaLoaded ? mediaInfo() : null;

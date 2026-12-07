@@ -146,6 +146,28 @@ function processListHas(names, name) {
 // separators, zero-width and direction marks.
 var HIDDEN_CHARACTERS = /[\u0000-\u001f\u007f\u0085\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/;
 
+// Text from outside the widget on its way into the prompt (a track's title, a weather value: a web
+// page or a file names those, not the user): one line, without tag brackets or the marks the prompt's
+// own notes are written with, at most max characters.
+function outsideText(value, max) {
+    return String(value || "").replace(new RegExp(HIDDEN_CHARACTERS.source, "g"), " ").replace(/<<|>>|[《》]/g, " ").replace(/（/g, "(").replace(/）/g, ")").replace(/｜/g, "|").replace(/\s+/g, " ").trim().slice(0, max || 80).trim();
+}
+
+// A memory as it is kept: one line, without tag brackets, at most MAX_MEMORY_TEXT characters. A reply
+// writes, and forgets, at most MAX_MEMORY_TAGS of each kind.
+var MAX_MEMORY_TEXT = 300;
+var MAX_MEMORY_TAGS = 5;
+
+function memoryText(text, max) {
+    return String(text || "").replace(new RegExp(HIDDEN_CHARACTERS.source, "g"), " ").replace(/<<|>>/g, " ").replace(/\s+/g, " ").trim().slice(0, max || MAX_MEMORY_TEXT).trim();
+}
+
+// An address as it is written to the log: without a "user:password@" and without the value of a key
+// carried in its query ("?key=...").
+function maskedEndpoint(url) {
+    return String(url || "").replace(/(:\/\/)[^\/?#@]*@/, "$1***@").replace(/([?&][^=&#]*(?:key|token|secret|password)[^=&#]*=)[^&#]*/gi, "$1***");
+}
+
 // The text of a file search, safe inside find.bat's command line. The line starts with "" (cmd /c
 // ""script" "es" "text" ...), so cmd.exe reads & | < > ^ % ! in the text as its own although it looks
 // quoted: "a&calc" would run calc. They are taken out with the quotes and the hidden characters; a
@@ -2034,26 +2056,44 @@ var CONTAINED_MIN = 4;
 var CONTAINED_SHARE = 3;
 
 function memorySimilarity(a, b) {
-    a = String(a || "").trim();
-    b = String(b || "").trim();
-    if (!a || !b)
+    return preparedSimilarity(preparedText(a), preparedText(b));
+}
+
+// A text made ready for many comparisons (mergeHeart compares every imported memory with every one
+// kept): its keywords are found once, and kept as a table too.
+function preparedText(text) {
+    text = String(text || "").trim();
+    var keys = memoryKeywords(text);
+    var table = {};
+    keys.forEach(function(key) {
+        table["k:" + key] = true;
+    });
+    return {
+        "text": text,
+        "keys": keys,
+        "table": table
+    };
+}
+
+function preparedSimilarity(a, b) {
+    if (!a.text || !b.text)
         return 0;
 
-    if (a === b)
+    if (a.text === b.text)
         return 1;
 
     // One inside the other counts as the same only when the shorter is a real part of the longer:
     // "猫" or "爸爸" is inside most memories, and <<forget:爸爸>> deleted them all.
-    var shorter = Math.min(a.length, b.length);
-    if ((a.indexOf(b) !== -1 || b.indexOf(a) !== -1) && shorter >= CONTAINED_MIN && shorter * CONTAINED_SHARE >= Math.max(a.length, b.length))
+    var shorter = Math.min(a.text.length, b.text.length);
+    if (shorter >= CONTAINED_MIN && shorter * CONTAINED_SHARE >= Math.max(a.text.length, b.text.length) && (a.text.indexOf(b.text) !== -1 || b.text.indexOf(a.text) !== -1))
         return 1;
 
-    var ka = memoryKeywords(a);
-    var kb = memoryKeywords(b);
-    var shared = ka.filter(function(k) {
-        return kb.indexOf(k) !== -1;
-    }).length;
-    var all = ka.length + kb.length - shared;
+    var shared = 0;
+    for (var i = 0; i < a.keys.length; i++)
+        if (b.table["k:" + a.keys[i]])
+            shared++;
+
+    var all = a.keys.length + b.keys.length - shared;
     return all > 0 ? shared / all : 0;
 }
 
@@ -2167,16 +2207,26 @@ function forgetMemory(entries, text) {
 // Yui's Heart with the memories of an exported file added (pure): memories already remembered (at
 // least SAME_MEMORY alike) are skipped, the others keep their kind, dates and pin. Returns
 // {entries, added}. A core over capacity (default MAX_CORE) moves its least recently used unpinned
-// entries to fragments.
+// entries to fragments. A file is not trusted more than a reply: at most MAX_IMPORT memories, each
+// one line of at most MAX_IMPORT_TEXT characters.
+var MAX_IMPORT = 2000;
+var MAX_IMPORT_TEXT = 1000;
+
 function mergeHeart(entries, imported, capacity) {
     entries = copyEntries(entries);
     var added = 0;
-    copyEntries(imported).forEach(function(entry) {
-        var text = String(entry.text || "").trim();
-        if (!text || entries.some(function(old) {
-            return memorySimilarity(old.text, text) >= SAME_MEMORY;
+    var prepared = entries.map(function(old) {
+        return preparedText(old.text);
+    });
+    copyEntries(imported).slice(0, MAX_IMPORT).forEach(function(entry) {
+        var text = memoryText(entry && entry.text, MAX_IMPORT_TEXT);
+        var ready = preparedText(text);
+        if (!text || prepared.some(function(old) {
+            return preparedSimilarity(old, ready) >= SAME_MEMORY;
         }))
             return ;
+
+        prepared.push(ready);
 
         entries.push({
             "id": null,
