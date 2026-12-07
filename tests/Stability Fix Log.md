@@ -39,3 +39,7 @@
 | 2026-12-07 | 发布前审查：快捷回复的文字是模型写的，点一下 `/console`、`System Call…` 会被当成命令执行；过滤「请结衣操作电脑」的句子只认中文 | 点击快捷回复只作为消息发送；过滤补上英文、日文的祈使句和命令样式的句子 | `yui/qml/main-stand.qml`、`yui.js`、`Prompt Rules.md` | |
 | 2026-12-07 | 发布前审查：Immortal Object 名单缺少 `NERvSDK.exe`、`SAO Workshop.exe`、`sihost.exe`、`ctfmon.exe`、`conhost.exe` 等，关掉会让桌面或 SAO Utils 出问题 | 名单补上这些进程（共 16 个） | `yui/qml/yui.js` | |
 | 2026-12-07 | 发布前审查：回复里出现半个 emoji（被截断的代理对）时 `encodeURIComponent` 抛错，回复处理中断，结衣一直处于忙碌；Seedling 的 `write` 启动就出错时同样卡住 | 编码前去掉落单的代理字符（`Yui.encodeText`）；`write` 出错时清掉任务状态并报失败 | `yui/qml/main-stand.qml`、`yui.js` | |
+| 2026-12-07 | 发布前审查：回复在标签中间被截断时，聊天里会露出 `<<emotion:hap` 这样的半个标签 | 结尾没写完的标签不显示（只认已知标签的开头，`1 << n` 之类不受影响） | `yui/qml/yui.js`、`Prompt Rules.md` | |
+| 2026-12-07 | 发布前审查：生日或相遇日是 2 月 29 日时，平年永远不会庆祝，倒计时也差一天 | 平年按 2 月 28 日算（庆祝和倒计时一致） | `yui/qml/yui.js`、`main-stand.qml` | |
+| 2026-12-07 | 发布前审查：每日备份只在启动时做，SAO Utils 一直开着跨过午夜就没有当天的备份；电脑休眠的几个小时被算成「连续使用电脑」 | 运行中每小时检查一次当天备份；超过 5 分钟没有心跳就视为休眠过，连续使用时间重新计 | `yui/qml/main-stand.qml` | |
+| 2026-12-07 | 发布前审查：输入框可以粘贴任意长的文字，整段发给 AI 并留在之后每次请求的上下文里 | 一条消息最多发前 8000 字，超出时提示一句（新增一条界面文字，待翻译） | `yui/qml/main-stand.qml`、`Prompt Rules.md` | |

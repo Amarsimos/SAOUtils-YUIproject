@@ -2057,6 +2057,9 @@ T.Widget {
         return spoke;
     }
 
+    // The longest message sent to the AI.
+    readonly property int maxMessageLength: 8000
+
     // picked: a Quick Reply was clicked. Its text is the model's, so it is only ever sent as a
     // message, never taken as a command or a System Call.
     function sendMessage(text, picked) {
@@ -2092,8 +2095,16 @@ T.Widget {
         }
         chatBefore = widget.settings.last_active || 0;
         widget.settings.last_active = Date.now();
+        // A pasted book is not sent whole (it would be paid for with every later request, too).
+        var cutShort = text.length > maxMessageLength;
+        if (cutShort)
+            text = text.slice(0, maxMessageLength);
+
         appendMessage("user", text, false);
         var history = buildHistory();
+        if (cutShort)
+            appendMessage("system", qsTr("That message was very long: only its first %1 characters were sent.").arg(maxMessageLength), false, true);
+
         // A follow-up due: she may bring it up in this reply (only in the request), and it counts as said.
         var due = followupsDueNow(Date.now());
         if (due && history.length > 0 && history[history.length - 1].role === "user") {
@@ -2691,8 +2702,24 @@ T.Widget {
     }
 
     // Periodic checks (every 30 s): system status reports and proactive care.
+    property double lastTick: 0
+    property double backupTried: Date.now()
+
     function tick() {
         var now = Date.now();
+        // No tick for minutes: the computer slept (or SAO Utils stood still). The time awake starts
+        // over, as after standby; it counted the hours asleep as hours at the computer.
+        if (lastTick > 0 && now - lastTick > 5 * 60000) {
+            diag("no tick for " + Math.round((now - lastTick) / 60000) + " min (asleep?): the time awake starts over");
+            sessionStart = now;
+        }
+        lastTick = now;
+        // The daily backup also when SAO Utils stays open over midnight (it was only made at start);
+        // asked at most once an hour, backupHeart does nothing when today's is written.
+        if (now - backupTried > 3600000) {
+            backupTried = now;
+            backupHeart();
+        }
         checkSystemStatus(now);
         careTick(now, false);
     }
@@ -4792,9 +4819,13 @@ T.Widget {
                 return ;
 
             var today = new Date(now);
-            var next = new Date(today.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+            // 29 February: the 28th in a year without one (as Yui.bondDays celebrates it).
+            var dayIn = function(year) {
+                return new Date(year, Number(m[1]) - 1, m[1] === "02" && m[2] === "29" && !Yui.leapYear(year) ? 28 : Number(m[2]));
+            };
+            var next = dayIn(today.getFullYear());
             if (next.getTime() < Yui.dayStart(now))
-                next.setFullYear(next.getFullYear() + 1);
+                next = dayIn(today.getFullYear() + 1);
 
             var days = Math.round((next.getTime() - Yui.dayStart(now)) / 86400000);
             if (days >= 1 && days <= 7)

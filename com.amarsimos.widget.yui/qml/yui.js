@@ -107,6 +107,23 @@ function tagPattern() {
     return /<<\s*(emotion|memory|core|forget|open|search|launch|find|kill|focus|mood|remind|note|done|skill|suggest|media|seedling|console)\s*[:：]\s*([^<>]*?)\s*(?:>>|>(?=\s|$|<))/gi;
 }
 
+// A reply cut off inside a tag (the token limit was reached) without the unfinished tag at its end:
+// "好呀<<emotion:hap", "好呀<<emo", "好呀<<". Only what can still become one of the tags is taken away
+// ("1 << n" stays).
+function withoutCutTag(text) {
+    var cut = text.lastIndexOf("<<");
+    if (cut === -1 || text.indexOf(">", cut + 2) !== -1)
+        return text;
+
+    var kinds = /\(([a-z|]+)\)/.exec(tagPattern().source)[1].split("|");
+    var rest = text.slice(cut + 2);
+    var named = /^\s*([a-z]+)\s*[:：]/i.exec(rest);
+    var begun = /^[a-z]*$/i.test(rest) && kinds.some(function(kind) {
+        return kind.indexOf(rest.toLowerCase()) === 0;
+    });
+    return (named && kinds.indexOf(named[1].toLowerCase()) !== -1) || begun ? text.slice(0, cut).replace(/\s+$/, "") : text;
+}
+
 // Processes <<kill:>> always refuses to close (Immortal Object): core Windows processes and SAO
 // Utils itself. Users can protect more in the System Authority, but cannot remove these.
 var PROTECTED_PROCESSES = ["system", "smss.exe", "csrss.exe", "wininit.exe", "winlogon.exe", "services.exe", "lsass.exe", "svchost.exe", "dwm.exe", "explorer.exe", "fontdrvhost.exe", "registry", "sao utils.exe", "nervlaunch.exe", "nervservice.exe", "nervstartup.exe", "nervsteam.exe", "nervwebkit.exe", "nervsdk.exe", "sao workshop.exe", "system idle process", "secure system", "memory compression", "lsaiso.exe", "sihost.exe", "ctfmon.exe", "conhost.exe", "taskhostw.exe", "runtimebroker.exe", "audiodg.exe", "shellexperiencehost.exe", "startmenuexperiencehost.exe", "searchhost.exe", "textinputhost.exe"];
@@ -947,7 +964,7 @@ function parseReply(text, userProtected, options) {
         // <<console:>> (System Console): the page to open it at (see CONSOLE_PAGES), "" when none.
         "console": ""
     };
-    result.text = String(text).replace(tagPattern(), function(all, kind, value) {
+    result.text = withoutCutTag(String(text)).replace(tagPattern(), function(all, kind, value) {
         kind = kind.toLowerCase();
         value = value.trim();
         if (!value)
@@ -1109,15 +1126,26 @@ function bondFacts(title, birthday, meetingDay) {
 }
 
 // The Bond's days that are today ("yyyy-MM-dd"): ["今天是爸爸的生日", "今天是相遇 2 周年的纪念日"].
+function leapYear(year) {
+    return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+// Whether a day of the year ("MM-dd") is today ("yyyy-MM-dd"). 29 February is kept on the 28th in a
+// year that has none (it was never celebrated otherwise).
+function isYearDay(monthDay, today) {
+    var now = today.slice(5);
+    return monthDay === now || (monthDay === "02-29" && now === "02-28" && !leapYear(Number(today.slice(0, 4))));
+}
+
 function bondDays(title, birthday, meetingDay, today) {
     var days = [];
     var birth = String(birthday || "").trim();
-    if (/^(\d{4}-)?\d{2}-\d{2}$/.test(birth) && birth.slice(-5) === today.slice(5))
+    if (/^(\d{4}-)?\d{2}-\d{2}$/.test(birth) && isYearDay(birth.slice(-5), today))
         days.push("今天是" + title + "的生日");
 
     var meeting = String(meetingDay || "").trim();
     var years = Number(today.slice(0, 4)) - Number(meeting.slice(0, 4));
-    if (/^\d{4}-\d{2}-\d{2}$/.test(meeting) && years > 0 && meeting.slice(5) === today.slice(5))
+    if (/^\d{4}-\d{2}-\d{2}$/.test(meeting) && years > 0 && isYearDay(meeting.slice(5), today))
         days.push("今天是相遇 " + years + " 周年的纪念日");
 
     return days;
