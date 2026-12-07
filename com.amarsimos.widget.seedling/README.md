@@ -176,3 +176,13 @@ First version, split out of MHCP-YUI's built-in widget lab.
 - Saving or reloading a widget no longer logs TypeError warnings (the widget is destroyed before its
   sandbox).
 - Message boxes cut short to fit SAO Utils' three-line box.
+- Network permission now lists the hosts named in the widget's code; adding a new host asks again,
+  while previously allowed widgets keep working.
+- If a widget's last render did not finish (it froze), it opens paused with a **Try again** button.
+- Safety: very large models, lists that grow inside loops and invalid timer intervals are refused;
+  only listed modules and types are allowed, and rich text loading from the Internet, clipboard
+  reading and walking the focus chain out of the widget are refused.
+- `@keep` values are no longer silently truncated; data that cannot be saved or restored is reported.
+- Workbench and link fixes: the workbench fits on the screen it opens on; **Stop** keeps working
+  after reopening the workbench; **Generate** keeps the input while busy; the link to Yui refreshes
+  quickly after reconnecting; slow but active replies no longer time out.

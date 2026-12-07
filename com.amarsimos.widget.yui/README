@@ -152,9 +152,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   chat move over automatically on first start.
 - Personal details and traces of use are also kept in the local database instead of widget settings:
   birthday and meeting day, backup and es.exe paths, any copy of memories left behind by an older
-  version, and what Yui notes of your days (last chat, Boss Raids, the Col Ledger, how you answer
-  her care, follow-ups). They move over automatically on first start; shared presets no longer carry
-  them.
+  version, **Through Yui's Eyes** (the portrait), the list of Yui's recent desktop operations, and
+  what Yui notes of your days (last chat, Boss Raids, the Col Ledger, how you answer her care,
+  follow-ups). They move over automatically on first start; shared presets no longer carry them.
 - Presets no longer carry Yui's Heart (memories)—use **Export / Import** in Yui's Heart to move
   memories to another computer (older presets containing memories can still be imported).
 - The **Link Start!** connection test sends only the personality and "你好", without memories, mood,
@@ -203,6 +203,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A February 29 birthday or meeting day is celebrated on February 28 in non-leap years.
 - Daily backups are also made when SAO Utils stays open past midnight, and time spent asleep no
   longer counts as time at the computer.
+- System Console's Memories page now keeps an unsaved edit when the list refreshes, and saving an
+  empty edit no longer erases the memory.
 
 ## [1.1.0] - 2026-10-20
 
