@@ -24,7 +24,7 @@ ColumnLayout {
     property var editingEntries: []
     property string message: ""
     property bool portraitOpen: false
-    readonly property var portrait: yui.settings.heart_portrait || null
+    readonly property var portrait: yui.heartPortrait
     readonly property var core: Yui.coreMemories(yui.heartCache)
     readonly property var fragments: yui.heartCache.filter(function(entry) {
         return entry.kind !== "core";
