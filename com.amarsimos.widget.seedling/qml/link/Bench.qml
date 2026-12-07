@@ -24,6 +24,7 @@ QtObject {
     // MHCP-YUI's YuiPort while she is running (attach): her connection can be borrowed (ask), her data
     // read (@yui, value). Never Yui herself.
     property var port: null
+    property int yuiRevision: 0
     // MHCP-YUI as Seedling sees her: null while Pretend No Yui is on (Seedling Settings' Test, for
     // trying Seedling on its own; not saved).
     property bool hideYui: false
@@ -36,6 +37,7 @@ QtObject {
             return false;
         }
         port = given;
+        yuiRevision++;
         return true;
     }
 
@@ -56,6 +58,7 @@ QtObject {
             return ;
 
         port = null;
+        yuiRevision++;
         var going = job;
         if (going && (going.caller === given || going.connectionPort === given)) {
             going.silent = going.caller === given;

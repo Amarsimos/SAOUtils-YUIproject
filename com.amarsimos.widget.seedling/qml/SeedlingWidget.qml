@@ -32,6 +32,11 @@ T.Widget {
     // Kept as the widget's own settings: code, draft, versions, allow_network.
     readonly property string code: settings.code || ""
 
+    Connections {
+        target: Link.Bench
+        onYuiRevisionChanged: widget.show(widget.code)
+    }
+
     function setNetworkAllowed(allowed) {
         var revoked = settings.allow_network === true && !allowed;
         settings.allow_network = allowed;

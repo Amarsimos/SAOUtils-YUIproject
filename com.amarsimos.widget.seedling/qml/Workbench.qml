@@ -114,7 +114,7 @@ NVG.View {
 
     // Yui is writing (Bench.beginWriting ... endWriting): the code streams into the read-only editor,
     // phase says the step, an orange strip breathes under the title band and Stop ends it.
-    property bool writing: false
+    property bool writing: Link.Bench.job !== null && Link.Bench.writingWidget === targetWidget
     // Lines Yui changed in her last edit (0-based), marked in the editor until the code is typed in.
     property var changedLines: []
     // Lines the last render found wrong (0-based): compile errors or what the safety check refused.
@@ -548,8 +548,6 @@ NVG.View {
 
             return ;
         }
-        requestField.text = "";
-
         result = "ok";
         status = qsTr("Thinking...");
         var refused = Link.Bench.generate(request, function(message, ok) {
@@ -561,7 +559,8 @@ NVG.View {
         if (refused) {
             result = "error";
             status = refused;
-        }
+        } else
+            requestField.text = "";
     }
 
     function beginWriting(title, keep) {
