@@ -45,7 +45,7 @@ var ALLOWED_TYPES = [
 ];
 
 // Qt.<name> allowed (besides constants, which start with a capital: Qt.AlignCenter, Qt.LeftButton...).
-var QT_ALLOWED = ["rgba", "rgb", "hsla", "hsva", "tint", "lighter", "darker", "colorEqual", "formatDate", "formatTime", "formatDateTime", "point", "size", "rect", "vector2d", "vector3d", "vector4d", "quaternion", "matrix4x4", "font", "binding", "callLater", "md5", "btoa", "atob"];
+var QT_ALLOWED = ["rgba", "rgb", "hsla", "hsva", "tint", "lighter", "darker", "colorEqual", "formatDate", "formatTime", "formatDateTime", "point", "size", "rect", "vector2d", "vector3d", "vector4d", "quaternion", "matrix4x4", "font", "binding", "callLater", "md5", "btoa"];
 
 // Names never allowed anywhere (as a name, after a dot, or as a plain string key in [ ]).
 var FORBIDDEN_NAMES = {
@@ -64,6 +64,11 @@ var FORBIDDEN_NAMES = {
     "caller": "reaches the caller",
     "callee": "reaches the caller",
     "with": "opens unrestricted access to an object's members",
+    "fromCharCode": "can build rich text and addresses at runtime",
+    "fromCodePoint": "can build rich text and addresses at runtime",
+    "decodeURI": "can build rich text and addresses at runtime",
+    "decodeURIComponent": "can build rich text and addresses at runtime",
+    "unescape": "can build rich text and addresses at runtime",
     "parentChanged": "receives the parent object when it changes",
     "onParentChanged": "receives the parent object when it changes",
     "nextItemInFocusChain": "walks to other items outside the widget",
@@ -397,6 +402,94 @@ function networkHosts(code) {
 }
 
 var RICH_EXTERNAL_CONTENT = /<\s*(?:img|link)\b|@import\b|\burl\s*\(/i;
+var RICH_NON_IMAGE_EXTERNAL = /<\s*link\b|@import\b|\burl\s*\(/i;
+var STATIC_RICH_IMAGE = /<\s*img\b[^>]*\bsrc\s*=\s*(['"])https?:\/\/[^'"\s<>]+/i;
+
+// Qt 5.15.2 runtime probe: these default text renderers load <img> URLs from computed text.
+// TextEdit and TextArea also need an explicit plain format as defence in depth; Button/ToolButton/
+// TabButton/ComboBox did not load images in the same probe.
+var PLAIN_FORMAT_TYPES = ["Text", "Label", "TextEdit", "TextArea"];
+var PLAIN_CONTENT_TYPES = ["CheckBox", "RadioButton", "Switch"];
+
+function objectEnd(tokens, open) {
+    var depth = 0;
+    for (var i = open; i < tokens.length; i++) {
+        if (isPunct(tokens[i], "{"))
+            depth++;
+        else if (isPunct(tokens[i], "}") && --depth === 0)
+            return i;
+    }
+    return -1;
+}
+
+function directProperty(tokens, open, close, name) {
+    var depth = 0;
+    for (var i = open + 1; i < close; i++) {
+        if (depth === 0 && isName(tokens[i], name) && isPunct(tokens[i + 1], ":"))
+            return i;
+        if (isPunct(tokens[i], "{"))
+            depth++;
+        else if (isPunct(tokens[i], "}"))
+            depth--;
+    }
+    return -1;
+}
+
+function hasPlainTextFormat(tokens, open, close) {
+    var format = directProperty(tokens, open, close, "textFormat");
+    if (format < 0)
+        return false;
+    var type = tokens[format + 2];
+    return (isName(type, "Text") || isName(type, "TextEdit")) && isPunct(tokens[format + 3], ".") && isName(tokens[format + 4], "PlainText");
+}
+
+function hasPlainTextChild(tokens, open, close, property) {
+    var child = directProperty(tokens, open, close, property);
+    if (child < 0 || !isName(tokens[child + 2], "Text") || !isPunct(tokens[child + 3], "{"))
+        return false;
+    var childClose = objectEnd(tokens, child + 3);
+    return childClose > child + 3 && childClose < close && hasPlainTextFormat(tokens, child + 3, childClose);
+}
+
+function isSingleStringLiteral(tokens, property) {
+    var value = tokens[property + 2];
+    if (!value || value.type !== "string")
+        return false;
+    var next = tokens[property + 3];
+    if (!next || isPunct(next, ";") || isPunct(next, "}"))
+        return true;
+    if (next.line > value.line)
+        return !(isPunct(next, "+") || isPunct(next, "-") || isPunct(next, "*") || isPunct(next, "/") || isPunct(next, "%") || isPunct(next, ".") || isPunct(next, "[") || isPunct(next, "(") || isPunct(next, "?") || isPunct(next, "&&") || isPunct(next, "||"));
+    return false;
+}
+
+function checkComputedText(tokens, add) {
+    for (var i = 0; i + 1 < tokens.length; i++) {
+        if (tokens[i].type !== "name" || !isPunct(tokens[i + 1], "{"))
+            continue;
+        var type = tokens[i].value;
+        var close = objectEnd(tokens, i + 1);
+        if (close < 0)
+            continue;
+        var property = "";
+        if (PLAIN_FORMAT_TYPES.indexOf(type) !== -1 || PLAIN_CONTENT_TYPES.indexOf(type) !== -1)
+            property = "text";
+        else if (type === "GroupBox")
+            property = "title";
+        if (!property)
+            continue;
+        var value = directProperty(tokens, i + 1, close, property);
+        if (value < 0 || isSingleStringLiteral(tokens, value))
+            continue;
+        var safe = PLAIN_FORMAT_TYPES.indexOf(type) !== -1 ? hasPlainTextFormat(tokens, i + 1, close) :
+            (type === "GroupBox" ? hasPlainTextChild(tokens, i + 1, close, "label") : hasPlainTextChild(tokens, i + 1, close, "contentItem"));
+        if (!safe) {
+            var requirement = PLAIN_FORMAT_TYPES.indexOf(type) !== -1 ? "textFormat: Text.PlainText" :
+                (type === "GroupBox" ? "label: Text { textFormat: Text.PlainText }" : "contentItem: Text { textFormat: Text.PlainText }");
+            add(tokens[value].line, qsTr("Computed text in %1 needs %2 so runtime text cannot load ungranted content").arg(type + "." + property).arg(requirement));
+        }
+    }
+}
 
 // Join consecutive string literals so a markup token split with `+` is still visible to the check.
 function joinedStringLiterals(tokens, start) {
@@ -422,6 +515,7 @@ function check(code, allowNetwork) {
     var T = function(j) {
         return tokens[j];
     };
+    checkComputedText(tokens, add);
     // Loop counters: for (var|let NAME = ... (checkFor keeps the start to a number or a .length, so
     // the counter holds a number)
     var counters = {
@@ -712,8 +806,10 @@ function check(code, allowNetwork) {
                 add(t.line, "\"" + t.value.slice(0, 40) + "\": only http(s) addresses are allowed");
             else if (kind === "web" && !allowNetwork)
                 add(t.line, "\"" + t.value.slice(0, 40) + "\": loads from the Internet (Network is off)", true);
-            if (RICH_EXTERNAL_CONTENT.test(t.value) || RICH_EXTERNAL_CONTENT.test(literalRun.value))
-                add(t.line, "rich text may not load images, links, imports, or external URLs");
+            var richExternal = RICH_EXTERNAL_CONTENT.test(t.value) || RICH_EXTERNAL_CONTENT.test(literalRun.value);
+            var explicitRichImage = allowNetwork && literalRun.value === t.value && STATIC_RICH_IMAGE.test(t.value) && !RICH_NON_IMAGE_EXTERNAL.test(t.value) && hostsInString(t.value).length > 0;
+            if (richExternal && !explicitRichImage)
+                add(t.line, "rich text may not load images, links, imports, or external URLs", !allowNetwork && STATIC_RICH_IMAGE.test(t.value) && !RICH_NON_IMAGE_EXTERNAL.test(t.value) && hostsInString(t.value).length > 0);
             // A string with a scheme glued from pieces ("fi" + "le:") is caught by its pieces:
             // "le:..." has a scheme too. A bare "file" next to "+" and a string with ":" is refused:
             if (/^[a-z]+$/i.test(t.value) && isPunct(after, "+") && T(j + 2) && T(j + 2).type === "string" && /^[a-z0-9+.\-]*:/i.test(T(j + 2).value))

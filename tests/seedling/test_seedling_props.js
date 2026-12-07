@@ -51,7 +51,7 @@ Rectangle {
     Text {
         // @setting 子项里的
         property string inner: "x"
-        text: root.todos.length + " · " + root.count
+        textFormat: Text.PlainText\n        text: root.todos.length + " · " + root.count
     }
 }
 `;
