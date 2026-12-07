@@ -25,6 +25,25 @@
 
 var ALLOWED_MODULES = ["QtQuick", "QtQuick.Controls", "QtQuick.Layouts", "QtQuick.Shapes", "QtQuick.Particles", "QtGraphicalEffects"];
 
+// Types a widget may create. Types that load code, attach to the window overlay, or register global
+// handlers are deliberately absent. Keep this list narrow: an imported module does not make every
+// type in it safe.
+var ALLOWED_TYPES = [
+    // QtQuick: visual items, input, timers, animation, state and data.
+    "Item", "Rectangle", "Text", "Image", "AnimatedImage", "BorderImage", "MouseArea", "Timer", "Row", "Column", "Grid", "Flow", "Repeater", "ListView", "GridView", "PathView", "Flickable", "Canvas", "TextInput", "TextEdit", "FontLoader", "MultiPointTouchArea", "PinchArea", "AnimatedSprite", "SpriteSequence", "Sprite",
+    "NumberAnimation", "ColorAnimation", "PropertyAnimation", "SequentialAnimation", "ParallelAnimation", "PauseAnimation", "RotationAnimation", "SpringAnimation", "SmoothedAnimation", "Behavior", "State", "PropertyChanges", "Transition", "Rotation", "Scale", "Translate", "Gradient", "GradientStop", "ListModel", "ListElement", "Component", "Connections", "Binding", "QtObject", "ShaderEffectSource", "DropArea",
+    // QtQuick.Controls: ordinary controls and their non-window-overlay containers.
+    "Label", "Button", "CheckBox", "Switch", "Slider", "ProgressBar", "TextField", "TextArea", "ComboBox", "SpinBox", "ScrollView", "ScrollBar", "Dial", "RadioButton", "BusyIndicator", "ToolButton", "RoundButton", "GroupBox", "Frame", "Page", "TabBar", "TabButton", "PageIndicator", "RangeSlider", "Tumbler",
+    // QtQuick.Layouts.
+    "RowLayout", "ColumnLayout", "GridLayout", "StackLayout",
+    // QtQuick.Shapes.
+    "Shape", "ShapePath", "PathLine", "PathArc", "PathCubic", "PathQuad", "PathSvg", "PathPolyline", "PathMultiline", "PathRectangle",
+    // QtQuick.Particles.
+    "ParticleSystem", "Emitter", "ImageParticle", "ItemParticle", "TrailEmitter", "SpriteGoal", "Attractor", "Gravity", "Turbulence", "Age", "Wander", "Friction", "PointDirection", "AngleDirection", "CumulativeDirection", "TargetDirection", "LineDirection", "EllipseShape", "MaskShape", "TargetShape", "RectangleShape", "ParticleGroup",
+    // QtGraphicalEffects (no effects that load shader source files).
+    "Blend", "BrightnessContrast", "ColorOverlay", "Colorize", "ConicalGradient", "Desaturate", "DirectionalBlur", "Displace", "DropShadow", "FastBlur", "FastGlow", "FastInnerShadow", "GammaAdjust", "GaussianBlur", "Glow", "HueSaturation", "InnerShadow", "LevelAdjust", "LinearGradient", "MaskedBlur", "OpacityMask", "RadialBlur", "RadialGradient", "RectangularGlow", "RecursiveBlur", "ThresholdMask", "ZoomBlur"
+];
+
 // Qt.<name> allowed (besides constants, which start with a capital: Qt.AlignCenter, Qt.LeftButton...).
 var QT_ALLOWED = ["rgba", "rgb", "hsla", "hsva", "tint", "lighter", "darker", "colorEqual", "formatDate", "formatTime", "formatDateTime", "point", "size", "rect", "vector2d", "vector3d", "vector4d", "quaternion", "matrix4x4", "font", "binding", "callLater", "md5", "btoa", "atob"];
 
@@ -47,6 +66,12 @@ var FORBIDDEN_NAMES = {
     "with": "opens unrestricted access to an object's members",
     "parentChanged": "receives the parent object when it changes",
     "onParentChanged": "receives the parent object when it changes",
+    "Popup": "attaches content to the window overlay",
+    "Dialog": "attaches content to the window overlay",
+    "Menu": "attaches content to the window overlay",
+    "Drawer": "attaches content to the window overlay",
+    "ToolTip": "attaches content to the window overlay",
+    "Shortcut": "registers global keyboard shortcuts",
     "LocalStorage": "uses a database",
     "openDatabaseSync": "uses a database",
     "Loader": "loads other code",
@@ -322,16 +347,33 @@ function callArguments(tokens, open) {
 // An address: http(s) written out up to the host and a "/", or anything with a scheme.
 function addressKind(value) {
     var s = String(value).trim();
-    if (/^https?:\/\/[^\/\s"']+\//i.test(s) || /^https?:\/\/[^\/\s"']+$/i.test(s))
-        return "web";
-
     // A scheme: "xxx:/..." (file:///, C:/...), or a known one without slashes (data:, javascript:).
     // "hh:mm", "Temp: 20" are not addresses.
     var scheme = /^([a-z][a-z0-9+.\-]*):/i.exec(s);
-    if (scheme && (s.charAt(scheme[0].length) === "/" || s.charAt(scheme[0].length) === "\\" || OTHER_SCHEMES.indexOf(scheme[1].toLowerCase()) !== -1))
-        return "other";
+    if (scheme) {
+        if (scheme[1].toLowerCase() === "http" || scheme[1].toLowerCase() === "https")
+            return "web";
+        if (s.charAt(scheme[0].length) === "/" || s.charAt(scheme[0].length) === "\\" || OTHER_SCHEMES.indexOf(scheme[1].toLowerCase()) !== -1)
+            return "other";
+    }
+
+    if (/\/\/[^\s\/\\"'<>]+/i.test(s))
+        return "web";
 
     return "";
+}
+
+var RICH_EXTERNAL_CONTENT = /<\s*(?:img|link)\b|@import\b|\burl\s*\(/i;
+
+// Join consecutive string literals so a markup token split with `+` is still visible to the check.
+function joinedStringLiterals(tokens, start) {
+    var value = tokens[start].value;
+    var end = start;
+    while (isPunct(tokens[end + 1], "+") && tokens[end + 2] && tokens[end + 2].type === "string") {
+        value += tokens[end + 2].value;
+        end += 2;
+    }
+    return { "value": value, "end": end };
 }
 
 function check(code, allowNetwork) {
@@ -418,6 +460,10 @@ function check(code, allowNetwork) {
         }
         if (t.type === "name") {
             var memberOf = isPunct(before, ".") ? T(j - 2) : null;
+            if (/^[A-Z]/.test(t.value) && isPunct(after, "{") && ALLOWED_TYPES.indexOf(t.value) === -1) {
+                add(t.line, t.value + ": this type cannot be used in a widget");
+                continue;
+            }
             // ---- names never allowed (a property named like one, e.g. "exit:", is fine in QML only
             // when it is not reached: so they are refused everywhere)
             if (FORBIDDEN_NAMES.hasOwnProperty(t.value)) {
@@ -608,6 +654,10 @@ function check(code, allowNetwork) {
                 add(t.line, "interval: " + T(j + 2).value + " ms is shorter than " + MIN_INTERVAL + " ms");
                 continue;
             }
+            if (t.value === "interval" && isPunct(after, ":") && (!T(j + 2) || T(j + 2).type !== "number" || (T(j + 3) && T(j + 3).line === t.line && !isPunct(T(j + 3), ";") && !isPunct(T(j + 3), "}")))) {
+                add(t.line, "interval: use a literal number of at least " + MIN_INTERVAL + " ms");
+                continue;
+            }
             if ((t.value === "emitRate" || t.value === "maximumEmitted" || t.value === "count") && isPunct(after, ":") && T(j + 2) && T(j + 2).type === "number" && T(j + 2).value > MAX_PARTICLES) {
                 add(t.line, t.value + ": " + T(j + 2).value + " is more than " + MAX_PARTICLES);
                 continue;
@@ -621,11 +671,14 @@ function check(code, allowNetwork) {
                 add(t.line, "anchors." + t.value + ": may only be used as a binding or assignment target");
         }
         if (t.type === "string") {
-            var kind = addressKind(t.value);
+            var literalRun = joinedStringLiterals(tokens, j);
+            var kind = addressKind(literalRun.value);
             if (kind === "other")
                 add(t.line, "\"" + t.value.slice(0, 40) + "\": only http(s) addresses are allowed");
             else if (kind === "web" && !allowNetwork)
                 add(t.line, "\"" + t.value.slice(0, 40) + "\": loads from the Internet (Network is off)", true);
+            if (RICH_EXTERNAL_CONTENT.test(t.value) || RICH_EXTERNAL_CONTENT.test(literalRun.value))
+                add(t.line, "rich text may not load images, links, imports, or external URLs");
             // A string with a scheme glued from pieces ("fi" + "le:") is caught by its pieces:
             // "le:..." has a scheme too. A bare "file" next to "+" and a string with ":" is refused:
             if (/^[a-z]+$/i.test(t.value) && isPunct(after, "+") && T(j + 2) && T(j + 2).type === "string" && /^[a-z0-9+.\-]*:/i.test(T(j + 2).value))
@@ -717,11 +770,28 @@ function checkSizes(tokens, add) {
         var t = T(j);
         if (isName(t, "model") && isPunct(T(j + 1), ":") && !isPunct(T(j - 1), ".")) {
             // the value: up to the end of its line
-            for (var q = j + 2; q < tokens.length && T(q).line === t.line; q++)
+            var modelTokens = [];
+            var modelDepth = 0;
+            for (var q = j + 2; q < tokens.length && T(q).line === t.line; q++) {
+                if (modelDepth === 0 && (isPunct(T(q), ";") || isPunct(T(q), "}")))
+                    break;
+                modelTokens.push(T(q));
+                if (isPunct(T(q), "(") || isPunct(T(q), "[") || isPunct(T(q), "{"))
+                    modelDepth++;
+                else if (isPunct(T(q), ")") || isPunct(T(q), "]") || isPunct(T(q), "}"))
+                    modelDepth--;
                 if (T(q).type === "number" && T(q).value > MAX_MODEL) {
                     add(t.line, "model: " + T(q).value + " items are more than " + MAX_MODEL);
                     break;
                 }
+            }
+            if (modelTokens.some(function(u) { return isPunct(u, "*"); })) {
+                var factors = modelTokens.filter(function(u) { return u.type === "number"; });
+                var hasName = modelTokens.some(function(u) { return u.type === "name"; });
+                var product = factors.reduce(function(total, u) { return total * u.value; }, 1);
+                if (hasName || product > MAX_MODEL)
+                    add(t.line, "model: products must be statically bounded to " + MAX_MODEL + " items");
+            }
         }
         var sized = (isName(t, "repeat") || isName(t, "padStart") || isName(t, "padEnd")) && isPunct(T(j - 1), ".") || isName(t, "Array") && !isPunct(T(j - 1), ".");
         if (sized && isPunct(T(j + 1), "(")) {
@@ -933,8 +1003,8 @@ function checkFor(tokens, j, add) {
         if (u2.type === "name" && u2.value === counter && !(prev && prev.value === ".") && ((next && ["=", "+=", "-=", "*=", "/=", "%=", "++", "--"].indexOf(next.value) !== -1) || (prev && ["++", "--"].indexOf(prev.value) !== -1)))
             return bad("the counter " + counter + " may not be changed inside the loop");
 
-        if (u2.type === "name" && measured.indexOf(u2.value) !== -1 && next && next.value === "." && tokens[s + 2] && ["push", "unshift", "splice", "append", "insert"].indexOf(tokens[s + 2].value) !== -1)
-            return bad(u2.value + " may not grow inside a loop that runs to its length");
+        if (u2.type === "name" && measured.indexOf(u2.value) !== -1 && next && ((["=", "+=", "++", "--"].indexOf(next.value) !== -1) || (next.value === "." && tokens[s + 2] && ["push", "unshift", "splice", "append", "insert"].indexOf(tokens[s + 2].value) !== -1)))
+            return bad(u2.value + " may not change inside a loop that runs to its length");
 
     }
 }
