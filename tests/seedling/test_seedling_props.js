@@ -286,6 +286,10 @@ Item {
 });
 
 test("@yui: a widget reading Yui's data may not go online, even with Network on (refused, not asked)", () => {
+    const plainDecl = P.parse("import QtQuick 2.12\nItem { }");
+    assert.strictEqual(P.networkAllowed(plainDecl, true, ["api.example.com"], []), false);
+    assert.strictEqual(P.networkAllowed(plainDecl, true, ["api.example.com"], ["api.example.com"]), true);
+    assert.strictEqual(P.networkAllowed(plainDecl, true, ["api.example.com"], ["other.example.com"]), false);
     const code = `import QtQuick 2.12
 Item {
     id: root

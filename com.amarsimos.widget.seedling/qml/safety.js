@@ -363,6 +363,34 @@ function addressKind(value) {
     return "";
 }
 
+function hostsInString(value) {
+    var hosts = [];
+    var re = /https?:\/\/(\[[^\]]+\]|[^\/?#\s"'<>]+)/ig;
+    var match;
+    while ((match = re.exec(String(value))) !== null) {
+        var host = match[1].replace(/[),.;]+$/, "").toLowerCase();
+        if (host && hosts.indexOf(host) === -1)
+            hosts.push(host);
+    }
+    return hosts;
+}
+
+// The hosts a code version explicitly names in http(s) string literals.
+function networkHosts(code) {
+    var tokens = tokenize(code, []);
+    var hosts = [];
+    for (var i = 0; i < tokens.length; i++) {
+        if (tokens[i].type !== "string")
+            continue;
+        var run = joinedStringLiterals(tokens, i);
+        hostsInString(run.value).forEach(function(host) {
+            if (hosts.indexOf(host) === -1)
+                hosts.push(host);
+        });
+    }
+    return hosts;
+}
+
 var RICH_EXTERNAL_CONTENT = /<\s*(?:img|link)\b|@import\b|\burl\s*\(/i;
 
 // Join consecutive string literals so a markup token split with `+` is still visible to the check.
@@ -673,6 +701,8 @@ function check(code, allowNetwork) {
         if (t.type === "string") {
             var literalRun = joinedStringLiterals(tokens, j);
             var kind = addressKind(literalRun.value);
+            if (kind === "web" && hostsInString(literalRun.value).length === 0)
+                add(t.line, "http(s): the host must be written out so Network access can be limited to it");
             if (kind === "other")
                 add(t.line, "\"" + t.value.slice(0, 40) + "\": only http(s) addresses are allowed");
             else if (kind === "web" && !allowNetwork)

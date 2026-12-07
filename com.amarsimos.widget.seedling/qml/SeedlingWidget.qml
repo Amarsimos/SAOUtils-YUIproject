@@ -29,17 +29,45 @@ T.Widget {
     property var created: null
     // Why the code is not shown ("" when it is).
     property string problem: ""
-    // Kept as the widget's own settings: code, draft, versions, allow_network.
+    // Kept as the widget's own settings: code, draft, versions and per-host network grants.
     readonly property string code: settings.code || ""
+
+    function networkHosts(source) {
+        return Safety.networkHosts(source);
+    }
 
     Connections {
         target: Link.Bench
         onYuiRevisionChanged: widget.show(widget.code)
     }
 
-    function setNetworkAllowed(allowed) {
+    function networkHostsFor(source) {
+        var hosts = settings.allow_network_hosts;
+        if (!Array.isArray(hosts)) {
+            hosts = [];
+            if (settings.allow_network === true) {
+                hosts = Safety.networkHosts(source);
+                settings.allow_network_hosts = hosts;
+            }
+        }
+        return hosts;
+    }
+
+    function networkAllowedFor(source, decl) {
+        return Props.networkAllowed(decl, settings.allow_network === true, Safety.networkHosts(source), networkHostsFor(source));
+    }
+
+    function missingNetworkHosts(source) {
+        var granted = networkHostsFor(source);
+        return Safety.networkHosts(source).filter(function(host) {
+            return granted.indexOf(host) === -1;
+        });
+    }
+
+    function setNetworkAllowed(allowed, hosts) {
         var revoked = settings.allow_network === true && !allowed;
-        settings.allow_network = allowed;
+        settings.allow_network_hosts = allowed ? (hosts || []) : [];
+        settings.allow_network = allowed === true;
         if (revoked)
             show(code);
     }
@@ -53,7 +81,7 @@ T.Widget {
 
         // A widget reading Yui's data (@yui) may not go online, Network or not.
         var decl = Props.parse(source, Link.Bench.yuiKeys());
-        var problems = Props.guard(Safety.check(source, Props.networkAllowed(decl, settings.allow_network === true)), decl);
+        var problems = Props.guard(Safety.check(source, networkAllowedFor(source, decl)), decl);
         if (problems.length > 0) {
             problem = Safety.describe(problems);
             return problem;

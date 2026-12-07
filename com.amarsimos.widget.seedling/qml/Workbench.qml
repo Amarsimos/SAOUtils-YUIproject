@@ -269,10 +269,11 @@ NVG.View {
         if (active && !active())
             return;
 
-        if (settings.allow_network === true)
-            return then(false);
+        var requestedHosts = targetWidget.missingNetworkHosts(editor.text);
+        if (requestedHosts.length === 0)
+            return then(true);
 
-        networkWaiting = networkWaiting.concat([{ "then": then, "active": active }]);
+        networkWaiting = networkWaiting.concat([{ "then": then, "active": active, "hosts": requestedHosts }]);
         if (networkAsking)
             return ;
 
@@ -284,10 +285,18 @@ NVG.View {
             networkAsking = false;
             var waiting = networkWaiting;
             networkWaiting = [];
+            var hosts = targetWidget.networkHosts(editor.text);
+            waiting.forEach(function(waiter) {
+                if (!waiter.active || waiter.active())
+                    waiter.hosts.forEach(function(host) {
+                        if (hosts.indexOf(host) === -1)
+                            hosts.push(host);
+                    });
+            });
             if (allowed && waiting.some(function(waiter) {
                 return !waiter.active || waiter.active();
             })) {
-                targetWidget.setNetworkAllowed(true);
+                targetWidget.setNetworkAllowed(true, hosts);
                 render(true);
             }
             waiting.forEach(function(waiter) {
@@ -299,7 +308,7 @@ NVG.View {
             var answer = NVG.SystemCall.messageBox({
                 // "Alert": SAO Utils' alert box and sound (as MHCP-YUI's confirmations).
                 "title": "Alert",
-                "text": question || askOnlineText,
+                "text": (question || askOnlineText) + "\n" + qsTr("Hosts: %1").arg(requestedHosts.join(", ")),
                 "modal": true
             });
             if (answer && typeof answer.then === "function")
@@ -395,7 +404,8 @@ NVG.View {
             return false;
         }
         // A widget reading Yui's data (@yui) may not go online, Network or not (refused, not asked).
-        var problems = Props.guard(Safety.check(code, Props.networkAllowed(Props.parse(code, Link.Bench.yuiKeys()), settings.allow_network === true)), Props.parse(code, Link.Bench.yuiKeys()));
+        var decl = Props.parse(code, Link.Bench.yuiKeys());
+        var problems = Props.guard(Safety.check(code, targetWidget.networkAllowedFor(code, decl)), decl);
         refusedProblems = problems;
 
         if (problems.length > 0) {
@@ -426,7 +436,6 @@ NVG.View {
             // @setting / @keep (props.js): the widget's settings given to the preview (kept values are
             // not: the preview starts from the defaults); declarations that do not take effect are
             // listed in Problems as notes (they do not stop it).
-            var decl = Props.parse(code, Link.Bench.yuiKeys());
             Props.apply(preview, decl.settings, Props.carry(settings.prop_settings, decl.settings));
             // Yui's values too (read only, so the preview shows them as the widget will).
             previewYuis = decl.yuis;

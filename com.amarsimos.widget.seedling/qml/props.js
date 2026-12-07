@@ -371,8 +371,17 @@ function apply(item, decls, stored) {
 // A widget that reads Yui's data (@yui) may not go online, Network or not: what it knows of you must
 // not leave. Check it with allowNetwork false; this turns its "goes online" problems into refusals
 // that are not about Network (so nothing asks to allow it).
-function networkAllowed(decl, allowNetwork) {
-    return allowNetwork === true && decl.yuis.length === 0;
+function networkAllowed(decl, allowNetwork, hosts, allowedHosts) {
+    if (allowNetwork !== true || decl.yuis.length > 0)
+        return false;
+
+    hosts = hosts || [];
+    allowedHosts = allowedHosts || [];
+    for (var i = 0; i < hosts.length; i++)
+        if (allowedHosts.indexOf(hosts[i]) === -1)
+            return false;
+
+    return true;
 }
 
 function guard(problems, decl) {
