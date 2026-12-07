@@ -31,7 +31,8 @@ T.Widget {
     property var skillSlotsDialogInstance: null
     property var cardinalSystemDialogInstance: null
     // Shared with CardinalSystem.qml. settings.provider stores a provider id and
-    // settings.provider_settings[id] stores { model, custom_model, api_endpoint, api_key }.
+    // settings.provider_settings[id] stores { model, custom_model, api_endpoint }; the access key is in
+    // the Local Vault (providerSettingsWithKeys / saveProviderSettings), never in the settings.
     // format: "openai" (Chat Completions), "gemini" (generateContent), "anthropic" (Messages);
     // keyOptional: the server needs no access key.
     readonly property var providers: [{
@@ -128,7 +129,7 @@ T.Widget {
     // Controller of the reply being generated (see requestCompletion), used by stopReply().
     property var currentRequest: null
     property int chatSession: 0
-    // How many messages are kept in settings.chat_history across restarts.
+    // How many messages are kept across restarts (saveHistory, in the Local Vault).
     // Yui's Heart window: chat messages shown again after a restart, Auto Memory (Yui writes her
     // memories herself), the heart core's size and how many daily backups are kept.
     // The small tools (Skill Slots) are set aside for now (Yui.TOOLS_ENABLED).
@@ -414,9 +415,196 @@ T.Widget {
 
     function activeConfig() {
         var provider = providers[providerIndexOf(widget.settings.provider)];
-        var allSaved = widget.settings.provider_settings || {
+        vaultRefresh("provider_keys");
+        return providerConfig(provider, providerSettingsWithKeys()[provider.id]);
+    }
+
+    // ---------------------------------------------------------------- Local Vault
+    // What must stay on this computer. SAO Utils copies a widget's settings into presets ("My Widgets")
+    // and shared configurations, so sharing Yui shared the access keys and the last chat with her.
+    // They are kept in the database instead (table vault(name, value as JSON)), which is not part of
+    // the widget: "provider_keys" {provider id: key}, the same for every MHCP-YUI widget on this
+    // computer, and "chat_history:<slot>" (saveHistory), one per widget (chatVaultName).
+    property var vaultCache: ({
+    })
+
+    // Where this widget's chat is kept: settings.vault_slot is a random name made once. A preset
+    // carries the name, never the chat (on another computer the vault has nothing under it).
+    function chatVaultName() {
+        if (!widget.settings.vault_slot) {
+            var slot = "";
+            try {
+                slot = String(NVG.Utils.createUuid());
+            } catch (e) {
+            }
+            widget.settings.vault_slot = slot || (Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e+09).toString(36));
+        }
+        return "chat_history:" + widget.settings.vault_slot;
+    }
+
+    // Another MHCP-YUI widget may have written an entry since it was read (the access keys, changed
+    // in its Cardinal System): takes it from the database again.
+    function vaultRefresh(name) {
+        if (!database)
+            return ;
+
+        try {
+            var text = null;
+            database.readTransaction(function(tx) {
+                var rows = tx.executeSql("SELECT value FROM vault WHERE name = ?", [name]).rows;
+                if (rows.length > 0)
+                    text = rows.item(0).value;
+
+            });
+            if (text === null || text === JSON.stringify(vaultCache[name]))
+                return ;
+
+            var copy = {
+            };
+            for (var key in vaultCache)
+                copy[key] = vaultCache[key];
+            copy[name] = JSON.parse(text);
+            vaultCache = copy;
+        } catch (e) {
+            console.log("vault: " + name + " not read again:", e);
+        }
+    }
+
+    function vaultRead(name, fallback) {
+        return vaultCache.hasOwnProperty(name) ? vaultCache[name] : fallback;
+    }
+
+    // Returns false when it could not be written to the database (the value is still used until
+    // SAO Utils closes).
+    function vaultWrite(name, value) {
+        var copy = {
         };
-        return providerConfig(provider, allSaved[provider.id]);
+        for (var key in vaultCache)
+            copy[key] = vaultCache[key];
+        copy[name] = value;
+        vaultCache = copy;
+        if (!database)
+            return false;
+
+        try {
+            database.transaction(function(tx) {
+                tx.executeSql("INSERT OR REPLACE INTO vault(name, value) VALUES(?, ?)", [name, JSON.stringify(value)]);
+            });
+            return true;
+        } catch (e) {
+            diag("vault: " + name + " not written: " + e);
+            return false;
+        }
+    }
+
+    // ---------------------------------------------------------------- Private values
+    // Personal data and traces of use, per widget, in the Local Vault ("<name>:<slot>", the slot of
+    // chatVaultName) instead of the settings: what the user told Yui (birthday, the day they met),
+    // paths of this computer (backups, es.exe), and what she noted of their days (last chat, Boss Raids,
+    // the Col Ledger, how they answer her care, follow-ups). The settings are used without a database.
+    readonly property var privateNames: ["player_birthday", "meeting_day", "bond_celebrated", "heart_backup_path", "heart_backup_day", "es_path", "raid_log", "raid_end", "col_ledger", "care_today", "care_score", "care_hours", "last_active", "last_rest_care", "last_night_care", "followup_stages", "chat_hooks_used", "report_week", "yui_heart", "yui_heart_entries"]
+    // The vault is read and private values are written to it (loadVault).
+    property bool vaultReady: false
+
+    function privateKey(name) {
+        return name + ":" + widget.settings.vault_slot;
+    }
+
+    // A private value (undefined when none, like an unset setting): the vault's, else what is still in
+    // the settings (before loadVault, without a database, or when writing it to the vault failed).
+    function privateValue(name, fallback) {
+        var key = privateKey(name);
+        var value = vaultCache.hasOwnProperty(key) ? vaultCache[key] : widget.settings[name];
+        return value === undefined || value === null ? fallback : value;
+    }
+
+    function setPrivate(name, value) {
+        if (!vaultReady || !vaultWrite(privateKey(name), value === undefined ? null : value))
+            widget.settings[name] = value;
+
+    }
+
+    // Reads the vault (once the database is open), then moves what an older version, or a preset, left
+    // in the settings into it: the keys (one the vault already has for a server stays), the chat and
+    // the private values (the settings' wins: one is only there when the vault could not be written).
+    function loadVault() {
+        chatVaultName();
+        var read = {
+        };
+        database.readTransaction(function(tx) {
+            var rows = tx.executeSql("SELECT name, value FROM vault").rows;
+            for (var i = 0; i < rows.length; i++) {
+                try {
+                    read[rows.item(i).name] = JSON.parse(rows.item(i).value);
+                } catch (e) {
+                    console.log("vault: unreadable entry", rows.item(i).name);
+                }
+            }
+        });
+        vaultCache = read;
+        var parts = Yui.splitProviderKeys(widget.settings.provider_settings || {
+        });
+        var inSettings = false;
+        for (var id in parts.keys)
+            if (parts.keys[id])
+                inSettings = true;
+
+        if (inSettings && vaultWrite("provider_keys", Yui.adoptProviderKeys(vaultRead("provider_keys", {
+        }), parts.keys))) {
+            widget.settings.provider_settings = parts.settings;
+            console.log("vault: access keys moved out of the widget settings");
+        }
+        // The single key of version 0.0.2 (migrateSettings has already copied it).
+        if (widget.settings.api_key !== undefined)
+            widget.settings.api_key = undefined;
+
+        var chat = widget.settings.chat_history;
+        if (chat && chat.messages && chat.messages.length > 0) {
+            var kept = vaultRead(chatVaultName(), null);
+            if ((kept && kept.messages && kept.messages.length > 0) || vaultWrite(chatVaultName(), chat))
+                widget.settings.chat_history = undefined;
+
+        } else if (chat !== undefined) {
+            widget.settings.chat_history = undefined;
+        }
+        var moved = [];
+        privateNames.forEach(function(name) {
+            var value = widget.settings[name];
+            if (value === undefined || value === null)
+                return ;
+
+            if (vaultWrite(privateKey(name), value)) {
+                widget.settings[name] = undefined;
+                moved.push(name);
+            }
+        });
+        if (moved.length > 0)
+            console.log("vault: moved out of the widget settings:", moved.join(", "));
+
+        vaultReady = true;
+    }
+
+    // The saved provider settings with their access keys (a copy).
+    function providerSettingsWithKeys() {
+        return Yui.joinProviderKeys(widget.settings.provider_settings || {
+        }, vaultRead("provider_keys", {
+        }));
+    }
+
+    // Saves provider settings that carry access keys (Cardinal System, Seedling's connection): the
+    // keys of the servers named go to the vault, the rest to the settings. Without a database the keys
+    // stay in the settings, as before the vault.
+    function saveProviderSettings(all) {
+        var parts = Yui.splitProviderKeys(all);
+        var keys = {
+        };
+        var known = vaultRead("provider_keys", {
+        });
+        for (var id in known)
+            keys[id] = known[id];
+        for (var changed in parts.keys)
+            keys[changed] = parts.keys[changed];
+        widget.settings.provider_settings = vaultWrite("provider_keys", keys) ? parts.settings : all;
     }
 
     // Convert the single-provider settings of version 0.0.2 (api_endpoint, api_key, model index).
@@ -571,7 +759,7 @@ T.Widget {
     }
 
     function systemExtras(title, query, mode) {
-        return (mode === "text" ? "" : Yui.featureInstructions(title, Yui.coreMemories(heartCache), allowedActions(), mode)) + Yui.bondFacts(title, widget.settings.player_birthday, widget.settings.meeting_day) + Yui.recallContext(title, recall(query)) + notesExtras(title, query) + Yui.traitContext(characterTraits()) + logRecallExtras(title, query) + nowExtras(title);
+        return (mode === "text" ? "" : Yui.featureInstructions(title, Yui.coreMemories(heartCache), allowedActions(), mode)) + Yui.bondFacts(title, privateValue("player_birthday"), privateValue("meeting_day")) + Yui.recallContext(title, recall(query)) + notesExtras(title, query) + Yui.traitContext(characterTraits()) + logRecallExtras(title, query) + nowExtras(title);
     }
 
     // Character Traits (Cardinal System, Personality): 0 less, 1 as the personality says, 2 more.
@@ -654,8 +842,8 @@ T.Widget {
         if (widget.settings.weather_report === false || !weatherSource.configuration)
             return "";
 
-        var text = weatherSource.value && weatherSource.value.status === 1 ? weatherText.result : "";
-        var temperature = temperatureSource.configuration && temperatureSource.value && temperatureSource.value.status === 1 ? temperatureText.result + (temperatureSource.suffix || temperatureText.unit || "") : "";
+        var text = weatherSource.value && weatherSource.value.status === 1 ? Yui.outsideText(weatherText.result, 60) : "";
+        var temperature = temperatureSource.configuration && temperatureSource.value && temperatureSource.value.status === 1 ? Yui.outsideText(temperatureText.result + (temperatureSource.suffix || temperatureText.unit || ""), 20) : "";
         return [text, temperature].filter(function(part) {
             return part;
         }).join("，");
@@ -700,15 +888,16 @@ T.Widget {
                 return undefined;
             }
         };
-        var title = String(read("title") || "").trim();
+        // Named by whatever plays (a web page's video too), so cleaned before the AI reads them.
+        var title = Yui.outsideText(read("title"), 120);
         if (!title)
             return null;
 
         var state = read("state");
         return {
             "title": title,
-            "artist": String(read("artist") || "").trim(),
-            "player": String(read("player") || "").trim(),
+            "artist": Yui.outsideText(read("artist"), 80),
+            "player": Yui.outsideText(read("player"), 40),
             "playing": state === undefined ? undefined : Number(state) === 2,
             "state": state
         };
@@ -721,8 +910,10 @@ T.Widget {
 
     function mediaExtras() {
         widget.mediaNote = "";
-        if (widget.settings.now_playing === false)
+        if (widget.settings.now_playing === false) {
+            widget.mediaSentTrack = "";
             return null;
+        }
 
         var info = mediaInfo();
         // A new track (or the first one sent) is also said beside the latest message: small models
@@ -948,12 +1139,12 @@ T.Widget {
             })[0] || null;
             asks = asks.concat(Yui.moodAsks(title, !!mood, recent));
         }
-        var days = Yui.bondDays(title, widget.settings.player_birthday, widget.settings.meeting_day, today);
-        if (days.length > 0 && widget.settings.bond_celebrated !== today) {
+        var days = Yui.bondDays(title, privateValue("player_birthday"), privateValue("meeting_day"), today);
+        if (days.length > 0 && privateValue("bond_celebrated") !== today) {
             asks.push("请在这次回复里用结衣的方式真诚地祝贺（只在今天第一次说话时提一次）。");
             bondPending = today;
         }
-        var lastChat = widget.settings.last_active || 0;
+        var lastChat = privateValue("last_active") || 0;
         // Answering the user's message: last_active is that message; the chat before it counts.
         if (now - lastChat < 60000)
             lastChat = chatBefore;
@@ -1132,7 +1323,7 @@ T.Widget {
             };
         }
         // Say Again: asked to answer differently, gemma changed the song too, so the track is said again.
-        if (!raw && regenerate && !widget.mediaNote && widget.mediaSentTrack)
+        if (!raw && regenerate && !widget.mediaNote && widget.mediaSentTrack && widget.settings.now_playing !== false)
             widget.mediaNote = Yui.mediaChangeNote(mediaInfo());
 
         if (!raw && widget.mediaNote && messages.length > 0 && messages[messages.length - 1].role === "user") {
@@ -1305,7 +1496,7 @@ T.Widget {
                 } else if (tools.length > 0 && http.status >= 400 && http.status < 500 && /tool|function/i.test(http.responseText || "")) {
                     // The server (or model) does not take tools: the same request with tags, and tags for
                     // this server for the rest of the session.
-                    diag("tools rejected by " + config.endpoint + " (" + http.status + "), sending with tags instead");
+                    diag("tools rejected by " + Yui.maskedEndpoint(config.endpoint) + " (" + http.status + "), sending with tags instead");
                     toolsRejected[config.endpoint] = true;
                     done = true;
                     timer.stop();
@@ -1569,7 +1760,7 @@ T.Widget {
         timer.start();
     }
 
-    // Keep the last maxSavedMessages finished messages in settings so the chat survives restarts.
+    // Keep the last maxSavedMessages finished messages so the chat survives restarts.
     function saveHistory() {
         var start = Math.max(0, chatModel.count - maxSavedMessages);
         var messages = [];
@@ -1584,15 +1775,23 @@ T.Widget {
             });
 
         }
-        widget.settings.chat_history = {
+        var history = {
             "messages": messages,
             "history_start": Math.max(0, widget.historyStart - start)
         };
+        // In the Local Vault, not the settings (a preset would carry the chat); the settings only
+        // without a database.
+        if (!vaultWrite(chatVaultName(), history))
+            widget.settings.chat_history = history;
+
     }
 
     // Returns false when there is nothing to restore.
     function restoreHistory() {
-        var saved = widget.settings.chat_history;
+        var saved = vaultRead(chatVaultName(), null);
+        if (!saved || !saved.messages || saved.messages.length === 0)
+            saved = widget.settings.chat_history;
+
         if (!saved || !saved.messages || saved.messages.length === 0)
             return false;
 
@@ -1615,7 +1814,9 @@ T.Widget {
     }
 
     // Show a "..." placeholder and replace it in place once the reply arrives.
-    function startReply(messages, notifyTitle) {
+    // unprompted: Yui speaks on her own (yuiSpeaks: a greeting, Spontaneous Talk, a care moment), maybe
+    // with nobody at the computer: such a reply grows no widget and closes no program without asking.
+    function startReply(messages, notifyTitle, unprompted) {
         var session = widget.chatSession;
         var index = chatModel.count;
         chatModel.append({
@@ -1644,6 +1845,10 @@ T.Widget {
                 // Apply and strip the control tags (expression, memories, navigation), then the tool calls.
                 var reply = Yui.parseReply(text, widget.settings.kill_protected, replyOptions());
                 applyToolCalls(reply, toolCalls);
+                if (unprompted && reply.seedling) {
+                    diag("seedling: asked for in a reply nobody prompted, not started");
+                    reply.seedling = "";
+                }
                 if (reply.unknown.length > 0)
                     diag("tags not understood (hidden): " + reply.unknown.join(" "));
 
@@ -1688,7 +1893,7 @@ T.Widget {
                 }
                 // Bond: today's celebration was asked for in this request, so it is done.
                 if (widget.bondPending) {
-                    widget.settings.bond_celebrated = widget.bondPending;
+                    setPrivate("bond_celebrated", widget.bondPending);
                     widget.bondPending = "";
                 }
                 if (reply.mood && featureEnabled("daily_mood")) {
@@ -1792,7 +1997,7 @@ T.Widget {
             }
 
             if (action)
-                Qt.callLater(confirmAction, index);
+                Qt.callLater(confirmAction, index, unprompted === true);
 
         };
         var streamed = function(partial) {
@@ -1868,14 +2073,14 @@ T.Widget {
             "content": instruction
         });
         lastProactive = Date.now();
-        startReply(messages, notifyTitle);
+        startReply(messages, notifyTitle, true);
         return true;
     }
 
     // On startup with a saved conversation (Login Greeting): good morning on the first morning of a day,
     // "long time no see" after days away, else a welcome back after a while (Yui.greetingKind).
     function welcomeBack() {
-        var lastActive = widget.settings.last_active || 0;
+        var lastActive = privateValue("last_active") || 0;
         var now = Date.now();
         var kind = Yui.greetingKind(lastActive, now);
         if (!featureEnabled("greet_on_start") || kind === "")
@@ -1896,10 +2101,15 @@ T.Widget {
         return spoke;
     }
 
-    function sendMessage(text) {
+    // The longest message sent to the AI.
+    readonly property int maxMessageLength: 8000
+
+    // picked: a Quick Reply was clicked. Its text is the model's, so it is only ever sent as a
+    // message, never taken as a command or a System Call.
+    function sendMessage(text, picked) {
         // Commands typed in the input field ("/console"): done here, never sent to the AI (also while
         // Yui is occupied).
-        if (runInputCommand(text))
+        if (!picked && runInputCommand(text))
             return true;
 
         // A reply on its way, or a widget growing: not sent (the text stays in the input field).
@@ -1910,7 +2120,7 @@ T.Widget {
         awaken();
         careHeard(text, Date.now());
         // "System Call, ..." easter egg: answered locally, then part of the conversation like any turn.
-        var call = Yui.systemCall(text, userTitle(), {
+        var call = picked ? null : Yui.systemCall(text, userTitle(), {
             "cpu": readData(cpuLoad),
             "gpu": readData(gpuLoad),
             "ram": readData(ramUsage)
@@ -1927,10 +2137,18 @@ T.Widget {
             });
             return true;
         }
-        chatBefore = widget.settings.last_active || 0;
-        widget.settings.last_active = Date.now();
+        chatBefore = privateValue("last_active") || 0;
+        setPrivate("last_active", Date.now());
+        // A pasted book is not sent whole (it would be paid for with every later request, too).
+        var cutShort = text.length > maxMessageLength;
+        if (cutShort)
+            text = text.slice(0, maxMessageLength);
+
         appendMessage("user", text, false);
         var history = buildHistory();
+        if (cutShort)
+            appendMessage("system", qsTr("That message was very long: only its first %1 characters were sent.").arg(maxMessageLength), false, true);
+
         // A follow-up due: she may bring it up in this reply (only in the request), and it counts as said.
         var due = followupsDueNow(Date.now());
         if (due && history.length > 0 && history[history.length - 1].role === "user") {
@@ -1975,8 +2193,21 @@ T.Widget {
     // Ask before opening the link / search the AI offered, in SAO Utils' system message box.
     // A modal messageBox shows OK / Cancel and returns a Promise; this is how NERvGear itself asks
     // "Are you sure to execute this action?" before actions. Falls back to a plain dialog.
-    function confirmAction(index) {
-        var action = JSON.parse(chatModel.get(index).action);
+    // mustAsk: the whitelist does not apply (a reply nobody prompted, see startReply).
+    function confirmAction(index, mustAsk) {
+        var session = widget.chatSession;
+        // The action as asked: the answer counts only for this one, still waiting in this chat (the
+        // chat may be cleared, or the action answered elsewhere, while the box is open).
+        var asked = chatModel.get(index).action;
+        var stillAsked = function() {
+            var item = session === widget.chatSession && index < chatModel.count ? chatModel.get(index) : null;
+            if (item && item.action === asked && item.actionState === "pending")
+                return true;
+
+            diag("confirmation answered for an action no longer waiting, nothing done");
+            return false;
+        };
+        var action = JSON.parse(asked);
         var questions = {
             "open": qsTr("Yui will open this page:"),
             "search": qsTr("Yui will search for:"),
@@ -1985,12 +2216,17 @@ T.Widget {
             "kill": qsTr("Yui will close this program:")
         };
         // Programs on the whitelist are closed without asking.
-        if (action.type === "kill" && Yui.processListHas(widget.settings.kill_whitelist, action.target)) {
+        if (!mustAsk && action.type === "kill" && Yui.processListHas(widget.settings.kill_whitelist, action.target)) {
             diag("confirm: kill \"" + action.target + "\" is on the whitelist, closing without asking");
             runAction(index);
             return ;
         }
         var question = (questions[action.type] || "") + "\n" + action.target;
+        // A long address, or one with a name before an "@": the site it really leads to, on its own line.
+        var host = action.type === "open" ? Yui.urlHost(action.url) : "";
+        if (host && (String(action.url).length > 60 || /^https?:\/\/[^\/?#]*@/i.test(action.url)))
+            question += "\n→ " + host;
+
         diag("confirm: " + action.type + " \"" + action.target + "\" -> messageBox");
         try {
             // Closing a program is titled "Alert": SAO Utils then plays the system alert sound.
@@ -2003,13 +2239,18 @@ T.Widget {
                 // OK resolves; Cancel may reject or resolve with a false / Rejected (0) result.
                 answer.then(function(result) {
                     diag("messageBox resolved, result=" + JSON.stringify(result));
+                    if (!stillAsked())
+                        return ;
+
                     if (result === false || result === 0)
                         cancelAction(index);
                     else
                         runAction(index);
                 }, function(reason) {
                     diag("messageBox rejected (" + reason + ")");
-                    cancelAction(index);
+                    if (stillAsked())
+                        cancelAction(index);
+
                 });
                 return ;
             }
@@ -2083,7 +2324,7 @@ T.Widget {
     // with their line breaks (the system prompt is the personality followed by the feature
     // instructions, heart core, time and recalled memories).
     function logRequest(config, data, systemPrompt, messages) {
-        diag("→ request: " + config.provider.title + " · " + (config.model || "?") + " · " + messages.length + " messages · " + config.endpoint);
+        diag("→ request: " + config.provider.title + " · " + (config.model || "?") + " · " + messages.length + " messages · " + Yui.maskedEndpoint(config.endpoint));
         if (!logRequests)
             return ;
 
@@ -2160,7 +2401,11 @@ T.Widget {
 
     function diag(message) {
         var line = Qt.formatTime(new Date(), "hh:mm:ss.zzz") + "  " + message;
-        console.log("[diag]", message);
+        // SAO Utils' own log (a file, and what a crash report carries) gets the lines only while Log
+        // Requests is on: they name what was searched, opened and played.
+        if (logRequests)
+            console.log("[diag]", message);
+
         diagLog = diagLog.concat([line]).slice(-200);
         diagTotal++;
     }
@@ -2231,6 +2476,10 @@ T.Widget {
     // cancelled, blocked, disabled, failed)}. Memories, moods, reminders and notes are not kept here:
     // they have pages of their own.
     property int operationRevision: 0
+    // What System Console reads (ConsoleOperations, ConsoleMemories) in place of the settings, so the
+    // list and Through Yui's Eyes can move to the Local Vault without touching those pages again.
+    readonly property var operationLog: widget.settings.operation_log || []
+    readonly property var heartPortrait: widget.settings.heart_portrait || null
 
     function logOperation(kind, target, result) {
         var list = (widget.settings.operation_log || []).slice(0, 49);
@@ -2251,7 +2500,12 @@ T.Widget {
 
     // Open the link / search the AI offered, after the user confirmed it.
     function runAction(index) {
-        var item = chatModel.get(index);
+        var item = index >= 0 && index < chatModel.count ? chatModel.get(index) : null;
+        // Once only: two confirmations can be open for one action (asked again from the bubble).
+        if (!item || item.actionState !== "pending") {
+            diag("action not waiting any more, not run");
+            return ;
+        }
         try {
             var action = JSON.parse(item.action);
             if (action.type === "open" || action.type === "search") {
@@ -2352,7 +2606,7 @@ T.Widget {
         var localFile = function(url) {
             return String(NVG.Url.toLocalFile(url)).replace(/\//g, "\\");
         };
-        var esSetting = String(widget.settings.es_path || "").replace(/"/g, "").trim();
+        var esSetting = String(privateValue("es_path") || "").replace(/"/g, "").trim();
         diag("es.exe path setting: " + (esSetting ? "\"" + esSetting + "\"" : "(empty, find.bat looks in PATH and the usual install folders)"));
         var command = Yui.actionCommand(action, localFile(resultUrl), esSetting, localFile(statusUrl), localFile(Qt.resolvedUrl("../scripts/find.bat")));
         // command() has been seen to return false although the command ran, so its return value is
@@ -2381,11 +2635,25 @@ T.Widget {
                     return reportFind(action, status, [], esSetting);
 
                 readUrl(resultUrl, function(results) {
+                    // The paths found are shown in the chat; the file is emptied, not left in the
+                    // package folder until the next search.
+                    blankFile(resultUrl);
                     reportFind(action, status, Yui.parseSearchResults(results), esSetting);
                 }, true);
             }, true);
         });
         timer.start();
+    }
+
+    // Overwrites a file of the package with a blank (QML cannot delete one).
+    function blankFile(url) {
+        try {
+            var put = new XMLHttpRequest();
+            put.open("PUT", String(url));
+            put.send(" ");
+        } catch (e) {
+            diag("could not empty " + url + ": " + e);
+        }
     }
 
     // Yui's message for a finished <<find:>>; a found es.exe is saved to the Option setting.
@@ -2394,7 +2662,7 @@ T.Widget {
         var download = "https://www.voidtools.com/downloads/";
         var found = "";
         if (status && status.es && !esSetting && status.code !== "missing") {
-            widget.settings.es_path = status.es;
+            setPrivate("es_path", status.es);
             widget.settingsRevision++;
             found = "\n" + qsTr("(Yui found es.exe by herself: %1, and filled it into \"System Authority\" for you)").arg(status.es);
             diag("es.exe found and saved: " + status.es);
@@ -2482,8 +2750,24 @@ T.Widget {
     }
 
     // Periodic checks (every 30 s): system status reports and proactive care.
+    property double lastTick: 0
+    property double backupTried: Date.now()
+
     function tick() {
         var now = Date.now();
+        // No tick for minutes: the computer slept (or SAO Utils stood still). The time awake starts
+        // over, as after standby; it counted the hours asleep as hours at the computer.
+        if (lastTick > 0 && now - lastTick > 5 * 60000) {
+            diag("no tick for " + Math.round((now - lastTick) / 60000) + " min (asleep?): the time awake starts over");
+            sessionStart = now;
+        }
+        lastTick = now;
+        // The daily backup also when SAO Utils stays open over midnight (it was only made at start);
+        // asked at most once an hour, backupHeart does nothing when today's is written.
+        if (now - backupTried > 3600000) {
+            backupTried = now;
+            backupHeart();
+        }
         checkSystemStatus(now);
         careTick(now, false);
     }
@@ -2499,6 +2783,8 @@ T.Widget {
             database.transaction(function(tx) {
                 tx.executeSql("CREATE TABLE IF NOT EXISTS memories(id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT NOT NULL, created INTEGER)");
                 tx.executeSql("CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, author TEXT, message TEXT, created INTEGER)");
+                // Local Vault: access keys and the saved chat (see vaultRead).
+                tx.executeSql("CREATE TABLE IF NOT EXISTS vault(name TEXT PRIMARY KEY, value TEXT)");
             // Mental Record: one mood a day (day "yyyy-MM-dd", score 1–5).
             tx.executeSql("CREATE TABLE IF NOT EXISTS moods(day TEXT PRIMARY KEY, score INTEGER, note TEXT, created INTEGER)");
             // Skill Slots: Alarm reminders (due in ms; daily ones move on a day when they ring) and
@@ -2529,20 +2815,26 @@ T.Widget {
             });
 
             // First start with the database: move the memories kept in settings (1.0.0) into it.
-            // settings.yui_heart is left in place as a backup.
+            // The old copy (yui_heart, a private value since 1.2.0) is left in place as a backup.
             var count = 0;
             database.readTransaction(function(tx) {
                 count = tx.executeSql("SELECT COUNT(*) AS n FROM memories").rows.item(0).n;
             });
-            if (count === 0 && (widget.settings.yui_heart || []).length > 0 && !widget.settings.heart_migrated)
-                setHeartEntries(widget.settings.yui_heart);
+            if (count === 0 && (privateValue("yui_heart") || []).length > 0 && !widget.settings.heart_migrated)
+                setHeartEntries(privateValue("yui_heart"));
 
             widget.settings.heart_migrated = true;
             loadHeart();
+            try {
+                loadVault();
+            } catch (ve) {
+                // The keys and the chat stay where they were (the settings) and are still used.
+                console.log("Local Vault unavailable:", ve);
+            }
         } catch (e) {
             console.log("Yui's Heart database unavailable, using settings:", e);
             database = null;
-            heartCache = Yui.copyEntries(widget.settings.yui_heart_entries || []);
+            heartCache = Yui.copyEntries(privateValue("yui_heart_entries") || []);
         }
     }
 
@@ -2571,7 +2863,7 @@ T.Widget {
     // ones deleted. Without the database the entries are kept in settings.
     function saveHeart(entries) {
         if (!database) {
-            widget.settings.yui_heart_entries = Yui.copyEntries(entries);
+            setPrivate("yui_heart_entries", Yui.copyEntries(entries));
             heartCache = Yui.copyEntries(entries);
             return ;
         }
@@ -2778,13 +3070,22 @@ T.Widget {
             }
             diag("forgot everything, backup " + path);
             saveHeart([]);
+            // What was written from the memories goes too: Through Yui's Eyes, and the copies older
+            // versions left in the settings.
+            widget.settings.heart_portrait = false;
+            if (privateValue("yui_heart"))
+                setPrivate("yui_heart", []);
+
+            if (privateValue("yui_heart_entries"))
+                setPrivate("yui_heart_entries", []);
+
             onDone(qsTr("All memories were deleted. Backup: %1").arg(path));
         });
     }
 
     // The folder of the backups and exports.
     function openHeartFolder() {
-        var folder = widget.settings.heart_backup_path ? String(widget.settings.heart_backup_path).replace(/\\[^\\]*$/, "") : heartFolders()[0].replace(/\//g, "\\");
+        var folder = privateValue("heart_backup_path") ? String(privateValue("heart_backup_path")).replace(/\\[^\\]*$/, "") : heartFolders()[0].replace(/\//g, "\\");
         var started = NVG.SystemCall.execute("explorer.exe", "\"" + folder + "\"");
         diag("execute(explorer.exe \"" + folder + "\") -> " + started);
     }
@@ -2806,7 +3107,7 @@ T.Widget {
         var forgotten = [];
         // Pinned memories a <<forget:>> named: kept (only the user deletes those), and said so.
         var keptPinned = [];
-        reply.forgets.forEach(function(text) {
+        reply.forgets.slice(0, Yui.MAX_MEMORY_TAGS).forEach(function(text) {
             var result = Yui.forgetMemory(entries, text);
             entries = result.entries;
             forgotten = forgotten.concat(result.removed.map(function(entry) {
@@ -2819,12 +3120,13 @@ T.Widget {
         });
         var now = Date.now();
         // Relative days become dates, and a bare date or time is not kept (Yui.datedMemory).
+        // One line each, capped in length and number (Yui.memoryText): a reply cannot fill the heart.
         var dated = function(texts) {
             return texts.map(function(text) {
-                return Yui.datedMemory(text, now, languageCode);
+                return Yui.datedMemory(Yui.memoryText(text), now, languageCode);
             }).filter(function(text) {
                 return text !== "";
-            });
+            }).slice(0, Yui.MAX_MEMORY_TAGS);
         };
         reply.cores = dated(reply.cores);
         reply.memories = dated(reply.memories);
@@ -2894,12 +3196,12 @@ T.Widget {
         return fragments;
     }
 
-    // SAO Utils exports / imports widget data (e.g. "My Widgets"); the settings travel on their own,
-    // Yui's Heart lives in the database, so it is carried here.
+    // SAO Utils exports / imports widget data (e.g. "My Widgets"); the settings travel on their own.
+    // Nothing of Yui's Heart is exported: a preset is made to be shared, and it carried every memory
+    // of the user with it. The memories stay in the database of this computer; moving them is done
+    // with Export / Import in Yui's Heart. importData still reads what older presets carry.
     function exportData() {
         return {
-            "yui_heart": heartEntries(),
-            "yui_heart_entries": Yui.copyEntries(heartCache)
         };
     }
 
@@ -3037,15 +3339,15 @@ T.Widget {
     // backupDays days are kept and older ones are overwritten.
     function backupHeart() {
         var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-        if (widget.settings.heart_backup_day === day || heartCache.length === 0)
+        if (privateValue("heart_backup_day") === day || heartCache.length === 0)
             return ;
 
         writeHeartFile("heart-backup-" + (day % backupDays + 1) + ".json", heartDocument(false), function(path) {
             if (!path)
                 return ;
 
-            widget.settings.heart_backup_day = day;
-            widget.settings.heart_backup_path = path;
+            setPrivate("heart_backup_day", day);
+            setPrivate("heart_backup_path", path);
             widget.settingsRevision++;
             removeOldBackups();
         });
@@ -3323,16 +3625,16 @@ T.Widget {
 
     // Col Ledger (System Authority): the tokens of this month's replies; past the Monthly Budget (in
     // thousands of tokens, 0: none) Yui says so, once a month.
-    readonly property var colLedger: widget.settings.col_ledger || null
+    readonly property var colLedger: privateValue("col_ledger") || null
 
     function recordUsage(usage) {
-        var ledger = Yui.addToLedger(widget.settings.col_ledger, usage, Date.now());
+        var ledger = Yui.addToLedger(privateValue("col_ledger"), usage, Date.now());
         var budget = (widget.settings.col_budget || 0) * 1000;
         var over = budget > 0 && ledger.input + ledger.output > budget && !ledger.warned;
         if (over)
             ledger.warned = true;
 
-        widget.settings.col_ledger = ledger;
+        setPrivate("col_ledger", ledger);
         diag("col ledger: +" + (usage.input || 0) + " / +" + (usage.output || 0) + " tokens, this month " + (ledger.input + ledger.output));
         if (over)
             statusWarning(qsTr("Warning! This month's Col is over budget… %1k tokens used in all. %2, maybe use them a little more sparingly? (・_・;)").arg(Math.round((ledger.input + ledger.output) / 1000)).arg(userTitle()));
@@ -3522,7 +3824,7 @@ T.Widget {
             return null;
 
         if (name === "companion_days") {
-            var met = Date.parse(widget.settings.meeting_day || "");
+            var met = Date.parse(privateValue("meeting_day") || "");
             var days = isNaN(met) ? 0 : Math.max(0, Math.floor((Date.now() - met) / 86400000)) + 1;
             // As a bar: the way to the next anniversary.
             return {
@@ -3537,7 +3839,7 @@ T.Widget {
             };
         }
         if (name === "col_ledger") {
-            var ledger = Yui.addToLedger(widget.settings.col_ledger, {}, Date.now());
+            var ledger = Yui.addToLedger(privateValue("col_ledger"), {}, Date.now());
             return {
                 "current": Math.round((ledger.input + ledger.output) / 1000),
                 // Without a Monthly Budget the bar is simply full.
@@ -3622,7 +3924,7 @@ T.Widget {
     // Starts a Boss Raid of minutes; fromMenu: say it (when Yui starts it from a reply, she says it).
     function startRaid(minutes, fromMenu) {
         raidEnd = Date.now() + minutes * 60000;
-        widget.settings.raid_end = raidEnd;
+        setPrivate("raid_end", raidEnd);
         raidActive = true;
         resting = false;
         if (widget.settings.raid_banner !== false)
@@ -3646,7 +3948,7 @@ T.Widget {
 
         raidActive = false;
         resting = false;
-        widget.settings.raid_end = 0;
+        setPrivate("raid_end", 0);
         diag("boss raid: ended early");
     }
 
@@ -3655,10 +3957,10 @@ T.Widget {
         if (minutes <= 0)
             return ;
 
-        widget.settings.raid_log = (widget.settings.raid_log || []).concat([{
+        setPrivate("raid_log", (privateValue("raid_log") || []).concat([{
             "end": Date.now(),
             "minutes": minutes
-        }]).slice(-100);
+        }]).slice(-100));
     }
 
     // ---------------------------------------------------------------- Weekly Report
@@ -3686,17 +3988,17 @@ T.Widget {
         var now = Date.now();
         var from = new Date(now - 6 * 86400000);
         from.setHours(0, 0, 0, 0);
-        var raids = (widget.settings.raid_log || []).filter(function(raid) {
+        var raids = (privateValue("raid_log") || []).filter(function(raid) {
             return raid.end >= from.getTime();
         });
-        var ledger = Yui.addToLedger(widget.settings.col_ledger, {}, now);
+        var ledger = Yui.addToLedger(privateValue("col_ledger"), {}, now);
         var stats = {
             "from": Qt.formatDate(from, "yyyy-MM-dd"),
             "to": Qt.formatDate(new Date(now), "yyyy-MM-dd"),
             "messages": (readSql("counting the messages", "SELECT COUNT(*) AS n FROM messages WHERE author = 'user' AND created >= ?", [from.getTime()])[0] || {
                 "n": 0
             }).n,
-            "moods": moodsSince(7),
+            "moods": featureEnabled("daily_mood") ? moodsSince(7) : [],
             "raids": toolsEnabled ? {
                 "count": raids.length,
                 "minutes": raids.reduce(function(sum, raid) {
@@ -3722,7 +4024,7 @@ T.Widget {
                 return ;
             }
             var report = Yui.parseReply(text, [], {}).text;
-            widget.settings.report_week = stats.from;
+            setPrivate("report_week", stats.from);
             if (writeSql("saving the report", "INSERT INTO reports(week, text, created) VALUES(?, ?, ?)", [stats.from + " – " + stats.to, report, Date.now()]))
                 reportRevision++;
 
@@ -3742,7 +4044,7 @@ T.Widget {
             return false;
 
         var from = new Date(date.getTime() - 6 * 86400000);
-        return widget.settings.report_week !== Qt.formatDate(from, "yyyy-MM-dd");
+        return privateValue("report_week") !== Qt.formatDate(from, "yyyy-MM-dd");
     }
 
     // Boss Raid's banner (RaidBanner.qml), created on first use: the time left, then "Congratulations!".
@@ -3786,7 +4088,7 @@ T.Widget {
     function checkRaid(now) {
         if (raidActive && now >= raidEnd) {
             raidActive = false;
-            widget.settings.raid_end = 0;
+            setPrivate("raid_end", 0);
             resting = true;
             restEnd = now + restMinutes * 60000;
             logRaid(raidMinutes);
@@ -3983,7 +4285,7 @@ T.Widget {
             "state": settings.weather_report === false ? "off" : !weatherSet ? "missing" : weatherShown ? "linked" : "waiting",
             "detail": settings.weather_report === false ? qsTr("Weather Report is off") : !weatherSet ? qsTr("No weather source chosen (Mental Health Counseling, Perception)") : weatherShown || qsTr("Nothing read yet")
         });
-        var esPath = String(settings.es_path || "").replace(/"/g, "").trim();
+        var esPath = String(privateValue("es_path") || "").replace(/"/g, "").trim();
         list.push({
             "name": "Everything",
             "kind": "Tool",
@@ -4150,18 +4452,26 @@ T.Widget {
         seedlingJob = {
             "request": request
         };
-        bench.write(request, function(state) {
-            if (onProgress)
-                onProgress(state);
+        try {
+            bench.write(request, function(state) {
+                if (onProgress)
+                    onProgress(state);
 
-        }, function(kind, message, code, info) {
+            }, function(kind, message, code, info) {
+                seedlingJob = null;
+                var ok = kind === "done" || kind === "edited";
+                diag("seedling: " + kind + ", " + message);
+                logOperation("seedling", request, ok ? "done" : "failed");
+                // What Seedling made of the code (info), never read from the code here.
+                onDone(message, ok, kind, ok ? Yui.seedlingExtra(info, userTitle()) : "");
+            }, options);
+        } catch (e) {
+            // Seedling could not even start (a version that does not fit): Yui is free again.
             seedlingJob = null;
-            var ok = kind === "done" || kind === "edited";
-            diag("seedling: " + kind + ", " + message);
-            logOperation("seedling", request, ok ? "done" : "failed");
-            // What Seedling made of the code (info), never read from the code here.
-            onDone(message, ok, kind, ok ? Yui.seedlingExtra(info, userTitle()) : "");
-        }, options);
+            diag("seedling: write failed to start: " + e);
+            logOperation("seedling", request, "failed");
+            onDone("Seedling 出错了，没能开始写", false, "failed");
+        }
     }
 
     // Seedling was set up before Yui (its own Link settings) and Yui has no connection yet: she takes
@@ -4190,14 +4500,14 @@ T.Widget {
 
             var provider = index === -1 ? providers[providerIndexOf("custom")] : providers[index];
             var listed = provider.models.indexOf(own.model) !== -1;
-            var all = JSON.parse(JSON.stringify(widget.settings.provider_settings || {}));
+            var all = providerSettingsWithKeys();
             all[provider.id] = {
                 "model": listed ? own.model : "",
                 "custom_model": listed ? "" : own.model,
                 "api_endpoint": index === -1 ? own.endpoint : own.endpointSet,
                 "api_key": own.apiKey
             };
-            widget.settings.provider_settings = all;
+            saveProviderSettings(all);
             widget.settings.provider = provider.id;
             diag("seedling: Yui uses Seedling's connection (" + provider.id + ", " + own.model + ")");
             actionSay(qsTr("Seedling"), qsTr("Yui is now using the AI set up in Seedling (%1 · %2)~ To change it, just do so in Cardinal System.").arg(own.title).arg(own.model));
@@ -4510,7 +4820,7 @@ T.Widget {
     property double busySince: 0
 
     function weatherNow(now) {
-        var text = weatherSource.configuration && weatherSource.value && weatherSource.value.status === 1 ? String(weatherText.result || "") : "";
+        var text = weatherSource.configuration && weatherSource.value && weatherSource.value.status === 1 ? Yui.outsideText(weatherText.result, 60) : "";
         var temp = temperatureSource.configuration && temperatureSource.value && temperatureSource.value.status === 1 ? parseFloat(temperatureText.result) : NaN;
         return {
             "at": now,
@@ -4557,9 +4867,13 @@ T.Widget {
                 return ;
 
             var today = new Date(now);
-            var next = new Date(today.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+            // 29 February: the 28th in a year without one (as Yui.bondDays celebrates it).
+            var dayIn = function(year) {
+                return new Date(year, Number(m[1]) - 1, m[1] === "02" && m[2] === "29" && !Yui.leapYear(year) ? 28 : Number(m[2]));
+            };
+            var next = dayIn(today.getFullYear());
             if (next.getTime() < Yui.dayStart(now))
-                next.setFullYear(next.getFullYear() + 1);
+                next = dayIn(today.getFullYear() + 1);
 
             var days = Math.round((next.getTime() - Yui.dayStart(now)) / 86400000);
             if (days >= 1 && days <= 7)
@@ -4569,8 +4883,8 @@ T.Widget {
             });
 
         };
-        check(widget.settings.player_birthday, title + "的生日");
-        check(widget.settings.meeting_day, "和" + title + "相遇的纪念日");
+        check(privateValue("player_birthday"), title + "的生日");
+        check(privateValue("meeting_day"), "和" + title + "相遇的纪念日");
         return soon;
     }
 
@@ -4580,10 +4894,11 @@ T.Widget {
         var lastYear = new Date(now);
         lastYear.setFullYear(lastYear.getFullYear() - 1);
         var yearAgoDay = Yui.dayKey(lastYear.getTime());
-        var older = heartCache.filter(function(entry) {
+        // Recalled Memories 0 (Yui's Heart): no fragment is sent, so none is brought up here either.
+        var older = recallCount <= 0 ? [] : heartCache.filter(function(entry) {
             return entry.kind !== "core" && now - (entry.created || now) > 7 * 86400000;
         });
-        var yearAgo = heartCache.filter(function(entry) {
+        var yearAgo = recallCount <= 0 ? null : heartCache.filter(function(entry) {
             return entry.created && Yui.dayKey(entry.created) === yearAgoDay;
         })[0];
         var info = widget.settings.now_playing !== false && mediaLoaded ? mediaInfo() : null;
@@ -4606,17 +4921,17 @@ T.Widget {
             "bondSoon": bondSoon(now, title),
             "memory": older.length > 0 ? older[Math.floor(Math.random() * older.length)].text : "",
             "yearAgo": yearAgo ? yearAgo.text : "",
-            "chattedToday": Qt.formatDate(new Date(widget.settings.last_active || 0), "yyyy-MM-dd") === today,
+            "chattedToday": Qt.formatDate(new Date(privateValue("last_active") || 0), "yyyy-MM-dd") === today,
             // A tip (Yui.chatTip) at most every 3 days, and then only one time in four.
             "tip": now - (widget.settings.chat_tip_last || 0) >= 3 * 86400000 && Math.random() < 0.25 ? Yui.chatTip(widget.settings.chat_tip_index || 0, title) : ""
         }, title);
-        var used = widget.settings.chat_hooks_used && widget.settings.chat_hooks_used.day === today ? widget.settings.chat_hooks_used.keys : [];
+        var used = privateValue("chat_hooks_used") && privateValue("chat_hooks_used").day === today ? privateValue("chat_hooks_used").keys : [];
         var hook = Yui.pickChatHook(hooks, used, Math.random());
         if (hook)
-            widget.settings.chat_hooks_used = {
+            setPrivate("chat_hooks_used", {
             "day": today,
             "keys": used.concat([hook.key])
-        };
+        });
 
         if (hook && hook.key === "tip") {
             widget.settings.chat_tip_last = now;
@@ -4669,9 +4984,9 @@ T.Widget {
 
     // ---------------------------------------------------------------- Follow-ups
     // Memories about a day to come (Yui.followups): cheered on that day, asked about in the 7 days after.
-    // What was said is kept in settings.followup_stages {key: "cheered" | "asked" | "dismissed"}.
+    // What was said is kept in the private value followup_stages {key: "cheered" | "asked" | "dismissed"}.
     function followupList(now) {
-        return Yui.followups(heartCache, now || Date.now(), widget.settings.followup_stages || {});
+        return Yui.followups(heartCache, now || Date.now(), privateValue("followup_stages") || {});
     }
 
     function followupsDueNow(now) {
@@ -4683,7 +4998,7 @@ T.Widget {
 
     function setFollowupStage(items, stage) {
         var stages = {};
-        var old = widget.settings.followup_stages || {};
+        var old = privateValue("followup_stages") || {};
         var limit = Yui.dayKey(Date.now() - 30 * 86400000);
         // Kept for a month after the day, then dropped.
         Object.keys(old).forEach(function(key) {
@@ -4694,7 +5009,7 @@ T.Widget {
         items.forEach(function(item) {
             stages[item.key] = stage;
         });
-        widget.settings.followup_stages = stages;
+        setPrivate("followup_stages", stages);
         followupsChanged();
     }
 
@@ -4739,11 +5054,11 @@ T.Widget {
     property string careLastLog: ""
 
     function careScoreNow() {
-        return Yui.careScore(["auto", "quiet", "normal", "chatty"][widget.settings.care_level || 0], widget.settings.care_score);
+        return Yui.careScore(["auto", "quiet", "normal", "chatty"][widget.settings.care_level || 0], privateValue("care_score"));
     }
 
     function careState(now) {
-        return Yui.careToday(widget.settings.care_today, Qt.formatDate(new Date(now), "yyyy-MM-dd"));
+        return Yui.careToday(privateValue("care_today"), Qt.formatDate(new Date(now), "yyyy-MM-dd"));
     }
 
     // Quiet Hours' times (TimePreference: a date, saved as its text) as "HH:mm".
@@ -4768,21 +5083,21 @@ T.Widget {
         var state = careState(now);
         var said = JSON.parse(JSON.stringify(state.said || {}));
         said[kind] = true;
-        widget.settings.care_today = {
+        setPrivate("care_today", {
             "day": state.day,
             "count": state.count + (counted === false ? 0 : 1),
             "said": said,
             "last": now,
             "mutedUntil": state.mutedUntil || 0
-        };
+        });
         lastProactive = now;
         if (counted === false)
             return ;
 
         var hour = new Date(now).getHours();
-        var hours = (widget.settings.care_hours || []).slice();
+        var hours = (privateValue("care_hours") || []).slice();
         hours[hour] = [(hours[hour] ? hours[hour][0] : 0) + 1, hours[hour] ? hours[hour][1] : 0];
-        widget.settings.care_hours = hours;
+        setPrivate("care_hours", hours);
         carePending = {
             "at": now,
             "hour": hour
@@ -4794,16 +5109,16 @@ T.Widget {
         if (!carePending)
             return ;
 
-        var before = widget.settings.care_score;
-        widget.settings.care_score = Yui.careLearn(before, outcome);
+        var before = privateValue("care_score");
+        setPrivate("care_score", Yui.careLearn(before, outcome));
         if (outcome === "answered") {
-            var hours = (widget.settings.care_hours || []).slice();
+            var hours = (privateValue("care_hours") || []).slice();
             var entry = hours[carePending.hour] || [1, 0];
             hours[carePending.hour] = [entry[0], entry[1] + 1];
-            widget.settings.care_hours = hours;
+            setPrivate("care_hours", hours);
         }
         carePending = null;
-        diag("care: " + outcome + ", score " + (before === undefined ? 0.5 : before) + " → " + widget.settings.care_score);
+        diag("care: " + outcome + ", score " + (before === undefined ? 0.5 : before) + " → " + privateValue("care_score"));
         careIgnored = outcome === "ignored" ? careIgnored + 1 : 0;
         if (careIgnored >= 2)
             fallAsleep("twice unanswered, the user seems away");
@@ -4818,21 +5133,21 @@ T.Widget {
         if (!feedback)
             return ;
 
-        widget.settings.care_score = Yui.careLearn(widget.settings.care_score, feedback);
+        setPrivate("care_score", Yui.careLearn(privateValue("care_score"), feedback));
         if (feedback === "rejected") {
             // Nothing more by herself today, but high priority.
             var state = careState(now);
             var end = new Date(now);
             end.setHours(24, 0, 0, 0);
-            widget.settings.care_today = {
+            setPrivate("care_today", {
                 "day": state.day,
                 "count": state.count,
                 "said": state.said,
                 "last": state.last,
                 "mutedUntil": end.getTime()
-            };
+            });
         }
-        diag("care: the user said " + feedback + ", score " + widget.settings.care_score);
+        diag("care: the user said " + feedback + ", score " + privateValue("care_score"));
     }
 
     // Every 30 s (tick): the candidates now, and the one to say. force (Care Tick test): the gap and
@@ -4850,13 +5165,13 @@ T.Widget {
         var night = Qt.formatDate(new Date(now - 6 * 3600000), "yyyy-MM-dd");
         var candidates = [];
         if (featureEnabled("proactive_care")) {
-            if (date.getHours() < 5 && widget.settings.last_night_care !== night)
+            if (date.getHours() < 5 && privateValue("last_night_care") !== night)
                 candidates.push({
                 "kind": "night",
                 "priority": "medium"
             });
 
-            if (now - sessionStart > 2 * 3600000 && now - (widget.settings.last_rest_care || 0) > 2 * 3600000)
+            if (now - sessionStart > 2 * 3600000 && now - (privateValue("last_rest_care") || 0) > 2 * 3600000)
                 candidates.push({
                 "kind": "rest",
                 "priority": "medium"
@@ -4911,7 +5226,7 @@ T.Widget {
             "now": now,
             "score": careScoreNow(),
             "quiet": !force && quietNow(date),
-            "hours": force ? undefined : widget.settings.care_hours,
+            "hours": force ? undefined : privateValue("care_hours"),
             "hour": date.getHours()
         });
         var line = "care: offered [" + candidates.map(function(c) {
@@ -4930,12 +5245,12 @@ T.Widget {
         if (result.pick.kind === "night") {
             spoke = yuiSpeaks("（系统提示：现在已经是深夜 " + Qt.formatTime(date, "HH:mm") + " 了，" + title + "还在电脑前。请以结衣的身份关心" + title + "，温柔地提醒早点休息。一两句话即可，不要提起这条提示。）", qsTr("Mental Health Counseling"));
             if (spoke)
-                widget.settings.last_night_care = night;
+                setPrivate("last_night_care", night);
 
         } else if (result.pick.kind === "rest") {
             spoke = yuiSpeaks("（系统提示：" + title + "已经连续使用电脑 " + Yui.formatDuration(now - sessionStart) + " 了。请以结衣的身份关心" + title + "，提醒休息一下眼睛、喝点水、活动活动身体。一两句话即可，不要提起这条提示。）", qsTr("Mental Health Counseling"));
             if (spoke)
-                widget.settings.last_rest_care = now;
+                setPrivate("last_rest_care", now);
 
         } else if (result.pick.kind === "weekly") {
             writeWeeklyReport(true, function() {
@@ -5343,16 +5658,16 @@ T.Widget {
         else
             releaseMinimumSize();
         // Always starts collapsed, whether the chat was open or not when SAO Utils was closed.
-        if (toolsEnabled && widget.settings.raid_end > Date.now()) {
-            raidEnd = widget.settings.raid_end;
+        if (toolsEnabled && privateValue("raid_end") > Date.now()) {
+            raidEnd = privateValue("raid_end");
             raidActive = true;
             if (widget.settings.raid_banner !== false)
                 Qt.callLater(showRaidBanner);
 
         }
         // Bond: the day of meeting is the first day the widget ran, unless the player sets another.
-        if (!widget.settings.meeting_day)
-            widget.settings.meeting_day = Qt.formatDate(new Date(), "yyyy-MM-dd");
+        if (!privateValue("meeting_day"))
+            setPrivate("meeting_day", Qt.formatDate(new Date(), "yyyy-MM-dd"));
 
         // The Link Start effect, whenever SAO Utils starts the widget.
         // No sound: SAO Utils plays its own "Link Start!" when it starts.
@@ -6484,7 +6799,7 @@ T.Widget {
                         onLinkActivated: widget.openMessageLink(link)
                         onConfirmRequested: widget.confirmAction(index)
                         onRegenerateRequested: widget.regenerateReply()
-                        onSuggestionPicked: widget.sendMessage(text)
+                        onSuggestionPicked: widget.sendMessage(text, true)
                     }
 
                     // "..." (a reply on its way) is not a message: it shows without popping up; the window pops

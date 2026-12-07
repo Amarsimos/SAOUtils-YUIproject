@@ -20,7 +20,7 @@
 | 主动开口：闲聊、心情关怀、天气变化、深夜、休息、跟进 | 同上 | 同上 | `yuiSpeaks`：附在最新消息后，或作为新的一条 | 五 |
 | 周报（Weekly Report） | 同上 | 同上 | 一条用户消息：一周数据 + 写法要求；不进聊天 | 五 |
 | Through Yui's Eyes（画像） | 同上 | 同上 | 一条用户消息：全部记忆 + 写法要求；不进聊天 | 五 |
-| 结衣的 Link Start! 测试 | 正在编辑的连接 | 编辑中的人格 + 附加部分 | 「你好」 | 五 |
+| 结衣的 Link Start! 测试 | 正在编辑的连接 | 只有编辑中的人格（`rawSystem`，不带规则、附加部分和工具） | 「你好」 | 五 |
 | Seedling 写新挂件 | 有结衣且她配好了：结衣的连接；否则 Seedling 自己的 | 写代码规则（14 条，有结衣时 15 条）+ 外观 + 同类模板参考 | 「要做的挂件：……」 | Seedling 文档十三 |
 | Seedling 修改挂件 | 同上 | 同上 + SEARCH/REPLACE 修改方式（不带模板） | 「现在的代码 + 要修改的地方」 | Seedling 文档十三 |
 | Seedling 出错重试（最多 2 次 + 整段兜底 1 次） | 同上 | 同上 | 上一次的说明 + 出错原因 | Seedling 文档 13.4 |
@@ -105,7 +105,7 @@ tools                         只在 Tools 模式（toolDefinitions）
 | 跟进 | `careTick` → `Yui.followupInstruction` | 高优先级；当天「主动打打气、关心一下」，之后 7 天内「自然地问问结果怎么样」；带原话和「就是今天 / 那是 N 天前的事」；一两句话，不要提起提示 |
 | Through Yui's Eyes | `Yui.portraitPrompt` | 全部记忆 + 要求（两到四段、只根据记忆、不加标签）；不进聊天 |
 
-| Link Start!（Cardinal System） | CardinalSystem.qml 约 530 行 | 用正在编辑的设置发「你好」测试连接；带完整的 system |
+| Link Start!（Cardinal System） | CardinalSystem.qml 约 530 行 | 用正在编辑的设置发「你好」测试连接；system 只有人格（2026-12-07 起：测试的可能是还不信任的服务器，不带心核、记忆、心情、歌曲、天气、Log Recall） |
 
 前四种经 `yuiSpeaks` 发出，仍带完整的 system 提示和聊天历史。后三种由关心调度（`careTick`，2026-11-25）决定何时说：每天上限与最短间隔随 Care Level / 学到的欢迎度变化（默认每天 20 次、每 30 分钟一次），免打扰时段不闲聊；Login Greeting 启动时立即说并计入次数。提示词内容本身没有变。
 
@@ -130,6 +130,14 @@ tools                         只在 Tools 模式（toolDefinitions）
 * 拼错 / 全角括号的标签：从文字中去掉，记进 Log（`tags not understood`）。
 * **代行目标的清理**（模型写的内容按不可信处理）：`<<find:>>` 的搜索词去掉 `" & | < > ^ % !` 和不可见字符、开头的 `-` `/`，最长 120 字（`Yui.findQuery`，命令行里这些字符会被 cmd 当成命令）；`<<launch:>>` 不接受引号、不可见字符、`..` 路径段、网络路径 `\\host\share`，最长 260 字（`Yui.launchTarget`）。工具调用走同一套。
 * **`<<forget:>>` 的范围**：一个标签最多删 3 条（最接近的），置顶的记忆不删（提示「📌 Pinned, not forgotten」）；「包含」只在较短的一方至少 4 个字、且不短于另一方的三分之一时才算同一条（`Yui.memorySimilarity`），所以 `<<forget:爸爸>>` 不会删掉所有带「爸爸」的记忆。`<<memory:>>` 写的内容如果已经被一条更长的记忆包含，旧记忆的文字保留。
+* **记忆标签的上限**：一次回复里 `<<core:>>`、`<<memory:>>`、`<<forget:>>` 各最多生效 5 个；每条记忆压成一行、去掉 `<<` `>>`、最长 300 字（`Yui.memoryText`、`Yui.MAX_MEMORY_TAGS`）。从文件导入的记忆最多 2000 条、每条最长 1000 字。
+* **外来文字的清理**：歌名、歌手、播放器名、天气文字不是用户写的（网页视频的标题也会成为歌名），进提示词前压成一行，去掉 `<<` `>>` `《` `》`，全角括号和 `｜` 换成半角，并限制长度（`Yui.outsideText`），免得它们伪造「（系统提示：……）」或提前结束「（此刻：……）」。
+* **跟随开关**：Now Playing 关掉后 Say Again 不再补歌名；Recalled Memories 为 0 时 Spontaneous Talk 不拿旧记忆当话题；Daily Mood 关掉后 Weekly Report 不带心情记录。
+* **快捷回复只是聊天**：`<<suggest:>>` 里请结衣操作电脑的句子（中、英、日）、以 `/` 开头的、含 System Call 的都丢掉（`Yui.suggestionsFrom`）；点击快捷回复只会作为消息发送，不会被当成输入框命令。
+* **没人问时的回复**（登录问候、Spontaneous Talk、关怀时刻，`startReply` 的 `unprompted`）：里面的 `<<seedling:>>` 不执行；`<<kill:>>` 即使在白名单里也要先问。
+* **确认框**：`<<open:>>` 的地址超过 60 字或 `@` 前面带名字时，另起一行显示真正要去的站点（`Yui.urlHost`）；确认框开着时聊天被清空、或这个动作已在别处处理，回答作废。
+* **被截断的标签**：回复在标签中间被截断（到了 token 上限）时，结尾那个没写完的标签不显示也不执行（`Yui.withoutCutTag`；只认能变成已知标签的开头，「1 << n」这类照常保留）。
+* **消息长度**：一条消息最多发送前 8000 字（`maxMessageLength`），超出时在聊天里提示一句。
 * `cleanReply`：只保留最后一个 `</think>` 之后的内容，去掉 `<think>…</think>`，同一段落只留一次。
 * **只说不做**：回复声称做了（`Yui.claimsDone`：「已经 / 这就 / 帮你 + 动作动词 + 了 / 好了」、「音乐已经重新动起来」，问句和说用户做的不算），但这一轮没有执行任何动作、媒体、剑技、专注、提醒，也没有被关闭或拦截时，消息下加「⚠ 结衣说做了，但这次什么都没有执行」，Log 记 `claimed an action, none carried out`。不改她的原话。
 * **快捷回复只聊天**：说明里要求不要替用户想请结衣操作电脑、设提醒的回复；`suggestionsFrom` 再在本地去掉这类选项（`SUGGESTED_ACTION`：帮我打开…、下一首、音量、闹钟、提醒我等）。

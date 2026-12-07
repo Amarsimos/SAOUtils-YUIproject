@@ -107,9 +107,26 @@ function tagPattern() {
     return /<<\s*(emotion|memory|core|forget|open|search|launch|find|kill|focus|mood|remind|note|done|skill|suggest|media|seedling|console)\s*[:：]\s*([^<>]*?)\s*(?:>>|>(?=\s|$|<))/gi;
 }
 
+// A reply cut off inside a tag (the token limit was reached) without the unfinished tag at its end:
+// "好呀<<emotion:hap", "好呀<<emo", "好呀<<". Only what can still become one of the tags is taken away
+// ("1 << n" stays).
+function withoutCutTag(text) {
+    var cut = text.lastIndexOf("<<");
+    if (cut === -1 || text.indexOf(">", cut + 2) !== -1)
+        return text;
+
+    var kinds = /\(([a-z|]+)\)/.exec(tagPattern().source)[1].split("|");
+    var rest = text.slice(cut + 2);
+    var named = /^\s*([a-z]+)\s*[:：]/i.exec(rest);
+    var begun = /^[a-z]*$/i.test(rest) && kinds.some(function(kind) {
+        return kind.indexOf(rest.toLowerCase()) === 0;
+    });
+    return (named && kinds.indexOf(named[1].toLowerCase()) !== -1) || begun ? text.slice(0, cut).replace(/\s+$/, "") : text;
+}
+
 // Processes <<kill:>> always refuses to close (Immortal Object): core Windows processes and SAO
 // Utils itself. Users can protect more in the System Authority, but cannot remove these.
-var PROTECTED_PROCESSES = ["system", "smss.exe", "csrss.exe", "wininit.exe", "winlogon.exe", "services.exe", "lsass.exe", "svchost.exe", "dwm.exe", "explorer.exe", "fontdrvhost.exe", "registry", "sao utils.exe", "nervlaunch.exe", "nervservice.exe", "nervstartup.exe", "nervsteam.exe", "nervwebkit.exe"];
+var PROTECTED_PROCESSES = ["system", "smss.exe", "csrss.exe", "wininit.exe", "winlogon.exe", "services.exe", "lsass.exe", "svchost.exe", "dwm.exe", "explorer.exe", "fontdrvhost.exe", "registry", "sao utils.exe", "nervlaunch.exe", "nervservice.exe", "nervstartup.exe", "nervsteam.exe", "nervwebkit.exe", "nervsdk.exe", "sao workshop.exe", "system idle process", "secure system", "memory compression", "lsaiso.exe", "sihost.exe", "ctfmon.exe", "conhost.exe", "taskhostw.exe", "runtimebroker.exe", "audiodg.exe", "shellexperiencehost.exe", "startmenuexperiencehost.exe", "searchhost.exe", "textinputhost.exe"];
 
 // Process name for taskkill ("chrome" -> "chrome.exe"), or "" when it is not a plain name.
 function processName(value) {
@@ -146,6 +163,28 @@ function processListHas(names, name) {
 // separators, zero-width and direction marks.
 var HIDDEN_CHARACTERS = /[\u0000-\u001f\u007f\u0085\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff]/;
 
+// Text from outside the widget on its way into the prompt (a track's title, a weather value: a web
+// page or a file names those, not the user): one line, without tag brackets or the marks the prompt's
+// own notes are written with, at most max characters.
+function outsideText(value, max) {
+    return String(value || "").replace(new RegExp(HIDDEN_CHARACTERS.source, "g"), " ").replace(/<<|>>|[《》]/g, " ").replace(/（/g, "(").replace(/）/g, ")").replace(/｜/g, "|").replace(/\s+/g, " ").trim().slice(0, max || 80).trim();
+}
+
+// A memory as it is kept: one line, without tag brackets, at most MAX_MEMORY_TEXT characters. A reply
+// writes, and forgets, at most MAX_MEMORY_TAGS of each kind.
+var MAX_MEMORY_TEXT = 300;
+var MAX_MEMORY_TAGS = 5;
+
+function memoryText(text, max) {
+    return String(text || "").replace(new RegExp(HIDDEN_CHARACTERS.source, "g"), " ").replace(/<<|>>/g, " ").replace(/\s+/g, " ").trim().slice(0, max || MAX_MEMORY_TEXT).trim();
+}
+
+// An address as it is written to the log: without a "user:password@" and without the value of a key
+// carried in its query ("?key=...").
+function maskedEndpoint(url) {
+    return String(url || "").replace(/(:\/\/)[^\/?#@]*@/, "$1***@").replace(/([?&][^=&#]*(?:key|token|secret|password)[^=&#]*=)[^&#]*/gi, "$1***");
+}
+
 // The text of a file search, safe inside find.bat's command line. The line starts with "" (cmd /c
 // ""script" "es" "text" ...), so cmd.exe reads & | < > ^ % ! in the text as its own although it looks
 // quoted: "a&calc" would run calc. They are taken out with the quotes and the hidden characters; a
@@ -170,6 +209,63 @@ function launchTarget(value) {
         return "";
 
     return value;
+}
+
+// Local Vault (main-stand.qml): SAO Utils copies a widget's settings into presets and shared
+// configurations, so the access keys are kept apart from them. The saved provider settings
+// ({id: {model, custom_model, api_endpoint, fetched_models, api_key}}) as two parts: the settings
+// without any api_key, and the keys by provider id ("" too, so a key can be taken away).
+function splitProviderKeys(all) {
+    var settings = {};
+    var keys = {};
+    for (var id in all || {}) {
+        var entry = all[id] || {};
+        settings[id] = {};
+        for (var name in entry) {
+            if (name === "api_key")
+                keys[id] = String(entry[name] || "");
+            else
+                settings[id][name] = entry[name];
+        }
+    }
+    return {
+        "settings": settings,
+        "keys": keys
+    };
+}
+
+// The provider settings with their keys put back (a copy; a provider that has only a key gets an
+// entry). A key still in the settings wins: after the move at start one is only there because the
+// vault could not be written, so it is the newer one.
+function joinProviderKeys(all, keys) {
+    var joined = splitProviderKeys(all).settings;
+    for (var kid in keys || {}) {
+        if (!keys[kid])
+            continue;
+
+        joined[kid] = joined[kid] || {};
+        joined[kid].api_key = String(keys[kid]);
+    }
+    for (var id in all || {})
+        if (all[id] && all[id].api_key)
+            joined[id].api_key = String(all[id].api_key);
+
+    return joined;
+}
+
+// The keys to keep after the settings were read at start: those of the vault, and for a provider it
+// has none for, the key found in the settings (an older version's, or a preset's).
+function adoptProviderKeys(vaultKeys, settingsKeys) {
+    var kept = {};
+    for (var id in vaultKeys || {})
+        if (vaultKeys[id])
+            kept[id] = String(vaultKeys[id]);
+
+    for (var sid in settingsKeys || {})
+        if (settingsKeys[sid] && !kept[sid])
+            kept[sid] = String(settingsKeys[sid]);
+
+    return kept;
 }
 
 // Command lines run with NVG.SystemCall.command(). kill asks the program to close (no /F). find runs
@@ -277,7 +373,7 @@ function linkLine(text, linkColor) {
     while ((match = LINK_PATTERN.exec(text)) !== null) {
         // Trailing spaces and sentence punctuation are not part of a link.
         var shown = match[2] ? match[0] : match[0].replace(/[\s.,;:!]+$/, "");
-        var href = match[1] ? shown : match[2] ? "yui-option:" : "yui-path:" + encodeURIComponent(shown);
+        var href = match[1] ? shown : match[2] ? "yui-option:" : "yui-path:" + encodeText(shown);
         if (match[3] && shown.length < 4)
             continue;
 
@@ -333,7 +429,28 @@ function searchUrl(engine, custom, query) {
     if (engine === "custom" && /^https?:\/\/[^\s"'<>]+$/i.test(custom) && custom.indexOf("%s") !== -1)
         template = custom;
 
-    return template.split("%s").join(encodeURIComponent(query));
+    return template.split("%s").join(encodeText(query));
+}
+
+// encodeURIComponent that never throws: half of a surrogate pair (a cut-off emoji in a model's
+// reply) is a URIError, which left the reply being read unfinished and Yui busy for good.
+function encodeText(text) {
+    text = String(text);
+    try {
+        return encodeURIComponent(text);
+    } catch (e) {
+        return encodeURIComponent(text.replace(/[\ud800-\udbff](?![\udc00-\udfff])/g, "").replace(/(^|[^\ud800-\udbff])[\udc00-\udfff]/g, "$1"));
+    }
+}
+
+// The site a link leads to, for a confirmation: "https://safe.example@evil.example/a" -> "evil.example"
+// (what stands before an "@" is a user name, not the site). "" when it is no web link.
+function urlHost(url) {
+    var match = /^https?:\/\/([^\/?#\\]*)/i.exec(String(url || "").trim());
+    if (!match)
+        return "";
+
+    return match[1].replace(/^.*@/, "").replace(/:\d*$/, "").toLowerCase();
 }
 
 // System Console's pages, in the order of its buttons (main-stand.qml openConsole takes the index).
@@ -847,7 +964,7 @@ function parseReply(text, userProtected, options) {
         // <<console:>> (System Console): the page to open it at (see CONSOLE_PAGES), "" when none.
         "console": ""
     };
-    result.text = String(text).replace(tagPattern(), function(all, kind, value) {
+    result.text = withoutCutTag(String(text)).replace(tagPattern(), function(all, kind, value) {
         kind = kind.toLowerCase();
         value = value.trim();
         if (!value)
@@ -1009,15 +1126,26 @@ function bondFacts(title, birthday, meetingDay) {
 }
 
 // The Bond's days that are today ("yyyy-MM-dd"): ["今天是爸爸的生日", "今天是相遇 2 周年的纪念日"].
+function leapYear(year) {
+    return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
+}
+
+// Whether a day of the year ("MM-dd") is today ("yyyy-MM-dd"). 29 February is kept on the 28th in a
+// year that has none (it was never celebrated otherwise).
+function isYearDay(monthDay, today) {
+    var now = today.slice(5);
+    return monthDay === now || (monthDay === "02-29" && now === "02-28" && !leapYear(Number(today.slice(0, 4))));
+}
+
 function bondDays(title, birthday, meetingDay, today) {
     var days = [];
     var birth = String(birthday || "").trim();
-    if (/^(\d{4}-)?\d{2}-\d{2}$/.test(birth) && birth.slice(-5) === today.slice(5))
+    if (/^(\d{4}-)?\d{2}-\d{2}$/.test(birth) && isYearDay(birth.slice(-5), today))
         days.push("今天是" + title + "的生日");
 
     var meeting = String(meetingDay || "").trim();
     var years = Number(today.slice(0, 4)) - Number(meeting.slice(0, 4));
-    if (/^\d{4}-\d{2}-\d{2}$/.test(meeting) && years > 0 && meeting.slice(5) === today.slice(5))
+    if (/^\d{4}-\d{2}-\d{2}$/.test(meeting) && years > 0 && isYearDay(meeting.slice(5), today))
         days.push("今天是相遇 " + years + " 周年的纪念日");
 
     return days;
@@ -1828,7 +1956,9 @@ function followupNote(due, title) {
 
 // Quick Replies: a <<suggest:>> tag's value ("a|b|c") -> up to three different short replies.
 // A quick reply asking Yui to do something on the computer ("帮我打开记事本", "下一首", "提醒我8点起床").
-var SUGGESTED_ACTION = /帮我(?:打开|关|开|启动|搜|查|找|放|播|切|调|设|定|记|删|下载|安装)|打开|关掉|关闭|启动|播放|暂停|切歌|下一首|上一首|音量|静音|搜索|搜一下|查一下|找文件|闹钟|提醒我|叫我起床/;
+var SUGGESTED_ACTION = /帮我(?:打开|关|开|启动|搜|查|找|放|播|切|调|设|定|记|删|下载|安装)|打开|关掉|关闭|启动|播放|暂停|切歌|下一首|上一首|音量|静音|搜索|搜一下|查一下|找文件|闹钟|提醒我|叫我起床|^\s*(?:please\s+|can you\s+|could you\s+)?(?:open|close|launch|start|run|play|pause|skip|mute|unmute|search|find|kill|quit|shut ?down|remind me|wake me|set (?:an? |the )?(?:alarm|timer|reminder)|turn (?:up|down|on|off))\b|開いて|閉じて|起動して|再生して|止めて|次の曲|前の曲|音量|ミュート|検索して|探して|調べて|アラーム|リマインド|起こして/i;
+// And none the input field takes as a command of its own ("/console", "System Call, ...").
+var SUGGESTED_COMMAND = /^\s*[\/／]|system\s*call|システムコール|系统呼叫/i;
 
 function suggestionsFrom(value) {
     var found = [];
@@ -1838,7 +1968,7 @@ function suggestionsFrom(value) {
     parts.forEach(function(part) {
         var text = part.trim().slice(0, 30);
         // Quick Replies stay talk: none asking her to do something on the computer.
-        if (text && found.indexOf(text) === -1 && found.length < 3 && !SUGGESTED_ACTION.test(text))
+        if (text && found.indexOf(text) === -1 && found.length < 3 && !SUGGESTED_ACTION.test(text) && !SUGGESTED_COMMAND.test(text))
             found.push(text);
 
     });
@@ -1977,26 +2107,44 @@ var CONTAINED_MIN = 4;
 var CONTAINED_SHARE = 3;
 
 function memorySimilarity(a, b) {
-    a = String(a || "").trim();
-    b = String(b || "").trim();
-    if (!a || !b)
+    return preparedSimilarity(preparedText(a), preparedText(b));
+}
+
+// A text made ready for many comparisons (mergeHeart compares every imported memory with every one
+// kept): its keywords are found once, and kept as a table too.
+function preparedText(text) {
+    text = String(text || "").trim();
+    var keys = memoryKeywords(text);
+    var table = {};
+    keys.forEach(function(key) {
+        table["k:" + key] = true;
+    });
+    return {
+        "text": text,
+        "keys": keys,
+        "table": table
+    };
+}
+
+function preparedSimilarity(a, b) {
+    if (!a.text || !b.text)
         return 0;
 
-    if (a === b)
+    if (a.text === b.text)
         return 1;
 
     // One inside the other counts as the same only when the shorter is a real part of the longer:
     // "猫" or "爸爸" is inside most memories, and <<forget:爸爸>> deleted them all.
-    var shorter = Math.min(a.length, b.length);
-    if ((a.indexOf(b) !== -1 || b.indexOf(a) !== -1) && shorter >= CONTAINED_MIN && shorter * CONTAINED_SHARE >= Math.max(a.length, b.length))
+    var shorter = Math.min(a.text.length, b.text.length);
+    if (shorter >= CONTAINED_MIN && shorter * CONTAINED_SHARE >= Math.max(a.text.length, b.text.length) && (a.text.indexOf(b.text) !== -1 || b.text.indexOf(a.text) !== -1))
         return 1;
 
-    var ka = memoryKeywords(a);
-    var kb = memoryKeywords(b);
-    var shared = ka.filter(function(k) {
-        return kb.indexOf(k) !== -1;
-    }).length;
-    var all = ka.length + kb.length - shared;
+    var shared = 0;
+    for (var i = 0; i < a.keys.length; i++)
+        if (b.table["k:" + a.keys[i]])
+            shared++;
+
+    var all = a.keys.length + b.keys.length - shared;
     return all > 0 ? shared / all : 0;
 }
 
@@ -2110,16 +2258,26 @@ function forgetMemory(entries, text) {
 // Yui's Heart with the memories of an exported file added (pure): memories already remembered (at
 // least SAME_MEMORY alike) are skipped, the others keep their kind, dates and pin. Returns
 // {entries, added}. A core over capacity (default MAX_CORE) moves its least recently used unpinned
-// entries to fragments.
+// entries to fragments. A file is not trusted more than a reply: at most MAX_IMPORT memories, each
+// one line of at most MAX_IMPORT_TEXT characters.
+var MAX_IMPORT = 2000;
+var MAX_IMPORT_TEXT = 1000;
+
 function mergeHeart(entries, imported, capacity) {
     entries = copyEntries(entries);
     var added = 0;
-    copyEntries(imported).forEach(function(entry) {
-        var text = String(entry.text || "").trim();
-        if (!text || entries.some(function(old) {
-            return memorySimilarity(old.text, text) >= SAME_MEMORY;
+    var prepared = entries.map(function(old) {
+        return preparedText(old.text);
+    });
+    copyEntries(imported).slice(0, MAX_IMPORT).forEach(function(entry) {
+        var text = memoryText(entry && entry.text, MAX_IMPORT_TEXT);
+        var ready = preparedText(text);
+        if (!text || prepared.some(function(old) {
+            return preparedSimilarity(old, ready) >= SAME_MEMORY;
         }))
             return ;
+
+        prepared.push(ready);
 
         entries.push({
             "id": null,
