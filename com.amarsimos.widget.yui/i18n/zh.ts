@@ -4,7 +4,7 @@
 <context>
     <name>CardinalSystem</name>
     <message>
-        <location filename="../qml/CardinalSystem.qml" line="+57"/>
+        <location filename="../qml/CardinalSystem.qml" line="+58"/>
         <source>Scanning...</source>
         <translation>扫描中……</translation>
     </message>
@@ -142,7 +142,7 @@
         <translation>连接中……</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+12"/>
         <source>Link established</source>
         <translation>连接成功</translation>
     </message>
@@ -264,20 +264,20 @@
         <translation>结衣对你的称呼，会替换人格数据中的 {{user_title}}。</translation>
     </message>
     <message>
-        <location line="-521"/>
-        <location line="+212"/>
+        <location line="-525"/>
+        <location line="+216"/>
         <source>Link</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-212"/>
-        <location line="+481"/>
+        <location line="-216"/>
+        <location line="+485"/>
         <source>Core Tuning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-481"/>
-        <location line="+715"/>
+        <location line="-485"/>
+        <location line="+719"/>
         <source>Personality</source>
         <translation type="unfinished"></translation>
     </message>
@@ -327,7 +327,7 @@
         <translation>Seed</translation>
     </message>
     <message>
-        <location line="-354"/>
+        <location line="-358"/>
         <source>Server</source>
         <translation type="unfinished"></translation>
     </message>
@@ -342,7 +342,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+71"/>
+        <location line="+75"/>
         <source>Reply</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2534,7 +2534,7 @@ A backup is made first.</source>
 <context>
     <name>main-stand</name>
     <message>
-        <location filename="../qml/main-stand.qml" line="+1982"/>
+        <location filename="../qml/main-stand.qml" line="+2169"/>
         <source>Yui will search for:</source>
         <translation>结衣将为你搜索：</translation>
     </message>
@@ -2544,20 +2544,20 @@ A backup is made first.</source>
         <translation>结衣将为你打开这个页面：</translation>
     </message>
     <message>
-        <location line="+3309"/>
+        <location line="+3393"/>
         <source>MHCP-YUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3292"/>
-        <location line="+2290"/>
-        <location line="+954"/>
+        <location line="-3371"/>
+        <location line="+2364"/>
+        <location line="+959"/>
         <location line="+162"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5165"/>
+        <location line="-5435"/>
         <source>Warning! System load too high: %1… %2, shall we see which program is using it? (・_・;)</source>
         <translation>警告！系统负荷过高：%1……%2，要不要看看是什么程序在占用呢？(・_・;)</translation>
     </message>
@@ -2585,7 +2585,7 @@ How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself 
         <translation>zh</translation>
     </message>
     <message>
-        <location line="+464"/>
+        <location line="+610"/>
         <source>Sword Skills</source>
         <translation>剑技</translation>
     </message>
@@ -2606,13 +2606,13 @@ How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself 
     </message>
     <message>
         <location line="+1"/>
-        <location line="+2528"/>
+        <location line="+2639"/>
         <location line="+49"/>
         <source>Alarm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2410"/>
+        <location line="-2521"/>
         <source>Warning! Yui can&apos;t reach the network… Please check your connection and the Endpoint address (&gt;_&lt;)</source>
         <translation>警告！结衣连接不上网络……请检查一下网络和 Endpoint 地址哦 (&gt;_&lt;)</translation>
     </message>
@@ -2695,36 +2695,36 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
         <translation>解析失败: %1</translation>
     </message>
     <message>
-        <location line="+209"/>
+        <location line="+223"/>
         <source>Yui&apos;s Heart could not be saved. See the log in System Authority.</source>
         <translation>结衣之心没能保存。请查看 System Authority 的日志。</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+1763"/>
+        <location line="+1860"/>
         <source>Mood noted: %1/5</source>
         <translation>心情记录：%1/5</translation>
     </message>
     <message>
-        <location line="-1759"/>
-        <location line="+1741"/>
+        <location line="-1856"/>
+        <location line="+1838"/>
         <source>Reminder set: </source>
         <translation>已设提醒：</translation>
     </message>
     <message>
-        <location line="-1741"/>
-        <location line="+1741"/>
+        <location line="-1838"/>
+        <location line="+1838"/>
         <source>daily </source>
         <translation>每天 </translation>
     </message>
     <message>
-        <location line="-1737"/>
-        <location line="+1746"/>
+        <location line="-1834"/>
+        <location line="+1843"/>
         <source>Noted: %1</source>
         <translation>已记下：%1</translation>
     </message>
     <message>
-        <location line="-1737"/>
+        <location line="-1834"/>
         <source>Sword skill: %1</source>
         <translation>剑技：%1</translation>
     </message>
@@ -2735,18 +2735,18 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+5"/>
-        <location line="+1683"/>
+        <location line="+1780"/>
         <source>Done: %1</source>
         <translation>已完成：%1</translation>
     </message>
     <message>
-        <location line="-1650"/>
-        <location line="+433"/>
+        <location line="-1747"/>
+        <location line="+473"/>
         <source>This kind of action is turned off in System Authority; nothing was done</source>
         <translation>已在 System Authority 中关闭这类代行，没有执行</translation>
     </message>
     <message>
-        <location line="-427"/>
+        <location line="-467"/>
         <source>Yui said she did it, but nothing was actually done this time</source>
         <translation>结衣说做了，但这次什么都没有执行</translation>
     </message>
@@ -2757,19 +2757,24 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+5"/>
-        <location line="+417"/>
+        <location line="+457"/>
         <source>Blocked: %1 is a protected system process and can&apos;t be closed</source>
         <translation>已拦截：%1 是受保护的系统进程，不能关闭</translation>
     </message>
     <message>
-        <location line="-339"/>
+        <location line="-379"/>
         <source>Welcome back, %1! (≧◡≦) But… Yui can&apos;t connect to the network yet (&gt;_&lt;)
 Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill in the Access Key, and Yui can talk with you!</source>
         <translation>%1，欢迎回来！(≧◡≦) 不过……结衣还连接不上网络呢 (&gt;_&lt;)
 请右键点击结衣，打开「Cardinal System」，选好 Seed Server 并填上 Access Key，结衣就能和你说话啦！</translation>
     </message>
     <message>
-        <location line="+138"/>
+        <location line="+100"/>
+        <source>That message was very long: only its first %1 characters were sent.</source>
+        <translation>这条消息太长了：只发送了前 %1 个字。</translation>
+    </message>
+    <message>
+        <location line="+64"/>
         <source>Yui will start this program:</source>
         <translation>结衣将为你启动这个程序：</translation>
     </message>
@@ -2784,7 +2789,7 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <translation>结衣将关闭这个程序：</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+53"/>
         <source>Warning</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2804,7 +2809,7 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <translation>嗯嗯，结衣记住啦～ (✿^‿^)</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+48"/>
         <source>Test</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2814,7 +2819,7 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <translation>%1 是受保护的系统进程，结衣不能关闭它。</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+55"/>
         <source>The internal browser failed to open; used the system browser instead</source>
         <translation>内置浏览器打开失败，已改用系统浏览器</translation>
     </message>
@@ -2854,7 +2859,7 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <translation>结束：</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location line="+75"/>
         <source>(Yui found es.exe by herself: %1, and filled it into &quot;System Authority&quot; for you)</source>
         <translation>（结衣自动找到了 es.exe：%1，已经帮你填进「System Authority」啦）</translation>
     </message>
@@ -2907,12 +2912,12 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>检索完成……但是没有找到和「%1」有关的文件呢。换个关键词试试？</translation>
     </message>
     <message>
-        <location line="+367"/>
+        <location line="+400"/>
         <source>All memories were deleted. Backup: %1</source>
         <translation>已删除全部记忆。备份：%1</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+60"/>
         <source>Yui&apos;s Heart · Core: %1</source>
         <translation>结衣之心·心核：%1</translation>
     </message>
@@ -3101,7 +3106,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>还没找到 es.exe：第一次检索时会自动查找</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+220"/>
         <source>Seedling</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3121,7 +3126,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>好，那这次先不写了。</translation>
     </message>
     <message>
-        <location line="+813"/>
+        <location line="+818"/>
         <source>Seedling is still loading; try again in a moment.</source>
         <translation>Seedling 还在加载中，请稍后再试。</translation>
     </message>
@@ -3174,25 +3179,25 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>对结衣说点什么……</translation>
     </message>
     <message>
-        <location line="-4606"/>
+        <location line="-4680"/>
         <source>Restore default settings?</source>
         <translation>要恢复默认设置吗？</translation>
     </message>
     <message>
-        <location line="+286"/>
+        <location line="+299"/>
         <source>Close %1 without asking from now on?
 You can change this in System Authority.</source>
         <translation>以后关闭 %1 时不再询问吗？
 可以在 System Authority 中修改。</translation>
     </message>
     <message>
-        <location line="+462"/>
+        <location line="+500"/>
         <source>The backup could not be written, so nothing was deleted. See the log in System Authority.</source>
         <translation>备份写入失败，所以没有删除任何内容。请查看 System Authority 的日志。</translation>
     </message>
     <message>
-        <location line="+1512"/>
-        <location line="+954"/>
+        <location line="+1530"/>
+        <location line="+959"/>
         <source>Open the widget library?
 Drag Seedling onto the desktop~</source>
         <translation>要打开挂件库吗？
@@ -3217,7 +3222,7 @@ Drag Seedling onto the desktop~</source>
 <context>
     <name>yui</name>
     <message>
-        <location filename="../qml/yui.js" line="+369"/>
+        <location filename="../qml/yui.js" line="+486"/>
         <source>Input box commands (not sent to Yui):</source>
         <translation>输入框命令（不会发给结衣）：</translation>
     </message>
@@ -3277,7 +3282,7 @@ Drag Seedling onto the desktop~</source>
         <translation>结衣</translation>
     </message>
     <message>
-        <location line="+482"/>
+        <location line="+493"/>
         <source>Play / Pause</source>
         <translation>播放 / 暂停</translation>
     </message>
@@ -3312,7 +3317,7 @@ Drag Seedling onto the desktop~</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+1060"/>
+        <location line="+1090"/>
         <source>Mama</source>
         <translation>妈妈</translation>
     </message>
