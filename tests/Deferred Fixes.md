@@ -8,12 +8,10 @@
 
 ## 一、设置里仍随预设走的个人数据
 
-API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧版记忆副本和各种使用痕迹，都已经搬进本机数据库（Local Vault，见 `Stability Fix Log.md` 2026-12-07；搬走的名单在 `main-stand.qml` 的 `privateNames`）。下面这些**还在挂件设置里**：
+API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧版记忆副本、Through Yui's Eyes 的画像、操作记录和各种使用痕迹，都已经搬进本机数据库（Local Vault，见 `Stability Fix Log.md` 2026-12-07；搬走的名单在 `main-stand.qml` 的 `privateNames`）。下面这些**还在挂件设置里**，按设计或等用户决定：
 
 | 设置项 | 内容 | 处理办法 | 卡在哪 |
 |---|---|---|---|
-| `heart_portrait` | Through Yui's Eyes：结衣根据全部记忆写的用户画像 | 加进 `privateNames`，读写改成 `privateValue` / `setPrivate` | 等 Codex 把 `ConsoleMemories.qml` 改成读 `yui.heartPortrait`（已派发），合并后把 `heartPortrait` 属性和三处读写改掉即可 |
-| `operation_log` | 最近 50 条代行操作（打开过的网址、搜过的文件、关过的程序） | 同上 | 等 `ConsoleOperations.qml` 改成读 `yui.operationLog` |
 | `kill_whitelist`、`kill_protected`、`kill_asked` | System Authority 里的程序名单 | 待定 | 这是用户设的选项，不算个人数据；但别人的预设如果带着白名单，导入后结衣关这些程序就不问了。是否搬走或导入时清空，需要用户决定 |
 | `personas`、`system_prompt`、`user_title` | 自己写的人格、称呼 | **保留**（预设本来就是为了带这些） | 无需处理，只是提醒：自己写的人格里如果有个人信息，会随预设走 |
 
@@ -26,7 +24,7 @@ API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧�
 ## 三、需要在 SAO Utils 里看过才能改的
 
 - **确认框的结果判断**：`messageBox` 的结果只有 `false` / `0` 算取消，其他都算确定（「放行」而不是「拒绝」）。要知道点 OK 时到底返回什么才能反过来写。需要：打开 Log Requests，让结衣打开一个网页，点 OK，把日志里 `messageBox resolved, result=` 那一行发过来；再点一次 Cancel，同样发过来。
-- **窗口尺寸限制**：`YuisHeart.qml`（高 1008）、`CardinalSystem.qml`（高 930）、`SystemAuthority.qml`（高 720）在 768 高的屏幕上会超出屏幕；`YuiView.qml`、`SystemConsole.qml` 的最小尺寸也没有按屏幕收。改法是用 `Screen.desktopAvailableHeight` 限制初始高度，但项目里从没用过 `Screen`，不确定 SAO Utils（Qt 5.13）的窗口里它什么时候有值。需要：先做一个只打日志的试验版，确认数值正常再改。
+- **窗口尺寸限制**：`YuisHeart.qml`（高 1008）、`CardinalSystem.qml`（高 930）、`SystemAuthority.qml`（高 720）在 768 高的屏幕上会超出屏幕；`YuiView.qml`、`SystemConsole.qml` 的最小尺寸也没有按屏幕收。改法：照 `YuiView.qml` 和 Seedling 工作台（Codex 2026-12-07 已这样改）用的 `areaAt()` / `Qt.application.screens` 取所在屏幕，把初始宽高收进屏幕范围；不用 `Screen`。需要：改完在小屏幕或缩放 150% 下打开每个设置窗口看一遍。
 
 ## 四、改动面较大，冻结期没动的
 
@@ -56,8 +54,8 @@ API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧�
 
 ## 分享预设前的检查
 
-在第一节的画像和操作记录搬走之前，要把结衣的预设或配置发给别人时：
+个人数据已经都不在设置里了。下面是数据库打不开（日志里有 `Local Vault unavailable`）时的退路，也是第一次分享前确认一下的办法：
 
 1. 用一个**新添加**的结衣挂件来做预设，不要用自己日常用的那个。
 2. 不要在这个挂件上聊天、生成画像、填生日。
-3. 导出后用文本编辑器打开预设文件，搜一下 `heart_portrait`、`operation_log`、`api_key`、自己的用户名，确认都没有。
+3. 导出后用文本编辑器打开预设文件，搜一下 `api_key`、自己的用户名，确认都没有（正常情况下应该已经没有；这一步是确认数据库在你的电脑上工作正常）。

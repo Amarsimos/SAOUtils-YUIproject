@@ -500,9 +500,10 @@ T.Widget {
     // ---------------------------------------------------------------- Private values
     // Personal data and traces of use, per widget, in the Local Vault ("<name>:<slot>", the slot of
     // chatVaultName) instead of the settings: what the user told Yui (birthday, the day they met),
+    // what she wrote of them (Through Yui's Eyes), what she did on the desktop (Operations),
     // paths of this computer (backups, es.exe), and what she noted of their days (last chat, Boss Raids,
     // the Col Ledger, how they answer her care, follow-ups). The settings are used without a database.
-    readonly property var privateNames: ["player_birthday", "meeting_day", "bond_celebrated", "heart_backup_path", "heart_backup_day", "es_path", "raid_log", "raid_end", "col_ledger", "care_today", "care_score", "care_hours", "last_active", "last_rest_care", "last_night_care", "followup_stages", "chat_hooks_used", "report_week", "yui_heart", "yui_heart_entries"]
+    readonly property var privateNames: ["player_birthday", "meeting_day", "bond_celebrated", "heart_backup_path", "heart_backup_day", "es_path", "raid_log", "raid_end", "col_ledger", "care_today", "care_score", "care_hours", "last_active", "last_rest_care", "last_night_care", "followup_stages", "chat_hooks_used", "report_week", "yui_heart", "yui_heart_entries", "heart_portrait", "operation_log"]
     // The vault is read and private values are written to it (loadVault).
     property bool vaultReady: false
 
@@ -801,7 +802,7 @@ T.Widget {
     }
 
     // Through Yui's Eyes (Yui's Heart): Yui sums up what her memories say of the user (one request,
-    // not in the chat), kept in settings.heart_portrait {text, created}. onDone(error text or "").
+    // not in the chat), kept as the private value heart_portrait {text, created}. onDone(error text or "").
     property bool writingPortrait: false
 
     function writePortrait(onDone) {
@@ -819,10 +820,10 @@ T.Widget {
                 onDone(text);
                 return ;
             }
-            widget.settings.heart_portrait = {
+            setPrivate("heart_portrait", {
                 "text": Yui.parseReply(text, [], {}).text,
                 "created": Date.now()
-            };
+            });
             onDone("");
         }, textConfig());
     }
@@ -2471,30 +2472,29 @@ T.Widget {
     }
 
     // ---------------------------------------------------------------- Operations (System Console)
-    // What Yui did on the desktop and how it ended, newest first, at most 50 (settings.operation_log):
+    // What Yui did on the desktop and how it ended, newest first, at most 50 (private value operation_log):
     // {time, kind (open, search, launch, kill, find, media, skill, seedling), target, result (done,
     // cancelled, blocked, disabled, failed)}. Memories, moods, reminders and notes are not kept here:
     // they have pages of their own.
     property int operationRevision: 0
-    // What System Console reads (ConsoleOperations, ConsoleMemories) in place of the settings, so the
-    // list and Through Yui's Eyes can move to the Local Vault without touching those pages again.
-    readonly property var operationLog: widget.settings.operation_log || []
-    readonly property var heartPortrait: widget.settings.heart_portrait || null
+    // What System Console reads (ConsoleOperations, ConsoleMemories): private values (Local Vault).
+    readonly property var operationLog: privateValue("operation_log") || []
+    readonly property var heartPortrait: privateValue("heart_portrait") || null
 
     function logOperation(kind, target, result) {
-        var list = (widget.settings.operation_log || []).slice(0, 49);
+        var list = (privateValue("operation_log") || []).slice(0, 49);
         list.unshift({
             "time": Date.now(),
             "kind": String(kind || ""),
             "target": String(target || "").slice(0, 80),
             "result": result
         });
-        widget.settings.operation_log = list;
+        setPrivate("operation_log", list);
         operationRevision++;
     }
 
     function clearOperations() {
-        widget.settings.operation_log = [];
+        setPrivate("operation_log", []);
         operationRevision++;
     }
 
@@ -3072,7 +3072,7 @@ T.Widget {
             saveHeart([]);
             // What was written from the memories goes too: Through Yui's Eyes, and the copies older
             // versions left in the settings.
-            widget.settings.heart_portrait = false;
+            setPrivate("heart_portrait", false);
             if (privateValue("yui_heart"))
                 setPrivate("yui_heart", []);
 
