@@ -497,9 +497,38 @@ T.Widget {
         }
     }
 
+    // ---------------------------------------------------------------- Private values
+    // Personal data and traces of use, per widget, in the Local Vault ("<name>:<slot>", the slot of
+    // chatVaultName) instead of the settings: what the user told Yui (birthday, the day they met),
+    // paths of this computer (backups, es.exe), and what she noted of their days (last chat, Boss Raids,
+    // the Col Ledger, how they answer her care, follow-ups). The settings are used without a database.
+    readonly property var privateNames: ["player_birthday", "meeting_day", "bond_celebrated", "heart_backup_path", "heart_backup_day", "es_path", "raid_log", "raid_end", "col_ledger", "care_today", "care_score", "care_hours", "last_active", "last_rest_care", "last_night_care", "followup_stages", "chat_hooks_used", "report_week", "yui_heart", "yui_heart_entries"]
+    // The vault is read and private values are written to it (loadVault).
+    property bool vaultReady: false
+
+    function privateKey(name) {
+        return name + ":" + widget.settings.vault_slot;
+    }
+
+    // A private value (undefined when none, like an unset setting): the vault's, else what is still in
+    // the settings (before loadVault, without a database, or when writing it to the vault failed).
+    function privateValue(name, fallback) {
+        var key = privateKey(name);
+        var value = vaultCache.hasOwnProperty(key) ? vaultCache[key] : widget.settings[name];
+        return value === undefined || value === null ? fallback : value;
+    }
+
+    function setPrivate(name, value) {
+        if (!vaultReady || !vaultWrite(privateKey(name), value === undefined ? null : value))
+            widget.settings[name] = value;
+
+    }
+
     // Reads the vault (once the database is open), then moves what an older version, or a preset, left
-    // in the settings into it: the keys (one the vault already has for a server stays) and the chat.
+    // in the settings into it: the keys (one the vault already has for a server stays), the chat and
+    // the private values (the settings' wins: one is only there when the vault could not be written).
     function loadVault() {
+        chatVaultName();
         var read = {
         };
         database.readTransaction(function(tx) {
@@ -526,18 +555,33 @@ T.Widget {
             console.log("vault: access keys moved out of the widget settings");
         }
         // The single key of version 0.0.2 (migrateSettings has already copied it).
-        if (widget.settings.api_key)
-            widget.settings.api_key = "";
+        if (widget.settings.api_key !== undefined)
+            widget.settings.api_key = undefined;
 
         var chat = widget.settings.chat_history;
         if (chat && chat.messages && chat.messages.length > 0) {
             var kept = vaultRead(chatVaultName(), null);
             if ((kept && kept.messages && kept.messages.length > 0) || vaultWrite(chatVaultName(), chat))
-                widget.settings.chat_history = {
-                    "messages": []
-                };
+                widget.settings.chat_history = undefined;
 
+        } else if (chat !== undefined) {
+            widget.settings.chat_history = undefined;
         }
+        var moved = [];
+        privateNames.forEach(function(name) {
+            var value = widget.settings[name];
+            if (value === undefined || value === null)
+                return ;
+
+            if (vaultWrite(privateKey(name), value)) {
+                widget.settings[name] = undefined;
+                moved.push(name);
+            }
+        });
+        if (moved.length > 0)
+            console.log("vault: moved out of the widget settings:", moved.join(", "));
+
+        vaultReady = true;
     }
 
     // The saved provider settings with their access keys (a copy).
@@ -715,7 +759,7 @@ T.Widget {
     }
 
     function systemExtras(title, query, mode) {
-        return (mode === "text" ? "" : Yui.featureInstructions(title, Yui.coreMemories(heartCache), allowedActions(), mode)) + Yui.bondFacts(title, widget.settings.player_birthday, widget.settings.meeting_day) + Yui.recallContext(title, recall(query)) + notesExtras(title, query) + Yui.traitContext(characterTraits()) + logRecallExtras(title, query) + nowExtras(title);
+        return (mode === "text" ? "" : Yui.featureInstructions(title, Yui.coreMemories(heartCache), allowedActions(), mode)) + Yui.bondFacts(title, privateValue("player_birthday"), privateValue("meeting_day")) + Yui.recallContext(title, recall(query)) + notesExtras(title, query) + Yui.traitContext(characterTraits()) + logRecallExtras(title, query) + nowExtras(title);
     }
 
     // Character Traits (Cardinal System, Personality): 0 less, 1 as the personality says, 2 more.
@@ -1095,12 +1139,12 @@ T.Widget {
             })[0] || null;
             asks = asks.concat(Yui.moodAsks(title, !!mood, recent));
         }
-        var days = Yui.bondDays(title, widget.settings.player_birthday, widget.settings.meeting_day, today);
-        if (days.length > 0 && widget.settings.bond_celebrated !== today) {
+        var days = Yui.bondDays(title, privateValue("player_birthday"), privateValue("meeting_day"), today);
+        if (days.length > 0 && privateValue("bond_celebrated") !== today) {
             asks.push("请在这次回复里用结衣的方式真诚地祝贺（只在今天第一次说话时提一次）。");
             bondPending = today;
         }
-        var lastChat = widget.settings.last_active || 0;
+        var lastChat = privateValue("last_active") || 0;
         // Answering the user's message: last_active is that message; the chat before it counts.
         if (now - lastChat < 60000)
             lastChat = chatBefore;
@@ -1849,7 +1893,7 @@ T.Widget {
                 }
                 // Bond: today's celebration was asked for in this request, so it is done.
                 if (widget.bondPending) {
-                    widget.settings.bond_celebrated = widget.bondPending;
+                    setPrivate("bond_celebrated", widget.bondPending);
                     widget.bondPending = "";
                 }
                 if (reply.mood && featureEnabled("daily_mood")) {
@@ -2036,7 +2080,7 @@ T.Widget {
     // On startup with a saved conversation (Login Greeting): good morning on the first morning of a day,
     // "long time no see" after days away, else a welcome back after a while (Yui.greetingKind).
     function welcomeBack() {
-        var lastActive = widget.settings.last_active || 0;
+        var lastActive = privateValue("last_active") || 0;
         var now = Date.now();
         var kind = Yui.greetingKind(lastActive, now);
         if (!featureEnabled("greet_on_start") || kind === "")
@@ -2093,8 +2137,8 @@ T.Widget {
             });
             return true;
         }
-        chatBefore = widget.settings.last_active || 0;
-        widget.settings.last_active = Date.now();
+        chatBefore = privateValue("last_active") || 0;
+        setPrivate("last_active", Date.now());
         // A pasted book is not sent whole (it would be paid for with every later request, too).
         var cutShort = text.length > maxMessageLength;
         if (cutShort)
@@ -2562,7 +2606,7 @@ T.Widget {
         var localFile = function(url) {
             return String(NVG.Url.toLocalFile(url)).replace(/\//g, "\\");
         };
-        var esSetting = String(widget.settings.es_path || "").replace(/"/g, "").trim();
+        var esSetting = String(privateValue("es_path") || "").replace(/"/g, "").trim();
         diag("es.exe path setting: " + (esSetting ? "\"" + esSetting + "\"" : "(empty, find.bat looks in PATH and the usual install folders)"));
         var command = Yui.actionCommand(action, localFile(resultUrl), esSetting, localFile(statusUrl), localFile(Qt.resolvedUrl("../scripts/find.bat")));
         // command() has been seen to return false although the command ran, so its return value is
@@ -2618,7 +2662,7 @@ T.Widget {
         var download = "https://www.voidtools.com/downloads/";
         var found = "";
         if (status && status.es && !esSetting && status.code !== "missing") {
-            widget.settings.es_path = status.es;
+            setPrivate("es_path", status.es);
             widget.settingsRevision++;
             found = "\n" + qsTr("(Yui found es.exe by herself: %1, and filled it into \"System Authority\" for you)").arg(status.es);
             diag("es.exe found and saved: " + status.es);
@@ -2771,13 +2815,13 @@ T.Widget {
             });
 
             // First start with the database: move the memories kept in settings (1.0.0) into it.
-            // settings.yui_heart is left in place as a backup.
+            // The old copy (yui_heart, a private value since 1.2.0) is left in place as a backup.
             var count = 0;
             database.readTransaction(function(tx) {
                 count = tx.executeSql("SELECT COUNT(*) AS n FROM memories").rows.item(0).n;
             });
-            if (count === 0 && (widget.settings.yui_heart || []).length > 0 && !widget.settings.heart_migrated)
-                setHeartEntries(widget.settings.yui_heart);
+            if (count === 0 && (privateValue("yui_heart") || []).length > 0 && !widget.settings.heart_migrated)
+                setHeartEntries(privateValue("yui_heart"));
 
             widget.settings.heart_migrated = true;
             loadHeart();
@@ -2790,7 +2834,7 @@ T.Widget {
         } catch (e) {
             console.log("Yui's Heart database unavailable, using settings:", e);
             database = null;
-            heartCache = Yui.copyEntries(widget.settings.yui_heart_entries || []);
+            heartCache = Yui.copyEntries(privateValue("yui_heart_entries") || []);
         }
     }
 
@@ -2819,7 +2863,7 @@ T.Widget {
     // ones deleted. Without the database the entries are kept in settings.
     function saveHeart(entries) {
         if (!database) {
-            widget.settings.yui_heart_entries = Yui.copyEntries(entries);
+            setPrivate("yui_heart_entries", Yui.copyEntries(entries));
             heartCache = Yui.copyEntries(entries);
             return ;
         }
@@ -3029,11 +3073,11 @@ T.Widget {
             // What was written from the memories goes too: Through Yui's Eyes, and the copies older
             // versions left in the settings.
             widget.settings.heart_portrait = false;
-            if (widget.settings.yui_heart)
-                widget.settings.yui_heart = [];
+            if (privateValue("yui_heart"))
+                setPrivate("yui_heart", []);
 
-            if (widget.settings.yui_heart_entries)
-                widget.settings.yui_heart_entries = [];
+            if (privateValue("yui_heart_entries"))
+                setPrivate("yui_heart_entries", []);
 
             onDone(qsTr("All memories were deleted. Backup: %1").arg(path));
         });
@@ -3041,7 +3085,7 @@ T.Widget {
 
     // The folder of the backups and exports.
     function openHeartFolder() {
-        var folder = widget.settings.heart_backup_path ? String(widget.settings.heart_backup_path).replace(/\\[^\\]*$/, "") : heartFolders()[0].replace(/\//g, "\\");
+        var folder = privateValue("heart_backup_path") ? String(privateValue("heart_backup_path")).replace(/\\[^\\]*$/, "") : heartFolders()[0].replace(/\//g, "\\");
         var started = NVG.SystemCall.execute("explorer.exe", "\"" + folder + "\"");
         diag("execute(explorer.exe \"" + folder + "\") -> " + started);
     }
@@ -3295,15 +3339,15 @@ T.Widget {
     // backupDays days are kept and older ones are overwritten.
     function backupHeart() {
         var day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
-        if (widget.settings.heart_backup_day === day || heartCache.length === 0)
+        if (privateValue("heart_backup_day") === day || heartCache.length === 0)
             return ;
 
         writeHeartFile("heart-backup-" + (day % backupDays + 1) + ".json", heartDocument(false), function(path) {
             if (!path)
                 return ;
 
-            widget.settings.heart_backup_day = day;
-            widget.settings.heart_backup_path = path;
+            setPrivate("heart_backup_day", day);
+            setPrivate("heart_backup_path", path);
             widget.settingsRevision++;
             removeOldBackups();
         });
@@ -3581,16 +3625,16 @@ T.Widget {
 
     // Col Ledger (System Authority): the tokens of this month's replies; past the Monthly Budget (in
     // thousands of tokens, 0: none) Yui says so, once a month.
-    readonly property var colLedger: widget.settings.col_ledger || null
+    readonly property var colLedger: privateValue("col_ledger") || null
 
     function recordUsage(usage) {
-        var ledger = Yui.addToLedger(widget.settings.col_ledger, usage, Date.now());
+        var ledger = Yui.addToLedger(privateValue("col_ledger"), usage, Date.now());
         var budget = (widget.settings.col_budget || 0) * 1000;
         var over = budget > 0 && ledger.input + ledger.output > budget && !ledger.warned;
         if (over)
             ledger.warned = true;
 
-        widget.settings.col_ledger = ledger;
+        setPrivate("col_ledger", ledger);
         diag("col ledger: +" + (usage.input || 0) + " / +" + (usage.output || 0) + " tokens, this month " + (ledger.input + ledger.output));
         if (over)
             statusWarning(qsTr("Warning! This month's Col is over budget… %1k tokens used in all. %2, maybe use them a little more sparingly? (・_・;)").arg(Math.round((ledger.input + ledger.output) / 1000)).arg(userTitle()));
@@ -3780,7 +3824,7 @@ T.Widget {
             return null;
 
         if (name === "companion_days") {
-            var met = Date.parse(widget.settings.meeting_day || "");
+            var met = Date.parse(privateValue("meeting_day") || "");
             var days = isNaN(met) ? 0 : Math.max(0, Math.floor((Date.now() - met) / 86400000)) + 1;
             // As a bar: the way to the next anniversary.
             return {
@@ -3795,7 +3839,7 @@ T.Widget {
             };
         }
         if (name === "col_ledger") {
-            var ledger = Yui.addToLedger(widget.settings.col_ledger, {}, Date.now());
+            var ledger = Yui.addToLedger(privateValue("col_ledger"), {}, Date.now());
             return {
                 "current": Math.round((ledger.input + ledger.output) / 1000),
                 // Without a Monthly Budget the bar is simply full.
@@ -3880,7 +3924,7 @@ T.Widget {
     // Starts a Boss Raid of minutes; fromMenu: say it (when Yui starts it from a reply, she says it).
     function startRaid(minutes, fromMenu) {
         raidEnd = Date.now() + minutes * 60000;
-        widget.settings.raid_end = raidEnd;
+        setPrivate("raid_end", raidEnd);
         raidActive = true;
         resting = false;
         if (widget.settings.raid_banner !== false)
@@ -3904,7 +3948,7 @@ T.Widget {
 
         raidActive = false;
         resting = false;
-        widget.settings.raid_end = 0;
+        setPrivate("raid_end", 0);
         diag("boss raid: ended early");
     }
 
@@ -3913,10 +3957,10 @@ T.Widget {
         if (minutes <= 0)
             return ;
 
-        widget.settings.raid_log = (widget.settings.raid_log || []).concat([{
+        setPrivate("raid_log", (privateValue("raid_log") || []).concat([{
             "end": Date.now(),
             "minutes": minutes
-        }]).slice(-100);
+        }]).slice(-100));
     }
 
     // ---------------------------------------------------------------- Weekly Report
@@ -3944,10 +3988,10 @@ T.Widget {
         var now = Date.now();
         var from = new Date(now - 6 * 86400000);
         from.setHours(0, 0, 0, 0);
-        var raids = (widget.settings.raid_log || []).filter(function(raid) {
+        var raids = (privateValue("raid_log") || []).filter(function(raid) {
             return raid.end >= from.getTime();
         });
-        var ledger = Yui.addToLedger(widget.settings.col_ledger, {}, now);
+        var ledger = Yui.addToLedger(privateValue("col_ledger"), {}, now);
         var stats = {
             "from": Qt.formatDate(from, "yyyy-MM-dd"),
             "to": Qt.formatDate(new Date(now), "yyyy-MM-dd"),
@@ -3980,7 +4024,7 @@ T.Widget {
                 return ;
             }
             var report = Yui.parseReply(text, [], {}).text;
-            widget.settings.report_week = stats.from;
+            setPrivate("report_week", stats.from);
             if (writeSql("saving the report", "INSERT INTO reports(week, text, created) VALUES(?, ?, ?)", [stats.from + " – " + stats.to, report, Date.now()]))
                 reportRevision++;
 
@@ -4000,7 +4044,7 @@ T.Widget {
             return false;
 
         var from = new Date(date.getTime() - 6 * 86400000);
-        return widget.settings.report_week !== Qt.formatDate(from, "yyyy-MM-dd");
+        return privateValue("report_week") !== Qt.formatDate(from, "yyyy-MM-dd");
     }
 
     // Boss Raid's banner (RaidBanner.qml), created on first use: the time left, then "Congratulations!".
@@ -4044,7 +4088,7 @@ T.Widget {
     function checkRaid(now) {
         if (raidActive && now >= raidEnd) {
             raidActive = false;
-            widget.settings.raid_end = 0;
+            setPrivate("raid_end", 0);
             resting = true;
             restEnd = now + restMinutes * 60000;
             logRaid(raidMinutes);
@@ -4241,7 +4285,7 @@ T.Widget {
             "state": settings.weather_report === false ? "off" : !weatherSet ? "missing" : weatherShown ? "linked" : "waiting",
             "detail": settings.weather_report === false ? qsTr("Weather Report is off") : !weatherSet ? qsTr("No weather source chosen (Mental Health Counseling, Perception)") : weatherShown || qsTr("Nothing read yet")
         });
-        var esPath = String(settings.es_path || "").replace(/"/g, "").trim();
+        var esPath = String(privateValue("es_path") || "").replace(/"/g, "").trim();
         list.push({
             "name": "Everything",
             "kind": "Tool",
@@ -4839,8 +4883,8 @@ T.Widget {
             });
 
         };
-        check(widget.settings.player_birthday, title + "的生日");
-        check(widget.settings.meeting_day, "和" + title + "相遇的纪念日");
+        check(privateValue("player_birthday"), title + "的生日");
+        check(privateValue("meeting_day"), "和" + title + "相遇的纪念日");
         return soon;
     }
 
@@ -4877,17 +4921,17 @@ T.Widget {
             "bondSoon": bondSoon(now, title),
             "memory": older.length > 0 ? older[Math.floor(Math.random() * older.length)].text : "",
             "yearAgo": yearAgo ? yearAgo.text : "",
-            "chattedToday": Qt.formatDate(new Date(widget.settings.last_active || 0), "yyyy-MM-dd") === today,
+            "chattedToday": Qt.formatDate(new Date(privateValue("last_active") || 0), "yyyy-MM-dd") === today,
             // A tip (Yui.chatTip) at most every 3 days, and then only one time in four.
             "tip": now - (widget.settings.chat_tip_last || 0) >= 3 * 86400000 && Math.random() < 0.25 ? Yui.chatTip(widget.settings.chat_tip_index || 0, title) : ""
         }, title);
-        var used = widget.settings.chat_hooks_used && widget.settings.chat_hooks_used.day === today ? widget.settings.chat_hooks_used.keys : [];
+        var used = privateValue("chat_hooks_used") && privateValue("chat_hooks_used").day === today ? privateValue("chat_hooks_used").keys : [];
         var hook = Yui.pickChatHook(hooks, used, Math.random());
         if (hook)
-            widget.settings.chat_hooks_used = {
+            setPrivate("chat_hooks_used", {
             "day": today,
             "keys": used.concat([hook.key])
-        };
+        });
 
         if (hook && hook.key === "tip") {
             widget.settings.chat_tip_last = now;
@@ -4940,9 +4984,9 @@ T.Widget {
 
     // ---------------------------------------------------------------- Follow-ups
     // Memories about a day to come (Yui.followups): cheered on that day, asked about in the 7 days after.
-    // What was said is kept in settings.followup_stages {key: "cheered" | "asked" | "dismissed"}.
+    // What was said is kept in the private value followup_stages {key: "cheered" | "asked" | "dismissed"}.
     function followupList(now) {
-        return Yui.followups(heartCache, now || Date.now(), widget.settings.followup_stages || {});
+        return Yui.followups(heartCache, now || Date.now(), privateValue("followup_stages") || {});
     }
 
     function followupsDueNow(now) {
@@ -4954,7 +4998,7 @@ T.Widget {
 
     function setFollowupStage(items, stage) {
         var stages = {};
-        var old = widget.settings.followup_stages || {};
+        var old = privateValue("followup_stages") || {};
         var limit = Yui.dayKey(Date.now() - 30 * 86400000);
         // Kept for a month after the day, then dropped.
         Object.keys(old).forEach(function(key) {
@@ -4965,7 +5009,7 @@ T.Widget {
         items.forEach(function(item) {
             stages[item.key] = stage;
         });
-        widget.settings.followup_stages = stages;
+        setPrivate("followup_stages", stages);
         followupsChanged();
     }
 
@@ -5010,11 +5054,11 @@ T.Widget {
     property string careLastLog: ""
 
     function careScoreNow() {
-        return Yui.careScore(["auto", "quiet", "normal", "chatty"][widget.settings.care_level || 0], widget.settings.care_score);
+        return Yui.careScore(["auto", "quiet", "normal", "chatty"][widget.settings.care_level || 0], privateValue("care_score"));
     }
 
     function careState(now) {
-        return Yui.careToday(widget.settings.care_today, Qt.formatDate(new Date(now), "yyyy-MM-dd"));
+        return Yui.careToday(privateValue("care_today"), Qt.formatDate(new Date(now), "yyyy-MM-dd"));
     }
 
     // Quiet Hours' times (TimePreference: a date, saved as its text) as "HH:mm".
@@ -5039,21 +5083,21 @@ T.Widget {
         var state = careState(now);
         var said = JSON.parse(JSON.stringify(state.said || {}));
         said[kind] = true;
-        widget.settings.care_today = {
+        setPrivate("care_today", {
             "day": state.day,
             "count": state.count + (counted === false ? 0 : 1),
             "said": said,
             "last": now,
             "mutedUntil": state.mutedUntil || 0
-        };
+        });
         lastProactive = now;
         if (counted === false)
             return ;
 
         var hour = new Date(now).getHours();
-        var hours = (widget.settings.care_hours || []).slice();
+        var hours = (privateValue("care_hours") || []).slice();
         hours[hour] = [(hours[hour] ? hours[hour][0] : 0) + 1, hours[hour] ? hours[hour][1] : 0];
-        widget.settings.care_hours = hours;
+        setPrivate("care_hours", hours);
         carePending = {
             "at": now,
             "hour": hour
@@ -5065,16 +5109,16 @@ T.Widget {
         if (!carePending)
             return ;
 
-        var before = widget.settings.care_score;
-        widget.settings.care_score = Yui.careLearn(before, outcome);
+        var before = privateValue("care_score");
+        setPrivate("care_score", Yui.careLearn(before, outcome));
         if (outcome === "answered") {
-            var hours = (widget.settings.care_hours || []).slice();
+            var hours = (privateValue("care_hours") || []).slice();
             var entry = hours[carePending.hour] || [1, 0];
             hours[carePending.hour] = [entry[0], entry[1] + 1];
-            widget.settings.care_hours = hours;
+            setPrivate("care_hours", hours);
         }
         carePending = null;
-        diag("care: " + outcome + ", score " + (before === undefined ? 0.5 : before) + " → " + widget.settings.care_score);
+        diag("care: " + outcome + ", score " + (before === undefined ? 0.5 : before) + " → " + privateValue("care_score"));
         careIgnored = outcome === "ignored" ? careIgnored + 1 : 0;
         if (careIgnored >= 2)
             fallAsleep("twice unanswered, the user seems away");
@@ -5089,21 +5133,21 @@ T.Widget {
         if (!feedback)
             return ;
 
-        widget.settings.care_score = Yui.careLearn(widget.settings.care_score, feedback);
+        setPrivate("care_score", Yui.careLearn(privateValue("care_score"), feedback));
         if (feedback === "rejected") {
             // Nothing more by herself today, but high priority.
             var state = careState(now);
             var end = new Date(now);
             end.setHours(24, 0, 0, 0);
-            widget.settings.care_today = {
+            setPrivate("care_today", {
                 "day": state.day,
                 "count": state.count,
                 "said": state.said,
                 "last": state.last,
                 "mutedUntil": end.getTime()
-            };
+            });
         }
-        diag("care: the user said " + feedback + ", score " + widget.settings.care_score);
+        diag("care: the user said " + feedback + ", score " + privateValue("care_score"));
     }
 
     // Every 30 s (tick): the candidates now, and the one to say. force (Care Tick test): the gap and
@@ -5121,13 +5165,13 @@ T.Widget {
         var night = Qt.formatDate(new Date(now - 6 * 3600000), "yyyy-MM-dd");
         var candidates = [];
         if (featureEnabled("proactive_care")) {
-            if (date.getHours() < 5 && widget.settings.last_night_care !== night)
+            if (date.getHours() < 5 && privateValue("last_night_care") !== night)
                 candidates.push({
                 "kind": "night",
                 "priority": "medium"
             });
 
-            if (now - sessionStart > 2 * 3600000 && now - (widget.settings.last_rest_care || 0) > 2 * 3600000)
+            if (now - sessionStart > 2 * 3600000 && now - (privateValue("last_rest_care") || 0) > 2 * 3600000)
                 candidates.push({
                 "kind": "rest",
                 "priority": "medium"
@@ -5182,7 +5226,7 @@ T.Widget {
             "now": now,
             "score": careScoreNow(),
             "quiet": !force && quietNow(date),
-            "hours": force ? undefined : widget.settings.care_hours,
+            "hours": force ? undefined : privateValue("care_hours"),
             "hour": date.getHours()
         });
         var line = "care: offered [" + candidates.map(function(c) {
@@ -5201,12 +5245,12 @@ T.Widget {
         if (result.pick.kind === "night") {
             spoke = yuiSpeaks("（系统提示：现在已经是深夜 " + Qt.formatTime(date, "HH:mm") + " 了，" + title + "还在电脑前。请以结衣的身份关心" + title + "，温柔地提醒早点休息。一两句话即可，不要提起这条提示。）", qsTr("Mental Health Counseling"));
             if (spoke)
-                widget.settings.last_night_care = night;
+                setPrivate("last_night_care", night);
 
         } else if (result.pick.kind === "rest") {
             spoke = yuiSpeaks("（系统提示：" + title + "已经连续使用电脑 " + Yui.formatDuration(now - sessionStart) + " 了。请以结衣的身份关心" + title + "，提醒休息一下眼睛、喝点水、活动活动身体。一两句话即可，不要提起这条提示。）", qsTr("Mental Health Counseling"));
             if (spoke)
-                widget.settings.last_rest_care = now;
+                setPrivate("last_rest_care", now);
 
         } else if (result.pick.kind === "weekly") {
             writeWeeklyReport(true, function() {
@@ -5614,16 +5658,16 @@ T.Widget {
         else
             releaseMinimumSize();
         // Always starts collapsed, whether the chat was open or not when SAO Utils was closed.
-        if (toolsEnabled && widget.settings.raid_end > Date.now()) {
-            raidEnd = widget.settings.raid_end;
+        if (toolsEnabled && privateValue("raid_end") > Date.now()) {
+            raidEnd = privateValue("raid_end");
             raidActive = true;
             if (widget.settings.raid_banner !== false)
                 Qt.callLater(showRaidBanner);
 
         }
         // Bond: the day of meeting is the first day the widget ran, unless the player sets another.
-        if (!widget.settings.meeting_day)
-            widget.settings.meeting_day = Qt.formatDate(new Date(), "yyyy-MM-dd");
+        if (!privateValue("meeting_day"))
+            setPrivate("meeting_day", Qt.formatDate(new Date(), "yyyy-MM-dd"));
 
         // The Link Start effect, whenever SAO Utils starts the widget.
         // No sound: SAO Utils plays its own "Link Start!" when it starts.

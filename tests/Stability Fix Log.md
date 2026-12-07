@@ -43,3 +43,4 @@
 | 2026-12-07 | 发布前审查：生日或相遇日是 2 月 29 日时，平年永远不会庆祝，倒计时也差一天 | 平年按 2 月 28 日算（庆祝和倒计时一致） | `yui/qml/yui.js`、`main-stand.qml` | |
 | 2026-12-07 | 发布前审查：每日备份只在启动时做，SAO Utils 一直开着跨过午夜就没有当天的备份；电脑休眠的几个小时被算成「连续使用电脑」 | 运行中每小时检查一次当天备份；超过 5 分钟没有心跳就视为休眠过，连续使用时间重新计 | `yui/qml/main-stand.qml` | |
 | 2026-12-07 | 发布前审查：输入框可以粘贴任意长的文字，整段发给 AI 并留在之后每次请求的上下文里 | 一条消息最多发前 8000 字，超出时提示一句（新增一条界面文字，中文、日文已由 Antigravity 翻译） | `yui/qml/main-stand.qml`、`Prompt Rules.md` | |
+| 2026-12-07 | 发布前安全审查：生日、相遇日、备份路径和 es.exe 路径（含 Windows 用户名）、旧版本留下的记忆副本，以及上次聊天时间、专注记录、Col 账本、关怀学习、跟进状态等使用痕迹都在挂件设置里，分享预设时会一起带走 | 新增「私有值」：这些按挂件存在 Local Vault（`<名字>:<槽位>`），所有读写改走 `privateValue` / `setPrivate`；启动时把设置里的值搬过去并从设置里删掉（`= undefined`；设置里的值较新，优先）；数据库打不开时照旧用设置。Mental Health Counseling 的 Bond 页改为绑定一个读写 Vault 的 QtObject。画像和操作记录等 Codex 改完 Console 页面再搬 | `yui/qml/main-stand.qml`、`MentalHealthCounseling.qml`、`SystemAuthority.qml`、`tests/Deferred Fixes.md` | |

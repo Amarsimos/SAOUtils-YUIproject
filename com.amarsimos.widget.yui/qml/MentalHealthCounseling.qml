@@ -178,9 +178,9 @@ NVG.Window {
                             wrapMode: Text.Wrap
                             font.pixelSize: 12
                             text: {
-                                var settings = counselingWindow.targetWidget.settings;
-                                var budget = Yui.careBudget(Yui.careScore("auto", settings.care_score));
-                                var hours = Yui.careLikedHours(settings.care_hours);
+                                var yui = counselingWindow.targetWidget;
+                                var budget = Yui.careBudget(Yui.careScore("auto", yui.privateValue("care_score")));
+                                var hours = Yui.careLikedHours(yui.privateValue("care_hours"));
                                 return qsTr("Learned: about %1 a day, at least %2 min apart").arg(budget.perDay).arg(budget.gapMinutes) + (hours.length > 0 ? qsTr("; you answer most at %1").arg(hours.join(", ")) : "");
                             }
                         }
@@ -191,8 +191,8 @@ NVG.Window {
                             Button {
                                 text: qsTr("Reset Learning")
                                 onClicked: {
-                                    counselingWindow.targetWidget.settings.care_score = 0.5;
-                                    counselingWindow.targetWidget.settings.care_hours = [];
+                                    counselingWindow.targetWidget.setPrivate("care_score", 0.5);
+                                    counselingWindow.targetWidget.setPrivate("care_hours", []);
                                 }
                             }
 
@@ -389,7 +389,15 @@ NVG.Window {
                         id: bondGroup
 
                         Layout.fillWidth: true
-                        defaultValue: counselingWindow.targetWidget.settings
+                        // Not the settings: the two days are kept in Yui's Local Vault (privateValue),
+                        // so a shared preset does not carry them. Edits are synced here and saved there.
+                        defaultValue: QtObject {
+                            property var player_birthday: counselingWindow.targetWidget.privateValue("player_birthday")
+                            property var meeting_day: counselingWindow.targetWidget.privateValue("meeting_day")
+
+                            onPlayer_birthdayChanged: counselingWindow.targetWidget.setPrivate("player_birthday", player_birthday)
+                            onMeeting_dayChanged: counselingWindow.targetWidget.setPrivate("meeting_day", meeting_day)
+                        }
                         syncProperties: true
 
                         P.TextFieldPreference {

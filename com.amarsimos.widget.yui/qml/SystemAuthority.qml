@@ -537,7 +537,7 @@ NVG.Window {
 
                             function show() {
                                 ready = false;
-                                value = authorityWindow.targetWidget.settings.es_path || "";
+                                value = authorityWindow.targetWidget.privateValue("es_path", "");
                                 ready = true;
                             }
 
@@ -547,7 +547,7 @@ NVG.Window {
                             // Empty means es.exe is looked for in PATH and the usual install folders.
                             onValueChanged: {
                                 if (ready)
-                                    authorityWindow.targetWidget.settings.es_path = String(value || "").replace(/"/g, "").trim();
+                                    authorityWindow.targetWidget.setPrivate("es_path", String(value || "").replace(/"/g, "").trim());
 
                             }
                             Component.onCompleted: show()

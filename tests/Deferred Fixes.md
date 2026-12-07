@@ -8,20 +8,14 @@
 
 ## 一、设置里仍随预设走的个人数据
 
-API Key 和保存的聊天已经搬进本机数据库（Local Vault，见 `Stability Fix Log.md` 2026-12-07）。下面这些**还在挂件设置里**，分享预设或配置时仍会带出去。
+API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧版记忆副本和各种使用痕迹，都已经搬进本机数据库（Local Vault，见 `Stability Fix Log.md` 2026-12-07；搬走的名单在 `main-stand.qml` 的 `privateNames`）。下面这些**还在挂件设置里**：
 
 | 设置项 | 内容 | 处理办法 | 卡在哪 |
 |---|---|---|---|
-| `heart_portrait` | Through Yui's Eyes：结衣根据全部记忆写的用户画像 | 搬进 Local Vault | 等 Codex 把 `ConsoleMemories.qml` 改成读 `yui.heartPortrait`（已派发），合并后只需改 `main-stand.qml` 的读写 |
-| `operation_log` | 最近 50 条代行操作（打开过的网址、搜过的文件、关过的程序） | 搬进 Local Vault | 同上，等 `ConsoleOperations.qml` 改成读 `yui.operationLog` |
-| `yui_heart` | 旧版本（数据库之前）留下的记忆副本，迁移后一直留作备份 | 确认数据库和每日备份正常后清掉 | 需要用户确认：清掉后这份旧备份就没了（数据库和 `heart-backup-*.json` 里仍有） |
-| `yui_heart_entries` | 数据库打不开时的记忆存放处 | 数据库可用时清空 | 同上，一起处理 |
-| `player_birthday`、`meeting_day` | 生日、相遇日 | 搬进 Local Vault，或导出时剔除 | 这两项是「设置」（用户在 Yui's Heart 里填的），搬走后要在设置窗口里改读写；需要用户决定预设是否应该带 |
-| `heart_backup_path`、`es_path` | 本机绝对路径（含 Windows 用户名） | 搬进 Local Vault | 改动小，但两处都有设置窗口在读，要一起改 |
-| `raid_log`、`col_ledger`、`care_*`、`last_active`、`followup_stages`、`chat_hooks_used` | 使用痕迹：专注记录、token 账本、作息统计、上次聊天时间 | 搬进 Local Vault | 数量多，逐项改；敏感度比上面低 |
+| `heart_portrait` | Through Yui's Eyes：结衣根据全部记忆写的用户画像 | 加进 `privateNames`，读写改成 `privateValue` / `setPrivate` | 等 Codex 把 `ConsoleMemories.qml` 改成读 `yui.heartPortrait`（已派发），合并后把 `heartPortrait` 属性和三处读写改掉即可 |
+| `operation_log` | 最近 50 条代行操作（打开过的网址、搜过的文件、关过的程序） | 同上 | 等 `ConsoleOperations.qml` 改成读 `yui.operationLog` |
+| `kill_whitelist`、`kill_protected`、`kill_asked` | System Authority 里的程序名单 | 待定 | 这是用户设的选项，不算个人数据；但别人的预设如果带着白名单，导入后结衣关这些程序就不问了。是否搬走或导入时清空，需要用户决定 |
 | `personas`、`system_prompt`、`user_title` | 自己写的人格、称呼 | **保留**（预设本来就是为了带这些） | 无需处理，只是提醒：自己写的人格里如果有个人信息，会随预设走 |
-
-**现在分享预设前的做法**：见本文最后「分享预设前的检查」。
 
 ## 二、Local Vault 的收尾
 
@@ -62,8 +56,8 @@ API Key 和保存的聊天已经搬进本机数据库（Local Vault，见 `Stabi
 
 ## 分享预设前的检查
 
-在第一节处理完之前，要把结衣的预设或配置发给别人时：
+在第一节的画像和操作记录搬走之前，要把结衣的预设或配置发给别人时：
 
 1. 用一个**新添加**的结衣挂件来做预设，不要用自己日常用的那个。
 2. 不要在这个挂件上聊天、生成画像、填生日。
-3. 导出后用文本编辑器打开预设文件，搜一下 `api_key`、`heart_portrait`、`operation_log`、`yui_heart`、自己的用户名，确认都没有。
+3. 导出后用文本编辑器打开预设文件，搜一下 `heart_portrait`、`operation_log`、`api_key`、自己的用户名，确认都没有。
