@@ -523,6 +523,92 @@ Allow it to go online and save?</source>
     </message>
 </context>
 <context>
+    <name>safety</name>
+    <message>
+        <location filename="../qml/safety.js" line="582"/>
+        <source>PlainText must be declared directly on %1.</source>
+        <translation>%1 に直接 PlainText を宣言する必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="584"/>
+        <location filename="../qml/safety.js" line="691"/>
+        <location filename="../qml/safety.js" line="697"/>
+        <location filename="../qml/safety.js" line="721"/>
+        <source>textFormat may only be declared directly as PlainText.</source>
+        <translation>textFormat は直接 PlainText としてのみ宣言できます。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="586"/>
+        <source>A PlainText contentItem is required for %1.</source>
+        <translation>%1 には PlainText の contentItem が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="588"/>
+        <source>A PlainText label is required for %1.</source>
+        <translation>%1 には PlainText の label が必要です。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="590"/>
+        <source>Tumbler must declare a delegate with a PlainText renderer.</source>
+        <translation>Tumbler には PlainText レンダラーを持つ delegate を宣言する必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="594"/>
+        <source>placeholderText must be a single string literal on %1.</source>
+        <translation>%1 の placeholderText は単一の文字列リテラルである必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="618"/>
+        <source>An alias cannot expose textFormat, delegate, or placeholderText.</source>
+        <translation>alias で textFormat、delegate、placeholderText を公開することはできません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="620"/>
+        <source>A text alias must point to a known PlainText item.</source>
+        <translation>テキストの alias は既知の PlainText 項目を指している必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="638"/>
+        <location filename="../qml/safety.js" line="681"/>
+        <location filename="../qml/safety.js" line="697"/>
+        <location filename="../qml/safety.js" line="737"/>
+        <source>Text or title writes must target an item with a known PlainText renderer.</source>
+        <translation>text または title への書き込みは、既知の PlainText レンダラーを持つ項目を対象にする必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="648"/>
+        <source>A Binding property must be literal so text safety can be checked.</source>
+        <translation>テキストの安全性を確認するため、Binding の property はリテラルである必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="650"/>
+        <source>Binding cannot change textFormat, delegate, or placeholderText.</source>
+        <translation>Binding で textFormat、delegate、placeholderText を変更することはできません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="663"/>
+        <source>PropertyChanges property must be a single string literal.</source>
+        <translation>PropertyChanges のプロパティ名は単一の文字列リテラルである必要があります。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="665"/>
+        <location filename="../qml/safety.js" line="678"/>
+        <source>PropertyChanges cannot change textFormat, delegate, or placeholderText.</source>
+        <translation>PropertyChanges で textFormat、delegate、placeholderText を変更することはできません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="694"/>
+        <location filename="../qml/safety.js" line="723"/>
+        <source>This text-rendering property cannot be changed from code.</source>
+        <translation>このテキスト描画プロパティはコードから変更できません。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="725"/>
+        <source>A computed key cannot write text-rendering properties.</source>
+        <translation>計算されたキーでテキスト描画プロパティに書き込むことはできません。</translation>
+    </message>
+</context>
+<context>
     <name>templates</name>
     <message>
         <location filename="../qml/templates.js" line="12"/>

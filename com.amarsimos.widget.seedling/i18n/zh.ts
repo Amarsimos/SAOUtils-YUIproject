@@ -523,6 +523,92 @@ Allow it to go online and save?</source>
     </message>
 </context>
 <context>
+    <name>safety</name>
+    <message>
+        <location filename="../qml/safety.js" line="582"/>
+        <source>PlainText must be declared directly on %1.</source>
+        <translation>必须在 %1 上直接声明 PlainText。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="584"/>
+        <location filename="../qml/safety.js" line="691"/>
+        <location filename="../qml/safety.js" line="697"/>
+        <location filename="../qml/safety.js" line="721"/>
+        <source>textFormat may only be declared directly as PlainText.</source>
+        <translation>textFormat 只能直接声明为 PlainText。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="586"/>
+        <source>A PlainText contentItem is required for %1.</source>
+        <translation>%1 必须使用 PlainText 的 contentItem。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="588"/>
+        <source>A PlainText label is required for %1.</source>
+        <translation>%1 必须使用 PlainText 的 label。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="590"/>
+        <source>Tumbler must declare a delegate with a PlainText renderer.</source>
+        <translation>Tumbler 必须声明带有 PlainText 渲染器的 delegate。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="594"/>
+        <source>placeholderText must be a single string literal on %1.</source>
+        <translation>%1 上的 placeholderText 必须是单个字符串字面量。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="618"/>
+        <source>An alias cannot expose textFormat, delegate, or placeholderText.</source>
+        <translation>alias 不能暴露 textFormat、delegate 或 placeholderText。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="620"/>
+        <source>A text alias must point to a known PlainText item.</source>
+        <translation>文本 alias 必须指向已知的 PlainText 项。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="638"/>
+        <location filename="../qml/safety.js" line="681"/>
+        <location filename="../qml/safety.js" line="697"/>
+        <location filename="../qml/safety.js" line="737"/>
+        <source>Text or title writes must target an item with a known PlainText renderer.</source>
+        <translation>写入 text 或 title 时，目标项必须具有已知的 PlainText 渲染器。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="648"/>
+        <source>A Binding property must be literal so text safety can be checked.</source>
+        <translation>Binding 的 property 必须是字面量，以便检查文本安全性。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="650"/>
+        <source>Binding cannot change textFormat, delegate, or placeholderText.</source>
+        <translation>Binding 不能修改 textFormat、delegate 或 placeholderText。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="663"/>
+        <source>PropertyChanges property must be a single string literal.</source>
+        <translation>PropertyChanges 的属性名必须是单个字符串字面量。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="665"/>
+        <location filename="../qml/safety.js" line="678"/>
+        <source>PropertyChanges cannot change textFormat, delegate, or placeholderText.</source>
+        <translation>PropertyChanges 不能修改 textFormat、delegate 或 placeholderText。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="694"/>
+        <location filename="../qml/safety.js" line="723"/>
+        <source>This text-rendering property cannot be changed from code.</source>
+        <translation>不能在代码中修改此文本渲染属性。</translation>
+    </message>
+    <message>
+        <location filename="../qml/safety.js" line="725"/>
+        <source>A computed key cannot write text-rendering properties.</source>
+        <translation>不能通过计算属性名写入文本渲染属性。</translation>
+    </message>
+</context>
+<context>
     <name>templates</name>
     <message>
         <location filename="../qml/templates.js" line="12"/>
