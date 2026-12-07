@@ -403,9 +403,9 @@ function networkHosts(code) {
 
 var RICH_EXTERNAL_CONTENT = /<\s*(?:img|link)\b|@import\b|\burl\s*\(/i;
 
-// Qt 5.15.2 runtime probe: these default text renderers load <img> URLs from computed text.
-// TextEdit and TextArea also need an explicit plain format as defence in depth; Button/ToolButton/
-// TabButton/ComboBox did not load images in the same probe.
+// Qt 5.15.2 runtime probe: default Text/Label/control text, Tumbler's default delegate, and
+// TextField/TextArea placeholders can load <img> URLs. Require a plain renderer or fixed literal
+// before allowing those values into a widget.
 var PLAIN_FORMAT_TYPES = ["Text", "Label", "TextEdit", "TextArea"];
 var PLAIN_CONTENT_TYPES = ["CheckBox", "RadioButton", "Switch"];
 var PLAIN_VALUE_TYPES = ["TextInput", "TextField", "Button", "ToolButton", "TabButton", "ComboBox"];
@@ -482,6 +482,7 @@ function qmlObjects(tokens) {
             continue;
         var idProperty = directProperty(tokens, i + 1, close, "id");
         var text = directProperty(tokens, i + 1, close, "text");
+        var placeholder = directProperty(tokens, i + 1, close, "placeholderText");
         objects.push({
             "type": tokens[i].value,
             "id": idProperty >= 0 && isName(tokens[idProperty + 2]) ? tokens[idProperty + 2].value : "",
@@ -493,6 +494,9 @@ function qmlObjects(tokens) {
             "plainLabel": hasPlainTextChild(tokens, i + 1, close, "label"),
             "text": text,
             "textEnd": text >= 0 ? propertyValueEnd(tokens, text, close) : -1,
+            "placeholderText": placeholder,
+            "placeholderTextEnd": placeholder >= 0 ? propertyValueEnd(tokens, placeholder, close) : -1,
+            "delegate": directProperty(tokens, i + 1, close, "delegate"),
             "title": directProperty(tokens, i + 1, close, "title")
         });
     }
@@ -513,8 +517,46 @@ function textTargetIsPlain(item, property) {
     return property === "title" && item.type === "GroupBox" && item.plainLabel;
 }
 
+function plainTextRenderer(item) {
+    if (!item)
+        return false;
+    if (PLAIN_FORMAT_TYPES.indexOf(item.type) !== -1)
+        return item.plainFormat;
+    if (PLAIN_VALUE_TYPES.indexOf(item.type) !== -1)
+        return true;
+    return PLAIN_CONTENT_TYPES.indexOf(item.type) !== -1 && item.plainContent;
+}
+
+function tumblerDelegateIsPlain(tokens, tumbler, objects, byId) {
+    if (tumbler.delegate < 0)
+        return false;
+    var value = tokens[tumbler.delegate + 2];
+    if (!isName(value))
+        return false;
+    var direct = null;
+    if (isPunct(tokens[tumbler.delegate + 3], "{")) {
+        for (var i = 0; i < objects.length; i++)
+            if (objects[i].open === tumbler.delegate + 3) {
+                direct = objects[i];
+                break;
+            }
+    } else {
+        direct = byId["id:" + value.value] || null;
+    }
+    if (!direct)
+        return false;
+    if (plainTextRenderer(direct))
+        return true;
+    if (direct.type !== "Component")
+        return false;
+    for (i = 0; i < objects.length; i++)
+        if (objects[i].open > direct.open && objects[i].close < direct.close && plainTextRenderer(objects[i]))
+            return true;
+    return false;
+}
+
 function assignmentOperator(token) {
-    return token && token.type === "punct" && ["=", "+=", "-=", "*=", "/=", "%="].indexOf(token.value) !== -1;
+    return token && token.type === "punct" && ["=", "+=", "-=", "*=", "/=", "%=", "++", "--"].indexOf(token.value) !== -1;
 }
 
 function bindingTargetId(tokens, property, byId) {
@@ -544,6 +586,13 @@ function checkTextTargets(tokens, add, objects) {
             add(tokens[item.text].line, qsTr("A PlainText contentItem is required for %1.").arg(item.id || item.type));
         if (item.type === "GroupBox" && item.title >= 0 && !item.plainLabel)
             add(tokens[item.title].line, qsTr("A PlainText label is required for %1.").arg(item.id || item.type));
+        if (item.type === "Tumbler" && !tumblerDelegateIsPlain(tokens, item, objects, byId))
+            add(tokens[item.open].line, qsTr("Tumbler must declare a delegate with a PlainText renderer."));
+        if ((item.type === "TextField" || item.type === "TextArea") && item.placeholderText >= 0) {
+            var placeholderValue = tokens[item.placeholderText + 2];
+            if (!placeholderValue || placeholderValue.type !== "string" || item.placeholderTextEnd !== item.placeholderText + 3)
+                add(tokens[item.placeholderText].line, qsTr("placeholderText must be a single string literal on %1.").arg(item.id || item.type));
+        }
     });
 
     // A text alias is safe only when it points directly to a known item with a plain renderer.
@@ -558,15 +607,15 @@ function checkTextTargets(tokens, add, objects) {
                 var targetProperty = "";
                 var targetPropertyIndex = -1;
                 for (var k = i + 4; k < end; k++)
-                    if (isPunct(tokens[k - 1], ".") && isName(tokens[k]) && ["text", "title", "textFormat"].indexOf(tokens[k].value) !== -1) {
+                    if (isPunct(tokens[k - 1], ".") && isName(tokens[k]) && ["text", "title", "textFormat", "delegate", "placeholderText"].indexOf(tokens[k].value) !== -1) {
                         targetProperty = tokens[k].value;
                         targetPropertyIndex = k;
                     }
                 if (targetProperty) {
                     var directTarget = targetPropertyIndex === i + 6 && isName(tokens[i + 4]) && isPunct(tokens[i + 5], ".") && (targetPropertyIndex + 1 === end || isPunct(tokens[targetPropertyIndex + 1], ";"));
                     var target = directTarget ? byId["id:" + tokens[i + 4].value] : null;
-                    if (targetProperty === "textFormat") {
-                        add(tokens[i].line, qsTr("textFormat may only be declared directly as PlainText."));
+                    if (targetProperty === "textFormat" || targetProperty === "delegate" || targetProperty === "placeholderText") {
+                        add(tokens[i].line, qsTr("An alias cannot expose textFormat, delegate, or placeholderText."));
                     } else if (!item.id || !textTargetIsPlain(target, targetProperty)) {
                         add(tokens[i].line, qsTr("A text alias must point to a known PlainText item."));
                     } else {
@@ -594,10 +643,11 @@ function checkTextTargets(tokens, add, objects) {
             var property = directProperty(tokens, item.open, item.close, "property");
             if (property >= 0) {
                 var value = tokens[property + 2];
-                if (!value || value.type !== "string") {
+                var propertyEnd = propertyValueEnd(tokens, property, item.close);
+                if (!value || value.type !== "string" || propertyEnd !== property + 3) {
                     add(tokens[property].line, qsTr("A Binding property must be literal so text safety can be checked."));
-                } else if (value.value === "textFormat") {
-                    add(tokens[property].line, qsTr("textFormat may only be declared directly as PlainText."));
+                } else if (value.value === "textFormat" || value.value === "delegate" || value.value === "placeholderText") {
+                    add(tokens[property].line, qsTr("Binding cannot change textFormat, delegate, or placeholderText."));
                 } else if (value.value === "text" || value.value === "title" || aliases["alias:" + ((directProperty(tokens, item.open, item.close, "target") >= 0 && isName(tokens[directProperty(tokens, item.open, item.close, "target") + 2])) ? tokens[directProperty(tokens, item.open, item.close, "target") + 2].value : "") + "." + value.value]) {
                     targetFromBinding(item, value.value);
                 }
@@ -605,6 +655,15 @@ function checkTextTargets(tokens, add, objects) {
         } else if (item.type === "PropertyChanges") {
             var targetProperty = directProperty(tokens, item.open, item.close, "target");
             var target = bindingTargetId(tokens, targetProperty, byId);
+            var namedProperty = directProperty(tokens, item.open, item.close, "property");
+            if (namedProperty >= 0) {
+                var namedValue = tokens[namedProperty + 2];
+                var namedEnd = propertyValueEnd(tokens, namedProperty, item.close);
+                if (!namedValue || namedValue.type !== "string" || namedEnd !== namedProperty + 3)
+                    add(tokens[namedProperty].line, qsTr("PropertyChanges property must be a single string literal."));
+                else if (["textFormat", "delegate", "placeholderText"].indexOf(namedValue.value) !== -1)
+                    add(tokens[namedProperty].line, qsTr("PropertyChanges cannot change textFormat, delegate, or placeholderText."));
+            }
             var changeDepth = 0;
             for (var p = item.open + 1; p < item.close; p++) {
                 if (changeDepth > 0) {
@@ -615,8 +674,8 @@ function checkTextTargets(tokens, add, objects) {
                 if (!isName(tokens[p]) || !isPunct(tokens[p + 1], ":"))
                     continue;
                 var propertyName = tokens[p].value;
-                if (propertyName === "textFormat")
-                    add(tokens[p].line, qsTr("textFormat may only be declared directly as PlainText."));
+                if (propertyName === "textFormat" || propertyName === "delegate" || propertyName === "placeholderText")
+                    add(tokens[p].line, qsTr("PropertyChanges cannot change textFormat, delegate, or placeholderText."));
                 else if (propertyName === "text" || propertyName === "title") {
                     if (!textTargetIsPlain(target, propertyName))
                         add(tokens[p].line, qsTr("Text or title writes must target an item with a known PlainText renderer."));
@@ -628,13 +687,44 @@ function checkTextTargets(tokens, add, objects) {
 
     for (var j = 0; j < tokens.length; j++) {
         var token = tokens[j];
-        if (isName(token, "textFormat") && (isPunct(tokens[j - 1], ".") || (isName(tokens[j - 1], "property") && isName(tokens[j - 2], "alias"))))
+        if (isName(token, "textFormat") && isPunct(tokens[j - 1], "."))
             add(token.line, qsTr("textFormat may only be declared directly as PlainText."));
+        var writesMember = assignmentOperator(tokens[j + 1]) || isPunct(tokens[j - 2], "++") || isPunct(tokens[j - 2], "--");
+        if (isName(token) && (token.value === "delegate" || token.value === "placeholderText") && isPunct(tokens[j - 1], ".") && writesMember)
+            add(token.line, qsTr("This text-rendering property cannot be changed from code."));
         if (token.type === "string" && (token.value === "textFormat" || token.value === "text" || token.value === "title") && isPunct(tokens[j - 1], "[") && isPunct(tokens[j + 1], "]")) {
             if (token.value === "textFormat" || assignmentOperator(tokens[j + 2]))
                 add(token.line, token.value === "textFormat" ? qsTr("textFormat may only be declared directly as PlainText.") : qsTr("Text or title writes must target an item with a known PlainText renderer."));
         }
-        if (!isName(token) || !isPunct(tokens[j - 1], ".") || !assignmentOperator(tokens[j + 1]))
+        if (isPunct(token, "[")) {
+            var closeBracket = j + 1;
+            var key = "";
+            var keyOk = true;
+            var wantString = true;
+            while (closeBracket < tokens.length && !isPunct(tokens[closeBracket], "]")) {
+                if (wantString && tokens[closeBracket].type === "string") {
+                    key += tokens[closeBracket].value;
+                    wantString = false;
+                } else if (!wantString && isPunct(tokens[closeBracket], "+")) {
+                    wantString = true;
+                } else {
+                    keyOk = false;
+                }
+                closeBracket++;
+            }
+            if (wantString || !isPunct(tokens[closeBracket], "]"))
+                keyOk = false;
+            var receiver = isName(tokens[j - 1]) ? byId["id:" + tokens[j - 1].value] : null;
+            var simpleReceiver = isName(tokens[j - 1]) && !isPunct(tokens[j - 2], ".") && !isPunct(tokens[j - 2], "]") && !isPunct(tokens[j - 2], ")");
+            var writesKey = assignmentOperator(tokens[closeBracket + 1]) || isPunct(tokens[j - 2], "++") || isPunct(tokens[j - 2], "--");
+            if (keyOk && key === "textFormat")
+                add(token.line, qsTr("textFormat may only be declared directly as PlainText."));
+            else if (keyOk && (key === "delegate" || key === "placeholderText") && writesKey)
+                add(token.line, qsTr("This text-rendering property cannot be changed from code."));
+            else if (!keyOk && writesKey && (!simpleReceiver || (receiver && (PLAIN_FORMAT_TYPES.indexOf(receiver.type) !== -1 || receiver.type === "Tumbler" || receiver.type === "TextField" || receiver.type === "TextArea"))))
+                add(token.line, qsTr("A computed key cannot write text-rendering properties."));
+        }
+        if (!isName(token) || !isPunct(tokens[j - 1], ".") || !writesMember)
             continue;
         var property = token.value;
         if (property !== "text" && property !== "title")
