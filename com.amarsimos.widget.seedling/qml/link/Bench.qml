@@ -316,8 +316,8 @@ QtObject {
 
         var timer = Qt.createQmlObject("import QtQml 2.12; Timer { interval: 240000 }", bench);
         var finished = false;
+        var timedOut = false;
         var handle = Api.request(ownConfig(), system, user, 16384, function(soFar) {
-            timer.restart();
             onDelta(soFar);
         }, function(text, isError) {
             if (finished)
@@ -326,10 +326,13 @@ QtObject {
             finished = true;
             timer.stop();
             timer.destroy();
-            onFinished(text, isError);
+            onFinished(timedOut ? qsTr("No response activity for four minutes. Please try again.") : text, isError);
+        }, function() {
+            timer.restart();
         });
         if (!finished) {
             timer.triggered.connect(function() {
+                timedOut = true;
                 handle.abort();
             });
             timer.start();
