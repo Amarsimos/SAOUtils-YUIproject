@@ -10,86 +10,91 @@
         <translation>zh</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="387"/>
+        <location filename="../qml/link/Bench.qml" line="329"/>
+        <source>No response activity for four minutes. Please try again.</source>
+        <translation>四分钟内没有收到回复，请重试。</translation>
+    </message>
+    <message>
+        <location filename="../qml/link/Bench.qml" line="404"/>
         <source>Widget code is written by AI and may be wrong or unsafe.
 Preview it first; use it at your own risk.</source>
         <translation>挂件代码由 AI 编写，不保证正确和安全。
 请先在工作台预览，使用风险自负。</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="462"/>
+        <location filename="../qml/link/Bench.qml" line="479"/>
         <source>The disclaimer was not accepted, so nothing was written.</source>
         <translation>没有同意免责声明，所以没有写挂件。</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="543"/>
+        <location filename="../qml/link/Bench.qml" line="560"/>
         <source>The edits did not fit · Thinking about the whole code...</source>
         <translation>修改没能对上 · 正在重新思考整段代码……</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="547"/>
+        <location filename="../qml/link/Bench.qml" line="564"/>
         <source>Still not working after several fixes: %1</source>
         <translation>改了几次还是不行：%1</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="554"/>
+        <location filename="../qml/link/Bench.qml" line="571"/>
         <source>Thinking about the fix (%1 / 2): %2</source>
         <translation>正在思考修复方法（%1 / 2）：%2</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="563"/>
+        <location filename="../qml/link/Bench.qml" line="580"/>
         <source>Checking and rendering...</source>
         <translation>正在检查并渲染……</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="580"/>
+        <location filename="../qml/link/Bench.qml" line="597"/>
         <source>Changed %1 places (+%2 −%3 lines); press ○ to save if you like it</source>
         <translation>改了 %1 处（+%2 −%3 行），满意就点 ○ 保存</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="580"/>
+        <location filename="../qml/link/Bench.qml" line="597"/>
         <source>Done · %1 × %2; press ○ to save if you like it</source>
         <translation>完成 · %1 × %2，满意就点 ○ 保存</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="585"/>
+        <location filename="../qml/link/Bench.qml" line="602"/>
         <source>Going online was not allowed</source>
         <translation>没有允许联网</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="603"/>
+        <location filename="../qml/link/Bench.qml" line="620"/>
         <source>The test has no more replies.</source>
         <translation>测试没有更多回复了。</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="613"/>
+        <location filename="../qml/link/Bench.qml" line="630"/>
         <source>Changing · %1 place(s)</source>
         <translation>正在修改 · %1 处</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="628"/>
+        <location filename="../qml/link/Bench.qml" line="645"/>
         <source>Writing · %1 lines</source>
         <translation>正在编写 · %1 行</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="492"/>
-        <location filename="../qml/link/Bench.qml" line="599"/>
+        <location filename="../qml/link/Bench.qml" line="509"/>
+        <location filename="../qml/link/Bench.qml" line="616"/>
         <source>Stopped; the code was not changed</source>
         <translation>已停止，代码没有改动</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="492"/>
-        <location filename="../qml/link/Bench.qml" line="599"/>
+        <location filename="../qml/link/Bench.qml" line="509"/>
+        <location filename="../qml/link/Bench.qml" line="616"/>
         <source>Stopped; the half-written code is left in the workbench</source>
         <translation>已停止，写到一半的代码留在工作台里</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="637"/>
+        <location filename="../qml/link/Bench.qml" line="654"/>
         <source>The request to write the code failed: %1</source>
         <translation>写代码的请求失败了：%1</translation>
     </message>
     <message>
-        <location filename="../qml/link/Bench.qml" line="662"/>
+        <location filename="../qml/link/Bench.qml" line="679"/>
         <source>The model gave no code</source>
         <translation>模型没有给出代码</translation>
     </message>
@@ -316,9 +321,36 @@ Preview it first; use it at your own risk.</source>
 <context>
     <name>SeedlingWidget</name>
     <message>
-        <location filename="../qml/SeedlingWidget.qml" line="492"/>
+        <location filename="../qml/SeedlingWidget.qml" line="85"/>
+        <source>The last widget render did not finish; it is paused.</source>
+        <translation>上次挂件渲染未能完成，已暂停。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingWidget.qml" line="137"/>
+        <source>Some saved @keep data could not be restored because its declaration changed or was renamed.</source>
+        <translation>部分保存的 @keep 数据因声明被修改或重命名而无法恢复。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingWidget.qml" line="139"/>
+        <location filename="../qml/SeedlingWidget.qml" line="176"/>
+        <source>A saved @keep value exceeds the %1 character limit and was not truncated.</source>
+        <translation>某个 @keep 数值超过了 %1 个字符的限制，未作截断。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingWidget.qml" line="141"/>
+        <location filename="../qml/SeedlingWidget.qml" line="177"/>
+        <source>Saved @keep data exceeds the %1 byte limit and could not be saved.</source>
+        <translation>保存的 @keep 数据超过了 %1 字节的限制，无法保存。</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingWidget.qml" line="584"/>
         <source>Right-click: Workbench</source>
         <translation>右键：Workbench</translation>
+    </message>
+    <message>
+        <location filename="../qml/SeedlingWidget.qml" line="594"/>
+        <source>Try again</source>
+        <translation>Try again</translation>
     </message>
 </context>
 <context>
@@ -359,108 +391,124 @@ It starts over from its defaults.</source>
         <translation>已复制 %1 个问题。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="333"/>
+        <location filename="../qml/Workbench.qml" line="326"/>
+        <source>Hosts: %1</source>
+        <translation>主机：%1</translation>
+    </message>
+    <message>
+        <location filename="../qml/Workbench.qml" line="357"/>
         <source>This widget needs to go online.
 Let it go online?</source>
         <translation>这个挂件需要联网。
 允许它联网吗？</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="365"/>
+        <location filename="../qml/Workbench.qml" line="358"/>
+        <source>This widget goes online to a new host.
+Allow it to go online and save?</source>
+        <translation>这个挂件会连接到新的主机。
+允许它联网并保存吗？</translation>
+    </message>
+    <message>
+        <location filename="../qml/Workbench.qml" line="389"/>
         <source>Write QML on the left, or pick one of the Examples.</source>
         <translation>在左侧编写 QML，或从 Examples 中选一个。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="409"/>
-        <location filename="../qml/Workbench.qml" line="438"/>
+        <location filename="../qml/Workbench.qml" line="424"/>
+        <location filename="../qml/Workbench.qml" line="1586"/>
+        <source>The last widget render did not finish; it is paused.</source>
+        <translation>上次挂件渲染未能完成，已暂停。</translation>
+    </message>
+    <message>
+        <location filename="../qml/Workbench.qml" line="441"/>
+        <location filename="../qml/Workbench.qml" line="475"/>
         <source>Line %1: %2</source>
         <translation>第 %1 行：%2</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="412"/>
+        <location filename="../qml/Workbench.qml" line="444"/>
         <source>Refused by the safety check · </source>
         <translation>被安全检查拒绝 · </translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="441"/>
+        <location filename="../qml/Workbench.qml" line="479"/>
         <source>Rendered, %1 × %2 · safety check passed</source>
         <translation>已渲染，%1 × %2 · 通过安全检查</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="441"/>
+        <location filename="../qml/Workbench.qml" line="479"/>
         <source> · %1 declaration(s) not used</source>
         <translation> · %1 条声明未生效</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="451"/>
+        <location filename="../qml/Workbench.qml" line="489"/>
         <source>Line %1, column %2: %3</source>
         <translation>第 %1 行，第 %2 列：%3</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="477"/>
+        <location filename="../qml/Workbench.qml" line="521"/>
         <source>Not saved: this widget goes online, and going online was not allowed.</source>
         <translation>未保存：这个挂件需要联网，但没有允许联网。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="334"/>
-        <source>This widget goes online, and Network is off.
-Allow it to go online and save?</source>
-        <translation>这个挂件需要联网，但 Network 是关闭的。
-允许联网并保存吗？</translation>
-    </message>
-    <message>
-        <location filename="../qml/Workbench.qml" line="368"/>
+        <location filename="../qml/Workbench.qml" line="392"/>
         <source>Tell Yui in her chat what widget you want, or pick one of the Examples first; she writes it here.</source>
         <translation>在结衣的聊天里说想要什么挂件，或者先从 Examples 挑一个模板；她会写在这里。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="370"/>
+        <location filename="../qml/Workbench.qml" line="394"/>
         <source>Set up the AI in Seedling Settings to have widgets written (or turn on Code Editor to write one yourself).</source>
         <translation>在 Seedling Settings 里设置好 AI，就能让它写挂件（或者打开 Code Editor 自己写）。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="370"/>
+        <location filename="../qml/Workbench.qml" line="394"/>
         <source>Describe the widget you want below, or pick one of the Examples first.</source>
         <translation>在下面描述想要的挂件，或者先从 Examples 挑一个模板。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="379"/>
+        <location filename="../qml/Workbench.qml" line="403"/>
         <source>%1 · %2 · Tell the AI how to change it.</source>
         <translation>%1 · %2 · 告诉 AI 想怎么改。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="505"/>
+        <location filename="../qml/Workbench.qml" line="549"/>
         <source>Saved to the widget (version %1).</source>
         <translation>已保存到挂件（版本 %1）。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="545"/>
+        <location filename="../qml/Workbench.qml" line="589"/>
         <source>Set up the AI in Seedling Settings first (General, AI).</source>
         <translation>请先在 Seedling Settings 里设置好 AI（General → AI）。</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="554"/>
-        <location filename="../qml/Workbench.qml" line="585"/>
+        <location filename="../qml/Workbench.qml" line="596"/>
+        <location filename="../qml/Workbench.qml" line="628"/>
         <source>Thinking...</source>
         <translation>思考中……</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="667"/>
+        <location filename="../qml/Workbench.qml" line="710"/>
         <source>Changed %1 place(s) · +%2 −%3 lines · %4</source>
         <translation>修改了 %1 处 · +%2 −%3 行 · %4</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="1374"/>
+        <location filename="../qml/Workbench.qml" line="1417"/>
         <source>%1 saved</source>
         <translation>%1 已保存</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="1745"/>
+        <location filename="../qml/Workbench.qml" line="1594"/>
+        <source>Try again</source>
+        <translation>Try again</translation>
+    </message>
+    <message>
+        <location filename="../qml/Workbench.qml" line="1809"/>
         <source>Describe the widget, then Enter</source>
         <translation>描述想要的挂件，然后回车</translation>
     </message>
     <message>
-        <location filename="../qml/Workbench.qml" line="1745"/>
+        <location filename="../qml/Workbench.qml" line="1809"/>
         <source>Set up the AI in Seedling Settings to have widgets written</source>
         <translation>在 Seedling Settings 里设置好 AI，就能让它写挂件</translation>
     </message>
@@ -468,8 +516,8 @@ Allow it to go online and save?</source>
 <context>
     <name>api</name>
     <message>
-        <location filename="../qml/api.js" line="283"/>
-        <location filename="../qml/api.js" line="383"/>
+        <location filename="../qml/api.js" line="290"/>
+        <location filename="../qml/api.js" line="390"/>
         <source>The request could not be started: %1</source>
         <translation>无法发起请求：%1</translation>
     </message>
