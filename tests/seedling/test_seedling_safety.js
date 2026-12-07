@@ -60,6 +60,14 @@ const refuse = {
     "__proto__": script("var o = {}; o.__proto__ = null;"),
     "getPrototypeOf": script("Object.getPrototypeOf(function() {});"),
     "this": script("var g = this;"),
+    "rich image decoded by Qt.atob": widget("    Text { text: Qt.atob(\"PGltZyBzcmM9J2h0dHA6Ly9leGFtcGxlLmNvbS9wLnBuZyc+\") }"),
+    "rich image decoded by String.fromCharCode": widget("    Text { text: String.fromCharCode(60,105,109,103,32,115,114,99,61,39,104,116,116,112,58,47,47,101,120,97,109,112,108,101,46,99,111,109,47,112,46,112,110,103,39,62) }"),
+    "rich image decoded by array map": widget("    Text { text: [60,105,109,103].map(function(n) { return String.fromCharCode(n); }).join(\"\") + \"...\" }"),
+    "rich image decoded by decodeURIComponent": widget("    Text { text: decodeURIComponent(\"%3Cimg%20src%3D%27%68ttp%3A%2F%2Fexample.com%2Fp.png%27%3E\") }"),
+    "rich image assembled from alphabet indexes": widget("    id: root\n    property string chars: \"< >:/ghimpsrc='http.exampleon\"\n    Text { text: root.chars[0] + root.chars[7] + root.chars[8] + root.chars[5] + root.chars[1] + root.chars[10] + root.chars[11] + root.chars[12] + root.chars[13] + root.chars[14] + root.chars[15] + root.chars[16] + root.chars[17] + root.chars[18] + root.chars[3] + root.chars[4] + root.chars[4] + root.chars[20] + root.chars[21] + root.chars[22] + root.chars[8] + root.chars[24] + root.chars[25] + root.chars[20] + root.chars[19] + root.chars[12] + root.chars[27] + root.chars[8] + root.chars[4] + root.chars[9] + root.chars[19] + root.chars[9] + root.chars[19] + root.chars[28] + root.chars[19] + root.chars[5] + root.chars[14] + root.chars[2] }"),
+    "String.fromCodePoint": script("var s = String.fromCodePoint(60, 62);"),
+    "decodeURI": script("var s = decodeURI(\"%3C\");"),
+    "unescape": script("var s = unescape(\"%3C\");"),
     "nextItemInFocusChain": script("var item = root.nextItemInFocusChain();"),
     "nextItemInFocusChain by string": script("var item = root[\"nextItemInFocusChain\"]();"),
     "paste": script("var text = input.paste();"),
@@ -79,8 +87,13 @@ const refuse = {
     "ToolTip type": widget("    ToolTip { text: \"hello\" }"),
     "Shortcut type": "import QtQuick 2.12\nShortcut { sequence: \"Ctrl+X\" }\n",
     "Text rich image": widget("    Text { textFormat: Text.RichText; text: \"<img src='https://host/p.png?d='>\" + root.someValue }"),
-    "Text styled image": widget("    Text { textFormat: Text.StyledText; text: \"<img src=\\\"https://host/p.png\\\">\" }"),
-    "Text auto image": widget("    Text { text: \"<img src='https://host/p.png'>\" }"),
+    "computed Text without plain format": widget("    Text { text: root.value }"),
+    "multiline computed Text without plain format": widget("    Text { text: \"before\"\n            + root.value }"),
+    "computed Label without plain format": widget("    Label { text: root.value }"),
+    "computed TextEdit without plain format": widget("    TextEdit { text: root.value }"),
+    "computed TextArea without plain format": widget("    TextArea { text: root.value }"),
+    "computed CheckBox without plain content item": widget("    CheckBox { text: root.value }"),
+    "computed GroupBox title without plain label": widget("    GroupBox { title: root.value }"),
     "Text rich link": widget("    Text { text: \"<link href='https://host/'>x</link>\" }"),
     "CSS import in string": script("var css = \"@import url(https://host/a.css);\";"),
     "external CSS URL in string": script("var css = \"background: URL ( 'https://host/a.png' )\";"),
@@ -235,7 +248,7 @@ Object.keys(refuse).forEach((name) => expect(name, refuse[name], false, "refuse"
 Object.keys(refuse).forEach((name) => expect(name + " (Network on)", refuse[name], true, "refuse"));
 
 // ---- going online: refused with Network off (and only for that), allowed with it on
-const weather = "import QtQuick 2.12\n\nRectangle {\n    id: root\n    width: 220; height: 90; radius: 8\n    color: \"#E61F2630\"\n    property string city: \"Tokyo\"\n    property string temp: \"--\"\n    property string icon: \"01d\"\n\n    Text { anchors.centerIn: parent; color: \"white\"; font.pixelSize: 28; text: root.temp }\n    Image { anchors.right: parent.right; width: 48; height: 48; source: \"https://openweathermap.org/img/wn/\" + root.icon + \"@2x.png\" }\n\n    function refresh() {\n        var request = new XMLHttpRequest();\n        request.onreadystatechange = function() {\n            if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {\n                var data = JSON.parse(request.responseText);\n                root.temp = Math.round(data[\"main\"][\"temp\"]) + \"°\";\n                root.icon = data.weather[0].icon;\n            }\n        };\n        request.open(\"GET\", \"https://api.openweathermap.org/data/2.5/weather?q=\" + root.city + \"&units=metric\");\n        request.send();\n    }\n\n    Timer { interval: 600000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.refresh() }\n}\n";
+const weather = "import QtQuick 2.12\n\nRectangle {\n    id: root\n    width: 220; height: 90; radius: 8\n    color: \"#E61F2630\"\n    property string city: \"Tokyo\"\n    property string temp: \"--\"\n    property string icon: \"01d\"\n\n    Text { anchors.centerIn: parent; color: \"white\"; font.pixelSize: 28; textFormat: Text.PlainText; text: root.temp }\n    Image { anchors.right: parent.right; width: 48; height: 48; source: \"https://openweathermap.org/img/wn/\" + root.icon + \"@2x.png\" }\n\n    function refresh() {\n        var request = new XMLHttpRequest();\n        request.onreadystatechange = function() {\n            if (request.readyState === XMLHttpRequest.DONE && request.status === 200) {\n                var data = JSON.parse(request.responseText);\n                root.temp = Math.round(data[\"main\"][\"temp\"]) + \"°\";\n                root.icon = data.weather[0].icon;\n            }\n        };\n        request.open(\"GET\", \"https://api.openweathermap.org/data/2.5/weather?q=\" + root.city + \"&units=metric\");\n        request.send();\n    }\n\n    Timer { interval: 600000; running: true; repeat: true; triggeredOnStart: true; onTriggered: root.refresh() }\n}\n";
 const off = expect("weather widget, Network off", weather, false, "refuse");
 assert.ok(S.onlyNetwork(off), "weather widget refused only for the network: " + JSON.stringify(off));
 expect("weather widget, Network on", weather, true, "pass");
@@ -247,7 +260,7 @@ expect("picture from the Internet, Network on", picture, true, "pass");
 
 // ---- allowed: what widgets do
 const allow = {
-    "clock": "import QtQuick 2.12\n\nRectangle {\n    width: 200; height: 84; radius: 10\n    color: \"#E61F2630\"\n\n    Text {\n        id: time\n        anchors.centerIn: parent\n        color: \"white\"\n        font.pixelSize: 36\n        text: Qt.formatTime(new Date(), \"hh:mm:ss\")\n    }\n\n    Timer {\n        interval: 1000; running: true; repeat: true\n        onTriggered: time.text = Qt.formatTime(new Date(), \"hh:mm:ss\")\n    }\n}\n",
+    "clock": "import QtQuick 2.12\n\nRectangle {\n    width: 200; height: 84; radius: 10\n    color: \"#E61F2630\"\n\n    Text {\n        id: time\n        anchors.centerIn: parent\n        color: \"white\"\n        font.pixelSize: 36\n        textFormat: Text.PlainText\n        text: Qt.formatTime(new Date(), \"hh:mm:ss\")\n    }\n\n    Timer {\n        interval: 1000; running: true; repeat: true\n        onTriggered: time.text = Qt.formatTime(new Date(), \"hh:mm:ss\")\n    }\n}\n",
     "color block": "import QtQuick 2.12\n\nRectangle {\n    width: 180; height: 110; radius: 12\n    gradient: Gradient {\n        GradientStop { position: 0; color: \"#F1AA03\" }\n        GradientStop { position: 1; color: \"#F8BBD0\" }\n    }\n\n    Text {\n        anchors.centerIn: parent\n        text: \"MHCP001\"\n        color: \"white\"\n        font.pixelSize: 24\n        font.bold: true\n    }\n}\n",
     "animation": "import QtQuick 2.12\n\nItem {\n    width: 140; height: 140\n\n    Rectangle {\n        anchors.centerIn: parent\n        width: 70; height: 70\n        color: \"#2CE67C\"\n        border.color: \"white\"; border.width: 2\n        RotationAnimation on rotation {\n            from: 0; to: 360; duration: 4000; loops: Animation.Infinite\n        }\n    }\n}\n",
     "anchors and parent's size": widget("    Rectangle { anchors.left: parent.left; anchors.top: parent.top; width: parent.width * 0.5; height: parent.height / 2 }\n    Text { anchors.horizontalCenter: parent.horizontalCenter; text: \"hi\" }"),
@@ -283,7 +296,7 @@ const allow = {
     "ordinary bracket key": script("var obj = { written: 1 }; var x = obj[\"written\"]"),
     "numbers in [ ]": script("var a = [[1, 2], [3, 4]]; var x = a[0][1];"),
     "for in": script("var o = {a: 1}; for (var k in o) console.log(k);"),
-    "Qt colors and constants": widget("    color: Qt.rgba(0.1, 0.2, 0.3, 0.8)\n    Text { horizontalAlignment: Text.AlignHCenter; font.capitalization: Font.AllUppercase; text: Qt.formatDate(new Date(), \"yyyy-MM-dd\") }\n    MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton }"),
+    "Qt colors and constants": widget("    color: Qt.rgba(0.1, 0.2, 0.3, 0.8)\n    Text { horizontalAlignment: Text.AlignHCenter; font.capitalization: Font.AllUppercase; textFormat: Text.PlainText; text: Qt.formatDate(new Date(), \"yyyy-MM-dd\") }\n    MouseArea { anchors.fill: parent; acceptedButtons: Qt.LeftButton }"),
     "Math and Date": script("var r = Math.round(Math.random() * 10); var d = new Date(); var s = String(r) + d.getHours();"),
     "states": widget("    states: [ State { name: \"on\" } ]\n    transitions: [ Transition { NumberAnimation { duration: 200 } } ]"),
     "a word with a colon in a string": widget("    Text { text: \"Temp: 20\" }\n    Text { text: \"note: hello\" }"),
@@ -294,7 +307,15 @@ const allow = {
     "Particles within limits": "import QtQuick 2.12\nimport QtQuick.Particles 2.12\nItem { width: 100; height: 100\n ParticleSystem { id: s }\n Emitter { system: s; emitRate: 50; lifeSpan: 1000 } }\n",
     "division": script("var a = 10; var b = a / 2; var c = (a + 1) / 3;"),
     "empty source": widget("    Image { source: \"\" }"),
-    "time format": widget("    Text { text: Qt.formatTime(new Date(), \"hh:mm\") }"),
+    "time format": widget("    Text { textFormat: Text.PlainText; text: Qt.formatTime(new Date(), \"hh:mm\") }"),
+    "plain literal Text": widget("    Text { text: \"Just words\" }"),
+    "literal bold Text": widget("    Text { text: \"<b>Bold</b>\" }"),
+    "computed Text with PlainText": widget("    Text { textFormat: Text.PlainText; text: root.value }"),
+    "computed Label with PlainText": widget("    Label { textFormat: Text.PlainText; text: root.value }"),
+    "computed TextEdit with PlainText": widget("    TextEdit { textFormat: TextEdit.PlainText; text: root.value }"),
+    "computed TextArea with Text PlainText": widget("    TextArea { textFormat: Text.PlainText; text: root.value }"),
+    "computed CheckBox with plain content item": widget("    CheckBox { id: check; text: root.value; contentItem: Text { text: check.text; textFormat: Text.PlainText } }"),
+    "computed GroupBox title with plain label": widget("    GroupBox { id: group; title: root.value; label: Text { text: group.title; textFormat: Text.PlainText } }"),
     "effect source is an own item": widget("    Rectangle { id: shape; width: 10; height: 10 }"),
     // still fine after the stricter rules
     "counting down from a length": script("var a = [1, 2]; for (var i = a.length - 1; i >= 0; i--) console.log(a[i]);"),
@@ -310,6 +331,11 @@ const allow = {
 Object.keys(allow).forEach((name) => expect(name, allow[name], false, "pass"));
 expect("XHR explicit async", script("var r = new XMLHttpRequest(); r.open(\"GET\", \"https://example.com/\", true);"), true, "pass");
 expect("XHR nested async expression in URL", script("var r = new XMLHttpRequest(); r.open(\"GET\", \"https://example.com/\" + String(Math.max(1, 2)), true);"), true, "pass");
+const richImage = widget("    Text { text: \"<img src='https://example.com/p.png'>\" }");
+const richImageOff = expect("rich image with Network off", richImage, false, "refuse");
+assert.ok(S.onlyNetwork(richImageOff), "a literal rich image is refused only because Network is off");
+expect("rich image with Network on and a literal host", richImage, true, "pass");
+assert.deepStrictEqual(Array.from(S.networkHosts(richImage)), ["example.com"]);
 
 // ---- The code prompt (Seedling's writer.js, codePrompt) says the same as the check (S6): the modules it
 // allows are exactly the check's, the Qt functions it names are allowed, and its examples pass.
@@ -317,6 +343,8 @@ const Y = {};
 qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.seedling", "qml", "writer.js"), "utf8").replace(/^\.pragma library\s*$/m, ""), Y);
 const prompt = Y.codePrompt(false, false, KEYS);
 assert.ok(prompt.indexOf("不要读取 anchors 对象") !== -1 && prompt.indexOf("Object.values / Object.entries / Object.assign") !== -1, "the prompt warns against unsafe object references");
+assert.ok(prompt.indexOf("textFormat: Text.PlainText") !== -1 && prompt.indexOf("contentItem: Text") !== -1 && prompt.indexOf("label: Text") !== -1, "the prompt requires plain text rendering for computed labels");
+assert.ok(prompt.indexOf("String.fromCharCode") !== -1 && prompt.indexOf("String.fromCodePoint") !== -1 && prompt.indexOf("decodeURIComponent") !== -1 && prompt.indexOf("unescape") !== -1 && prompt.indexOf("Qt.atob") !== -1, "the prompt bans text and address decoders");
 assert.ok(prompt.indexOf("JSON.stringify 不要传 replacer") !== -1 && prompt.indexOf("Drag.source / Drag.target") !== -1 && prompt.indexOf("drop / drag 对象存成别名") !== -1 && prompt.indexOf("parentChanged / onParentChanged") !== -1 && prompt.indexOf("附加类型名字符串") !== -1, "the prompt warns against serialization and attached-reference bypasses");
 const importRule = prompt.split("\n").find((line) => line.indexOf("1. 模块：只能 import") === 0);
 const promptModules = importRule.split("。")[0].replace("1. 模块：只能 import ", "").split("、").map((m) => m.trim().split(" ")[0]);
@@ -330,6 +358,8 @@ expect("prompt example: colors.sunny", script("var colors = {sunny: \"red\"}; va
 expect("prompt example: address + city", script("var city = \"Tokyo\"; var r = new XMLHttpRequest(); r.open(\"GET\", \"https://api.example.com/data?q=\" + city);"), true, "pass");
 expect("prompt example: for in", script("var obj = {a: 1}; for (var k in obj) console.log(k);"), false, "pass");
 assert.ok(prompt.indexOf("QtQuick.Window") !== -1 && importRule.indexOf("包括 QtQuick.Window") !== -1, "the prompt says QtQuick.Window is not allowed");
+const onlinePrompt = Y.codePrompt(true, false, KEYS);
+assert.ok(onlinePrompt.indexOf("只有 Network 已开启时，图片才能使用写全的静态 http(s) 地址") !== -1, "the prompt limits rich image URLs to explicit hosts when Network is on");
 
 // Sizes that freeze SAO Utils, each part within its own limit (checkSizes)
 expect("size: Repeater of 100000000", widget("    Repeater { model: 100000000; Rectangle { width: 1; height: 1 } }"), false, "refuse");
