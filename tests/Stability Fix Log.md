@@ -33,3 +33,9 @@
 | 2026-12-07 | 发布前审查：一次回复可以写任意多、任意长的记忆；导入文件里的记忆不限条数和长度，2000 条要卡十几秒 | 每次回复 core / memory / forget 各最多 5 个，每条一行、最长 300 字；导入最多 2000 条、每条 1000 字；比较相似度时关键词只算一次（2000 条约 2.5 秒，结果与原算法逐对比较一致） | `yui/qml/main-stand.qml`、`yui.js`、`Prompt Rules.md` | |
 | 2026-12-07 | 发布前审查：关掉 Now Playing 后 Say Again 仍补发歌名；Recalled Memories 设 0 时 Spontaneous Talk 仍拿旧记忆当话题；关掉 Daily Mood 后 Weekly Report 仍带心情记录 | 三处都跟随各自的开关 | `yui/qml/main-stand.qml`、`Prompt Rules.md` | |
 | 2026-12-07 | 发布前审查：Forget Everything 后 Through Yui's Eyes 的画像和旧版本留在设置里的记忆副本还在；文件搜索的结果文件留在插件目录里直到下次搜索 | Forget Everything 同时清掉画像和设置里的旧副本（备份文件照旧保留）；搜索结果读完就把文件清空 | `yui/qml/main-stand.qml` | |
+| 2026-12-07 | 发布前审查：确认框开着时清空聊天，回答会落到别的消息上；同一个动作开两个确认框可以执行两次 | 回答只对原来那条、仍在等待的动作有效；`runAction` 只执行状态为 pending 的动作 | `yui/qml/main-stand.qml`、`Prompt Rules.md` | |
+| 2026-12-07 | 发布前审查：`<<open:>>` 的地址很长或写成 `https://可信站@恶意站/` 时，确认框里看不出真正要去哪 | 这类地址在确认框里另起一行显示实际站点（`Yui.urlHost`） | `yui/qml/main-stand.qml`、`yui.js` | |
+| 2026-12-07 | 发布前审查：结衣主动说话（问候、Spontaneous Talk）时没人在电脑前，回复里的 `<<seedling:>>` 会直接开始写挂件，白名单里的程序会不问就关 | 主动说话的回复不启动 Seedling，关程序一律先问 | `yui/qml/main-stand.qml`、`Prompt Rules.md` | |
+| 2026-12-07 | 发布前审查：快捷回复的文字是模型写的，点一下 `/console`、`System Call…` 会被当成命令执行；过滤「请结衣操作电脑」的句子只认中文 | 点击快捷回复只作为消息发送；过滤补上英文、日文的祈使句和命令样式的句子 | `yui/qml/main-stand.qml`、`yui.js`、`Prompt Rules.md` | |
+| 2026-12-07 | 发布前审查：Immortal Object 名单缺少 `NERvSDK.exe`、`SAO Workshop.exe`、`sihost.exe`、`ctfmon.exe`、`conhost.exe` 等，关掉会让桌面或 SAO Utils 出问题 | 名单补上这些进程（共 16 个） | `yui/qml/yui.js` | |
+| 2026-12-07 | 发布前审查：回复里出现半个 emoji（被截断的代理对）时 `encodeURIComponent` 抛错，回复处理中断，结衣一直处于忙碌；Seedling 的 `write` 启动就出错时同样卡住 | 编码前去掉落单的代理字符（`Yui.encodeText`）；`write` 出错时清掉任务状态并报失败 | `yui/qml/main-stand.qml`、`yui.js` | |

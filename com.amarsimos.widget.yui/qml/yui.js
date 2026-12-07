@@ -109,7 +109,7 @@ function tagPattern() {
 
 // Processes <<kill:>> always refuses to close (Immortal Object): core Windows processes and SAO
 // Utils itself. Users can protect more in the System Authority, but cannot remove these.
-var PROTECTED_PROCESSES = ["system", "smss.exe", "csrss.exe", "wininit.exe", "winlogon.exe", "services.exe", "lsass.exe", "svchost.exe", "dwm.exe", "explorer.exe", "fontdrvhost.exe", "registry", "sao utils.exe", "nervlaunch.exe", "nervservice.exe", "nervstartup.exe", "nervsteam.exe", "nervwebkit.exe"];
+var PROTECTED_PROCESSES = ["system", "smss.exe", "csrss.exe", "wininit.exe", "winlogon.exe", "services.exe", "lsass.exe", "svchost.exe", "dwm.exe", "explorer.exe", "fontdrvhost.exe", "registry", "sao utils.exe", "nervlaunch.exe", "nervservice.exe", "nervstartup.exe", "nervsteam.exe", "nervwebkit.exe", "nervsdk.exe", "sao workshop.exe", "system idle process", "secure system", "memory compression", "lsaiso.exe", "sihost.exe", "ctfmon.exe", "conhost.exe", "taskhostw.exe", "runtimebroker.exe", "audiodg.exe", "shellexperiencehost.exe", "startmenuexperiencehost.exe", "searchhost.exe", "textinputhost.exe"];
 
 // Process name for taskkill ("chrome" -> "chrome.exe"), or "" when it is not a plain name.
 function processName(value) {
@@ -356,7 +356,7 @@ function linkLine(text, linkColor) {
     while ((match = LINK_PATTERN.exec(text)) !== null) {
         // Trailing spaces and sentence punctuation are not part of a link.
         var shown = match[2] ? match[0] : match[0].replace(/[\s.,;:!]+$/, "");
-        var href = match[1] ? shown : match[2] ? "yui-option:" : "yui-path:" + encodeURIComponent(shown);
+        var href = match[1] ? shown : match[2] ? "yui-option:" : "yui-path:" + encodeText(shown);
         if (match[3] && shown.length < 4)
             continue;
 
@@ -412,7 +412,28 @@ function searchUrl(engine, custom, query) {
     if (engine === "custom" && /^https?:\/\/[^\s"'<>]+$/i.test(custom) && custom.indexOf("%s") !== -1)
         template = custom;
 
-    return template.split("%s").join(encodeURIComponent(query));
+    return template.split("%s").join(encodeText(query));
+}
+
+// encodeURIComponent that never throws: half of a surrogate pair (a cut-off emoji in a model's
+// reply) is a URIError, which left the reply being read unfinished and Yui busy for good.
+function encodeText(text) {
+    text = String(text);
+    try {
+        return encodeURIComponent(text);
+    } catch (e) {
+        return encodeURIComponent(text.replace(/[\ud800-\udbff](?![\udc00-\udfff])/g, "").replace(/(^|[^\ud800-\udbff])[\udc00-\udfff]/g, "$1"));
+    }
+}
+
+// The site a link leads to, for a confirmation: "https://safe.example@evil.example/a" -> "evil.example"
+// (what stands before an "@" is a user name, not the site). "" when it is no web link.
+function urlHost(url) {
+    var match = /^https?:\/\/([^\/?#\\]*)/i.exec(String(url || "").trim());
+    if (!match)
+        return "";
+
+    return match[1].replace(/^.*@/, "").replace(/:\d*$/, "").toLowerCase();
 }
 
 // System Console's pages, in the order of its buttons (main-stand.qml openConsole takes the index).
@@ -1907,7 +1928,9 @@ function followupNote(due, title) {
 
 // Quick Replies: a <<suggest:>> tag's value ("a|b|c") -> up to three different short replies.
 // A quick reply asking Yui to do something on the computer ("帮我打开记事本", "下一首", "提醒我8点起床").
-var SUGGESTED_ACTION = /帮我(?:打开|关|开|启动|搜|查|找|放|播|切|调|设|定|记|删|下载|安装)|打开|关掉|关闭|启动|播放|暂停|切歌|下一首|上一首|音量|静音|搜索|搜一下|查一下|找文件|闹钟|提醒我|叫我起床/;
+var SUGGESTED_ACTION = /帮我(?:打开|关|开|启动|搜|查|找|放|播|切|调|设|定|记|删|下载|安装)|打开|关掉|关闭|启动|播放|暂停|切歌|下一首|上一首|音量|静音|搜索|搜一下|查一下|找文件|闹钟|提醒我|叫我起床|^\s*(?:please\s+|can you\s+|could you\s+)?(?:open|close|launch|start|run|play|pause|skip|mute|unmute|search|find|kill|quit|shut ?down|remind me|wake me|set (?:an? |the )?(?:alarm|timer|reminder)|turn (?:up|down|on|off))\b|開いて|閉じて|起動して|再生して|止めて|次の曲|前の曲|音量|ミュート|検索して|探して|調べて|アラーム|リマインド|起こして/i;
+// And none the input field takes as a command of its own ("/console", "System Call, ...").
+var SUGGESTED_COMMAND = /^\s*[\/／]|system\s*call|システムコール|系统呼叫/i;
 
 function suggestionsFrom(value) {
     var found = [];
@@ -1917,7 +1940,7 @@ function suggestionsFrom(value) {
     parts.forEach(function(part) {
         var text = part.trim().slice(0, 30);
         // Quick Replies stay talk: none asking her to do something on the computer.
-        if (text && found.indexOf(text) === -1 && found.length < 3 && !SUGGESTED_ACTION.test(text))
+        if (text && found.indexOf(text) === -1 && found.length < 3 && !SUGGESTED_ACTION.test(text) && !SUGGESTED_COMMAND.test(text))
             found.push(text);
 
     });

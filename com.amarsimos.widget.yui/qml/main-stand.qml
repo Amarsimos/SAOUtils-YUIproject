@@ -1770,7 +1770,9 @@ T.Widget {
     }
 
     // Show a "..." placeholder and replace it in place once the reply arrives.
-    function startReply(messages, notifyTitle) {
+    // unprompted: Yui speaks on her own (yuiSpeaks: a greeting, Spontaneous Talk, a care moment), maybe
+    // with nobody at the computer: such a reply grows no widget and closes no program without asking.
+    function startReply(messages, notifyTitle, unprompted) {
         var session = widget.chatSession;
         var index = chatModel.count;
         chatModel.append({
@@ -1799,6 +1801,10 @@ T.Widget {
                 // Apply and strip the control tags (expression, memories, navigation), then the tool calls.
                 var reply = Yui.parseReply(text, widget.settings.kill_protected, replyOptions());
                 applyToolCalls(reply, toolCalls);
+                if (unprompted && reply.seedling) {
+                    diag("seedling: asked for in a reply nobody prompted, not started");
+                    reply.seedling = "";
+                }
                 if (reply.unknown.length > 0)
                     diag("tags not understood (hidden): " + reply.unknown.join(" "));
 
@@ -1947,7 +1953,7 @@ T.Widget {
             }
 
             if (action)
-                Qt.callLater(confirmAction, index);
+                Qt.callLater(confirmAction, index, unprompted === true);
 
         };
         var streamed = function(partial) {
@@ -2023,7 +2029,7 @@ T.Widget {
             "content": instruction
         });
         lastProactive = Date.now();
-        startReply(messages, notifyTitle);
+        startReply(messages, notifyTitle, true);
         return true;
     }
 
@@ -2051,10 +2057,12 @@ T.Widget {
         return spoke;
     }
 
-    function sendMessage(text) {
+    // picked: a Quick Reply was clicked. Its text is the model's, so it is only ever sent as a
+    // message, never taken as a command or a System Call.
+    function sendMessage(text, picked) {
         // Commands typed in the input field ("/console"): done here, never sent to the AI (also while
         // Yui is occupied).
-        if (runInputCommand(text))
+        if (!picked && runInputCommand(text))
             return true;
 
         // A reply on its way, or a widget growing: not sent (the text stays in the input field).
@@ -2065,7 +2073,7 @@ T.Widget {
         awaken();
         careHeard(text, Date.now());
         // "System Call, ..." easter egg: answered locally, then part of the conversation like any turn.
-        var call = Yui.systemCall(text, userTitle(), {
+        var call = picked ? null : Yui.systemCall(text, userTitle(), {
             "cpu": readData(cpuLoad),
             "gpu": readData(gpuLoad),
             "ram": readData(ramUsage)
@@ -2130,8 +2138,21 @@ T.Widget {
     // Ask before opening the link / search the AI offered, in SAO Utils' system message box.
     // A modal messageBox shows OK / Cancel and returns a Promise; this is how NERvGear itself asks
     // "Are you sure to execute this action?" before actions. Falls back to a plain dialog.
-    function confirmAction(index) {
-        var action = JSON.parse(chatModel.get(index).action);
+    // mustAsk: the whitelist does not apply (a reply nobody prompted, see startReply).
+    function confirmAction(index, mustAsk) {
+        var session = widget.chatSession;
+        // The action as asked: the answer counts only for this one, still waiting in this chat (the
+        // chat may be cleared, or the action answered elsewhere, while the box is open).
+        var asked = chatModel.get(index).action;
+        var stillAsked = function() {
+            var item = session === widget.chatSession && index < chatModel.count ? chatModel.get(index) : null;
+            if (item && item.action === asked && item.actionState === "pending")
+                return true;
+
+            diag("confirmation answered for an action no longer waiting, nothing done");
+            return false;
+        };
+        var action = JSON.parse(asked);
         var questions = {
             "open": qsTr("Yui will open this page:"),
             "search": qsTr("Yui will search for:"),
@@ -2140,12 +2161,17 @@ T.Widget {
             "kill": qsTr("Yui will close this program:")
         };
         // Programs on the whitelist are closed without asking.
-        if (action.type === "kill" && Yui.processListHas(widget.settings.kill_whitelist, action.target)) {
+        if (!mustAsk && action.type === "kill" && Yui.processListHas(widget.settings.kill_whitelist, action.target)) {
             diag("confirm: kill \"" + action.target + "\" is on the whitelist, closing without asking");
             runAction(index);
             return ;
         }
         var question = (questions[action.type] || "") + "\n" + action.target;
+        // A long address, or one with a name before an "@": the site it really leads to, on its own line.
+        var host = action.type === "open" ? Yui.urlHost(action.url) : "";
+        if (host && (String(action.url).length > 60 || /^https?:\/\/[^\/?#]*@/i.test(action.url)))
+            question += "\n→ " + host;
+
         diag("confirm: " + action.type + " \"" + action.target + "\" -> messageBox");
         try {
             // Closing a program is titled "Alert": SAO Utils then plays the system alert sound.
@@ -2158,13 +2184,18 @@ T.Widget {
                 // OK resolves; Cancel may reject or resolve with a false / Rejected (0) result.
                 answer.then(function(result) {
                     diag("messageBox resolved, result=" + JSON.stringify(result));
+                    if (!stillAsked())
+                        return ;
+
                     if (result === false || result === 0)
                         cancelAction(index);
                     else
                         runAction(index);
                 }, function(reason) {
                     diag("messageBox rejected (" + reason + ")");
-                    cancelAction(index);
+                    if (stillAsked())
+                        cancelAction(index);
+
                 });
                 return ;
             }
@@ -2410,7 +2441,12 @@ T.Widget {
 
     // Open the link / search the AI offered, after the user confirmed it.
     function runAction(index) {
-        var item = chatModel.get(index);
+        var item = index >= 0 && index < chatModel.count ? chatModel.get(index) : null;
+        // Once only: two confirmations can be open for one action (asked again from the bubble).
+        if (!item || item.actionState !== "pending") {
+            diag("action not waiting any more, not run");
+            return ;
+        }
         try {
             var action = JSON.parse(item.action);
             if (action.type === "open" || action.type === "search") {
@@ -4341,18 +4377,26 @@ T.Widget {
         seedlingJob = {
             "request": request
         };
-        bench.write(request, function(state) {
-            if (onProgress)
-                onProgress(state);
+        try {
+            bench.write(request, function(state) {
+                if (onProgress)
+                    onProgress(state);
 
-        }, function(kind, message, code, info) {
+            }, function(kind, message, code, info) {
+                seedlingJob = null;
+                var ok = kind === "done" || kind === "edited";
+                diag("seedling: " + kind + ", " + message);
+                logOperation("seedling", request, ok ? "done" : "failed");
+                // What Seedling made of the code (info), never read from the code here.
+                onDone(message, ok, kind, ok ? Yui.seedlingExtra(info, userTitle()) : "");
+            }, options);
+        } catch (e) {
+            // Seedling could not even start (a version that does not fit): Yui is free again.
             seedlingJob = null;
-            var ok = kind === "done" || kind === "edited";
-            diag("seedling: " + kind + ", " + message);
-            logOperation("seedling", request, ok ? "done" : "failed");
-            // What Seedling made of the code (info), never read from the code here.
-            onDone(message, ok, kind, ok ? Yui.seedlingExtra(info, userTitle()) : "");
-        }, options);
+            diag("seedling: write failed to start: " + e);
+            logOperation("seedling", request, "failed");
+            onDone("Seedling 出错了，没能开始写", false, "failed");
+        }
     }
 
     // Seedling was set up before Yui (its own Link settings) and Yui has no connection yet: she takes
@@ -6676,7 +6720,7 @@ T.Widget {
                         onLinkActivated: widget.openMessageLink(link)
                         onConfirmRequested: widget.confirmAction(index)
                         onRegenerateRequested: widget.regenerateReply()
-                        onSuggestionPicked: widget.sendMessage(text)
+                        onSuggestionPicked: widget.sendMessage(text, true)
                     }
 
                     // "..." (a reply on its way) is not a message: it shows without popping up; the window pops

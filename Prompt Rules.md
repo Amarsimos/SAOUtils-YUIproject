@@ -133,6 +133,9 @@ tools                         只在 Tools 模式（toolDefinitions）
 * **记忆标签的上限**：一次回复里 `<<core:>>`、`<<memory:>>`、`<<forget:>>` 各最多生效 5 个；每条记忆压成一行、去掉 `<<` `>>`、最长 300 字（`Yui.memoryText`、`Yui.MAX_MEMORY_TAGS`）。从文件导入的记忆最多 2000 条、每条最长 1000 字。
 * **外来文字的清理**：歌名、歌手、播放器名、天气文字不是用户写的（网页视频的标题也会成为歌名），进提示词前压成一行，去掉 `<<` `>>` `《` `》`，全角括号和 `｜` 换成半角，并限制长度（`Yui.outsideText`），免得它们伪造「（系统提示：……）」或提前结束「（此刻：……）」。
 * **跟随开关**：Now Playing 关掉后 Say Again 不再补歌名；Recalled Memories 为 0 时 Spontaneous Talk 不拿旧记忆当话题；Daily Mood 关掉后 Weekly Report 不带心情记录。
+* **快捷回复只是聊天**：`<<suggest:>>` 里请结衣操作电脑的句子（中、英、日）、以 `/` 开头的、含 System Call 的都丢掉（`Yui.suggestionsFrom`）；点击快捷回复只会作为消息发送，不会被当成输入框命令。
+* **没人问时的回复**（登录问候、Spontaneous Talk、关怀时刻，`startReply` 的 `unprompted`）：里面的 `<<seedling:>>` 不执行；`<<kill:>>` 即使在白名单里也要先问。
+* **确认框**：`<<open:>>` 的地址超过 60 字或 `@` 前面带名字时，另起一行显示真正要去的站点（`Yui.urlHost`）；确认框开着时聊天被清空、或这个动作已在别处处理，回答作废。
 * `cleanReply`：只保留最后一个 `</think>` 之后的内容，去掉 `<think>…</think>`，同一段落只留一次。
 * **只说不做**：回复声称做了（`Yui.claimsDone`：「已经 / 这就 / 帮你 + 动作动词 + 了 / 好了」、「音乐已经重新动起来」，问句和说用户做的不算），但这一轮没有执行任何动作、媒体、剑技、专注、提醒，也没有被关闭或拦截时，消息下加「⚠ 结衣说做了，但这次什么都没有执行」，Log 记 `claimed an action, none carried out`。不改她的原话。
 * **快捷回复只聊天**：说明里要求不要替用户想请结衣操作电脑、设提醒的回复；`suggestionsFrom` 再在本地去掉这类选项（`SUGGESTED_ACTION`：帮我打开…、下一首、音量、闹钟、提醒我等）。
