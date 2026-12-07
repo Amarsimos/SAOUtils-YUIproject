@@ -93,7 +93,23 @@ const refuse = {
     "Text format read in JS": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: console.log(t.textFormat)"),
     "Text format read by key": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: console.log(t[\"textFormat\"] )"),
     "Text format changed by Binding": widget("    Text { id: t; textFormat: Text.PlainText }\n    Binding { target: t; property: \"textFormat\"; value: Text.RichText }"),
+    "Text format changed by concatenated Binding property": widget("    Text { id: t; textFormat: Text.PlainText }\n    Binding { target: t; property: \"textF\" + \"ormat\"; value: Text.RichText }"),
     "Text format changed by PropertyChanges": widget("    Text { id: t; textFormat: Text.PlainText }\n    states: State { PropertyChanges { target: t; textFormat: Text.RichText } }"),
+    "PropertyChanges computed property name": widget("    Text { id: t; textFormat: Text.PlainText }\n    states: State { PropertyChanges { target: t; property: \"textF\" + \"ormat\"; value: Text.RichText } }"),
+    "Tumbler uses unsafe default delegate": widget("    Tumbler { model: [root.a, \"b\"] }"),
+    "Tumbler delegate changed in code": widget("    Tumbler { id: tu; delegate: Text { textFormat: Text.PlainText; text: modelData } }\n    Component.onCompleted: { tu.delegate = null; }"),
+    "Tumbler delegate changed by Binding": widget("    Tumbler { id: tu; delegate: Text { textFormat: Text.PlainText; text: modelData } }\n    Binding { target: tu; property: \"delegate\"; value: null }"),
+    "Tumbler delegate changed by PropertyChanges": widget("    Tumbler { id: tu; delegate: Text { textFormat: Text.PlainText; text: modelData }\n    states: State { PropertyChanges { target: tu; delegate: null } } }"),
+    "alias to Tumbler delegate": widget("    Tumbler { id: tu; delegate: Text { textFormat: Text.PlainText; text: modelData } }\n    property alias items: tu.delegate"),
+    "TextField computed placeholderText": widget("    TextField { placeholderText: root.a }"),
+    "TextArea computed placeholderText": widget("    TextArea { textFormat: TextEdit.PlainText; placeholderText: root.a }"),
+    "TextField placeholderText changed in code": widget("    TextField { id: f; placeholderText: \"Search\" }\n    Component.onCompleted: f.placeholderText = root.a"),
+    "TextArea placeholderText changed by Binding": widget("    TextArea { id: a; textFormat: TextEdit.PlainText }\n    Binding { target: a; property: \"placeholderText\"; value: root.a }"),
+    "TextField placeholderText changed by PropertyChanges": widget("    TextField { id: f; placeholderText: \"Search\"; states: State { PropertyChanges { target: f; placeholderText: root.a } } }"),
+    "alias to placeholderText": widget("    TextField { id: f; placeholderText: \"Search\" }\n    property alias hint: f.placeholderText"),
+    "computed bracket textFormat write": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: t[\"textF\" + \"ormat\"] = Qt.binding(function() { return Text.RichText; })"),
+    "computed bracket placeholderText write": widget("    TextField { id: f; placeholderText: \"Search\" }\n    Component.onCompleted: f[\"placeholder\" + \"Text\"] = root.a"),
+    "computed bracket delegate write": widget("    Tumbler { id: tu; delegate: Text { textFormat: Text.PlainText; text: modelData } }\n    Component.onCompleted: tu[key] = null"),
     "computed Text without plain format": widget("    Text { text: root.value }"),
     "multiline computed Text without plain format": widget("    Text { text: \"before\"\n            + root.value }"),
     "computed Label without plain format": widget("    Label { text: root.value }"),
@@ -324,6 +340,10 @@ const allow = {
     "plain literal Text": widget("    Text { textFormat: Text.PlainText; text: \"Just words\" }"),
     "literal bold Text": widget("    Text { textFormat: Text.PlainText; text: \"<b>Bold</b>\" }"),
     "computed Text with PlainText": widget("    Text { textFormat: Text.PlainText; text: root.value }"),
+    "TextField literal placeholderText": widget("    TextField { placeholderText: \"Search\" }"),
+    "TextArea literal placeholderText": widget("    TextArea { textFormat: TextEdit.PlainText; placeholderText: \"Search\" }"),
+    "Tumbler with PlainText delegate": widget("    Tumbler { model: [root.a, \"b\"]; delegate: Text { textFormat: Text.PlainText; text: modelData } }"),
+    "Tumbler with PlainText delegate Component": widget("    Tumbler { model: [root.a, \"b\"]; delegate: Component { Text { textFormat: Text.PlainText; text: modelData } } }"),
     "plain Text code assignment": widget("    id: root\n    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: t.text = root.value"),
     "plain Text literal code assignment": widget("    Text { id: t; textFormat: Text.PlainText }\n    Component.onCompleted: t.text = \"literal\""),
     "plain Text Binding assignment": widget("    Text { id: t; textFormat: Text.PlainText }\n    Binding { target: t; property: \"text\"; value: root.value }"),
@@ -360,6 +380,7 @@ qt.run(fs.readFileSync(path.join(__dirname, "..", "..", "com.amarsimos.widget.se
 const prompt = Y.codePrompt(false, false, KEYS);
 assert.ok(prompt.indexOf("不要读取 anchors 对象") !== -1 && prompt.indexOf("Object.values / Object.entries / Object.assign") !== -1, "the prompt warns against unsafe object references");
 assert.ok(prompt.indexOf("所有 Text、Label、TextEdit、TextArea 都必须") !== -1 && prompt.indexOf("contentItem") !== -1 && prompt.indexOf("label") !== -1 && prompt.indexOf("富文本一律禁用") !== -1, "the prompt requires plain text rendering for every label and disables rich text");
+assert.ok(prompt.indexOf("Tumbler 必须直接声明") !== -1 && prompt.indexOf("placeholderText 只允许单个字符串字面量") !== -1 && prompt.indexOf("Binding.property 必须是单个字符串字面量") !== -1, "the prompt requires safe Tumbler delegates and static placeholders and Binding properties");
 assert.ok(prompt.indexOf("String.fromCharCode") !== -1 && prompt.indexOf("String.fromCodePoint") !== -1 && prompt.indexOf("decodeURIComponent") !== -1 && prompt.indexOf("unescape") !== -1 && prompt.indexOf("Qt.atob") !== -1, "the prompt bans text and address decoders");
 assert.ok(prompt.indexOf("JSON.stringify 不要传 replacer") !== -1 && prompt.indexOf("Drag.source / Drag.target") !== -1 && prompt.indexOf("drop / drag 对象存成别名") !== -1 && prompt.indexOf("parentChanged / onParentChanged") !== -1 && prompt.indexOf("附加类型名字符串") !== -1, "the prompt warns against serialization and attached-reference bypasses");
 const importRule = prompt.split("\n").find((line) => line.indexOf("1. 模块：只能 import") === 0);
