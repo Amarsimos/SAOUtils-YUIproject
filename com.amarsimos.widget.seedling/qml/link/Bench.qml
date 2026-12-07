@@ -88,6 +88,7 @@ QtObject {
     // Seedling itself uses it: the safety check refuses LocalStorage in widget code). The API key is
     // never written to a widget's settings or to the log.
     property var database: null
+    property bool databaseAttempted: false
     property var cache: ({})
     // Changes with every setSetting, for bindings; settingChanged(key) says which.
     property int settingsRevision: 0
@@ -97,10 +98,14 @@ QtObject {
     Component.onCompleted: openDatabase()
 
     function openDatabase() {
-        if (database)
+        if (database || databaseAttempted)
             return database;
 
+        databaseAttempted = true;
         openDatabaseOnce();
+        if (!database)
+            return null;
+
         // "model" was Seedling Model (a model id typed in) before Core Program / Manual Core ID:
         // moved to Manual Core ID once.
         if (cache.models_split !== true) {
@@ -121,8 +126,14 @@ QtObject {
                 tx.executeSql("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT)");
                 var rows = tx.executeSql("SELECT key, value FROM settings").rows;
                 var all = {};
-                for (var i = 0; i < rows.length; i++)
-                    all[rows.item(i).key] = JSON.parse(rows.item(i).value);
+                for (var i = 0; i < rows.length; i++) {
+                    var row = rows.item(i);
+                    try {
+                        all[row.key] = JSON.parse(row.value);
+                    } catch (e) {
+                        console.log("Seedling: skipping unreadable setting:", row.key);
+                    }
+                }
                 cache = all;
             });
         } catch (e) {
