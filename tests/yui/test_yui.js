@@ -49,6 +49,40 @@ test("displayText hides complete and half-received tags", () => {
     assert.strictEqual(Yui.displayText("普通文字"), "普通文字");
 });
 
+test("parseReply hides a tag cut off at the end but keeps ordinary angle text", () => {
+    assert.strictEqual(Yui.parseReply("好呀 <<emotion:hap").text, "好呀");
+    assert.strictEqual(Yui.parseReply("好呀 <<emo").text, "好呀");
+    assert.strictEqual(Yui.parseReply("好呀 <<").text, "好呀");
+    assert.strictEqual(Yui.parseReply("1 << n").text, "1 << n");
+    assert.strictEqual(Yui.parseReply("好呀 <<unknown:partial").text, "好呀 <<unknown:partial");
+});
+
+test("provider keys split from settings and rejoin with newer settings winning", () => {
+    const source = {
+        openai: { model: "gpt", api_key: "old", temperature: 0.2 },
+        empty: { api_key: "" },
+        broken: null
+    };
+    const split = Yui.splitProviderKeys(source);
+    assert.strictEqual(JSON.stringify(split), JSON.stringify({
+        settings: { openai: { model: "gpt", temperature: 0.2 }, empty: {}, broken: {} },
+        keys: { openai: "old", empty: "" }
+    }));
+    const joined = Yui.joinProviderKeys(source, { openai: "vault", custom: "new" });
+    assert.strictEqual(JSON.stringify(joined), JSON.stringify({
+        openai: { model: "gpt", temperature: 0.2, api_key: "old" },
+        empty: {}, broken: {}, custom: { api_key: "new" }
+    }));
+    assert.strictEqual(source.openai.api_key, "old", "joining does not mutate the input");
+});
+
+test("provider key adoption prefers vault values and falls back to settings", () => {
+    assert.strictEqual(JSON.stringify(Yui.adoptProviderKeys(
+        { openai: "vault", empty: "" },
+        { openai: "preset", anthropic: "legacy", blank: "" }
+    )), JSON.stringify({ openai: "vault", anthropic: "legacy" }));
+});
+
 test("memory keywords and similarity", () => {
     assert.deepStrictEqual(Array.from(Yui.memoryKeywords("爸爸喜欢猫, likes Cats 2")), ["爸爸", "爸喜", "喜欢", "欢猫", "likes", "cats", "2"]);
     assert.strictEqual(Yui.memorySimilarity("爸爸喜欢猫", "爸爸喜欢猫和狗"), 1);
@@ -522,6 +556,10 @@ test("Bond birthday and anniversary", () => {
     const other = Yui.bondFacts("爸爸", "05-01", "2025-03-02");
     assert.ok(other.includes("5 月 1 日") && other.includes("2025 年 3 月 2 日"));
     same(Yui.bondDays("爸爸", "05-01", "2025-03-02", "2026-10-24"), []);
+    same(Yui.bondDays("爸爸", "02-29", "2020-02-29", "2024-02-29"), ["今天是爸爸的生日", "今天是相遇 4 周年的纪念日"]);
+    same(Yui.bondDays("爸爸", "02-29", "2020-02-29", "2025-02-28"), ["今天是爸爸的生日", "今天是相遇 5 周年的纪念日"]);
+    same(Yui.bondDays("爸爸", "02-29", "2020-02-29", "2100-02-28"), ["今天是爸爸的生日", "今天是相遇 80 周年的纪念日"]);
+    same(Yui.bondDays("爸爸", "02-29", "2020-02-29", "2400-02-29"), ["今天是爸爸的生日", "今天是相遇 380 周年的纪念日"]);
     assert.strictEqual(Yui.bondFacts("爸爸", "生日", ""), "");
 });
 
