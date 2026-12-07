@@ -8,11 +8,10 @@
 
 ## 一、设置里仍随预设走的个人数据
 
-API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧版记忆副本、Through Yui's Eyes 的画像、操作记录和各种使用痕迹，都已经搬进本机数据库（Local Vault，见 `Stability Fix Log.md` 2026-12-07；搬走的名单在 `main-stand.qml` 的 `privateNames`）。下面这些**还在挂件设置里**，按设计或等用户决定：
+API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧版记忆副本、Through Yui's Eyes 的画像、操作记录、System Authority 的三个程序名单和各种使用痕迹，都已经搬进本机数据库（Local Vault，见 `Stability Fix Log.md` 2026-12-07；搬走的名单在 `main-stand.qml` 的 `privateNames`）。下面这些**按设计留在挂件设置里**：
 
 | 设置项 | 内容 | 处理办法 | 卡在哪 |
 |---|---|---|---|
-| `kill_whitelist`、`kill_protected`、`kill_asked` | System Authority 里的程序名单 | 待定 | 这是用户设的选项，不算个人数据；但别人的预设如果带着白名单，导入后结衣关这些程序就不问了。是否搬走或导入时清空，需要用户决定 |
 | `personas`、`system_prompt`、`user_title` | 自己写的人格、称呼 | **保留**（预设本来就是为了带这些） | 无需处理，只是提醒：自己写的人格里如果有个人信息，会随预设走 |
 
 ## 二、Local Vault 的收尾

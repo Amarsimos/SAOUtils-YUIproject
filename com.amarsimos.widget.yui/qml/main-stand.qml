@@ -500,10 +500,11 @@ T.Widget {
     // ---------------------------------------------------------------- Private values
     // Personal data and traces of use, per widget, in the Local Vault ("<name>:<slot>", the slot of
     // chatVaultName) instead of the settings: what the user told Yui (birthday, the day they met),
-    // what she wrote of them (Through Yui's Eyes), what she did on the desktop (Operations),
+    // what she wrote of them (Through Yui's Eyes), what she did on the desktop (Operations), the
+    // programs the user lets her close without asking or protects (System Authority),
     // paths of this computer (backups, es.exe), and what she noted of their days (last chat, Boss Raids,
     // the Col Ledger, how they answer her care, follow-ups). The settings are used without a database.
-    readonly property var privateNames: ["player_birthday", "meeting_day", "bond_celebrated", "heart_backup_path", "heart_backup_day", "es_path", "raid_log", "raid_end", "col_ledger", "care_today", "care_score", "care_hours", "last_active", "last_rest_care", "last_night_care", "followup_stages", "chat_hooks_used", "report_week", "yui_heart", "yui_heart_entries", "heart_portrait", "operation_log"]
+    readonly property var privateNames: ["player_birthday", "meeting_day", "bond_celebrated", "heart_backup_path", "heart_backup_day", "es_path", "raid_log", "raid_end", "col_ledger", "care_today", "care_score", "care_hours", "last_active", "last_rest_care", "last_night_care", "followup_stages", "chat_hooks_used", "report_week", "yui_heart", "yui_heart_entries", "heart_portrait", "operation_log", "kill_whitelist", "kill_protected", "kill_asked"]
     // The vault is read and private values are written to it (loadVault).
     property bool vaultReady: false
 
@@ -1844,7 +1845,7 @@ T.Widget {
             var action = "";
             if (!isError) {
                 // Apply and strip the control tags (expression, memories, navigation), then the tool calls.
-                var reply = Yui.parseReply(text, widget.settings.kill_protected, replyOptions());
+                var reply = Yui.parseReply(text, privateValue("kill_protected"), replyOptions());
                 applyToolCalls(reply, toolCalls);
                 if (unprompted && reply.seedling) {
                     diag("seedling: asked for in a reply nobody prompted, not started");
@@ -2217,7 +2218,7 @@ T.Widget {
             "kill": qsTr("Yui will close this program:")
         };
         // Programs on the whitelist are closed without asking.
-        if (!mustAsk && action.type === "kill" && Yui.processListHas(widget.settings.kill_whitelist, action.target)) {
+        if (!mustAsk && action.type === "kill" && Yui.processListHas(privateValue("kill_whitelist"), action.target)) {
             diag("confirm: kill \"" + action.target + "\" is on the whitelist, closing without asking");
             runAction(index);
             return ;
@@ -2378,7 +2379,7 @@ T.Widget {
 
     function applyToolCalls(reply, toolCalls) {
         (toolCalls || []).forEach(function(call) {
-            var made = Yui.toolCallToAction(call.name, call.arguments, widget.settings.kill_protected, replyOptions());
+            var made = Yui.toolCallToAction(call.name, call.arguments, privateValue("kill_protected"), replyOptions());
             var outcome = made.kind;
             if (made.kind === "media") {
                 // At most 5, as with tags (Yui.parseReply).
@@ -2419,7 +2420,7 @@ T.Widget {
     // "blocked" note instead of asking.
     function testAction(tag) {
         diag("test " + tag);
-        var reply = Yui.parseReply("[" + qsTr("Test") + "] " + tag, widget.settings.kill_protected, replyOptions());
+        var reply = Yui.parseReply("[" + qsTr("Test") + "] " + tag, privateValue("kill_protected"), replyOptions());
         var index = chatModel.count;
         chatModel.append({
             "author": "ai",
@@ -2552,13 +2553,13 @@ T.Widget {
     property int settingsRevision: 0
 
     function askWhitelist(name) {
-        if (Yui.processListHas(widget.settings.kill_whitelist, name) || Yui.processListHas(widget.settings.kill_asked, name))
+        if (Yui.processListHas(privateValue("kill_whitelist"), name) || Yui.processListHas(privateValue("kill_asked"), name))
             return ;
 
         diag("whitelist: asking about " + name);
         var remember = function(added) {
             var key = added ? "kill_whitelist" : "kill_asked";
-            widget.settings[key] = Yui.processList((widget.settings[key] || []).concat([name]));
+            setPrivate(key, Yui.processList((privateValue(key) || []).concat([name])));
             widget.settingsRevision++;
             diag("whitelist: " + name + (added ? " added" : " not added (will not ask again)"));
         };

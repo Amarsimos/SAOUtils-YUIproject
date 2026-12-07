@@ -582,15 +582,15 @@ NVG.Window {
                         Layout.leftMargin: 16
                         Layout.rightMargin: 16
                         // Re-read when Yui adds a program while this window is open.
-                        names: authorityWindow.targetWidget.settingsRevision, authorityWindow.targetWidget.settings.kill_whitelist || []
+                        names: authorityWindow.targetWidget.settingsRevision, authorityWindow.targetWidget.privateValue("kill_whitelist") || []
                         emptyText: qsTr("No programs yet.")
                         // A removed program is not offered for the whitelist again; closing it is confirmed.
                         onEdited: {
-                            var removed = Yui.processList(authorityWindow.targetWidget.settings.kill_whitelist).filter(function(name) {
+                            var removed = Yui.processList(authorityWindow.targetWidget.privateValue("kill_whitelist")).filter(function(name) {
                                 return list.indexOf(name) === -1;
                             });
-                            authorityWindow.targetWidget.settings.kill_asked = Yui.processList((authorityWindow.targetWidget.settings.kill_asked || []).concat(removed));
-                            authorityWindow.targetWidget.settings.kill_whitelist = list;
+                            authorityWindow.targetWidget.setPrivate("kill_asked", Yui.processList((authorityWindow.targetWidget.privateValue("kill_asked") || []).concat(removed)));
+                            authorityWindow.targetWidget.setPrivate("kill_whitelist", list);
                         }
                     }
 
@@ -609,8 +609,8 @@ NVG.Window {
                         Layout.leftMargin: 16
                         Layout.rightMargin: 16
                         fixedNames: Yui.PROTECTED_PROCESSES
-                        names: authorityWindow.targetWidget.settings.kill_protected || []
-                        onEdited: authorityWindow.targetWidget.settings.kill_protected = list
+                        names: authorityWindow.targetWidget.privateValue("kill_protected") || []
+                        onEdited: authorityWindow.targetWidget.setPrivate("kill_protected", list)
                     }
 
                     ResetTabButton {
