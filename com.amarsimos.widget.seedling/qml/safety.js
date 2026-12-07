@@ -369,6 +369,9 @@ function hostsInString(value) {
     var match;
     while ((match = re.exec(String(value))) !== null) {
         var host = match[1].replace(/[),.;]+$/, "").toLowerCase();
+        var at = host.lastIndexOf("@");
+        if (at !== -1)
+            host = host.slice(at + 1);
         if (host && hosts.indexOf(host) === -1)
             hosts.push(host);
     }

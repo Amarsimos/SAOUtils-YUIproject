@@ -236,6 +236,7 @@ const off = expect("weather widget, Network off", weather, false, "refuse");
 assert.ok(S.onlyNetwork(off), "weather widget refused only for the network: " + JSON.stringify(off));
 expect("weather widget, Network on", weather, true, "pass");
 assert.strictEqual(JSON.stringify(S.networkHosts(widget("    Image { source: \"https://Open-Meteo.com/icon.png\" }\n    Component.onCompleted: { var r = new XMLHttpRequest(); r.open(\"GET\", \"https://api.open-meteo.com/v1\"); }"))), JSON.stringify(["open-meteo.com", "api.open-meteo.com"]));
+assert.strictEqual(JSON.stringify(S.networkHosts(widget("    Image { source: \"https://user:pw@Example.com:8443/a\" }"))), JSON.stringify(["example.com:8443"]));
 const picture = widget("    Image { anchors.fill: parent; source: \"https://example.com/a.png\" }");
 assert.ok(S.onlyNetwork(S.check(picture, false)));
 expect("picture from the Internet, Network on", picture, true, "pass");

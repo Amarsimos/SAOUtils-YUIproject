@@ -355,7 +355,7 @@ NVG.View {
 
     // The network questions (properties: lupdate misses qsTr inside those calls).
     readonly property string askOnlineText: qsTr("This widget needs to go online.\nLet it go online?")
-    readonly property string askSaveOnlineText: qsTr("This widget goes online, and Network is off.\nAllow it to go online and save?")
+    readonly property string askSaveOnlineText: qsTr("This widget goes online to a new host.\nAllow it to go online and save?")
 
     // The last render's @setting / @keep declarations that do not take effect (props.js notes).
     property var declNotes: []
