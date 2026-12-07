@@ -31,7 +31,8 @@ T.Widget {
     property var skillSlotsDialogInstance: null
     property var cardinalSystemDialogInstance: null
     // Shared with CardinalSystem.qml. settings.provider stores a provider id and
-    // settings.provider_settings[id] stores { model, custom_model, api_endpoint, api_key }.
+    // settings.provider_settings[id] stores { model, custom_model, api_endpoint }; the access key is in
+    // the Local Vault (providerSettingsWithKeys / saveProviderSettings), never in the settings.
     // format: "openai" (Chat Completions), "gemini" (generateContent), "anthropic" (Messages);
     // keyOptional: the server needs no access key.
     readonly property var providers: [{
@@ -128,7 +129,7 @@ T.Widget {
     // Controller of the reply being generated (see requestCompletion), used by stopReply().
     property var currentRequest: null
     property int chatSession: 0
-    // How many messages are kept in settings.chat_history across restarts.
+    // How many messages are kept across restarts (saveHistory, in the Local Vault).
     // Yui's Heart window: chat messages shown again after a restart, Auto Memory (Yui writes her
     // memories herself), the heart core's size and how many daily backups are kept.
     // The small tools (Skill Slots) are set aside for now (Yui.TOOLS_ENABLED).
@@ -414,9 +415,152 @@ T.Widget {
 
     function activeConfig() {
         var provider = providers[providerIndexOf(widget.settings.provider)];
-        var allSaved = widget.settings.provider_settings || {
+        vaultRefresh("provider_keys");
+        return providerConfig(provider, providerSettingsWithKeys()[provider.id]);
+    }
+
+    // ---------------------------------------------------------------- Local Vault
+    // What must stay on this computer. SAO Utils copies a widget's settings into presets ("My Widgets")
+    // and shared configurations, so sharing Yui shared the access keys and the last chat with her.
+    // They are kept in the database instead (table vault(name, value as JSON)), which is not part of
+    // the widget: "provider_keys" {provider id: key}, the same for every MHCP-YUI widget on this
+    // computer, and "chat_history:<slot>" (saveHistory), one per widget (chatVaultName).
+    property var vaultCache: ({
+    })
+
+    // Where this widget's chat is kept: settings.vault_slot is a random name made once. A preset
+    // carries the name, never the chat (on another computer the vault has nothing under it).
+    function chatVaultName() {
+        if (!widget.settings.vault_slot) {
+            var slot = "";
+            try {
+                slot = String(NVG.Utils.createUuid());
+            } catch (e) {
+            }
+            widget.settings.vault_slot = slot || (Date.now().toString(36) + "-" + Math.floor(Math.random() * 1e+09).toString(36));
+        }
+        return "chat_history:" + widget.settings.vault_slot;
+    }
+
+    // Another MHCP-YUI widget may have written an entry since it was read (the access keys, changed
+    // in its Cardinal System): takes it from the database again.
+    function vaultRefresh(name) {
+        if (!database)
+            return ;
+
+        try {
+            var text = null;
+            database.readTransaction(function(tx) {
+                var rows = tx.executeSql("SELECT value FROM vault WHERE name = ?", [name]).rows;
+                if (rows.length > 0)
+                    text = rows.item(0).value;
+
+            });
+            if (text === null || text === JSON.stringify(vaultCache[name]))
+                return ;
+
+            var copy = {
+            };
+            for (var key in vaultCache)
+                copy[key] = vaultCache[key];
+            copy[name] = JSON.parse(text);
+            vaultCache = copy;
+        } catch (e) {
+            console.log("vault: " + name + " not read again:", e);
+        }
+    }
+
+    function vaultRead(name, fallback) {
+        return vaultCache.hasOwnProperty(name) ? vaultCache[name] : fallback;
+    }
+
+    // Returns false when it could not be written to the database (the value is still used until
+    // SAO Utils closes).
+    function vaultWrite(name, value) {
+        var copy = {
         };
-        return providerConfig(provider, allSaved[provider.id]);
+        for (var key in vaultCache)
+            copy[key] = vaultCache[key];
+        copy[name] = value;
+        vaultCache = copy;
+        if (!database)
+            return false;
+
+        try {
+            database.transaction(function(tx) {
+                tx.executeSql("INSERT OR REPLACE INTO vault(name, value) VALUES(?, ?)", [name, JSON.stringify(value)]);
+            });
+            return true;
+        } catch (e) {
+            diag("vault: " + name + " not written: " + e);
+            return false;
+        }
+    }
+
+    // Reads the vault (once the database is open), then moves what an older version, or a preset, left
+    // in the settings into it: the keys (one the vault already has for a server stays) and the chat.
+    function loadVault() {
+        var read = {
+        };
+        database.readTransaction(function(tx) {
+            var rows = tx.executeSql("SELECT name, value FROM vault").rows;
+            for (var i = 0; i < rows.length; i++) {
+                try {
+                    read[rows.item(i).name] = JSON.parse(rows.item(i).value);
+                } catch (e) {
+                    console.log("vault: unreadable entry", rows.item(i).name);
+                }
+            }
+        });
+        vaultCache = read;
+        var parts = Yui.splitProviderKeys(widget.settings.provider_settings || {
+        });
+        var inSettings = false;
+        for (var id in parts.keys)
+            if (parts.keys[id])
+                inSettings = true;
+
+        if (inSettings && vaultWrite("provider_keys", Yui.adoptProviderKeys(vaultRead("provider_keys", {
+        }), parts.keys))) {
+            widget.settings.provider_settings = parts.settings;
+            console.log("vault: access keys moved out of the widget settings");
+        }
+        // The single key of version 0.0.2 (migrateSettings has already copied it).
+        if (widget.settings.api_key)
+            widget.settings.api_key = "";
+
+        var chat = widget.settings.chat_history;
+        if (chat && chat.messages && chat.messages.length > 0) {
+            var kept = vaultRead(chatVaultName(), null);
+            if ((kept && kept.messages && kept.messages.length > 0) || vaultWrite(chatVaultName(), chat))
+                widget.settings.chat_history = {
+                    "messages": []
+                };
+
+        }
+    }
+
+    // The saved provider settings with their access keys (a copy).
+    function providerSettingsWithKeys() {
+        return Yui.joinProviderKeys(widget.settings.provider_settings || {
+        }, vaultRead("provider_keys", {
+        }));
+    }
+
+    // Saves provider settings that carry access keys (Cardinal System, Seedling's connection): the
+    // keys of the servers named go to the vault, the rest to the settings. Without a database the keys
+    // stay in the settings, as before the vault.
+    function saveProviderSettings(all) {
+        var parts = Yui.splitProviderKeys(all);
+        var keys = {
+        };
+        var known = vaultRead("provider_keys", {
+        });
+        for (var id in known)
+            keys[id] = known[id];
+        for (var changed in parts.keys)
+            keys[changed] = parts.keys[changed];
+        widget.settings.provider_settings = vaultWrite("provider_keys", keys) ? parts.settings : all;
     }
 
     // Convert the single-provider settings of version 0.0.2 (api_endpoint, api_key, model index).
@@ -1569,7 +1713,7 @@ T.Widget {
         timer.start();
     }
 
-    // Keep the last maxSavedMessages finished messages in settings so the chat survives restarts.
+    // Keep the last maxSavedMessages finished messages so the chat survives restarts.
     function saveHistory() {
         var start = Math.max(0, chatModel.count - maxSavedMessages);
         var messages = [];
@@ -1584,15 +1728,23 @@ T.Widget {
             });
 
         }
-        widget.settings.chat_history = {
+        var history = {
             "messages": messages,
             "history_start": Math.max(0, widget.historyStart - start)
         };
+        // In the Local Vault, not the settings (a preset would carry the chat); the settings only
+        // without a database.
+        if (!vaultWrite(chatVaultName(), history))
+            widget.settings.chat_history = history;
+
     }
 
     // Returns false when there is nothing to restore.
     function restoreHistory() {
-        var saved = widget.settings.chat_history;
+        var saved = vaultRead(chatVaultName(), null);
+        if (!saved || !saved.messages || saved.messages.length === 0)
+            saved = widget.settings.chat_history;
+
         if (!saved || !saved.messages || saved.messages.length === 0)
             return false;
 
@@ -2499,6 +2651,8 @@ T.Widget {
             database.transaction(function(tx) {
                 tx.executeSql("CREATE TABLE IF NOT EXISTS memories(id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT NOT NULL, created INTEGER)");
                 tx.executeSql("CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY AUTOINCREMENT, author TEXT, message TEXT, created INTEGER)");
+                // Local Vault: access keys and the saved chat (see vaultRead).
+                tx.executeSql("CREATE TABLE IF NOT EXISTS vault(name TEXT PRIMARY KEY, value TEXT)");
             // Mental Record: one mood a day (day "yyyy-MM-dd", score 1–5).
             tx.executeSql("CREATE TABLE IF NOT EXISTS moods(day TEXT PRIMARY KEY, score INTEGER, note TEXT, created INTEGER)");
             // Skill Slots: Alarm reminders (due in ms; daily ones move on a day when they ring) and
@@ -2539,6 +2693,12 @@ T.Widget {
 
             widget.settings.heart_migrated = true;
             loadHeart();
+            try {
+                loadVault();
+            } catch (ve) {
+                // The keys and the chat stay where they were (the settings) and are still used.
+                console.log("Local Vault unavailable:", ve);
+            }
         } catch (e) {
             console.log("Yui's Heart database unavailable, using settings:", e);
             database = null;
@@ -2894,12 +3054,12 @@ T.Widget {
         return fragments;
     }
 
-    // SAO Utils exports / imports widget data (e.g. "My Widgets"); the settings travel on their own,
-    // Yui's Heart lives in the database, so it is carried here.
+    // SAO Utils exports / imports widget data (e.g. "My Widgets"); the settings travel on their own.
+    // Nothing of Yui's Heart is exported: a preset is made to be shared, and it carried every memory
+    // of the user with it. The memories stay in the database of this computer; moving them is done
+    // with Export / Import in Yui's Heart. importData still reads what older presets carry.
     function exportData() {
         return {
-            "yui_heart": heartEntries(),
-            "yui_heart_entries": Yui.copyEntries(heartCache)
         };
     }
 
@@ -4190,14 +4350,14 @@ T.Widget {
 
             var provider = index === -1 ? providers[providerIndexOf("custom")] : providers[index];
             var listed = provider.models.indexOf(own.model) !== -1;
-            var all = JSON.parse(JSON.stringify(widget.settings.provider_settings || {}));
+            var all = providerSettingsWithKeys();
             all[provider.id] = {
                 "model": listed ? own.model : "",
                 "custom_model": listed ? "" : own.model,
                 "api_endpoint": index === -1 ? own.endpoint : own.endpointSet,
                 "api_key": own.apiKey
             };
-            widget.settings.provider_settings = all;
+            saveProviderSettings(all);
             widget.settings.provider = provider.id;
             diag("seedling: Yui uses Seedling's connection (" + provider.id + ", " + own.model + ")");
             actionSay(qsTr("Seedling"), qsTr("Yui is now using the AI set up in Seedling (%1 · %2)~ To change it, just do so in Cardinal System.").arg(own.title).arg(own.model));

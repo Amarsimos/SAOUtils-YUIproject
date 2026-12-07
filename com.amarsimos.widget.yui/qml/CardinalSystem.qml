@@ -10,7 +10,8 @@ NVG.Window {
     id: coreSettings
 
     property var targetWidget
-    // Working copy of settings.provider_settings, keyed by provider id.
+    // Working copy of the provider settings with their access keys (targetWidget's
+    // providerSettingsWithKeys; the keys are kept in its Local Vault), keyed by provider id.
     property var providerSettings: ({
     })
     // Index of the provider whose fields are currently shown.
@@ -87,7 +88,7 @@ NVG.Window {
         applyTimer.stop();
         stashShownProvider();
         targetWidget.settings.provider = targetWidget.providers[shownProvider].id;
-        targetWidget.settings.provider_settings = JSON.parse(JSON.stringify(providerSettings));
+        targetWidget.saveProviderSettings(JSON.parse(JSON.stringify(providerSettings)));
         targetWidget.settings.system_prompt = systemPromptPreference.value;
         targetWidget.settings.persona = profileNames[shownProfile] || builtInProfile;
         targetWidget.settings.user_title = userTitlePreference.ids[userTitlePreference.value] || "papa";
@@ -271,8 +272,8 @@ NVG.Window {
 
     Component.onCompleted: {
         var settings = targetWidget.settings;
-        providerSettings = JSON.parse(JSON.stringify(settings.provider_settings || {
-        }));
+        targetWidget.vaultRefresh("provider_keys");
+        providerSettings = JSON.parse(JSON.stringify(targetWidget.providerSettingsWithKeys()));
         var index = targetWidget.providerIndexOf(settings.provider);
         providerPreference.value = index;
         showProvider(index, providerSettings[targetWidget.providers[index].id]);

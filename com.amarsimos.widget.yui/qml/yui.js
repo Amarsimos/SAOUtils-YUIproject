@@ -172,6 +172,63 @@ function launchTarget(value) {
     return value;
 }
 
+// Local Vault (main-stand.qml): SAO Utils copies a widget's settings into presets and shared
+// configurations, so the access keys are kept apart from them. The saved provider settings
+// ({id: {model, custom_model, api_endpoint, fetched_models, api_key}}) as two parts: the settings
+// without any api_key, and the keys by provider id ("" too, so a key can be taken away).
+function splitProviderKeys(all) {
+    var settings = {};
+    var keys = {};
+    for (var id in all || {}) {
+        var entry = all[id] || {};
+        settings[id] = {};
+        for (var name in entry) {
+            if (name === "api_key")
+                keys[id] = String(entry[name] || "");
+            else
+                settings[id][name] = entry[name];
+        }
+    }
+    return {
+        "settings": settings,
+        "keys": keys
+    };
+}
+
+// The provider settings with their keys put back (a copy; a provider that has only a key gets an
+// entry). A key still in the settings wins: after the move at start one is only there because the
+// vault could not be written, so it is the newer one.
+function joinProviderKeys(all, keys) {
+    var joined = splitProviderKeys(all).settings;
+    for (var kid in keys || {}) {
+        if (!keys[kid])
+            continue;
+
+        joined[kid] = joined[kid] || {};
+        joined[kid].api_key = String(keys[kid]);
+    }
+    for (var id in all || {})
+        if (all[id] && all[id].api_key)
+            joined[id].api_key = String(all[id].api_key);
+
+    return joined;
+}
+
+// The keys to keep after the settings were read at start: those of the vault, and for a provider it
+// has none for, the key found in the settings (an older version's, or a preset's).
+function adoptProviderKeys(vaultKeys, settingsKeys) {
+    var kept = {};
+    for (var id in vaultKeys || {})
+        if (vaultKeys[id])
+            kept[id] = String(vaultKeys[id]);
+
+    for (var sid in settingsKeys || {})
+        if (settingsKeys[sid] && !kept[sid])
+            kept[sid] = String(settingsKeys[sid]);
+
+    return kept;
+}
+
 // Command lines run with NVG.SystemCall.command(). kill asks the program to close (no /F). find runs
 // the package's scripts/find.bat (scriptFile): it uses esPath (System Authority) or looks for es.exe in
 // PATH and the usual install folders, writes up to 20 results as UTF-8 text to resultFile and its exit
