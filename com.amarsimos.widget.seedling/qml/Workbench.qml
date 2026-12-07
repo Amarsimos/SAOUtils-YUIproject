@@ -255,6 +255,21 @@ NVG.View {
     // Checks and renders the editor text into the preview; true when it is shown.
     // The problems of the last refusal by the safety check ([] when it was not refused).
     property var refusedProblems: []
+    property bool renderPaused: !!targetWidget && targetWidget.settings.render_incomplete === true
+
+    function syncKeepWarning() {
+        var list = problemList.filter(function(problem) {
+            return problem.keepWarning !== true;
+        });
+        if (targetWidget.keepWarning)
+            list.push({ "line": 0, "text": targetWidget.keepWarning, "keepWarning": true });
+        problemList = list;
+    }
+
+    Connections {
+        target: targetWidget
+        onKeepWarningChanged: bench.syncKeepWarning()
+    }
     // A question about going online is open (not asked twice at once). Asked only on Save (○) and for
     // code Yui brings; typing renders live and never asks (it asked again with every key).
     property bool networkAsking: false
@@ -403,6 +418,13 @@ NVG.View {
             status = emptyHint();
             return false;
         }
+        if (targetWidget.settings.render_incomplete === true) {
+            renderPaused = true;
+            result = "error";
+            status = qsTr("The last widget render did not finish; it is paused.");
+            problemList = [{ "line": 0, "text": status }];
+            return false;
+        }
         // A widget reading Yui's data (@yui) may not go online, Network or not (refused, not asked).
         var decl = Props.parse(code, Link.Bench.yuiKeys());
         var problems = Props.guard(Safety.check(code, targetWidget.networkAllowedFor(code, decl)), decl);
@@ -423,6 +445,11 @@ NVG.View {
             return false;
         }
         try {
+            targetWidget.settings.render_incomplete = true;
+            var renderSettings = targetWidget.settings;
+            Qt.callLater(function() {
+                renderSettings.render_incomplete = false;
+            });
             // In the sandbox (sandbox.js): the code cannot see this file's names (S1, P1).
             var made = Sandbox.create(code, previewStage, Qt.resolvedUrl("Sandbox.qml"), "Seedling");
             if (made.error)
@@ -430,6 +457,7 @@ NVG.View {
 
             preview = made.item;
             previewSandbox = made.sandbox;
+            renderPaused = false;
             errorLines = [];
             showProblems = false;
             result = "ok";
@@ -447,6 +475,7 @@ NVG.View {
                     "text": qsTr("Line %1: %2").arg(n.line).arg(n.message)
                 };
             });
+            syncKeepWarning();
             status = qsTr("Rendered, %1 × %2 · safety check passed").arg(Math.round(preview.width)).arg(Math.round(preview.height)) + (decl.notes.length ? qsTr(" · %1 declaration(s) not used").arg(decl.notes.length) : "");
             return true;
         } catch (e) {
@@ -469,6 +498,12 @@ NVG.View {
             status = problemSummary("");
             return false;
         }
+    }
+
+    function retryPausedRender() {
+        targetWidget.settings.render_incomplete = false;
+        renderPaused = false;
+        render(true);
     }
 
     // Saves the code to the widget, and as a new version when it changed.
@@ -1538,6 +1573,27 @@ NVG.View {
 
                                 }
 
+                            }
+
+                            Column {
+                                anchors.centerIn: parent
+                                width: parent.width - 32
+                                visible: bench.renderPaused
+                                spacing: 8
+
+                                Text {
+                                    width: parent.width
+                                    text: qsTr("The last widget render did not finish; it is paused.")
+                                    font.family: bench.fontFor(text)
+                                    wrapMode: Text.Wrap
+                                    horizontalAlignment: Text.AlignHCenter
+                                }
+
+                                Button {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    text: qsTr("Try again")
+                                    onClicked: bench.retryPausedRender()
+                                }
                             }
 
                             ListView {

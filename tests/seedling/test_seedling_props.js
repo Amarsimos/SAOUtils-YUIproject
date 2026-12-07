@@ -148,7 +148,7 @@ test("limits: at most 20 settings", () => {
     assert.strictEqual(r.notes.filter((n) => /more than 20/.test(n.message)).length, 2);
 });
 
-test("coerce: numbers clamped and rounded, choices, colors, bools, strings cut", () => {
+test("coerce: numbers clamped and rounded, choices, colors, bools, bounded strings", () => {
     const int = { type: "int", min: 12, max: 48 };
     assert.strictEqual(P.coerce(int, "30.6").value, 31);
     assert.strictEqual(P.coerce(int, 100).value, 48);
@@ -164,7 +164,9 @@ test("coerce: numbers clamped and rounded, choices, colors, bools, strings cut",
     assert.strictEqual(P.coerce({ type: "color" }, "#12").ok, false);
     assert.strictEqual(P.coerce({ type: "bool" }, "true").value, true);
     assert.strictEqual(P.coerce({ type: "bool" }, 1).value, false);
-    assert.strictEqual(P.coerce({ type: "string" }, "x".repeat(900)).value.length, 500);
+    assert.strictEqual(P.coerce({ type: "string" }, "x".repeat(900)).value.length, 900);
+    assert.strictEqual(P.coerce({ type: "string" }, "x".repeat(P.MAX_TEXT)).value.length, P.MAX_TEXT);
+    assert.strictEqual(P.coerce({ type: "string" }, "x".repeat(P.MAX_TEXT + 1)).ok, false);
     assert.strictEqual(P.coerce({ type: "string" }, null).ok, false);
 });
 
@@ -196,6 +198,10 @@ test("snapshot and apply: a round trip, and nothing saved over 64 KB", () => {
     item.todos.push({ text: "eggs" });
     assert.strictEqual(P.snapshot(item, keeps).todos.v.length, 2);
     assert.strictEqual(P.snapshot({ todos: ["x".repeat(70000)], count: 0 }, keeps), null);
+    assert.strictEqual(P.keepWarning({ todos: ["x".repeat(70000)], count: 0 }, keeps, {}), "size");
+    assert.strictEqual(P.keepWarning({ message: "x".repeat(P.MAX_TEXT + 1) }, [{ name: "message", type: "string" }], {}), "text");
+    assert.strictEqual(P.keepWarning(null, [{ name: "renamed", type: "string" }], { old: { t: "string", v: "remember me" } }), "changed");
+    assert.strictEqual(P.snapshot({ todos: ["心".repeat(22000)], count: 0 }, keeps), null);
 });
 
 test("declarations are only comments: the safety check is the same with or without them", () => {
