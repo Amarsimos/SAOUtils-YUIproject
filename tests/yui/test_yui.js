@@ -41,6 +41,22 @@ test("search action builds an encoded search URL", () => {
     assert.strictEqual(a.url, "https://www.bing.com/search?q=" + encodeURIComponent("刀剑神域 结衣"));
 });
 
+test("encodeText and searchUrl tolerate lone UTF-16 surrogates", () => {
+    assert.strictEqual(Yui.encodeText("a\ud800b"), "ab");
+    assert.strictEqual(Yui.encodeText("a\udc00b"), "ab");
+    assert.strictEqual(Yui.encodeText("😀"), "%F0%9F%98%80");
+    assert.strictEqual(Yui.searchUrl("bing", "", "a\ud800b"), "https://www.bing.com/search?q=ab");
+});
+
+test("urlHost reports the actual host and rejects non-web or malformed prefixes", () => {
+    assert.strictEqual(Yui.urlHost("https://user:pass@Example.COM:443/path?q=1"), "example.com");
+    assert.strictEqual(Yui.urlHost("http://example.com"), "example.com");
+    assert.strictEqual(Yui.urlHost("https://safe.example@evil.example/a"), "evil.example");
+    assert.strictEqual(Yui.urlHost("https://[2001:db8::1]:8443/a"), "[2001:db8::1]");
+    ["", "file:///C:/x", "javascript:alert(1)", "https:/missing-slash"].forEach((url) => assert.strictEqual(Yui.urlHost(url), "", url));
+    assert.strictEqual(Yui.urlHost("https://bad\\host/path"), "bad");
+});
+
 test("displayText hides complete and half-received tags", () => {
     assert.strictEqual(Yui.displayText("你好 <<emotion:happy>>"), "你好");
     assert.strictEqual(Yui.displayText("你好 <<emot"), "你好");
@@ -88,6 +104,21 @@ test("memory keywords and similarity", () => {
     assert.strictEqual(Yui.memorySimilarity("爸爸喜欢猫", "爸爸喜欢猫和狗"), 1);
     assert.ok(Yui.memorySimilarity("爸爸喜欢猫", "爸爸喜欢狗") < Yui.SAME_MEMORY);
     assert.ok(Yui.memorySimilarity("爸爸喜欢猫", "妈妈的生日是五月") < 0.2);
+});
+
+test("outsideText and memoryText sanitize untrusted text and enforce limits", () => {
+    assert.strictEqual(Yui.outsideText("hello <<open:x>> 世界《tag》｜（a）\nX\u202eY", 80), "hello open:x 世界 tag |(a) X Y");
+    assert.strictEqual(Yui.outsideText("abcdefgh", 4), "abcd");
+    assert.strictEqual(Yui.memoryText("  one\n two <<memory:x>>  "), "one two memory:x");
+    assert.strictEqual(Yui.memoryText("x".repeat(Yui.MAX_MEMORY_TEXT + 5)).length, Yui.MAX_MEMORY_TEXT);
+    assert.strictEqual(Yui.memoryText("abcdefgh", 4), "abcd");
+    assert.strictEqual(Yui.outsideText(null), "");
+    assert.strictEqual(Yui.memoryText(null), "");
+});
+
+test("maskedEndpoint hides credentials and secret query values", () => {
+    assert.strictEqual(Yui.maskedEndpoint("https://user:pass@example.com/path?api_key=abc&token=xyz&view=full"), "https://***@example.com/path?api_key=***&token=***&view=full");
+    assert.strictEqual(Yui.maskedEndpoint("http://example.com/path?password=hunter2"), "http://example.com/path?password=***");
 });
 
 test("memory keywords stay bounded and use safe deduplication keys", () => {
@@ -187,6 +218,26 @@ test("mergeHeart skips known memories and keeps the core limit", () => {
     result = Yui.mergeHeart(result.entries, many);
     assert.strictEqual(Yui.coreMemories(result.entries).length, Yui.MAX_CORE);
     assert.ok(Yui.coreMemories(result.entries).some(e => e.text === "叫用户爸爸"));  // pinned stays
+});
+
+test("mergeHeart caps imports, handles null, and skips duplicates within the file", () => {
+    assert.strictEqual(Yui.mergeHeart([], null).added, 0);
+    const repeated = Yui.mergeHeart([], [{ text: "Import alpha unique" }, { text: "Import alpha unique" }, { text: "Import beta unique" }]);
+    assert.strictEqual(repeated.added, 2);
+    assert.strictEqual(repeated.entries.length, 2);
+    const tooLong = Yui.mergeHeart([], [{ text: "z".repeat(Yui.MAX_IMPORT_TEXT + 50) }]);
+    assert.strictEqual(tooLong.entries[0].text.length, Yui.MAX_IMPORT_TEXT);
+    const imported = [];
+    for (let i = 0; i < Yui.MAX_IMPORT + 1; i++) imported.push({ text: "importentry" + i + " unique" });
+    const capped = Yui.mergeHeart([], imported);
+    assert.strictEqual(capped.added, Yui.MAX_IMPORT);
+    assert.strictEqual(capped.entries.length, Yui.MAX_IMPORT);
+});
+
+test("preparedSimilarity matches memorySimilarity", () => {
+    [["爸爸喜欢猫", "爸爸喜欢猫和狗"], ["猫咪", "猫咪喜欢午睡"], ["不同的话题", "another topic"], ["", "有内容"]].forEach(([a, b]) => {
+        assert.strictEqual(Yui.preparedSimilarity(Yui.preparedText(a), Yui.preparedText(b)), Yui.memorySimilarity(a, b), a + " / " + b);
+    });
 });
 
 test("featureInstructions lists the core, recallContext the fragments", () => {
@@ -325,6 +376,7 @@ test("process lists: clean, match, user protected", () => {
     assert.ok(Yui.processListHas(["notepad.exe"], "NOTEPAD"));
     assert.ok(!Yui.processListHas(undefined, "notepad"));
     assert.ok(Yui.isProtectedProcess("explorer.exe"));
+    ["SearchHost.exe", "TextInputHost.exe", "StartMenuExperienceHost.exe", "ShellExperienceHost.exe", "SAO Workshop.exe", "NERVService.exe"].forEach((name) => assert.ok(Yui.isProtectedProcess(name), name));
     assert.ok(Yui.isProtectedProcess("qq.exe", ["QQ"]));
     assert.strictEqual(Yui.parseReply("好 <<kill:qq>>", ["qq.exe"]).blocked, "qq.exe");
     assert.strictEqual(Yui.parseReply("好 <<kill:qq>>").action.target, "qq.exe");
@@ -845,6 +897,11 @@ test("Claims of actions not done", () => {
 test("Quick Replies stay talk", () => {
     same(Yui.suggestionsFrom("好呀|帮我打开记事本|下一首|今天好累"), ["好呀", "今天好累"]);
     same(Yui.suggestionsFrom("提醒我8点起床/想听你唱歌"), ["想听你唱歌"]);
+    same(Yui.suggestionsFrom("Could you open the browser?|That sounds nice"), ["That sounds nice"]);
+    same(Yui.suggestionsFrom("Search for cats|I like cats"), ["I like cats"]);
+    same(Yui.suggestionsFrom("ブラウザを開いて|今日はいい天気"), ["今日はいい天気"]);
+    same(Yui.suggestionsFrom("音量を上げて、映画が楽しみ"), ["映画が楽しみ"]);
+    same(Yui.suggestionsFrom("/console status|System Call, Discharge|普通に話そう"), ["普通に話そう"]);
     assert.ok(Yui.featureInstructions("爸爸", "", { suggest: true }, "tags").includes("不要想请结衣操作电脑"));
 });
 
