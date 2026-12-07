@@ -402,14 +402,13 @@ function networkHosts(code) {
 }
 
 var RICH_EXTERNAL_CONTENT = /<\s*(?:img|link)\b|@import\b|\burl\s*\(/i;
-var RICH_NON_IMAGE_EXTERNAL = /<\s*link\b|@import\b|\burl\s*\(/i;
-var STATIC_RICH_IMAGE = /<\s*img\b[^>]*\bsrc\s*=\s*(['"])https?:\/\/[^'"\s<>]+/i;
 
 // Qt 5.15.2 runtime probe: these default text renderers load <img> URLs from computed text.
 // TextEdit and TextArea also need an explicit plain format as defence in depth; Button/ToolButton/
 // TabButton/ComboBox did not load images in the same probe.
 var PLAIN_FORMAT_TYPES = ["Text", "Label", "TextEdit", "TextArea"];
 var PLAIN_CONTENT_TYPES = ["CheckBox", "RadioButton", "Switch"];
+var PLAIN_VALUE_TYPES = ["TextInput", "TextField", "Button", "ToolButton", "TabButton", "ComboBox"];
 
 function objectEnd(tokens, open) {
     var depth = 0;
@@ -435,12 +434,15 @@ function directProperty(tokens, open, close, name) {
     return -1;
 }
 
-function hasPlainTextFormat(tokens, open, close) {
-    var format = directProperty(tokens, open, close, "textFormat");
+function plainFormatValue(tokens, format) {
     if (format < 0)
         return false;
     var type = tokens[format + 2];
     return (isName(type, "Text") || isName(type, "TextEdit")) && isPunct(tokens[format + 3], ".") && isName(tokens[format + 4], "PlainText");
+}
+
+function hasPlainTextFormat(tokens, open, close) {
+    return plainFormatValue(tokens, directProperty(tokens, open, close, "textFormat"));
 }
 
 function hasPlainTextChild(tokens, open, close, property) {
@@ -451,44 +453,208 @@ function hasPlainTextChild(tokens, open, close, property) {
     return childClose > child + 3 && childClose < close && hasPlainTextFormat(tokens, child + 3, childClose);
 }
 
-function isSingleStringLiteral(tokens, property) {
-    var value = tokens[property + 2];
-    if (!value || value.type !== "string")
-        return false;
-    var next = tokens[property + 3];
-    if (!next || isPunct(next, ";") || isPunct(next, "}"))
-        return true;
-    if (next.line > value.line)
-        return !(isPunct(next, "+") || isPunct(next, "-") || isPunct(next, "*") || isPunct(next, "/") || isPunct(next, "%") || isPunct(next, ".") || isPunct(next, "[") || isPunct(next, "(") || isPunct(next, "?") || isPunct(next, "&&") || isPunct(next, "||"));
-    return false;
+function propertyValueEnd(tokens, property, close) {
+    var braces = 0;
+    var brackets = 0;
+    var parens = 0;
+    for (var i = property + 2; i < close; i++) {
+        var propertyPath = isName(tokens[i]) && (isPunct(tokens[i + 1], ":") || (isPunct(tokens[i + 1], ".") && isName(tokens[i + 2]) && isPunct(tokens[i + 3], ":")));
+        if (braces === 0 && brackets === 0 && parens === 0 &&
+                (isPunct(tokens[i], ";") || isPunct(tokens[i], "}") || (i > property + 2 && (propertyPath || (isName(tokens[i]) && isPunct(tokens[i + 1], "{"))))))
+            return i;
+        if (isPunct(tokens[i], "{")) braces++;
+        else if (isPunct(tokens[i], "}")) braces--;
+        else if (isPunct(tokens[i], "[")) brackets++;
+        else if (isPunct(tokens[i], "]")) brackets--;
+        else if (isPunct(tokens[i], "(")) parens++;
+        else if (isPunct(tokens[i], ")")) parens--;
+    }
+    return close;
 }
 
-function checkComputedText(tokens, add) {
+function qmlObjects(tokens) {
+    var objects = [];
     for (var i = 0; i + 1 < tokens.length; i++) {
         if (tokens[i].type !== "name" || !isPunct(tokens[i + 1], "{"))
             continue;
-        var type = tokens[i].value;
         var close = objectEnd(tokens, i + 1);
         if (close < 0)
             continue;
-        var property = "";
-        if (PLAIN_FORMAT_TYPES.indexOf(type) !== -1 || PLAIN_CONTENT_TYPES.indexOf(type) !== -1)
-            property = "text";
-        else if (type === "GroupBox")
-            property = "title";
-        if (!property)
-            continue;
-        var value = directProperty(tokens, i + 1, close, property);
-        if (value < 0 || isSingleStringLiteral(tokens, value))
-            continue;
-        var safe = PLAIN_FORMAT_TYPES.indexOf(type) !== -1 ? hasPlainTextFormat(tokens, i + 1, close) :
-            (type === "GroupBox" ? hasPlainTextChild(tokens, i + 1, close, "label") : hasPlainTextChild(tokens, i + 1, close, "contentItem"));
-        if (!safe) {
-            var requirement = PLAIN_FORMAT_TYPES.indexOf(type) !== -1 ? "textFormat: Text.PlainText" :
-                (type === "GroupBox" ? "label: Text { textFormat: Text.PlainText }" : "contentItem: Text { textFormat: Text.PlainText }");
-            add(tokens[value].line, qsTr("Computed text in %1 needs %2 so runtime text cannot load ungranted content").arg(type + "." + property).arg(requirement));
-        }
+        var idProperty = directProperty(tokens, i + 1, close, "id");
+        var text = directProperty(tokens, i + 1, close, "text");
+        objects.push({
+            "type": tokens[i].value,
+            "id": idProperty >= 0 && isName(tokens[idProperty + 2]) ? tokens[idProperty + 2].value : "",
+            "open": i + 1,
+            "close": close,
+            "format": directProperty(tokens, i + 1, close, "textFormat"),
+            "plainFormat": hasPlainTextFormat(tokens, i + 1, close),
+            "plainContent": hasPlainTextChild(tokens, i + 1, close, "contentItem"),
+            "plainLabel": hasPlainTextChild(tokens, i + 1, close, "label"),
+            "text": text,
+            "textEnd": text >= 0 ? propertyValueEnd(tokens, text, close) : -1,
+            "title": directProperty(tokens, i + 1, close, "title")
+        });
     }
+    return objects;
+}
+
+function textTargetIsPlain(item, property) {
+    if (!item || property === "textFormat")
+        return false;
+    if (property === "text") {
+        if (PLAIN_FORMAT_TYPES.indexOf(item.type) !== -1)
+            return item.plainFormat;
+        if (PLAIN_VALUE_TYPES.indexOf(item.type) !== -1)
+            return true;
+        if (PLAIN_CONTENT_TYPES.indexOf(item.type) !== -1)
+            return item.plainContent;
+    }
+    return property === "title" && item.type === "GroupBox" && item.plainLabel;
+}
+
+function assignmentOperator(token) {
+    return token && token.type === "punct" && ["=", "+=", "-=", "*=", "/=", "%="].indexOf(token.value) !== -1;
+}
+
+function bindingTargetId(tokens, property, byId) {
+    if (property < 0 || !isName(tokens[property + 2]))
+        return null;
+    var next = tokens[property + 3];
+    var endOfId = isPunct(next, ";") || isPunct(next, "}") ||
+        (next && next.line > tokens[property].line && isName(next) && isPunct(tokens[property + 4], ":"));
+    return endOfId ? byId["id:" + tokens[property + 2].value] || null : null;
+}
+
+function checkTextTargets(tokens, add, objects) {
+    objects = objects || qmlObjects(tokens);
+    var byId = {};
+    objects.forEach(function(item) {
+        if (item.id)
+            byId["id:" + item.id] = item;
+    });
+    var aliases = {};
+
+    objects.forEach(function(item) {
+        if (PLAIN_FORMAT_TYPES.indexOf(item.type) !== -1 && !item.plainFormat)
+            add(tokens[item.open].line, qsTr("PlainText must be declared directly on %1.").arg(item.id || item.type));
+        else if (item.format >= 0 && (PLAIN_FORMAT_TYPES.indexOf(item.type) === -1 || !item.plainFormat))
+            add(tokens[item.format].line, qsTr("textFormat may only be declared directly as PlainText."));
+        if (PLAIN_CONTENT_TYPES.indexOf(item.type) !== -1 && item.text >= 0 && !item.plainContent)
+            add(tokens[item.text].line, qsTr("A PlainText contentItem is required for %1.").arg(item.id || item.type));
+        if (item.type === "GroupBox" && item.title >= 0 && !item.plainLabel)
+            add(tokens[item.title].line, qsTr("A PlainText label is required for %1.").arg(item.id || item.type));
+    });
+
+    // A text alias is safe only when it points directly to a known item with a plain renderer.
+    objects.forEach(function(item) {
+        var depth = 0;
+        for (var i = item.open + 1; i + 3 < item.close; i++) {
+            if (depth === 0 && isName(tokens[i], "property") && isName(tokens[i + 1], "alias") && isName(tokens[i + 2]) && isPunct(tokens[i + 3], ":")) {
+                var aliasName = tokens[i + 2].value;
+                var end = i + 4;
+                while (end < item.close && tokens[end].line === tokens[i].line && !isPunct(tokens[end], ";") && !isPunct(tokens[end], "}"))
+                    end++;
+                var targetProperty = "";
+                var targetPropertyIndex = -1;
+                for (var k = i + 4; k < end; k++)
+                    if (isPunct(tokens[k - 1], ".") && isName(tokens[k]) && ["text", "title", "textFormat"].indexOf(tokens[k].value) !== -1) {
+                        targetProperty = tokens[k].value;
+                        targetPropertyIndex = k;
+                    }
+                if (targetProperty) {
+                    var directTarget = targetPropertyIndex === i + 6 && isName(tokens[i + 4]) && isPunct(tokens[i + 5], ".") && (targetPropertyIndex + 1 === end || isPunct(tokens[targetPropertyIndex + 1], ";"));
+                    var target = directTarget ? byId["id:" + tokens[i + 4].value] : null;
+                    if (targetProperty === "textFormat") {
+                        add(tokens[i].line, qsTr("textFormat may only be declared directly as PlainText."));
+                    } else if (!item.id || !textTargetIsPlain(target, targetProperty)) {
+                        add(tokens[i].line, qsTr("A text alias must point to a known PlainText item."));
+                    } else {
+                        aliases["alias:" + item.id + "." + aliasName] = true;
+                    }
+                }
+            }
+            if (isPunct(tokens[i], "{"))
+                depth++;
+            else if (isPunct(tokens[i], "}"))
+                depth--;
+        }
+    });
+
+    var targetFromBinding = function(binding, property) {
+        var targetProperty = directProperty(tokens, binding.open, binding.close, "target");
+        var target = bindingTargetId(tokens, targetProperty, byId);
+        var safe = textTargetIsPlain(target, property) || (target && aliases["alias:" + target.id + "." + property] === true);
+        if (!safe)
+            add(tokens[binding.open].line, qsTr("Text or title writes must target an item with a known PlainText renderer."));
+    };
+
+    objects.forEach(function(item) {
+        if (item.type === "Binding") {
+            var property = directProperty(tokens, item.open, item.close, "property");
+            if (property >= 0) {
+                var value = tokens[property + 2];
+                if (!value || value.type !== "string") {
+                    add(tokens[property].line, qsTr("A Binding property must be literal so text safety can be checked."));
+                } else if (value.value === "textFormat") {
+                    add(tokens[property].line, qsTr("textFormat may only be declared directly as PlainText."));
+                } else if (value.value === "text" || value.value === "title" || aliases["alias:" + ((directProperty(tokens, item.open, item.close, "target") >= 0 && isName(tokens[directProperty(tokens, item.open, item.close, "target") + 2])) ? tokens[directProperty(tokens, item.open, item.close, "target") + 2].value : "") + "." + value.value]) {
+                    targetFromBinding(item, value.value);
+                }
+            }
+        } else if (item.type === "PropertyChanges") {
+            var targetProperty = directProperty(tokens, item.open, item.close, "target");
+            var target = bindingTargetId(tokens, targetProperty, byId);
+            var changeDepth = 0;
+            for (var p = item.open + 1; p < item.close; p++) {
+                if (changeDepth > 0) {
+                    if (isPunct(tokens[p], "{")) changeDepth++;
+                    else if (isPunct(tokens[p], "}")) changeDepth--;
+                    continue;
+                }
+                if (!isName(tokens[p]) || !isPunct(tokens[p + 1], ":"))
+                    continue;
+                var propertyName = tokens[p].value;
+                if (propertyName === "textFormat")
+                    add(tokens[p].line, qsTr("textFormat may only be declared directly as PlainText."));
+                else if (propertyName === "text" || propertyName === "title") {
+                    if (!textTargetIsPlain(target, propertyName))
+                        add(tokens[p].line, qsTr("Text or title writes must target an item with a known PlainText renderer."));
+                }
+                if (isPunct(tokens[p + 2], "{")) changeDepth = 1;
+            }
+        }
+    });
+
+    for (var j = 0; j < tokens.length; j++) {
+        var token = tokens[j];
+        if (isName(token, "textFormat") && (isPunct(tokens[j - 1], ".") || (isName(tokens[j - 1], "property") && isName(tokens[j - 2], "alias"))))
+            add(token.line, qsTr("textFormat may only be declared directly as PlainText."));
+        if (token.type === "string" && (token.value === "textFormat" || token.value === "text" || token.value === "title") && isPunct(tokens[j - 1], "[") && isPunct(tokens[j + 1], "]")) {
+            if (token.value === "textFormat" || assignmentOperator(tokens[j + 2]))
+                add(token.line, token.value === "textFormat" ? qsTr("textFormat may only be declared directly as PlainText.") : qsTr("Text or title writes must target an item with a known PlainText renderer."));
+        }
+        if (!isName(token) || !isPunct(tokens[j - 1], ".") || !assignmentOperator(tokens[j + 1]))
+            continue;
+        var property = token.value;
+        if (property !== "text" && property !== "title")
+            continue;
+        var ownerToken = tokens[j - 2];
+        var simpleIdReceiver = isName(ownerToken) && !isPunct(tokens[j - 3], ".") && !isPunct(tokens[j - 3], "]") && !isPunct(tokens[j - 3], ")");
+        var owner = simpleIdReceiver ? byId["id:" + ownerToken.value] : null;
+        var safe = textTargetIsPlain(owner, property) || (owner && aliases["alias:" + owner.id + "." + property] === true);
+        if (!safe)
+            add(token.line, qsTr("Text or title writes must target an item with a known PlainText renderer."));
+    }
+}
+
+function isPlainTextValueToken(tokens, tokenIndex, objects) {
+    for (var n = 0; n < objects.length; n++) {
+        var item = objects[n];
+        if (item.plainFormat && item.text >= 0 && tokenIndex > item.text + 1 && tokenIndex < item.textEnd)
+            return true;
+    }
+    return false;
 }
 
 // Join consecutive string literals so a markup token split with `+` is still visible to the check.
@@ -515,7 +681,8 @@ function check(code, allowNetwork) {
     var T = function(j) {
         return tokens[j];
     };
-    checkComputedText(tokens, add);
+    var textObjects = qmlObjects(tokens);
+    checkTextTargets(tokens, add, textObjects);
     // Loop counters: for (var|let NAME = ... (checkFor keeps the start to a number or a .length, so
     // the counter holds a number)
     var counters = {
@@ -800,16 +967,16 @@ function check(code, allowNetwork) {
         if (t.type === "string") {
             var literalRun = joinedStringLiterals(tokens, j);
             var kind = addressKind(literalRun.value);
-            if (kind === "web" && hostsInString(literalRun.value).length === 0)
+            var plainTextValue = isPlainTextValueToken(tokens, j, textObjects);
+            if (!plainTextValue && kind === "web" && hostsInString(literalRun.value).length === 0)
                 add(t.line, "http(s): the host must be written out so Network access can be limited to it");
-            if (kind === "other")
+            if (!plainTextValue && kind === "other")
                 add(t.line, "\"" + t.value.slice(0, 40) + "\": only http(s) addresses are allowed");
-            else if (kind === "web" && !allowNetwork)
+            else if (!plainTextValue && kind === "web" && !allowNetwork)
                 add(t.line, "\"" + t.value.slice(0, 40) + "\": loads from the Internet (Network is off)", true);
             var richExternal = RICH_EXTERNAL_CONTENT.test(t.value) || RICH_EXTERNAL_CONTENT.test(literalRun.value);
-            var explicitRichImage = allowNetwork && literalRun.value === t.value && STATIC_RICH_IMAGE.test(t.value) && !RICH_NON_IMAGE_EXTERNAL.test(t.value) && hostsInString(t.value).length > 0;
-            if (richExternal && !explicitRichImage)
-                add(t.line, "rich text may not load images, links, imports, or external URLs", !allowNetwork && STATIC_RICH_IMAGE.test(t.value) && !RICH_NON_IMAGE_EXTERNAL.test(t.value) && hostsInString(t.value).length > 0);
+            if (richExternal && !plainTextValue)
+                add(t.line, "rich text may not load images, links, imports, or external URLs");
             // A string with a scheme glued from pieces ("fi" + "le:") is caught by its pieces:
             // "le:..." has a scheme too. A bare "file" next to "+" and a string with ":" is refused:
             if (/^[a-z]+$/i.test(t.value) && isPunct(after, "+") && T(j + 2) && T(j + 2).type === "string" && /^[a-z0-9+.\-]*:/i.test(T(j + 2).value))
