@@ -2432,6 +2432,10 @@ T.Widget {
     // cancelled, blocked, disabled, failed)}. Memories, moods, reminders and notes are not kept here:
     // they have pages of their own.
     property int operationRevision: 0
+    // What System Console reads (ConsoleOperations, ConsoleMemories) in place of the settings, so the
+    // list and Through Yui's Eyes can move to the Local Vault without touching those pages again.
+    readonly property var operationLog: widget.settings.operation_log || []
+    readonly property var heartPortrait: widget.settings.heart_portrait || null
 
     function logOperation(kind, target, result) {
         var list = (widget.settings.operation_log || []).slice(0, 49);
