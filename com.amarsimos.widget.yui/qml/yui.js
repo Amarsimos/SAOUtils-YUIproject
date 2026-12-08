@@ -2953,6 +2953,22 @@ function withNote(messages, note) {
     return copy;
 }
 
+// A request must end with the user's turn: Gemini refuses one ending with the model's ("Requests
+// ending with a model turn are not supported"), and newer Claude models refuse a prefilled answer.
+// Ending with Yui's turn (Say Again on a line she said on her own after one of hers): a hidden turn
+// asks her to go on.
+var CONTINUE_NOTE = "（系统提示：请接着刚才的对话，以结衣的身份继续说下去，不要提起这条提示。）";
+
+function endingWithUser(messages) {
+    if (!messages || messages.length === 0 || messages[messages.length - 1].role === "user")
+        return messages;
+
+    return messages.concat([{
+        "role": "user",
+        "content": CONTINUE_NOTE
+    }]);
+}
+
 // Why a widget asked for cannot be grown now, for her to say in her own words (the request is asked
 // again with it): "missing" in the setting (The Seed's authority asleep in her core, awakened by
 // installing the Seedling package), "busy" while one is growing.

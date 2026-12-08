@@ -103,6 +103,8 @@ T.Widget {
     readonly property int seed: widget.settings.seed > 0 ? widget.settings.seed : 0
     // The next request regenerates a reply (regenerateReply): it asks for a different answer.
     property bool regenerating: false
+    // The last reply's request (startReply): {session, index, messages, notifyTitle, unprompted}.
+    property var lastRequest: null
     // Action Mode (Cardinal System): "tags" (default; local models follow them best) teaches
     // <<launch:>> etc. tags; "tools" sends the desktop actions as function calling tools
     // (OpenAI-compatible servers for now), Yui's Heart keeping its tags. Servers that rejected tools
@@ -1278,6 +1280,8 @@ T.Widget {
         // temperature is set.
         var regenerate = regenerating;
         regenerating = false;
+        // Never ending with Yui's turn (Yui.endingWithUser), so the notes below go to a user turn.
+        messages = Yui.endingWithUser(messages);
         // As asked, before the notes below: what is sent again when the server refuses tools.
         var asAsked = messages;
         var temperatureNow = temperature >= 0 && regenerate ? Math.min(2, temperature + 0.3) : temperature;
@@ -1821,6 +1825,15 @@ T.Widget {
     function startReply(messages, notifyTitle, unprompted) {
         var session = widget.chatSession;
         var index = chatModel.count;
+        // Say Again sends this request again (regenerateReply), with the hidden instruction of a line
+        // she said on her own, which the conversation does not keep.
+        widget.lastRequest = {
+            "session": session,
+            "index": index,
+            "messages": messages,
+            "notifyTitle": notifyTitle,
+            "unprompted": unprompted === true
+        };
         chatModel.append({
             "author": "ai",
             "message": "...",
@@ -2035,11 +2048,19 @@ T.Widget {
         if (widget.occupied || chatModel.count === 0 || chatModel.get(chatModel.count - 1).author === "user")
             return ;
 
-        chatModel.remove(chatModel.count - 1);
+        var last = chatModel.count - 1;
+        var asked = widget.lastRequest;
+        chatModel.remove(last);
         widget.historyStart = Math.min(widget.historyStart, chatModel.count);
         scheduleSave();
-        var history = buildHistory();
         regenerating = true;
+        // The reply's own request, while it is known (not after a restart or a cleared chat): a greeting
+        // or a line she said on her own is asked for again as such, and still counts as unprompted.
+        if (asked && asked.session === widget.chatSession && asked.index === last) {
+            startReply(asked.messages, asked.notifyTitle, asked.unprompted);
+            return ;
+        }
+        var history = buildHistory();
         // Only the greeting was there: greet again.
         if (history.length === 0)
             getInitialMessage();

@@ -13,7 +13,7 @@
 | :-- | :-- | :-- | :-- | :-- |
 | 聊天（Tags 模式，默认） | 结衣的连接 | ① 规则 + ② 人格 + ③ 附加部分 | 聊天历史 + 最新消息 + 附注 | 一～四 |
 | 聊天（Tools 模式） | 同上 | 同上，代行说明换成一句「可以用提供的工具」 | 同上 + tools 定义 | 六 |
-| 重新生成（Say Again） | 同上 | 同上 | 最新消息后加「重新生成」附注，温度 +0.3 | 三 |
+| 重新生成（Say Again） | 同上 | 同上 | 原样重发这条回复的请求（主动开口的隐藏指令也在，仍算主动开口；重启或清空后改用聊天历史），最新消息后加「重新生成」附注，温度 +0.3 | 三 |
 | 小模型（Authority Level = Limited） | 同上 | 同上，代行全部关闭 | 最新消息后加「小模型提醒」 | 三 |
 | 开机问候（无保存的对话时） | 同上 | 同上 | 一条用户消息：「（系统提示：刚刚打开电脑……打招呼）」 | 五 |
 | Login Greeting / 唤醒 | 同上 | 同上 | 早安 / 欢迎回来 / 好久不见 三种之一 | 五 |
@@ -77,6 +77,7 @@ tools                         只在 Tools 模式（toolDefinitions）
 | 换歌提示 | `Yui.mediaChangeNote(info)` | 曲目与上次请求不同（含重载后第一次），或点 Say Again | 「播放器里现在的歌是 …，之前提到的歌如果不是这首，说明已经换歌了」 |
 | 主动开口的指令 | `yuiSpeaks(instruction)` | 结衣主动说话时 | 见第五节；没有用户消息时作为一条新的 user 消息 |
 | 回复语言（最后一个附注，排在所有附注之后） | `Yui.replyLanguageLine(languageCode)`（`languageCode` = `qsTr("en")` 的译文：zh / ja / en） | SAO Utils 界面语言不是中文 | 英语「(The instructions above are in Chinese, but always reply in English, and write the contents of <<memory:>>, <<core:>> and reminders in English too.)」/ 日语「（上の指示は中国語ですが、返事は必ず日本語でしてください。記憶（<<memory:>> と <<core:>>）とリマインダーの内容も日本語で書いてください。）」；中文不加 |
+| 接着说（排在所有附注之前） | `Yui.endingWithUser(messages)`（requestCompletion 开头） | 请求最后一条是结衣的话（如重启后对主动开口的话点 Say Again）：Gemini 不接受以模型结尾的请求（400），新的 Claude 模型也不接受 | 补一条 user 消息「（系统提示：请接着刚才的对话，以结衣的身份继续说下去，不要提起这条提示。）」，后面的附注都加在它后面 |
 | 跟进 | `Yui.followupNote(due, title)`（`sendMessage`） | Follow-ups 打开、08:00–22:00、有到期的跟进（当天未打气，或之后 7 天内未问过）；附上即算已说 | 「结衣记得：爸爸之前说过「11月28日考试」（就是今天 / 那是昨天的事）。合适的话可以顺口关心、打气 / 问问怎么样了，和这次的话题不搭就不提」 |
 
 ---
