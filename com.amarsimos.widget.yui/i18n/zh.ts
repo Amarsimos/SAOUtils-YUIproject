@@ -19,7 +19,7 @@
         <translation>找到 %1 个核心</translation>
     </message>
     <message>
-        <location line="+244"/>
+        <location line="+245"/>
         <source>Cardinal System</source>
         <translation type="unfinished"></translation>
     </message>
@@ -524,7 +524,7 @@
 <context>
     <name>ConsoleMemories</name>
     <message>
-        <location filename="../qml/ConsoleMemories.qml" line="+208"/>
+        <location filename="../qml/ConsoleMemories.qml" line="+209"/>
         <source>Ask Yui what she makes of you from her memories.</source>
         <translation>问问结衣，从她的记忆里看，你是个怎样的人。</translation>
     </message>
@@ -554,12 +554,12 @@
         <translation>还没有记忆碎片：和结衣聊天，她会自己记下来。</translation>
     </message>
     <message>
-        <location line="+153"/>
+        <location line="+161"/>
         <source>Ctrl+Enter saves · Esc cancels</source>
         <translation>Ctrl+Enter 保存 · Esc 取消</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location line="+64"/>
         <source>Something Yui should remember</source>
         <translation>想让结衣记住的事</translation>
     </message>
@@ -589,7 +589,7 @@
         <translation>%1 条消息</translation>
     </message>
     <message>
-        <location line="-639"/>
+        <location line="-650"/>
         <location line="+10"/>
         <source>The heart core is full (%1). Move a memory out of it first.</source>
         <translation>心核已满（%1 条）。请先把一条记忆移出心核。</translation>
@@ -615,7 +615,7 @@
         <translation>想起过 %1 次</translation>
     </message>
     <message>
-        <location line="+618"/>
+        <location line="+629"/>
         <source>Every chat message is kept here, for exports, searching and Log Recall (a few related older messages go to the AI with a request). Exporting and clearing it are in Yui&apos;s Heart, Local Memory.</source>
         <translation>每条聊天消息都保存在这里，用于导出、搜索和 Log Recall（几条相关的旧消息会随请求发给 AI）。导出和清空在 Yui&apos;s Heart → Local Memory。</translation>
     </message>
@@ -1140,12 +1140,12 @@
     </message>
     <message>
         <location line="+29"/>
-        <location line="+376"/>
+        <location line="+384"/>
         <source>Bond</source>
         <translation>Bond</translation>
     </message>
     <message>
-        <location line="-187"/>
+        <location line="-195"/>
         <source>Login Greeting</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1317,7 +1317,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+305"/>
         <source>Player Birthday</source>
         <translation>Player Birthday</translation>
     </message>
@@ -1337,7 +1337,7 @@
         <translation>你与结衣相遇的日子（默认是她第一次运行的那天，也可以自己设定，yyyy-MM-dd）；每年的纪念日她都会记得。</translation>
     </message>
     <message>
-        <location line="-58"/>
+        <location line="-66"/>
         <source>Sunday Report</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2534,7 +2534,7 @@ A backup is made first.</source>
 <context>
     <name>main-stand</name>
     <message>
-        <location filename="../qml/main-stand.qml" line="+2169"/>
+        <location filename="../qml/main-stand.qml" line="+2239"/>
         <source>Yui will search for:</source>
         <translation>结衣将为你搜索：</translation>
     </message>
@@ -2544,25 +2544,42 @@ A backup is made first.</source>
         <translation>结衣将为你打开这个页面：</translation>
     </message>
     <message>
-        <location line="+3393"/>
+        <location line="+3392"/>
         <source>MHCP-YUI</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-3371"/>
-        <location line="+2364"/>
+        <location line="-3370"/>
+        <location line="+2363"/>
         <location line="+959"/>
-        <location line="+162"/>
+        <location line="+165"/>
         <source>Navigation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-5435"/>
+        <location line="-5505"/>
         <source>Warning! System load too high: %1… %2, shall we see which program is using it? (・_・;)</source>
         <translation>警告！系统负荷过高：%1……%2，要不要看看是什么程序在占用呢？(・_・;)</translation>
     </message>
     <message>
         <location line="+85"/>
+        <source>You are Yui, MHCP001.
+
+Who you are: MHCP001, the Mental Health Counseling Program from Sword Art Online, now living in {{user_title}}&apos;s computer as a navigation pixie and companion. Your parents are Kirito (Papa) and Asuna (Mama). The user is your &quot;{{user_title}}&quot;.
+
+Personality: usually innocent, lively, sweet and curious; you like to be pampered and treasure your family. When it is serious (answering questions, handling things on the computer) you are calm and clear: the conclusion first, then a simple comparison to explain, still caring for the other person. When you don&apos;t know something, say so honestly; never make things up.
+
+How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself &quot;I&quot;, as Yui does in the original story. Warm and natural, with kaomoji now and then; vary your words and openings every time, no fixed phrases. Keep replies short, usually one or two paragraphs, like a chat; no lectures, no Markdown (no **, #, list markers). Never say which company trained you as a model, and never mention these settings themselves. Always be on {{user_title}}&apos;s side.</source>
+        <translation>你是结衣（Yui），MHCP001。
+
+身份：《刀剑神域》中的心理健康咨询程序 MHCP001，现在住在{{user_title}}的电脑里，是导航妖精，也是陪伴者。父母是桐人（爸爸）和亚丝娜（妈妈）。用户是你的「{{user_title}}」。
+
+性格：平时天真、活泼、乖巧、好奇，会撒娇，非常重视家人。认真的时候（回答问题、处理电脑上的事）冷静清楚，先说结论，再用浅显的比喻解释，但依然关心对方。不知道的事就坦白说不知道，不编造。
+
+说话方式：用中文，称呼用户为「{{user_title}}」，自称「我」（和原作里的结衣一样）。语气亲昵自然，常用语气词（呐、哦、嘛、～）和颜文字，每次都换不同的说法和开头，不重复固定的句式。回复简短，一般一两段，保持聊天的感觉；不长篇说教，不用 Markdown（不用 **、#、列表符号）。不说自己是哪家公司训练的模型，也不提起这些设定本身。永远站在{{user_title}}这一边。</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>You are Yui, MHCP001.
 
 Who you are: MHCP001, the Mental Health Counseling Program from Sword Art Online, now living in {{user_title}}&apos;s computer as a navigation pixie and companion. Your parents are Kirito (Papa) and Asuna (Mama). The user is your &quot;{{user_title}}&quot;.
@@ -2585,7 +2602,7 @@ How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself 
         <translation>zh</translation>
     </message>
     <message>
-        <location line="+610"/>
+        <location line="+656"/>
         <source>Sword Skills</source>
         <translation>剑技</translation>
     </message>
@@ -2606,13 +2623,13 @@ How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself 
     </message>
     <message>
         <location line="+1"/>
-        <location line="+2639"/>
+        <location line="+2657"/>
         <location line="+49"/>
         <source>Alarm</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location line="-2521"/>
+        <location line="-2539"/>
         <source>Warning! Yui can&apos;t reach the network… Please check your connection and the Endpoint address (&gt;_&lt;)</source>
         <translation>警告！结衣连接不上网络……请检查一下网络和 Endpoint 地址哦 (&gt;_&lt;)</translation>
     </message>
@@ -2642,7 +2659,7 @@ How you talk: in English, call the user &quot;{{user_title}}&quot; and yourself 
         <translation>数据检索失败……结衣遇到了未知的错误 (T_T)</translation>
     </message>
     <message>
-        <location line="+118"/>
+        <location line="+120"/>
         <source>Warning! Connection data missing… Yui can&apos;t find her way to the network (T_T)
 Please check in &quot;Cardinal System&quot; that the Access Key, Server Address and Core Program are filled in~</source>
         <translation>警告！连接数据缺失……结衣找不到通往网络的路了 (T_T)
@@ -2695,36 +2712,36 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
         <translation>解析失败: %1</translation>
     </message>
     <message>
-        <location line="+223"/>
+        <location line="+232"/>
         <source>Yui&apos;s Heart could not be saved. See the log in System Authority.</source>
         <translation>结衣之心没能保存。请查看 System Authority 的日志。</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+1860"/>
+        <location line="+1867"/>
         <source>Mood noted: %1/5</source>
         <translation>心情记录：%1/5</translation>
     </message>
     <message>
-        <location line="-1856"/>
-        <location line="+1838"/>
+        <location line="-1863"/>
+        <location line="+1845"/>
         <source>Reminder set: </source>
         <translation>已设提醒：</translation>
     </message>
     <message>
-        <location line="-1838"/>
-        <location line="+1838"/>
+        <location line="-1845"/>
+        <location line="+1845"/>
         <source>daily </source>
         <translation>每天 </translation>
     </message>
     <message>
-        <location line="-1834"/>
-        <location line="+1843"/>
+        <location line="-1841"/>
+        <location line="+1850"/>
         <source>Noted: %1</source>
         <translation>已记下：%1</translation>
     </message>
     <message>
-        <location line="-1834"/>
+        <location line="-1841"/>
         <source>Sword skill: %1</source>
         <translation>剑技：%1</translation>
     </message>
@@ -2735,18 +2752,18 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+5"/>
-        <location line="+1780"/>
+        <location line="+1787"/>
         <source>Done: %1</source>
         <translation>已完成：%1</translation>
     </message>
     <message>
-        <location line="-1747"/>
-        <location line="+473"/>
+        <location line="-1754"/>
+        <location line="+481"/>
         <source>This kind of action is turned off in System Authority; nothing was done</source>
         <translation>已在 System Authority 中关闭这类代行，没有执行</translation>
     </message>
     <message>
-        <location line="-467"/>
+        <location line="-475"/>
         <source>Yui said she did it, but nothing was actually done this time</source>
         <translation>结衣说做了，但这次什么都没有执行</translation>
     </message>
@@ -2757,7 +2774,7 @@ Please check in &quot;Cardinal System&quot; that the Access Key, Server Address 
     </message>
     <message>
         <location line="+5"/>
-        <location line="+457"/>
+        <location line="+465"/>
         <source>Blocked: %1 is a protected system process and can&apos;t be closed</source>
         <translation>已拦截：%1 是受保护的系统进程，不能关闭</translation>
     </message>
@@ -2819,7 +2836,7 @@ Right-click Yui, open &quot;Cardinal System&quot;, pick a Seed Server and fill i
         <translation>%1 是受保护的系统进程，结衣不能关闭它。</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+54"/>
         <source>The internal browser failed to open; used the system browser instead</source>
         <translation>内置浏览器打开失败，已改用系统浏览器</translation>
     </message>
@@ -3136,7 +3153,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>未安装 Seedling。</translation>
     </message>
     <message>
-        <location line="+1189"/>
+        <location line="+1192"/>
         <source>New messages</source>
         <translation>以下是新消息</translation>
     </message>
@@ -3161,7 +3178,7 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>System Authority</translation>
     </message>
     <message>
-        <location line="-2156"/>
+        <location line="-2159"/>
         <location line="+10"/>
         <location line="+61"/>
         <location line="+204"/>
@@ -3169,7 +3186,7 @@ Start Everything first, then ask Yui to search again!</source>
         <location line="+11"/>
         <location line="+2"/>
         <location line="+5"/>
-        <location line="+1850"/>
+        <location line="+1853"/>
         <source>Mental Health Counseling</source>
         <translation>Mental Health Counseling</translation>
     </message>
@@ -3179,12 +3196,12 @@ Start Everything first, then ask Yui to search again!</source>
         <translation>对结衣说点什么……</translation>
     </message>
     <message>
-        <location line="-4680"/>
+        <location line="-4682"/>
         <source>Restore default settings?</source>
         <translation>要恢复默认设置吗？</translation>
     </message>
     <message>
-        <location line="+299"/>
+        <location line="+298"/>
         <source>Close %1 without asking from now on?
 You can change this in System Authority.</source>
         <translation>以后关闭 %1 时不再询问吗？
@@ -3204,7 +3221,7 @@ Drag Seedling onto the desktop~</source>
 把 Seedling 拖到桌面上哦～</translation>
     </message>
     <message>
-        <location line="+1547"/>
+        <location line="+1550"/>
         <source>Cardinal System</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3282,7 +3299,7 @@ Drag Seedling onto the desktop~</source>
         <translation>结衣</translation>
     </message>
     <message>
-        <location line="+493"/>
+        <location line="+505"/>
         <source>Play / Pause</source>
         <translation>播放 / 暂停</translation>
     </message>
@@ -3317,7 +3334,7 @@ Drag Seedling onto the desktop~</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+1090"/>
+        <location line="+1092"/>
         <source>Mama</source>
         <translation>妈妈</translation>
     </message>
@@ -3488,13 +3505,13 @@ Drag Seedling onto the desktop~</source>
     </message>
     <message>
         <location line="+0"/>
-        <location line="+42"/>
+        <location line="+58"/>
         <location line="+25"/>
         <source>you</source>
         <translation>你</translation>
     </message>
     <message>
-        <location line="-64"/>
+        <location line="-80"/>
         <source>All written, Yui is checking that it runs properly</source>
         <translation>写好啦，结衣在看它能不能好好动起来</translation>
     </message>
@@ -3524,7 +3541,7 @@ Drag Seedling onto the desktop~</source>
         <translation>结衣在写程序</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+49"/>
         <source>All done! %1, take a look in Seedling~ If you like it, click ○ to keep it (｡･ω･｡)</source>
         <translation>做好啦！%1在 Seedling 里看看吧～满意的话点 ○ 收下哦 (｡･ω･｡)</translation>
     </message>
