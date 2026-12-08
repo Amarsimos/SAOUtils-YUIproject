@@ -1238,7 +1238,19 @@ function remindFrom(value, now) {
     } else if (minutes && !daily) {
         due = now + Number(minutes[1] || minutes[2] || minutes[3]) * 60000;
     } else if (date && !daily) {
-        due = new Date(Number(date[1]), Number(date[2]) - 1, Number(date[3]), Number(date[4]), Number(date[5])).getTime();
+        var at = function(year) {
+            return new Date(year, Number(date[2]) - 1, Number(date[3]), Number(date[4]), Number(date[5])).getTime();
+        };
+        due = at(Number(date[1]));
+        // An earlier year (a model guessing it): the same day and time this year; when that was more
+        // than a month ago, next year (in late December, a date in January). Earlier today is past.
+        var thisYear = new Date(now).getFullYear();
+        if (Number(date[1]) < thisYear && due <= now) {
+            due = at(thisYear);
+            if (due < now - 30 * 86400000)
+                due = at(thisYear + 1);
+
+        }
     } else {
         due = nextTimeOfDay(time, now);
     }
@@ -1642,7 +1654,9 @@ function nowBlock(facts, title) {
     var pad = function(n) {
         return (n < 10 ? "0" : "") + n;
     };
-    var parts = [(date.getMonth() + 1) + "月" + date.getDate() + "日 " + weekdays[date.getDay()] + " " + pad(date.getHours()) + ":" + pad(date.getMinutes()) + " " + nowPeriod(date.getHours())];
+    // With the year: reminders are written as yyyy-MM-dd HH:mm, and a model left to guess the year
+    // wrote a past one (the reminder was dropped).
+    var parts = [date.getFullYear() + "年" + (date.getMonth() + 1) + "月" + date.getDate() + "日 " + weekdays[date.getDay()] + " " + pad(date.getHours()) + ":" + pad(date.getMinutes()) + " " + nowPeriod(date.getHours())];
     if (facts.awake >= NOW_AWAKE_FROM)
         parts.push("结衣醒着陪" + title + " " + formatDuration(facts.awake));
 
