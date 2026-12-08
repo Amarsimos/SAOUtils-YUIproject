@@ -15,6 +15,30 @@ function test(name, fn) {
     console.log("PASS", name);
 }
 
+test("endingWithUser leaves empty and user-ended histories unchanged", () => {
+    const empty = [];
+    assert.strictEqual(Yui.endingWithUser(empty), empty);
+    const userEnded = [{ role: "user", content: "Hello" }];
+    assert.strictEqual(Yui.endingWithUser(userEnded), userEnded);
+});
+
+test("endingWithUser appends one hidden user turn without mutating part content", () => {
+    const parts = [{ type: "text", text: "Hello from Yui" }, { type: "image", image_url: "data:image/png;base64,AA==" }];
+    const assistant = { role: "assistant", content: parts };
+    const messages = [{ role: "user", content: "Hello" }, assistant];
+    const before = JSON.stringify(messages);
+    const result = Yui.endingWithUser(messages);
+
+    assert.notStrictEqual(result, messages);
+    assert.strictEqual(result.length, messages.length + 1);
+    assert.strictEqual(result[0], messages[0]);
+    assert.strictEqual(result[1], assistant);
+    assert.strictEqual(result[1].content, parts);
+    assert.strictEqual(result[2].role, "user");
+    assert.strictEqual(result[2].content, Yui.CONTINUE_NOTE);
+    assert.strictEqual(JSON.stringify(messages), before);
+});
+
 test("parseReply strips tags and reads them", () => {
     const r = Yui.parseReply("爸爸好呀～\n今天要加油哦！ <<emotion:happy>>\n<<memory:爸爸喜欢猫>>");
     assert.strictEqual(r.text, "爸爸好呀～\n今天要加油哦！");
