@@ -89,7 +89,8 @@ NVG.Window {
         stashShownProvider();
         targetWidget.settings.provider = targetWidget.providers[shownProvider].id;
         targetWidget.saveProviderSettings(JSON.parse(JSON.stringify(providerSettings)));
-        targetWidget.settings.system_prompt = systemPromptPreference.value;
+        // MHCP001 as built in is not saved (undefined), so a later change to it takes effect; edits are.
+        targetWidget.settings.system_prompt = shownProfile === 0 && !profileEdited ? undefined : systemPromptPreference.value;
         targetWidget.settings.persona = profileNames[shownProfile] || builtInProfile;
         targetWidget.settings.user_title = userTitlePreference.ids[userTitlePreference.value] || "papa";
         targetWidget.settings.max_tokens = maxTokensPreference.value;

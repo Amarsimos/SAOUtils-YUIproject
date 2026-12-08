@@ -52,7 +52,7 @@ tools                         只在 Tools 模式（toolDefinitions）
 | # | 段落 | 生成 | 什么时候出现 | 内容要点 |
 | :-- | :-- | :-- | :-- | :-- |
 | ① | 最重要的规则 | `Yui.priorityRules(title, allowed, mode)` | 每次（周报、画像这类只要文字的请求不带，③-1 也不带） | 表情标签必写；操作电脑 / 记忆必须写标签或调用工具（只说不做电脑上什么都不会发生）；开着网页功能时「实时信息必须搜索，不编造」；最后一条始终在：「电脑上的事，结衣只能……（只列开着的，含控制音乐播放）；其他事做不到就直接说，请{title}自己操作，绝不假装已经做了」（都关掉时为「结衣不能操作电脑」）。放在人格**前面**，因为用户可能改人格，小模型也容易丢后面的规则 |
-| ② | 人格 | 设置 `system_prompt`；默认 `defaultSystemPrompt`（main-stand.qml 约 314 行，普通文字）；为空时也用默认人格；MHCP Profile 切换；`{{user_title}}` 由 `Yui.withTitle` 换成称呼 | 每次 | 身份、性格、说话方式。用户可编辑 |
+| ② | 人格 | 设置 `system_prompt`；默认 `defaultSystemPrompt`（main-stand.qml 约 314 行，普通文字）；为空时也用默认人格；MHCP Profile 切换；`{{user_title}}` 由 `Yui.withTitle` 换成称呼 | 每次 | 身份、性格、说话方式（2026-12-08 起自称按原作：我 / わたし / I；日文用敬体）。用户可编辑。没改过的 MHCP001 不存进设置（`system_prompt` 为空），默认人格更新后直接生效；以前存下的默认人格全文（`oldDefaultSystemPrompt`、`previousDefaultSystemPrompt`、当前版）启动时清掉 |
 | ③-1 | 系统功能说明 | `Yui.featureInstructions(title, 心核, allowed, mode)` | 每次 | 开头「以下是系统功能说明，不要向{title}提起」。表情、结衣之心（core / memory / forget 标签与记忆规则）、心理关怀、导航（web）、桌面代行（launch / find / kill）、音乐（Control Media）、快捷回复、小工具（隐藏时不出现）；最后附**心核**（`[MM-dd] 内容`）。只写开着的功能；Tools 模式去掉导航 / 代行 / 音乐的标签说明，改成一句「你可以用提供的工具……」 |
 | ③-2 | 羁绊 | `Yui.bondFacts` | 设了生日 / 相遇日时 | 两个日子作为事实，「被问到时以此为准」（当天的祝贺移到「此刻」） |
 | ③-3 | 相关回忆 | `Yui.recallContext(title, recall(query))` | 有相关记忆碎片时 | 结衣之心里和最新消息相关的碎片（`[MM-dd] 内容`），数量由 Yui's Heart → Recall 设定 |
