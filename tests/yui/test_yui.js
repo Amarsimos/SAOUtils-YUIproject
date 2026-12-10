@@ -718,6 +718,15 @@ test("Alarm reminder times", () => {
     assert.strictEqual(Yui.parseReply("<<remind:+10|喝水>>", [], { now: now, allowed: { alarm: false } }).reminders.length, 0);
 });
 
+test("remindFrom adjusts dated reminders from earlier years", () => {
+    const now = new Date(2026, 11, 20, 12, 0).getTime();
+    assert.strictEqual(Yui.remindFrom("2025-12-25 09:00|圣诞安排", now).due, new Date(2026, 11, 25, 9, 0).getTime());
+    assert.strictEqual(Yui.remindFrom("2025-12-10 09:00|过期提醒", now), null);
+    assert.strictEqual(Yui.remindFrom("2025-01-05 09:00|新年提醒", now).due, new Date(2027, 0, 5, 9, 0).getTime());
+    assert.strictEqual(Yui.remindFrom("2027-01-05 09:00|未来日期", now).due, new Date(2027, 0, 5, 9, 0).getTime());
+    assert.strictEqual(Yui.remindFrom("2026-12-19 09:00|今年已过", now), null);
+});
+
 test("Quest Log notes", () => {
     const reply = Yui.parseReply("记下啦<<note:买牛奶>><<done:交水费>>");
     assert.strictEqual(JSON.stringify(reply.notes), JSON.stringify(["买牛奶"]));
@@ -971,9 +980,9 @@ test("Care Scheduler", () => {
 test("Now block", () => {
     const now = new Date(2026, 10, 26, 21, 30).getTime();
     // only what there is
-    assert.strictEqual(Yui.nowBlock({ now }, "爸爸"), "\n\n（此刻：11月26日 周四 21:30 晚上）");
+    assert.strictEqual(Yui.nowBlock({ now }, "爸爸"), "\n\n（此刻：2026年11月26日 周四 21:30 晚上）");
     const all = Yui.nowBlock({ now, awake: 130 * 60000, sinceChat: 2 * 86400000, weather: "小雨，8℃", track: "倉木麻衣《I can do it now》", playing: true, load: 1, mood: { score: 3, note: "有点累" }, days: ["今天是爸爸的生日"] }, "爸爸");
-    assert.strictEqual(all, "\n\n（此刻：11月26日 周四 21:30 晚上｜结衣醒着陪爸爸 2 小时 10 分钟｜距上次聊天 2 天｜小雨，8℃｜正在播放 倉木麻衣《I can do it now》｜电脑负载偏高｜今天心情 3/5 有点累｜今天是爸爸的生日）");
+    assert.strictEqual(all, "\n\n（此刻：2026年11月26日 周四 21:30 晚上｜结衣醒着陪爸爸 2 小时 10 分钟｜距上次聊天 2 天｜小雨，8℃｜正在播放 倉木麻衣《I can do it now》｜电脑负载偏高｜今天心情 3/5 有点累｜今天是爸爸的生日）");
     // thresholds: awake from 30 min, away from 6 h; a paused track
     const short = Yui.nowBlock({ now, awake: 20 * 60000, sinceChat: 3 * 3600000, track: "《Yui》", playing: false }, "爸爸");
     assert.ok(!short.includes("醒着") && !short.includes("上次聊天") && short.includes("播放器里是 《Yui》"));
