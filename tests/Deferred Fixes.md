@@ -46,7 +46,6 @@ API Key、保存的聊天，以及生日、相遇日、两个本机路径、旧�
 - **`feature/voice-launcher`、`test/live2d-voice`**：未推送，里面有一处本机绝对路径；推送前要改掉。
 - **发布包**：只从 git 生成（`git archive`），不从部署目录或工作区打包；生成后核对文件列表。部署目录里现在有 `find-*.txt`、第三方 Live2D 模型、`web/rig` 下的 PSD、旧 QML、Seedling 的 `paused.txt` / `running-*.txt`，都不能进包。
 - **Seedling README 的发布日期**：发布当天填。
-- **`AGENTS.md`**：Codex 现在的修复分支是 `Amarsimos/codex-fixes`，表里还写着 `Amarsimos/agent-codex`。
 - **模板里的 `font.family`**（低）：Seedling 模板里有手绘文字没设字体。
 
 ---
