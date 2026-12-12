@@ -59,7 +59,7 @@ ColumnLayout {
 
     // Forgetting asks first, in SAO Utils' message box with the system alert sound.
     function remove(entry) {
-        yui.askConfirm(qsTr("Yui's Heart"), qsTr("Delete this memory?") + "\n" + (entry.text.length > 30 ? entry.text.slice(0, 30) + "…" : entry.text), function() {
+        yui.askConfirm(qsTr("Yui's Heart"), qsTr("Delete this memory?") + "\n" + Yui.previewText(entry.text, 30), function() {
             yui.deleteMemory(entry.id);
         }, true);
     }

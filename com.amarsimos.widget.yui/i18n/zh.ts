@@ -1223,12 +1223,12 @@
     <message>
         <location line="+15"/>
         <source>Learned: about %1 a day, at least %2 min apart</source>
-        <translation type="unfinished"></translation>
+        <translation>已学到：每天约 %1 次，至少间隔 %2 分钟</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>; you answer most at %1</source>
-        <translation type="unfinished"></translation>
+        <translation>；你最常在 %1 回应</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -2494,7 +2494,7 @@ A backup is made first.</source>
     <message>
         <location line="-152"/>
         <source>Include the chat history (private conversations)</source>
-        <translation type="unfinished"></translation>
+        <translation>包含聊天记录（私人对话）</translation>
     </message>
     <message>
         <location line="+5"/>

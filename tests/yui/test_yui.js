@@ -1107,6 +1107,28 @@ test("Seedling in Yui's words (the writing itself is Seedling's: tests/seedling/
     assert.ok(Yui.seedlingChatLine("offline", "爸爸").indexOf("没有允许联网") !== -1);
 });
 
+test("previewText makes one line, cuts by whole characters and marks the cut", () => {
+    assert.strictEqual(Yui.previewText("短的记忆"), "短的记忆");
+    assert.strictEqual(Yui.previewText("  第一行\n第二行\r\n\t第三行  "), "第一行 第二行 第三行");
+    assert.strictEqual(Yui.previewText(undefined), "");
+    assert.strictEqual(Yui.previewText(null), "");
+    const thirty = "一二三四五六七八九十".repeat(3);
+    assert.strictEqual(Yui.previewText(thirty, 30), thirty);
+    assert.strictEqual(Yui.previewText(thirty + "多", 30), thirty + "…");
+    // 29 letters then emoji: the emoji is the 30th character and stays whole
+    const emojiAt30 = "a".repeat(29) + "😀😀";
+    assert.strictEqual(Yui.previewText(emojiAt30, 30), "a".repeat(29) + "😀…");
+    const emojis = "😀".repeat(40);
+    const cut = Yui.previewText(emojis, 30);
+    assert.strictEqual(cut, "😀".repeat(30) + "…");
+    assert.ok(!/[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]/.test(cut), "no half surrogate pair");
+    // a variation selector stays with its character
+    assert.strictEqual(Yui.previewText("❤️".repeat(5), 2), "❤️❤️…");
+    // no space left before the mark
+    assert.strictEqual(Yui.previewText("abc\n\ndef", 4), "abc…");
+    assert.strictEqual(Yui.previewText("x".repeat(31)), "x".repeat(30) + "…");
+});
+
 console.log(passed + " tests passed");
 
 test("System Console: <<console:>> names a page, offered unless turned off; /help lists the commands", () => {

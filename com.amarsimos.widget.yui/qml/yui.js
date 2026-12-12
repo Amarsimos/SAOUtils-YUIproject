@@ -443,6 +443,23 @@ function encodeText(text) {
     }
 }
 
+// A short one-line preview of the user's text for a confirmation box: line breaks and runs of white
+// space become one space, then at most `limit` characters (30 by default) are kept, counted by whole
+// characters, so an emoji (a surrogate pair, with its variation selector) is never cut in half; "…"
+// is added when the text was longer.
+function previewText(text, limit) {
+    var flat = String(text === undefined || text === null ? "" : text).replace(/\s+/g, " ").trim();
+    var max = limit > 0 ? Math.floor(limit) : 30;
+    var end = 0;
+    for (var count = 0; count < max && end < flat.length; count++) {
+        var code = flat.charCodeAt(end);
+        end += code >= 0xD800 && code <= 0xDBFF && end + 1 < flat.length && (flat.charCodeAt(end + 1) & 0xFC00) === 0xDC00 ? 2 : 1;
+        while (end < flat.length && (flat.charCodeAt(end) === 0xFE0E || flat.charCodeAt(end) === 0xFE0F))
+            end++;
+    }
+    return end < flat.length ? flat.slice(0, end).replace(/\s+$/, "") + "…" : flat;
+}
+
 // The site a link leads to, for a confirmation: "https://safe.example@evil.example/a" -> "evil.example"
 // (what stands before an "@" is a user name, not the site). "" when it is no web link.
 function urlHost(url) {

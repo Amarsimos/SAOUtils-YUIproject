@@ -1235,12 +1235,12 @@
     <message>
         <location filename="../qml/MentalHealthCounseling.qml" line="184"/>
         <source>Learned: about %1 a day, at least %2 min apart</source>
-        <translation type="unfinished"></translation>
+        <translation>学習結果：1日約 %1 回、間隔は %2 分以上</translation>
     </message>
     <message>
         <location filename="../qml/MentalHealthCounseling.qml" line="184"/>
         <source>; you answer most at %1</source>
-        <translation type="unfinished"></translation>
+        <translation>、よく返事をする時間帯は %1</translation>
     </message>
     <message>
         <location filename="../qml/MentalHealthCounseling.qml" line="192"/>
@@ -2413,7 +2413,7 @@
     <message>
         <location filename="../qml/YuisHeart.qml" line="230"/>
         <source>Include the chat history (private conversations)</source>
-        <translation type="unfinished"></translation>
+        <translation>チャット履歴を含める（プライベートな会話）</translation>
     </message>
     <message>
         <location filename="../qml/YuisHeart.qml" line="235"/>
