@@ -146,7 +146,7 @@ in English; descriptions and status texts are translated.
 
 ## Changelog
 
-### [1.0.0] - Unreleased
+### [1.0.0] - 2026-12-25
 
 First version, split out of MHCP-YUI's built-in widget lab.
 
