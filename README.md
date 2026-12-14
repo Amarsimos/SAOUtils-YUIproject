@@ -27,7 +27,6 @@ The interface is in English, Chinese and Japanese, and follows SAO Utils' langua
 
 - SAO Utils 2.
 - An AI service. Any of these works: OpenAI, Gemini, DeepSeek, Kimi, Claude, a custom OpenAI-compatible server, or a local model through Ollama.
-- Optional: a [GPT-SoVITS](https://github.com/RVC-Boss/GPT-SoVITS) server for Yui's voice.
 
 ## Installation
 

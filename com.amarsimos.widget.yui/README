@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.2.0] - Unreleased
+## [1.2.0] - 2026-12-25
 
 ### Added
 
@@ -207,6 +207,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   longer counts as time at the computer.
 - System Console's Memories page now keeps an unsaved edit when the list refreshes, and saving an
   empty edit no longer erases the memory.
+- Deleting a memory now shows a clean one-line preview without splitting characters.
 
 ## [1.1.0] - 2026-10-20
 
