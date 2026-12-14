@@ -27,10 +27,15 @@
 ## 3. 从标签打包 `.nvg`（必须在 PowerShell 中执行）
 > **注意**：不要在 Git Bash 中运行，Git Bash 的 `tar` 会导致打包失败。
 
-- [ ] 在 **PowerShell** 中从 `v1.2.0` 标签打包：
+- [ ] 在 **PowerShell** 中从 `v1.2.0` 标签打包。打包脚本只在 `dev` 分支上（`release/1.2.0` 和标签里没有），
+  所以在 dev 工作区 `wt-dev` 里运行，用参数指定要打包的标签：
   ```powershell
+  Set-Location D:\ShimotsukiGen\002_Self\002_SAOUtils\wt-dev
   node tests/build_release.js v1.2.0 --out <输出目录>
   ```
+  脚本用 git 按标签取文件，不会带上工作区或部署目录里的任何东西。
+  2026-12-15 已用同样方法从 `release/1.2.0` 试打包：MHCP-YUI 1.2.0（71 个文件）与 Seedling 1.0.0（35 个文件），
+  检查通过；"盘符路径（通用）"那条 info 是代码里的示例路径，不影响发布。
 
 ## 4. 逐项检查生成的 `.nvg`
 - [ ] 使用 `tar -tf <文件名>.nvg` 检查两个插件包（MHCP-YUI 1.2.0 与 Seedling 1.0.0）：
