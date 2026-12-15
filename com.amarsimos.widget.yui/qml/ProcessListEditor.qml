@@ -3,7 +3,7 @@ import QtQuick.Controls 2.12
 import QtQuick.Layouts 1.12
 import "yui.js" as Yui
 
-// An editable list of process names (System Console): each name is a chip with a remove button,
+// An editable list of process names (System Authority): each name is a chip with a remove button,
 // and new names are typed below. fixedNames are shown first, locked (no remove button).
 ColumnLayout {
     id: editor
@@ -34,6 +34,9 @@ ColumnLayout {
 
     Flow {
         Layout.fillWidth: true
+        // The height of the chips as wrapped at the layout's width (the implicit height did not count
+        // the wrapped rows, so the page could not be scrolled to its end).
+        Layout.preferredHeight: childrenRect.height
         spacing: 6
 
         Repeater {

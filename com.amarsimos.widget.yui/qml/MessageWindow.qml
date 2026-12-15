@@ -19,16 +19,25 @@ Item {
     property string actionLabel
     property string actionState
     property bool canRegenerate: false
+    // Quick Replies Yui offers: clicking one sends it.
+    property var suggestions: []
     // A reply on its way: "YUI正在思考" with bouncing dots in place of the text, and a breathing orange
     // strip under the title bar.
     property bool thinking: false
+    // The words before the hopping dots while thinking: "YUI正在思考", or what she is doing (Seedling's
+    // steps, which come without the rotating hints).
+    property string thinkingLabel: defaultThinkingLabel
+    readonly property string defaultThinkingLabel: qsTr("YUI is thinking")
     // After 5 s of thinking, a line about what Yui is doing fades in under it, a different one every 5 s.
-    readonly property var thinkingHints: ["正在检索 ALfheim 数据库……", "正在连接 Cardinal System……", "哔——正在和服务器通信中……", "正在整理语言中…… (｡･ω･｡)", "数据量有点大，再等结衣一下下～", "正在翻阅结衣之心里的记忆……"]
+    readonly property var thinkingHints: [qsTr("Searching the ALfheim database…"), qsTr("Connecting to Cardinal System…"), qsTr("Beep— talking with the server…"), qsTr("Putting the words in order… (｡･ω･｡)"), qsTr("Quite a lot of data, wait for Yui just a little~"), qsTr("Looking through the memories in Yui's Heart…")]
     property string thinkingHint: ""
 
     onThinkingChanged: thinkingHint = ""
     property string fontFamily
     property int fontSize: 14
+    // The rest of the message font: {weight, italic, underline, strikeout} (Equipment, Message Font).
+    property var fontStyle: ({
+    })
     // Widest the window may get.
     property real maximumWidth: 400
     // Side of the pointer toward the speaker: "left" (Yui), "right" (user) or "" (none). It sticks out
@@ -39,8 +48,9 @@ Item {
     signal linkActivated(string link)
     signal confirmRequested()
     signal regenerateRequested()
+    signal suggestionPicked(string text)
 
-    readonly property bool hasFooter: note !== "" || actionLabel !== "" || canRegenerate
+    readonly property bool hasFooter: note !== "" || actionLabel !== "" || canRegenerate || suggestions.length > 0
     // Width the button bar needs: the action label (up to 220 px) and the buttons, with margins.
     readonly property real footerWidth: actionLabel === "" && !canRegenerate ? 0 : Math.min(actionMeasure.implicitWidth, 220) + buttons.width + 32
     readonly property color orange: "#F1AA03"
@@ -70,7 +80,8 @@ Item {
 
     // Wide enough for the text (up to maximumWidth) and always for the whole button bar, so the
     // action and its buttons are never cut off under a short message.
-    width: Math.max(180, thinking ? 240 : 0, footerWidth, Math.min(maximumWidth, measure.implicitWidth + 28))
+    // While thinking: wide enough for its words and the dots (thinkingMeasure), 12 px each side.
+    width: Math.max(180, thinking ? Math.max(240, Math.min(maximumWidth, thinkingMeasure.implicitWidth + 32)) : 0, footerWidth, thinking ? 0 : Math.min(maximumWidth, measure.implicitWidth + 28))
     height: frame.height
 
     // The action label's natural width (for footerWidth).
@@ -79,10 +90,19 @@ Item {
 
         visible: false
         text: messageWindow.actionLabel
+        font.family: messageWindow.fontFamily
         font.pixelSize: 12
     }
 
     // Unwrapped text, only to measure the natural width of the longest line.
+    Text {
+        id: thinkingMeasure
+
+        visible: false
+        text: messageWindow.thinkingLabel + "..."
+        font: messageText.font
+    }
+
     Text {
         id: measure
 
@@ -208,7 +228,7 @@ Item {
             Timer {
                 interval: 5000
                 repeat: true
-                running: messageWindow.thinking
+                running: messageWindow.thinking && messageWindow.thinkingLabel === messageWindow.defaultThinkingLabel
                 onTriggered: {
                     var hints = messageWindow.thinkingHints.filter(function(hint) {
                         return hint !== messageWindow.thinkingHint;
@@ -226,56 +246,77 @@ Item {
                 height: thinkingRow.height + (hintText.visible ? hintText.height + 4 : 0)
                 visible: messageWindow.thinking
 
-                Row {
+                // The words and three dots after them, every character hopping 3 px one by one (the
+                // next only when the one before has landed), then a short rest and again. Wrapped to the
+                // window: English / Japanese words stay whole, Chinese and Japanese characters break
+                // anywhere (words: [text, index of its first character]).
+                Flow {
                     id: thinkingRow
 
-                    Text {
-                        text: "YUI正在思考"
-                        color: "#3A3A3A"
-                        font.family: messageWindow.fontFamily
-                        font.pixelSize: messageWindow.fontSize
+                    readonly property string line: messageWindow.thinkingLabel + "..."
+                    readonly property var words: {
+                        var list = [], at = 0;
+                        (line.match(/[\u3000-\u9fff\uff00-\uffef][。、，！？…]*|[^ \u3000-\u9fff\uff00-\uffef]+ */g) || []).forEach(function(word) {
+                            list.push([word, at]);
+                            at += word.length;
+                        });
+                        return list;
                     }
 
-                    // Three dots hopping one after another.
+                    width: thinkingColumn.width
+
                     Repeater {
-                        model: 3
+                        model: thinkingRow.words
 
-                        Item {
-                            width: dot.implicitWidth
-                            height: dot.implicitHeight
+                        Row {
+                            readonly property int start: modelData[1]
 
-                            Text {
-                                id: dot
+                            Repeater {
+                                model: modelData[0].split("")
 
-                                text: "."
-                                color: "#3A3A3A"
-                                font.family: messageWindow.fontFamily
-                                font.pixelSize: messageWindow.fontSize
+                                Text {
+                                    id: hopChar
 
-                                SequentialAnimation on y {
-                                    running: messageWindow.thinking
-                                    loops: Animation.Infinite
+                                    readonly property int at: parent.start + index
+                                    property real hop: 0
 
-                                    PauseAnimation {
-                                        duration: index * 150
+                                    text: modelData
+                                    color: "#3A3A3A"
+                                    font.family: messageWindow.fontFamily
+                                    font.weight: messageWindow.fontStyle.weight !== undefined ? messageWindow.fontStyle.weight : Font.Normal
+                                    font.italic: !!messageWindow.fontStyle.italic
+                                    font.underline: !!messageWindow.fontStyle.underline
+                                    font.strikeout: !!messageWindow.fontStyle.strikeout
+                                    font.pixelSize: messageWindow.fontSize
+
+                                    transform: Translate {
+                                        y: hopChar.hop
                                     }
 
-                                    NumberAnimation {
-                                        from: 0
-                                        to: -4
-                                        duration: 180
-                                        easing.type: Easing.OutQuad
-                                    }
+                                    SequentialAnimation on hop {
+                                        running: messageWindow.thinking
+                                        loops: Animation.Infinite
 
-                                    NumberAnimation {
-                                        from: -4
-                                        to: 0
-                                        duration: 180
-                                        easing.type: Easing.InQuad
-                                    }
+                                        PauseAnimation {
+                                            duration: hopChar.at * 200
+                                        }
 
-                                    PauseAnimation {
-                                        duration: 660 - index * 150
+                                        NumberAnimation {
+                                            to: -3
+                                            duration: 100
+                                            easing.type: Easing.OutQuad
+                                        }
+
+                                        NumberAnimation {
+                                            to: 0
+                                            duration: 100
+                                            easing.type: Easing.InQuad
+                                        }
+
+                                        PauseAnimation {
+                                            duration: Math.max(0, thinkingRow.line.length - hopChar.at - 1) * 200 + 500
+                                        }
+
                                     }
 
                                 }
@@ -297,6 +338,10 @@ Item {
                     text: messageWindow.thinkingHint
                     color: "#888888"
                     font.family: messageWindow.fontFamily
+                    font.weight: messageWindow.fontStyle.weight !== undefined ? messageWindow.fontStyle.weight : Font.Normal
+                    font.italic: !!messageWindow.fontStyle.italic
+                    font.underline: !!messageWindow.fontStyle.underline
+                    font.strikeout: !!messageWindow.fontStyle.strikeout
                     font.pixelSize: 12
                     wrapMode: Text.Wrap
                     onTextChanged: if (text) hintFade.restart()
@@ -331,6 +376,10 @@ Item {
                 selectionColor: messageWindow.orange
                 color: "#3A3A3A"
                 font.family: messageWindow.fontFamily
+                font.weight: messageWindow.fontStyle.weight !== undefined ? messageWindow.fontStyle.weight : Font.Normal
+                font.italic: !!messageWindow.fontStyle.italic
+                font.underline: !!messageWindow.fontStyle.underline
+                font.strikeout: !!messageWindow.fontStyle.strikeout
                 font.pixelSize: messageWindow.fontSize
                 onLinkActivated: messageWindow.linkActivated(link)
 
@@ -366,10 +415,56 @@ Item {
                 Text {
                     visible: messageWindow.note !== ""
                     width: parent.width
+                    // Plain: it can hold a tool call's arguments, and markup there would load images.
+                    textFormat: Text.PlainText
                     text: messageWindow.note
+                    font.family: messageWindow.fontFamily
                     color: "#888888"
                     font.pixelSize: 11
                     wrapMode: Text.Wrap
+                }
+
+                // Quick Replies, as the buttons below.
+                Flow {
+                    visible: messageWindow.suggestions.length > 0
+                    width: parent.width
+                    spacing: 6
+
+                    Repeater {
+                        model: messageWindow.suggestions
+
+                        Rectangle {
+                            width: Math.min(suggestionText.implicitWidth + 18, parent.width)
+                            height: 24
+                            radius: 2
+                            color: suggestionArea.pressed ? messageWindow.orange : (suggestionArea.containsMouse ? "#CCF1AA03" : "#FFFFFF")
+                            border.color: "#D0D0D0"
+
+                            Text {
+                                id: suggestionText
+
+                                anchors.centerIn: parent
+                                width: Math.min(implicitWidth, parent.width - 18)
+                                text: modelData
+                                font.family: messageWindow.fontFamily
+                                elide: Text.ElideRight
+                                color: suggestionArea.containsMouse ? "#FFFFFF" : "#BB333333"
+                                font.pixelSize: 12
+                            }
+
+                            MouseArea {
+                                id: suggestionArea
+
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: messageWindow.suggestionPicked(modelData)
+                            }
+
+                        }
+
+                    }
+
                 }
 
                 Item {
@@ -380,7 +475,9 @@ Item {
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         width: parent.width - buttons.width - 8
+                        textFormat: Text.PlainText
                         text: messageWindow.actionLabel
+                        font.family: messageWindow.fontFamily
                         color: "#666666"
                         font.pixelSize: 12
                         elide: Text.ElideRight
@@ -394,7 +491,7 @@ Item {
 
                         Repeater {
                             // [label, kind]: "confirm" and "regenerate" are buttons, "status" is not.
-                            model: (messageWindow.actionLabel === "" ? [] : [messageWindow.actionState === "pending" ? [qsTr("Confirm..."), "confirm"] : [messageWindow.actionState === "done" ? qsTr("Done ✓") : qsTr("Cancelled"), "status"]]).concat(messageWindow.canRegenerate ? [["↻ " + qsTr("Regenerate"), "regenerate"]] : [])
+                            model: (messageWindow.actionLabel === "" ? [] : [messageWindow.actionState === "pending" ? [qsTr("Confirm..."), "confirm"] : [messageWindow.actionState === "done" ? qsTr("Done ✓") : qsTr("Cancelled"), "status"]]).concat(messageWindow.canRegenerate ? [["↻ " + qsTr("Say Again"), "regenerate"]] : [])
 
                             Rectangle {
                                 readonly property bool isButton: modelData[1] !== "status"
@@ -410,6 +507,9 @@ Item {
 
                                     anchors.centerIn: parent
                                     text: modelData[0]
+                                    // SAO UI for English (Say Again; Confirm / Done / Cancelled in English),
+                                    // the Message Font for Chinese or Japanese (as Yui.fontFor).
+                                    font.family: /[　-ヿ㐀-鿿豈-﫿＀-￯]/.test(text) ? messageWindow.fontFamily : "SAO UI"
                                     color: parent.isButton && buttonArea.containsMouse ? "#FFFFFF" : "#BB333333"
                                     font.pixelSize: 12
                                 }

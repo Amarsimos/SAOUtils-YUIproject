@@ -1,15 +1,19 @@
 {
     "name": "com.amarsimos.widget.yui",
-    "version": "1.1.0",
+    "version": "1.2.0",
 
     "title": {
         "en": "SAO YUI project",
-        "zh": "SAO YUI 计划"
+        "zh": "SAO YUI 计划",
+        "zh_TW": "SAO YUI 計畫",
+        "ja": "SAO YUI プロジェクト"
     },
 
     "description": {
-        "en": "SAO YUI project\nAn AI chat companion in the style of Yui (MHCP001). Set up your own API in Cardinal System.\n\n1.1.0:\n- Chat in its own SAO message panel window: move it by its title or by Yui, resize it, click to close\n- Yui's Heart Crystal: a collapsed form that changes color with CPU / GPU / memory load, with a speech bubble\n- Desktop actions: Yui can start programs, find files (Everything) and close programs, always after your confirmation\n- Yui's Heart window: add and edit memories, choose how much is remembered and sent, export / import / daily backups\n- System Console, more settings with ↺ to restore each one, settings take effect at once\n- Up / down in the input box bring back your earlier messages\n\n1.0.0:\n- Supports OpenAI, Gemini, DeepSeek, Kimi, Claude and custom servers, with streaming replies\n- Remembers the conversation and what you tell her (Yui's Heart)\n- Expressions, navigation pixie form, standby / wake up, welcome-back greeting\n- Care reminders late at night and after long sessions, battery / CPU / memory warnings\n- Opens links and searches for you after confirmation\n- SAO-style settings (Cardinal System / Equipment), localizable interface\n",
-        "zh": "SAO YUI 计划\n实在是很想要一个YUI,但是没人做,只能自己搓一个了,全Ai编程,本体就是个AI套壳.需要自己设置api.\n有意见可以反馈,但是我不一定能改出来orz.\n\n1.1.0 更新:\n- 聊天界面独立成 SAO 消息面板窗口:可拖动标题或结衣移动,可调大小,点击关闭\n- 结衣之心水晶:新的收起形态,随 CPU / GPU / 内存负载变色,并会在旁边冒出对话气泡\n- 桌面代行:结衣可以帮你启动程序、查找文件(Everything)、关闭程序,每次都会先请你确认\n- 结衣之心窗口:添加和编辑记忆,调整记住和发送的内容,导出 / 导入 / 每日备份\n- System Console、更多可调设置(每项都能用 ↺ 恢复默认),设置即时生效\n- 输入框按上 / 下键可以找回之前发过的消息\n\n1.0.0 更新:\n- 支持 OpenAI、Gemini、DeepSeek、Kimi、Claude 和自定义服务,回复逐字显示\n- 记住对话内容和你告诉她的事(结衣之心)\n- 表情切换、导航妖精形态、待机与唤醒、回来时的问候\n- 深夜和长时间使用时的关心提醒,电量/CPU/内存警告\n- 确认后帮你打开网页或搜索\n- SAO 风格的设置界面(Cardinal System / Equipment),界面支持多语言\n"
+        "en": "SAO YUI project\nAn AI chat companion in the style of Yui (MHCP001). Set up your own API in Cardinal System.\n\n1.2.0:\n- English and Japanese: the interface follows SAO Utils' language, and Yui answers in it\n- Local models (Ollama and other OpenAI-compatible servers), Core Tuning, Thinking Depth; your own personalities (MHCP Profile) and Character Traits\n- Mental Health Counseling: Yui speaks up by herself, within a daily limit and never in Quiet Hours; Login Greeting, Mental Record, Weekly Report, birthday and anniversary, and for a date she remembers (an exam, an interview) she cheers you on that day and asks how it went\n- She knows the weather and the song that is playing (needs a weather data source / the Media Player package)\n- While the chat is closed, what she says appears in a speech bubble next to her, with an unread mark\n- System Console is now her status panel (type /console in the chat); more System Call easter eggs; a Link Start animation; Yui's Heart redrawn as a faceted crystal\n- SAO Utils actions and data: bind Yui in the launcher, menus and shortcuts, show her values in HP bars and HUD widgets\n- Seedling (a package of its own): ask Yui for a desktop widget and Seedling writes it\n- Settings in tabs, with Advanced, Help and Reset\n- Changed: Authority Level is Limited by default (company only); choose Full to allow the desktop actions. If you never changed the personality, choose MHCP001 in MHCP Profile to get the new one\n- Fixed: windows no longer jitter or fly off the screen on scaled displays; reading local files no longer freezes SAO Utils\n\n1.1.0:\n- Chat in its own SAO message panel window: move it by its title or by Yui, resize it, click to close\n- Yui's Heart Crystal: a collapsed form that changes color with CPU / GPU / memory load, with a speech bubble\n- Desktop actions: Yui can start programs, find files (Everything) and close programs, always after your confirmation\n- Yui's Heart window: add and edit memories, choose how much is remembered and sent, export / import / daily backups\n- System Console, more settings with ↺ to restore each one, settings take effect at once\n- Up / down in the input box bring back your earlier messages\n\n1.0.0:\n- Supports OpenAI, Gemini, DeepSeek, Kimi, Claude and custom servers, with streaming replies\n- Remembers the conversation and what you tell her (Yui's Heart)\n- Expressions, navigation pixie form, standby / wake up, welcome-back greeting\n- Care reminders late at night and after long sessions, battery / CPU / memory warnings\n- Opens links and searches for you after confirmation\n- SAO-style settings (Cardinal System / Equipment), localizable interface\n",
+        "zh": "SAO YUI 计划\n实在是很想要一个YUI,但是没人做,只能自己搓一个了,全Ai编程,本体就是个AI套壳.需要自己设置api.\n有意见可以反馈,但是我不一定能改出来orz.\n\n1.2.0 更新:\n- 英文和日文:界面跟随 SAO Utils 的语言,结衣也用这种语言回答\n- 本地模型(Ollama 等 OpenAI 兼容服务)、Core Tuning、Thinking Depth;可以保存自己的人格(MHCP Profile)和 Character Traits\n- Mental Health Counseling:结衣会主动说话,有每日次数限制,Quiet Hours 内不打扰;登录问候、心情记录、周报、生日和纪念日,记住的日子(考试、面试)当天加油、事后关心\n- 知道天气和正在播放的歌(需要天气数据源 / Media Player 插件)\n- 聊天窗口关着时,她说的话显示在旁边的气泡里,并有未读标记\n- System Console 变成她的状态面板(在聊天里输入 /console);更多 System Call 彩蛋;Link Start 启动动画;结衣之心重画成多切面水晶\n- SAO Utils 动作和数据:可以把结衣绑定到启动器、菜单和快捷键,把她的数值显示在 HP 条和 HUD 挂件上\n- Seedling(独立插件):跟结衣说想要什么桌面挂件,Seedling 就会写出来\n- 设置分成标签页,带 Advanced、Help 和 Reset\n- 变更:Authority Level 默认是 Limited(只陪伴);选 Full 才允许桌面代行;没改过人格的话,在 MHCP Profile 里选 MHCP001 换成新的人格\n- 修复:缩放显示器上拖动窗口不再抖动或飞出屏幕;读取本地文件不再卡住 SAO Utils\n\n1.1.0 更新:\n- 聊天界面独立成 SAO 消息面板窗口:可拖动标题或结衣移动,可调大小,点击关闭\n- 结衣之心水晶:新的收起形态,随 CPU / GPU / 内存负载变色,并会在旁边冒出对话气泡\n- 桌面代行:结衣可以帮你启动程序、查找文件(Everything)、关闭程序,每次都会先请你确认\n- 结衣之心窗口:添加和编辑记忆,调整记住和发送的内容,导出 / 导入 / 每日备份\n- System Console、更多可调设置(每项都能用 ↺ 恢复默认),设置即时生效\n- 输入框按上 / 下键可以找回之前发过的消息\n\n1.0.0 更新:\n- 支持 OpenAI、Gemini、DeepSeek、Kimi、Claude 和自定义服务,回复逐字显示\n- 记住对话内容和你告诉她的事(结衣之心)\n- 表情切换、导航妖精形态、待机与唤醒、回来时的问候\n- 深夜和长时间使用时的关心提醒,电量/CPU/内存警告\n- 确认后帮你打开网页或搜索\n- SAO 风格的设置界面(Cardinal System / Equipment),界面支持多语言\n",
+        "zh_TW": "SAO YUI 計畫\n實在是很想要一個YUI,但是沒人做,只能自己搓一個了,全Ai寫程式,本體就是個AI套殼.需要自己設定api.\n有意見可以回饋,但是我不一定能改出來orz.\n\n1.2.0 更新:\n- 英文和日文:介面跟隨 SAO Utils 的語言(簡體中文、英文、日文),結衣也用這種語言回答\n- 本機模型(Ollama 等 OpenAI 相容服務)、Core Tuning、Thinking Depth;可以儲存自己的人格(MHCP Profile)和 Character Traits\n- Mental Health Counseling:結衣會主動說話,有每日次數限制,Quiet Hours 內不打擾;登入問候、心情記錄、週報、生日和紀念日,記住的日子(考試、面試)當天加油、事後關心\n- 知道天氣和正在播放的歌(需要天氣資料來源 / Media Player 套件)\n- 聊天視窗關著時,她說的話顯示在旁邊的氣泡裡,並有未讀標記\n- System Console 變成她的狀態面板(在聊天裡輸入 /console);更多 System Call 彩蛋;Link Start 啟動動畫;結衣之心重畫成多切面水晶\n- SAO Utils 動作和資料:可以把結衣綁定到啟動器、選單和快速鍵,把她的數值顯示在 HP 條和 HUD 掛件上\n- Seedling(獨立套件):跟結衣說想要什麼桌面掛件,Seedling 就會寫出來\n- 設定分成分頁,帶 Advanced、Help 和 Reset\n- 變更:Authority Level 預設是 Limited(只陪伴);選 Full 才允許桌面代行;沒改過人格的話,在 MHCP Profile 裡選 MHCP001 換成新的人格\n- 修正:縮放顯示器上拖曳視窗不再抖動或飛出螢幕;讀取本機檔案不再卡住 SAO Utils\n\n1.1.0 更新:\n- 聊天介面獨立成 SAO 訊息面板視窗:可拖曳標題或結衣移動,可調大小,點擊關閉\n- 結衣之心水晶:新的收起形態,隨 CPU / GPU / 記憶體負載變色,並會在旁邊冒出對話氣泡\n- 桌面代行:結衣可以幫你啟動程式、尋找檔案(Everything)、關閉程式,每次都會先請你確認\n- 結衣之心視窗:新增和編輯記憶,調整記住和傳送的內容,匯出 / 匯入 / 每日備份\n- System Console、更多可調設定(每項都能用 ↺ 恢復預設),設定即時生效\n- 輸入框按上 / 下鍵可以找回之前傳過的訊息\n\n1.0.0 更新:\n- 支援 OpenAI、Gemini、DeepSeek、Kimi、Claude 和自訂服務,回覆逐字顯示\n- 記住對話內容和你告訴她的事(結衣之心)\n- 表情切換、導航妖精形態、待機與喚醒、回來時的問候\n- 深夜和長時間使用時的關心提醒,電量/CPU/記憶體警告\n- 確認後幫你開啟網頁或搜尋\n- SAO 風格的設定介面(Cardinal System / Equipment),介面支援多語言\n",
+        "ja": "SAO YUI プロジェクト\nユイ（MHCP001）をイメージした AI チャットコンパニオンです。Cardinal System で自分の API を設定してください。\n\n1.2.0:\n- 英語と日本語に対応：インターフェースは SAO Utils の言語に従い、ユイもその言語で答えます\n- ローカルモデル（Ollama などの OpenAI 互換サーバー）、Core Tuning、Thinking Depth。自分の人格を保存できる MHCP Profile と Character Traits\n- Mental Health Counseling：ユイが自分から話しかけます（1 日の回数に上限があり、Quiet Hours の間は話しかけません）。ログイン時のあいさつ、気分の記録、週次レポート、誕生日と記念日、覚えた予定（試験、面接）の当日の応援とその後の声かけ\n- 天気と再生中の曲がわかります（天気のデータソース / Media Player パッケージが必要）\n- チャットを閉じている間のユイの言葉は、隣の吹き出しに表示され、未読マークが付きます\n- System Console がユイのステータスパネルに（チャットで /console と入力）。System Call のイースターエッグを追加、Link Start の起動演出、多面カットのクリスタルに描き直した Yui's Heart\n- SAO Utils のアクションとデータ：ランチャー、メニュー、ショートカットにユイを割り当て、ユイの値を HP バーや HUD ウィジェットに表示できます\n- Seedling（別パッケージ）：デスクトップウィジェットをユイに頼むと、Seedling が書きます\n- 設定をタブに整理し、Advanced、Help、Reset を追加\n- 変更：Authority Level の初期値は Limited（会話のみ）です。デスクトップ操作を許可するには Full を選んでください。人格を変更していない場合は、MHCP Profile で MHCP001 を選ぶと新しい人格に切り替わります\n- 修正：拡大表示のディスプレイでウィンドウのドラッグが震えたり画面外へ飛んだりする問題、ローカルファイルの読み込みで SAO Utils が固まる問題\n\n1.1.0:\n- チャットを独立した SAO メッセージパネルのウィンドウに：タイトルまたはユイをドラッグして移動、サイズ変更、クリックで閉じる\n- Yui's Heart Crystal：CPU / GPU / メモリの負荷で色が変わる収納時の姿、吹き出し付き\n- デスクトップ操作：プログラムの起動、ファイル検索（Everything）、プログラムの終了。必ず確認してから実行します\n- Yui's Heart ウィンドウ：記憶の追加と編集、覚える量と送る量の調整、エクスポート / インポート / 毎日のバックアップ\n- System Console、設定項目の追加（↺ で項目ごとに初期値へ戻せます）、設定はすぐに反映\n- 入力欄で ↑ / ↓ を押すと、以前送ったメッセージを呼び出せます\n\n1.0.0:\n- OpenAI、Gemini、DeepSeek、Kimi、Claude、カスタムサーバーに対応、返答はストリーミング表示\n- 会話と、あなたが話したことを覚えます（Yui's Heart）\n- 表情、ナビゲーション・ピクシーの姿、スタンバイ / 起動、おかえりのあいさつ\n- 深夜や長時間の利用時の気づかい、バッテリー / CPU / メモリの警告\n- 確認のうえでリンクを開いたり検索したりします\n- SAO 風の設定画面（Cardinal System / Equipment）、インターフェースの多言語対応\n"
     },
 
     "homepage": "https://moe.amarsimos.top",
@@ -39,11 +43,36 @@
             "preview": "Presets/widget-yui.png",
             "entry": "qml/main-stand.qml"
         }, {
+            "location": "/action",
+            "catalog": "action",
+            "title": {
+                "en": "MHCP-YUI",
+                "zh": "MHCP-YUI 结衣",
+                "zh_TW": "MHCP-YUI 結衣",
+                "ja": "MHCP-YUI ユイ"
+            },
+            "entry": {
+                "yui": "qml/action/YuiAction.qml",
+                "window": "qml/action/WindowAction.qml"
+            }
+        }, {
+            "location": "/data",
+            "catalog": "data",
+            "title": {
+                "en": "MHCP-YUI",
+                "zh": "MHCP-YUI 结衣",
+                "zh_TW": "MHCP-YUI 結衣",
+                "ja": "MHCP-YUI ユイ"
+            },
+            "entry": "qml/YuiData.qml"
+        }, {
             "location": "/preset/yui-pixie",
             "catalog": "preset/widget",
             "title": {
                 "en": "Yui · Navigation Pixie",
-                "zh": "结衣 · 导航妖精"
+                "zh": "结衣 · 导航妖精",
+                "zh_TW": "結衣 · 導航妖精",
+                "ja": "ユイ · ナビゲーション・ピクシー"
             },
             "preview": "Presets/widget-yui.png",
             "entry": "Presets/widget-yui.json"
@@ -52,7 +81,9 @@
             "catalog": "preset/widget",
             "title": {
                 "en": "Yui · Heart Crystal",
-                "zh": "结衣 · 结衣之心水晶"
+                "zh": "结衣 · 结衣之心水晶",
+                "zh_TW": "結衣 · 結衣之心水晶",
+                "ja": "ユイ · ユイの心クリスタル"
             },
             "preview": "Presets/widget-yui-crystal.png",
             "entry": "Presets/widget-yui-crystal.json"
