@@ -61,7 +61,36 @@
 | J2 | 在工作台写一段 `XMLHttpRequest` 读 `file:///C:/Windows/win.ini` 的代码（不开 Network） | 被安全检查拦下，不运行；记下提示文字 | |
 | J3 | 在 SAO Utils 里复制一个已允许联网的 Seedling 挂件 | 记下：复制出来的那个是否也允许联网（文档里待确认） | |
 
-## K. 最后
+## K. 用安装包安装（2026-12-23 补充，在另一台电脑上）
+
+发布出去的是 `.nvg` 安装包，所以要用安装包装一次，不能只测 `cp.bat` 部署的版本。
+安装包在 `D:\ShimotsukiGen\002_Self\002_SAOUtils\dist-1.2.0-rc1\`，内部结构是按 SDK 教程做的（文件直接在压缩包最外层），还没有实际装过。
+先把那台电脑 `Packages` 里的 `com.amarsimos.widget.yui` 和 `com.amarsimos.widget.seedling` 两个文件夹删掉，或者换一台没装过的电脑。
+
+| # | 操作 | 应该看到 | 结果 |
+| :-- | :-- | :-- | :-- |
+| K1 | 安装 `com.amarsimos.widget.yui-1.2.0.nvg`，重启 SAO Utils | 安装时没有报错；挂件库里有 MHCP-YUI | |
+| K2 | 安装 `com.amarsimos.widget.seedling-1.0.0.nvg`，重启 SAO Utils | 安装时没有报错；挂件库里有 Seedling | |
+| K3 | 💬 把两个挂件拖到桌面，在 Cardinal System 里设好 AI，聊一句；再让结衣做一个挂件 | 都正常；Log 里没有报错 | |
+| K4 | 把 SAO Utils 的语言切成中文、日文各看一眼 | 界面是该语言（翻译文件随安装包装上了） | |
+
+装不上，或者挂件库里没有：记下提示文字和 Log 里相关的行。
+
+## L. 从 1.1.0 升级（2026-12-23 补充）
+
+发布说明里写了「从 1.1.0 更新后，原有设置与结衣之心记忆会自动保留；API Key 与个人数据会在首次启动时自动迁入本机数据库」，这里实测一遍。
+1.1.0 的安装包：`D:\ShimotsukiGen\002_Self\002_SAOUtils\dist-1.2.0-rc1\upgrade-test\com.amarsimos.widget.yui-1.1.0.nvg`（从 `v1.1.0` 标签打的）。
+
+| # | 操作 | 应该看到 | 结果 |
+| :-- | :-- | :-- | :-- |
+| L1 | 💬 在一台没装过结衣的电脑上（或先删掉 `Packages` 里的结衣文件夹）安装 1.1.0；放一个结衣，在 Cardinal System 里填好 AI 服务和 API Key，聊几句；在 Yui's Heart 里加两三条记忆 | 1.1.0 正常工作 | |
+| L2 | 不删任何东西，直接安装 1.2.0 的包，重启 SAO Utils | 结衣还在桌面上，位置和大小不变；Log 里没有报错 | |
+| L3 | 打开 Cardinal System | AI 服务和模型还是原来的；Access Key 不用重新填 | |
+| L4 | 💬 聊一句 | 能正常回答（Key 已经自动搬进本机数据库） | |
+| L5 | 打开聊天窗口和 Yui's Heart | 升级前的聊天记录和记忆都还在 | |
+| L6 | Cardinal System → Personality → MHCP Profile | 能选 `MHCP001` 切到新版人设（发布说明里写了这一步） | |
+
+## M. 最后
 
 - 结衣、Seedling 的 Log 里没有报错（`Error`、`TypeError`、`ReferenceError`）。
 - 跑完 `Link Test Checklist.md` 的 A–E（还没填结果的那些）。
