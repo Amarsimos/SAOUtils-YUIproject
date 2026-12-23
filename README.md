@@ -14,8 +14,8 @@ The interface is in English, Chinese and Japanese, and follows SAO Utils' langua
 - **Yui's Heart**: she remembers what you tell her. You can view, edit, export and back up her memories.
 - **Heart Crystal**: a collapsed form whose color follows CPU, GPU and memory load, with a speech bubble.
 - Care reminders late at night or after long sessions, plus battery, CPU and memory warnings.
-- **System Console**: commands typed in the chat (start with `/help`), reminders, mood records and weekly reports.
-- **Sword Skills**: desktop actions, such as starting programs, finding files and opening links. Yui always asks you first.
+- **System Console**: Yui's status panel, with the pages Status, Records (mood records and weekly reports), Memories and Operations. Open it from her menu or by typing `/console` in the chat; `/help` lists the chat commands.
+- **Desktop actions**: Yui can open websites, start programs, find files (with Everything) and close programs. She asks you first, except for what you allow in System Authority. They are off by default: set **Authority Level** to Full in Cardinal System to allow them.
 - Settings windows in SAO style: Cardinal System, Equipment and System Authority. Persona profiles are in Cardinal System.
 
 **Seedling**
