@@ -478,8 +478,8 @@ Allow it to go online and save?</source>
     </message>
     <message>
         <location filename="../qml/Workbench.qml" line="589"/>
-        <source>Set up the AI in Seedling Settings first (General, AI).</source>
-        <translation>请先在 Seedling Settings 里设置好 AI（General → AI）。</translation>
+        <source>Set up the AI in Seedling Settings first (Link tab).</source>
+        <translation>请先在 Seedling Settings 的 Link 标签页里设置好 AI。</translation>
     </message>
     <message>
         <location filename="../qml/Workbench.qml" line="596"/>
