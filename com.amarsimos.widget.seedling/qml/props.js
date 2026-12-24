@@ -29,10 +29,11 @@ var YUI_TYPES = ["string", "int", "real", "double", "bool", "var"];
 
 var SETTING_TYPES = ["string", "int", "real", "double", "bool", "color"];
 var KEEP_TYPES = ["string", "int", "real", "double", "bool", "var"];
-// Address properties: never set from outside (the safety check's address rule stays whole).
+// Address properties: never set from outside (what a widget loads is for its own code to say).
 var ADDRESS_NAMES = ["source", "url", "baseUrl", "fontSource"];
 
-// The brace depth at the start of each line (strings and comments skipped). Depth 1: inside the root.
+// The brace depth at the start of each line (strings, comments and regular expressions skipped). Depth 1:
+// inside the root.
 function lineDepths(text) {
     var depths = [0];
     var depth = 0;
@@ -70,6 +71,12 @@ function lineDepths(text) {
                 i++;
             }
             i++;
+            continue;
+        }
+        // /["'{]/ : where a value is expected, and closed on its line; else it divides
+        if (c === "/" && /(^|[=(,:;!&|?{}\[+*%<>~-]|\breturn|\bcase)\s*$/.test(text.slice(Math.max(0, i - 30), i))) {
+            var regex = /^\/(?:[^\/\\\[\n]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\//.exec(text.slice(i, i + 500));
+            i += regex ? regex[0].length : 1;
             continue;
         }
         if (c === "{")
@@ -349,11 +356,26 @@ function snapshot(item, keeps) {
             "t": keeps[i].type,
             "v": fit.value
         };
-        else if (value !== undefined)
+        else if (tooLong(keeps[i], value))
             return null;
 
     }
     return utf8Length(JSON.stringify(out)) > MAX_KEEP_BYTES ? null : out;
+}
+
+// A text over MAX_TEXT. Any other value that does not fit (null, NaN) only has nothing to keep now:
+// the rest is still saved.
+function tooLong(decl, value) {
+    return decl.type === "string" && value !== undefined && value !== null && String(value).length > MAX_TEXT;
+}
+
+// Whether a stored entry holds something: an empty list or text, 0 and false are no loss.
+function holdsData(entry) {
+    var v = entry ? entry.v : null;
+    if (!v)
+        return false;
+
+    return typeof v !== "object" || Object.keys(v).length > 0;
 }
 
 function utf8Length(text) {
@@ -380,8 +402,12 @@ function keepWarning(item, keeps, stored) {
     for (var i = 0; i < names.length; i++) {
         var entry = stored[names[i]];
         var decl = keeps.filter(function(k) { return k.name === names[i]; })[0];
-        if (!decl || !entry || entry.t !== decl.type)
-            return "changed";
+        if (!decl || !entry || entry.t !== decl.type) {
+            if (holdsData(entry))
+                return "changed";
+
+            continue;
+        }
         if (decl.type === "string" && String(entry.v || "").length > MAX_TEXT)
             return "text";
     }

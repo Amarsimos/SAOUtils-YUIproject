@@ -202,6 +202,29 @@ test("snapshot and apply: a round trip, and nothing saved over 64 KB", () => {
     assert.strictEqual(P.keepWarning({ message: "x".repeat(P.MAX_TEXT + 1) }, [{ name: "message", type: "string" }], {}), "text");
     assert.strictEqual(P.keepWarning(null, [{ name: "renamed", type: "string" }], { old: { t: "string", v: "remember me" } }), "changed");
     assert.strictEqual(P.snapshot({ todos: ["心".repeat(22000)], count: 0 }, keeps), null);
+    // Nothing in it: no loss to report (1.0.2).
+    for (const empty of [[], {}, "", 0, false, null])
+        assert.strictEqual(P.keepWarning(null, [], { old: { t: "var", v: empty } }), "", JSON.stringify(empty));
+    assert.strictEqual(P.keepWarning(null, [], { old: { t: "var", v: [] }, more: { t: "var", v: ["a"] } }), "changed");
+});
+
+test("a quote or a brace inside a regular expression hides no declaration after it (1.0.3)", () => {
+    const line = (js) => P.parse(`import QtQuick 2.12
+Item {
+    id: root
+    function f(s) {
+        ${js}
+    }
+    // @setting 字号
+    property int fontSize: 16
+    // @keep
+    property var todos: []
+}
+`);
+    const read = (r) => r.settings.map((d) => d.name).concat(r.keeps.map((d) => d.name)).join();
+    ["return s.replace(/[\"']/g, '')", "return /\\{|\"/.test(s)", "var a = /[{]/, b = [/'/g, /`/]; return a.test(s) || /[/{]/.test(s)",
+        "return s.length / 2 + (s.length) / 3 + s[0] / 4", "return 6 / 2 / 1; // it's {", "var q = s.split(/\\s*{\\s*/); return q[0] / q[1] / 2"]
+        .forEach((js) => assert.strictEqual(read(line(js)), "fontSize,todos", js));
 });
 
 test("declarations are only comments: the safety check is the same with or without them", () => {
@@ -363,6 +386,17 @@ test("Yui's code prompt: Widget Style and the template are added only when there
     assert.strictEqual(Y.templateNote("  "), "");
     assert.ok(Y.styleNote("极简黑白").indexOf("极简黑白") !== -1);
     assert.ok(Y.templateNote("Item {}").indexOf("```qml\nItem {}\n```") !== -1);
+});
+
+test("a value that is empty for a while does not stop the others from being saved (1.0.2)", () => {
+    const keeps = [{ name: "notes", type: "var" }, { name: "selected", type: "var" }, { name: "best", type: "real" }, { name: "last", type: "string" }];
+    const item = { notes: ["a"], selected: null, best: NaN, last: null };
+    const snap = P.snapshot(item, keeps);
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(snap)), { notes: { t: "var", v: ["a"] } });
+    assert.strictEqual(P.keepWarning(item, keeps, snap), "");
+    item.last = "x".repeat(P.MAX_TEXT + 1);
+    assert.strictEqual(P.snapshot(item, keeps), null);
+    assert.strictEqual(P.keepWarning(item, keeps, snap), "text");
 });
 
 console.log(passed + " passed, " + failed + " failed");

@@ -47,21 +47,21 @@ var CUT_LINES = 200;
 // last way out), so the edit format is left out. Rules 1-15 of "Prompt Rules.md" 9.5.
 function codePrompt(allowNetwork, editing, yuiKeys, whole) {
     var withYui = !!yuiKeys;
-    // The rules follow Seedling's safety check (com.amarsimos.widget.seedling/qml/safety.js, S3 of
-    // "Seedling Development Plan.md"), each with what to write instead, so the code passes the first
-    // time. The check is what keeps widgets safe; these rules only save rewrites. One thing per rule.
+    // What Seedling's safety check refuses (com.amarsimos.widget.seedling/qml/safety.js, S3 of
+    // "Seedling Development Plan.md") and what does not work on SAO Utils' Qt (5.13), each with what to
+    // write instead, so the code runs the first time. One thing per rule.
     var edits = editing && !whole;
     return [editing ? "你是一个只写 QML 的程序，负责修改一个 SAO Utils 桌面小挂件的代码。" : "你是一个只写 QML 的程序。根据要求写一个 SAO Utils 桌面小挂件，只输出一个 ```qml 代码块，不要任何解释。",
         "代码会先经过安全检查，不符合下面规则的会被拒绝。规则：",
-        "1. 模块：只能 import QtQuick 2.12、QtQuick.Controls 2.12、QtQuick.Layouts 1.12、QtQuick.Shapes 1.12、QtQuick.Particles 2.12、QtGraphicalEffects 1.0。不能 import 文件、文件夹或其他模块（包括 QtQuick.Window、NERvGear）。",
-        "2. Qt 函数：只能用颜色、日期、几何和绑定：Qt.rgba / rgb / hsla / lighter / darker / tint、Qt.formatDate / formatTime / formatDateTime、Qt.point / size / rect、Qt.binding、Qt.callLater，以及 Qt.AlignCenter 这类常量。",
-        "3. 禁止的写法：eval、Function、constructor、prototype、__proto__、this、arguments、globalThis、with、Loader、createObject、LocalStorage、WorkerScript、Window、Popup、Dialog、Menu、Drawer、ToolTip、Shortcut、nextItemInFocusChain、paste、String.fromCharCode、String.fromCodePoint、decodeURI、decodeURIComponent、unescape、Qt.atob、反引号模板字符串（`...`）、正则表达式（/.../）。不要读取 anchors 对象；不要把附加类型当值或读取附加对象，只在合法绑定名、安全标量或事件成员中使用它们。不要读取 Drag.source / Drag.target、drop.source、drag.source，也不要把 drop / drag 对象存成别名；Drag.active 和 drag.target 的绑定可以用。parentChanged / onParentChanged 不能用。不要用 Object.values / Object.entries / Object.assign 等方法取出或复制对象属性；Object.keys 可以。JSON.stringify 不要传 replacer（第二个参数只可省略或传 null，缩进只可用数字或字符串字面量）。拼字符串用 +，查找文字用 indexOf / split。",
-        "4. 方括号：[ ] 里只能写数字（list[0]）、直接写出的字段名（data[\"temp\"]）或 for 循环的计数器 / Repeater 的 index（list[i]）。不能写别的变量，按值查表用 switch 或点号（colors.sunny）；不要写 [\"open\"]、[\"source\"] 或附加类型名字符串，直接用点号。",
-        "5. parent：只能取尺寸和锚线（parent.width、anchors.left: parent.left），或写 anchors.fill: parent / anchors.centerIn: parent。不能写 parent.parent、x.parent，也不能把 parent 存进变量或传出去；要用别的元素就给它一个 id。",
-        "6. 循环：只用 for，并且要有终点：i < 一个不超过 1000 的数字，或 i < list.length；也可以用 for (var k in obj)。不能用 while、do。计数器从数字或 list.length 开始，每次朝终点走（i++、i += 2，倒数用 i--）；循环里不改计数器，也不往 list 里 push 让它变长；计数器在循环外不再赋别的值，也不拿它的名字当函数参数。循环里套循环时，各层终点相乘不超过 100000（例如 300 × 300）。",
-        "7. 尺寸和频率：根元素写明 width 和 height，在 80 到 2000 之间；文字的 font.pixelSize 不小于 11；Timer 的 interval 不小于 16（毫秒），显示时间用 1000，联网刷新不短于 10 分钟（600000）；粒子的 emitRate / maximumEmitted 不超过 1000；Repeater、ListView 等的 model 写数字时不超过 1000；.repeat(、.padStart(、.padEnd(、Array( 里只写不超过 1000 的数字（重复次数由变量决定时，用 for 循环拼）。背景可以是透明的。",
-        "8. 地址和文字：source、url、.open( 用到的地址必须以写全的字符串开头，例如 \"https://api.example.com/data?q=\" + city；只能是 http / https。不能出现 file:、qrc:、C:/ 这类本地地址；source 也可以是空字符串，或代码里自己元素的 id（给效果用）。富文本一律禁用，图片请用 Image 并遵守 Network 主机许可。所有 Text、Label、TextEdit、TextArea 都必须在自身声明 textFormat: Text.PlainText（TextEdit.PlainText 也可以），无论 text 是静态还是动态；不得通过 Binding、PropertyChanges、JS、alias 读写 textFormat。给 CheckBox、RadioButton、Switch 设置 text 时，必须提供 PlainText contentItem；给 GroupBox 设置 title 时，必须提供 PlainText label。通过 Binding、PropertyChanges、JS 或 alias 写入 text/title，只能指向已知 id 且有 PlainText 渲染器的对象；未知对象、children[index] 等目标禁止。Tumbler 必须直接声明使用 PlainText 渲染器的 delegate，之后不能通过 JS、Binding、PropertyChanges、alias 或方括号写法修改 delegate。TextField 和 TextArea 的 placeholderText 只允许单个字符串字面量，不能通过代码或 alias 修改。Binding.property 必须是单个字符串字面量；不能拼接或动态计算属性名。方括号里不能通过常量拼接或动态键写入 textFormat、delegate、placeholderText。",
-        (allowNetwork ? "9. 联网：可以用 XMLHttpRequest 联网，Image 也可以加载网络图片。" : "9. 联网：一般不要联网；只有挂件本身必须用网上的数据时（天气、汇率、新闻之类）才用 XMLHttpRequest，程序会先问用户是否允许。不要为了装饰去加载网络图片。") + "拿不到数据时显示「--」或「offline」。" + (withYui ? "用了 @yui（规则 15）的挂件无论如何都不能联网，这一条优先。" : ""),
+        "1. 模块：只能 import QtQuick 2.12、QtQuick.Controls 2.12、QtQuick.Layouts 1.12、QtQuick.Shapes 1.12、QtQuick.Particles 2.12、QtQuick.Window 2.12、QtGraphicalEffects 1.0。不能 import 文件、文件夹或其他模块（包括 NERvGear）。",
+        "2. Qt 函数：颜色、日期、几何、绑定和常量都可以用（Qt.rgba、Qt.formatDateTime、Qt.binding、Qt.callLater、Qt.AlignCenter 等）。不能用 Qt.openUrlExternally、Qt.quit、Qt.exit、Qt.createQmlObject、Qt.createComponent、Qt.include，也不要把 Qt 存进变量。",
+        "3. 禁止的写法：eval、Function、constructor、Loader、StackView、WorkerScript、LocalStorage、Window、ApplicationWindow、Overlay、paste()。class 的 constructor 可以写；屏幕大小用 Screen；要动态创建元素就用 Component 的 createObject。",
+        "4. 语法：运行环境是 Qt 5.13。JavaScript 可以用 let / const、箭头函数、模板字符串、正则、解构、class、数组展开；不能用 ?.、??、对象展开 {...a}、flat、replaceAll、async / await、setTimeout / setInterval（用 Timer）、Intl 和 toLocaleString 的选项（用 Qt.formatDateTime）。QML 不能写 required property、内联 component、带类型的函数参数。自己的属性不要和 Qt 的重名（left、right、top、bottom、x、y、z、width、height、opacity、visible、focus、data 等；剩余时间写 remaining，数据写 info），毫秒时间戳用 double 不用 int，函数不要叫 xxxChanged，同一个元素里同一个 onXxx 只写一次。",
+        "5. parent：parent 和 parent.parent 可以用；不能写 x.parent，也不要再往外爬（parent.parent.parent 只能取尺寸）。要用更外层的元素就给它一个 id。自己的数据里不要用 parent 当字段名。",
+        "6. 循环：要有终点，不能写 while (true)、for (;;)。一次跑完的总次数不要超过 100000（例如 300 × 300），否则会卡住 SAO Utils。",
+        "7. 尺寸和频率：根元素写明 width 和 height，在 80 到 2000 之间；文字的 font.pixelSize 不小于 11；Timer 的 interval 不小于 16（毫秒），显示时间用 1000，联网刷新不短于 10 分钟（600000），由设置或计算得来时写成 Math.max(1000, …)（负数、NaN 或超过 2147483647 会让 SAO Utils 的定时器都停住）；Repeater、列表的元素和粒子不超过 1000 个。背景可以是透明的。",
+        "8. 地址和文字：只能用 http / https 的地址，主机名要写全，例如 \"https://api.example.com/data?q=\" + city（程序会按主机名问用户是否允许）。代码里不能出现 file:、qrc: 这类本地地址；要显示本地图片，就写一个 string 的 @setting（规则 13），默认空字符串，让用户自己填 file:/// 开头的地址。显示网上来的或用户输入的文字时，给 Text 写上 textFormat: Text.PlainText。",
+        (allowNetwork ? "9. 联网：可以用 XMLHttpRequest 联网，Image 也可以加载网络图片。" : "9. 联网：一般不要联网；只有挂件本身必须用网上的数据时（天气、汇率、新闻之类）才用 XMLHttpRequest，程序会先问用户是否允许。不要为了装饰去加载网络图片。") + "XMLHttpRequest 的 open 只写两个参数（同步请求会卡死 SAO Utils）。拿不到数据时显示「--」或「offline」。" + (withYui ? "用了 @yui（规则 15）的挂件无论如何都不能联网，这一条优先。" : ""),
         "10. 自己画：只用 QML 和 JavaScript，需要时间就用 Timer 和 new Date()。",
         "11. 格式：第一行 import QtQuick 2.12（其他模块紧接着写），然后一行 // @name 挂件名，再写唯一的根元素，给它 id: root。缩进 4 个空格；属性在前，子元素在后，Timer 放最后。颜色写成 \"#RRGGBB\" 或 \"#AARRGGBB\"；英文和数字用字体 \"SAO UI\"，中文不指定字体。注释只用英文，只在不容易看懂的地方写，越短越好（几个词）。代码控制在 " + MAX_LINES + " 行以内：不堆示例数据、不写用不到的功能，一个挂件做好一件事。" + (edits ? "修改时按下面的「修改方式」只输出改动。" : "输出完整的代码。"),
         "12. 不编数据：不要用编出来的数据冒充网上的实时数据。做不到要求里的某件事时，照样写出能用的部分，并在 import 之后写一行注释说明：// SEEDLING-NOTE: 原因（一句话）。这一行会显示给用户，是给人看的说明，不受第 11 条「注释只用英文」的限制。",
@@ -336,7 +336,7 @@ function noteOf(code) {
 
 // Whether the code goes online (asks the Internet for something).
 function goesOnline(code) {
-    var text = String(code || "").replace(/\/\/.*$/gm, "");
-    return /\bXMLHttpRequest\b|\bWebSocket\b|["']https?:\/\//i.test(text);
+    var text = String(code || "").replace(/(^|[^:])\/\/.*$/gm, "$1");
+    return /\bXMLHttpRequest\b|["'`]https?:\/\//i.test(text);
 }
 

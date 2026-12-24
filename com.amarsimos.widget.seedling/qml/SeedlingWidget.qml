@@ -60,6 +60,14 @@ T.Widget {
         return Props.networkAllowed(decl, settings.allow_network === true, Safety.networkHosts(source), networkHostsFor(source));
     }
 
+    // The allowed hosts that the saved code goes to.
+    function networkHostsInUse() {
+        var granted = settings.allow_network === true ? networkHostsFor(code) : [];
+        return Safety.networkHosts(code).filter(function(host) {
+            return granted.indexOf(host) !== -1;
+        });
+    }
+
     function missingNetworkHosts(source) {
         var granted = networkHostsFor(source);
         return Safety.networkHosts(source).filter(function(host) {
@@ -71,8 +79,31 @@ T.Widget {
         var revoked = settings.allow_network === true && !allowed;
         settings.allow_network_hosts = allowed ? (hosts || []) : [];
         settings.allow_network = allowed === true;
-        if (revoked)
+        // Off: a widget that goes online stops at once. On: the one refused for it comes back.
+        if (revoked || (allowed && problem))
             show(code);
+    }
+
+    // A render that never finished (SAO Utils froze in it) leaves settings.render_incomplete behind, and
+    // the widget opens paused. Within a session the mark stands until the event loop runs again, so
+    // another render before that is no leftover (Save renders the preview, then the widget).
+    property var renderMark: ({
+        "open": false
+    })
+
+    function renderLeftOver() {
+        return settings.render_incomplete === true && !renderMark.open;
+    }
+
+    function markRender() {
+        var kept = settings;
+        var mark = renderMark;
+        mark.open = true;
+        kept.render_incomplete = true;
+        Qt.callLater(function() {
+            kept.render_incomplete = false;
+            mark.open = false;
+        });
     }
 
     // Renders code into this widget; returns "" or what went wrong.
@@ -80,7 +111,7 @@ T.Widget {
         clearShown();
         problem = "";
         renderPaused = false;
-        if (settings.render_incomplete === true) {
+        if (renderLeftOver()) {
             renderPaused = true;
             problem = qsTr("The last widget render did not finish; it is paused.");
             return problem;
@@ -96,11 +127,7 @@ T.Widget {
             return problem;
         }
         try {
-            settings.render_incomplete = true;
-            var renderSettings = settings;
-            Qt.callLater(function() {
-                renderSettings.render_incomplete = false;
-            });
+            markRender();
             // In the sandbox (sandbox.js): the code cannot see this file's names (S1, P1).
             var made = Sandbox.create(source, content, Qt.resolvedUrl("Sandbox.qml"), "Seedling");
             if (made.error)
@@ -132,6 +159,10 @@ T.Widget {
         var decl = Props.parse(source, Link.Bench.yuiKeys());
         var oldKept = settings.prop_keep || {};
         var warning = Props.keepWarning(null, decl.keeps, oldKept);
+        // Another widget saved in its place: what the last one kept goes with it, nothing to report.
+        if (warning === "changed" && (!decl.name || decl.name !== shownDecl.name))
+            warning = "";
+
         keepWarningKind = warning;
         if (warning === "changed")
             keepWarning = qsTr("Some saved @keep data could not be restored because its declaration changed or was renamed.");
@@ -139,6 +170,8 @@ T.Widget {
             keepWarning = qsTr("A saved @keep value exceeds the %1 character limit and was not truncated.").arg(Props.MAX_TEXT);
         else if (warning === "size")
             keepWarning = qsTr("Saved @keep data exceeds the %1 byte limit and could not be saved.").arg(Props.MAX_KEEP_BYTES);
+        else
+            keepWarning = "";
         shownDecl = decl;
         var given = Props.carry(settings.prop_settings, decl.settings);
         settings.prop_settings = given;
@@ -373,13 +406,15 @@ T.Widget {
         anchors.fill: parent
     }
 
+    // While its data is too large to be saved. What a changed declaration lost is said once, in the
+    // workbench (Problems).
     Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
         z: 20
         height: visible ? 24 : 0
-        visible: !!widget.created && widget.keepWarning !== ""
+        visible: !!widget.created && widget.keepWarning !== "" && widget.keepWarningKind !== "changed"
         color: "#FFFFD9A6"
 
         Text {

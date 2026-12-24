@@ -5,6 +5,61 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.3] - 2026-12-25
+
+### Changed
+
+- **The safety check is now a basic one.** It refused much ordinary code (a `Text` without
+  `textFormat`, template strings, regular expressions, `while`, `list[key]`), and the AI had to write
+  again and again. Such code passes now. What is still refused, in the workbench and again when the
+  widget starts:
+  - imports other than QtQuick, QtQuick.Controls, QtQuick.Layouts, QtQuick.Shapes,
+    QtQuick.Particles, QtQuick.Window (for `Screen`) and QtGraphicalEffects;
+  - running text as code, loading other code, opening programs or pages, quitting SAO Utils,
+    databases, reading the clipboard;
+  - local files written in the code (a picture of yours goes into a `@setting` that you fill in);
+  - going online while Network is off: you are asked, as before;
+  - climbing out of the widget to the workbench and its settings (`x.parent`,
+    `parent.parent.parent`);
+  - what freezes SAO Utils: loops without an end, more than 10000 items, requests that wait, timer
+    intervals below 0.
+- **It is no wall.** It stops accidents and plainly dangerous code, not code made to get round it. The
+  sandbox and the question before going online stay as they were. Only paste code from people you
+  trust.
+- When its code is refused, the AI is told everything that is wrong at once, not one line at a time.
+- When a widget puts an address together while it runs, the question before going online says "any
+  address".
+
+### Fixed
+
+- A widget's **Settings...** window could change values by itself: a color name turned into its
+  number, 36.5 into 37. Numbers with a wide range (a latitude) are typed now; the slider was too
+  coarse for them.
+- Switching a widget's Network off and on again left it refused until SAO Utils was restarted.
+- Allowing a new host for code in the workbench that was then not saved took the permission away from
+  the widget on the desktop; it was refused at the next start.
+- A quote or a brace inside a regular expression hid the `@setting` and `@keep` lines after it.
+
+## [1.0.2] - 2026-12-25
+
+### Fixed
+
+- Saving another widget in place of one with **@keep** data (Countdown over Habit) left "Some saved @keep
+  data could not be restored" on the widget until SAO Utils was restarted. It is now said only when the
+  same widget lost data because a declaration changed, once, under the workbench's Problems.
+- A widget with a **@keep** value that is empty for a while (`null`, `NaN`) saved none of its data, and
+  said that it exceeds the byte limit. The other values are saved again.
+
+## [1.0.1] - 2026-12-25
+
+### Fixed
+
+- Saving a widget (**○**) always failed with "The last widget render did not finish; it is paused.":
+  the guard against a render that froze SAO Utils took the preview, rendered a moment before, for an
+  unfinished one. Only a render left unfinished by an earlier session pauses the widget now.
+- For the same reason, a saved widget could open paused when MHCP-YUI connected while it started, and
+  after allowing or switching off its Network.
+
 ## [1.0.0] - 2026-12-25
 
 First version, split out of MHCP-YUI's built-in widget lab. **Changed** and **Fixed** compare with
@@ -104,6 +159,9 @@ that lab and with the builds tested before this release.
   these kinds, she is shown the template as a reference.
 
 #### Safety
+
+*The safety check and the plain text rule below are those of 1.0.0 to 1.0.2; see 1.0.3 for what is
+refused now.*
 
 - Widget code is written by an AI, or pasted from somewhere, so it is treated as untrusted: a
   sandbox, a safety check before anything is created, plain text only, and going online only when

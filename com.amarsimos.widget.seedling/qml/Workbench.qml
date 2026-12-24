@@ -255,7 +255,7 @@ NVG.View {
     // Checks and renders the editor text into the preview; true when it is shown.
     // The problems of the last refusal by the safety check ([] when it was not refused).
     property var refusedProblems: []
-    property bool renderPaused: !!targetWidget && targetWidget.settings.render_incomplete === true
+    property bool renderPaused: !!targetWidget && targetWidget.renderLeftOver()
 
     function syncKeepWarning() {
         var list = problemList.filter(function(problem) {
@@ -300,7 +300,8 @@ NVG.View {
             networkAsking = false;
             var waiting = networkWaiting;
             networkWaiting = [];
-            var hosts = targetWidget.networkHosts(editor.text);
+            // With the hosts the widget on the desktop was allowed and uses: this code may never be saved.
+            var hosts = targetWidget.networkHosts(editor.text).concat(targetWidget.networkHostsInUse());
             waiting.forEach(function(waiter) {
                 if (!waiter.active || waiter.active())
                     waiter.hosts.forEach(function(host) {
@@ -323,7 +324,9 @@ NVG.View {
             var answer = NVG.SystemCall.messageBox({
                 // "Alert": SAO Utils' alert box and sound (as MHCP-YUI's confirmations).
                 "title": "Alert",
-                "text": (question || askOnlineText) + "\n" + qsTr("Hosts: %1").arg(requestedHosts.join(", ")),
+                "text": (question || askOnlineText) + "\n" + qsTr("Hosts: %1").arg(requestedHosts.map(function(host) {
+                    return host === "*" ? qsTr("any address (put together while it runs)") : host;
+                }).join(", ")),
                 "modal": true
             });
             if (answer && typeof answer.then === "function")
@@ -418,7 +421,7 @@ NVG.View {
             status = emptyHint();
             return false;
         }
-        if (targetWidget.settings.render_incomplete === true) {
+        if (targetWidget.renderLeftOver()) {
             renderPaused = true;
             result = "error";
             status = qsTr("The last widget render did not finish; it is paused.");
@@ -445,11 +448,7 @@ NVG.View {
             return false;
         }
         try {
-            targetWidget.settings.render_incomplete = true;
-            var renderSettings = targetWidget.settings;
-            Qt.callLater(function() {
-                renderSettings.render_incomplete = false;
-            });
+            targetWidget.markRender();
             // In the sandbox (sandbox.js): the code cannot see this file's names (S1, P1).
             var made = Sandbox.create(code, previewStage, Qt.resolvedUrl("Sandbox.qml"), "Seedling");
             if (made.error)
@@ -714,6 +713,10 @@ NVG.View {
                     "ok": ok,
                     "result": result,
                     "status": status,
+                    // Every problem ("status" names only the first).
+                    "problems": ok ? [] : problemList.map(function(p) {
+                        return p.text;
+                    }),
                     "title": title,
                     "width": preview ? Math.round(preview.width) : 0,
                     "height": preview ? Math.round(preview.height) : 0,

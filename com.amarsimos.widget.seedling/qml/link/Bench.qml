@@ -547,7 +547,8 @@ QtObject {
         var askFor;
         // Asks again with what went wrong (twice at most); when editing, after that once more for the
         // whole code.
-        var retry = function(problem, code, whole) {
+        // reason: what the user is shown of it (else the first line of what the AI is told).
+        var retry = function(problem, code, whole, reason) {
             if (!active())
                 return;
 
@@ -561,11 +562,11 @@ QtObject {
                     progress();
                     return askFor(code, problem, true);
                 }
-                return finish("failed", qsTr("Still not working after several fixes: %1").arg(String(problem).split("\n")[0]), code);
+                return finish("failed", qsTr("Still not working after several fixes: %1").arg(reason || String(problem).split("\n")[0]), code);
             }
             state.attempt++;
             state.stage = "fixing";
-            state.problem = String(problem).split("\n")[0];
+            state.problem = reason || String(problem).split("\n")[0];
             state.lines = 0;
             state.edits = 0;
             setPhase(qsTr("Thinking about the fix (%1 / 2): %2").arg(state.attempt).arg(state.problem));
@@ -601,8 +602,10 @@ QtObject {
                 if (result.networkDeclined)
                     return finish("offline", qsTr("Going online was not allowed"), code);
 
-                retry("上面这段代码没有通过（下面是检查程序的英文原文）：
-" + result.status + (editing && !whole ? "\n请用 SEARCH/REPLACE 块改正。" : "\n请改正后输出完整代码。"), code, whole);
+                // All that is wrong at once: with two tries it cannot be found one by one.
+                var found = result.problems || [];
+                var said = found.length > 1 ? found.slice(0, 12).join("\n") + (found.length > 12 ? "\n(+" + (found.length - 12) + ")" : "") : result.status;
+                retry("上面这段代码没有通过（下面是检查程序的英文原文）：\n" + said + (editing && !whole ? "\n请用 SEARCH/REPLACE 块改正。" : "\n请改正后输出完整代码。"), code, whole, result.status);
             }, changes, active);
             if (refused)
                 finish("failed", refused, code);
