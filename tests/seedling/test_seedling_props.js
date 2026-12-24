@@ -202,6 +202,10 @@ test("snapshot and apply: a round trip, and nothing saved over 64 KB", () => {
     assert.strictEqual(P.keepWarning({ message: "x".repeat(P.MAX_TEXT + 1) }, [{ name: "message", type: "string" }], {}), "text");
     assert.strictEqual(P.keepWarning(null, [{ name: "renamed", type: "string" }], { old: { t: "string", v: "remember me" } }), "changed");
     assert.strictEqual(P.snapshot({ todos: ["心".repeat(22000)], count: 0 }, keeps), null);
+    // Nothing in it: no loss to report (1.0.2).
+    for (const empty of [[], {}, "", 0, false, null])
+        assert.strictEqual(P.keepWarning(null, [], { old: { t: "var", v: empty } }), "", JSON.stringify(empty));
+    assert.strictEqual(P.keepWarning(null, [], { old: { t: "var", v: [] }, more: { t: "var", v: ["a"] } }), "changed");
 });
 
 test("declarations are only comments: the safety check is the same with or without them", () => {
@@ -363,6 +367,17 @@ test("Yui's code prompt: Widget Style and the template are added only when there
     assert.strictEqual(Y.templateNote("  "), "");
     assert.ok(Y.styleNote("极简黑白").indexOf("极简黑白") !== -1);
     assert.ok(Y.templateNote("Item {}").indexOf("```qml\nItem {}\n```") !== -1);
+});
+
+test("a value that is empty for a while does not stop the others from being saved (1.0.2)", () => {
+    const keeps = [{ name: "notes", type: "var" }, { name: "selected", type: "var" }, { name: "best", type: "real" }, { name: "last", type: "string" }];
+    const item = { notes: ["a"], selected: null, best: NaN, last: null };
+    const snap = P.snapshot(item, keeps);
+    assert.deepStrictEqual(JSON.parse(JSON.stringify(snap)), { notes: { t: "var", v: ["a"] } });
+    assert.strictEqual(P.keepWarning(item, keeps, snap), "");
+    item.last = "x".repeat(P.MAX_TEXT + 1);
+    assert.strictEqual(P.snapshot(item, keeps), null);
+    assert.strictEqual(P.keepWarning(item, keeps, snap), "text");
 });
 
 console.log(passed + " passed, " + failed + " failed");

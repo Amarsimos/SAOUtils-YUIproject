@@ -349,11 +349,26 @@ function snapshot(item, keeps) {
             "t": keeps[i].type,
             "v": fit.value
         };
-        else if (value !== undefined)
+        else if (tooLong(keeps[i], value))
             return null;
 
     }
     return utf8Length(JSON.stringify(out)) > MAX_KEEP_BYTES ? null : out;
+}
+
+// A text over MAX_TEXT. Any other value that does not fit (null, NaN) only has nothing to keep now:
+// the rest is still saved.
+function tooLong(decl, value) {
+    return decl.type === "string" && value !== undefined && value !== null && String(value).length > MAX_TEXT;
+}
+
+// Whether a stored entry holds something: an empty list or text, 0 and false are no loss.
+function holdsData(entry) {
+    var v = entry ? entry.v : null;
+    if (!v)
+        return false;
+
+    return typeof v !== "object" || Object.keys(v).length > 0;
 }
 
 function utf8Length(text) {
@@ -380,8 +395,12 @@ function keepWarning(item, keeps, stored) {
     for (var i = 0; i < names.length; i++) {
         var entry = stored[names[i]];
         var decl = keeps.filter(function(k) { return k.name === names[i]; })[0];
-        if (!decl || !entry || entry.t !== decl.type)
-            return "changed";
+        if (!decl || !entry || entry.t !== decl.type) {
+            if (holdsData(entry))
+                return "changed";
+
+            continue;
+        }
         if (decl.type === "string" && String(entry.v || "").length > MAX_TEXT)
             return "text";
     }

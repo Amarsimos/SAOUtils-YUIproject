@@ -89,11 +89,11 @@ T.Widget {
     function markRender() {
         var kept = settings;
         var mark = renderMark;
-        kept.render_incomplete = true;
         mark.open = true;
+        kept.render_incomplete = true;
         Qt.callLater(function() {
-            mark.open = false;
             kept.render_incomplete = false;
+            mark.open = false;
         });
     }
 
@@ -150,6 +150,10 @@ T.Widget {
         var decl = Props.parse(source, Link.Bench.yuiKeys());
         var oldKept = settings.prop_keep || {};
         var warning = Props.keepWarning(null, decl.keeps, oldKept);
+        // Another widget saved in its place: what the last one kept goes with it, nothing to report.
+        if (warning === "changed" && (!decl.name || decl.name !== shownDecl.name))
+            warning = "";
+
         keepWarningKind = warning;
         if (warning === "changed")
             keepWarning = qsTr("Some saved @keep data could not be restored because its declaration changed or was renamed.");
@@ -157,6 +161,8 @@ T.Widget {
             keepWarning = qsTr("A saved @keep value exceeds the %1 character limit and was not truncated.").arg(Props.MAX_TEXT);
         else if (warning === "size")
             keepWarning = qsTr("Saved @keep data exceeds the %1 byte limit and could not be saved.").arg(Props.MAX_KEEP_BYTES);
+        else
+            keepWarning = "";
         shownDecl = decl;
         var given = Props.carry(settings.prop_settings, decl.settings);
         settings.prop_settings = given;
@@ -391,13 +397,15 @@ T.Widget {
         anchors.fill: parent
     }
 
+    // While its data is too large to be saved. What a changed declaration lost is said once, in the
+    // workbench (Problems).
     Rectangle {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
         z: 20
         height: visible ? 24 : 0
-        visible: !!widget.created && widget.keepWarning !== ""
+        visible: !!widget.created && widget.keepWarning !== "" && widget.keepWarningKind !== "changed"
         color: "#FFFFD9A6"
 
         Text {
