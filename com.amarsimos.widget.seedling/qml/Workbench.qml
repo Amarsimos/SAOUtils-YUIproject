@@ -586,7 +586,7 @@ NVG.View {
         // No AI yet: said so, and Seedling Settings opened to set it up.
         if (!canGenerate) {
             result = "error";
-            status = qsTr("Set up the AI in Seedling Settings first (General, AI).");
+            status = qsTr("Set up the AI in Seedling Settings first (Link tab).");
             if (targetWidget.openSettings)
                 targetWidget.openSettings();
 
