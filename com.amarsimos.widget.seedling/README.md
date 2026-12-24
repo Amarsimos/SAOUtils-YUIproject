@@ -36,6 +36,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   number, 36.5 into 37. Numbers with a wide range (a latitude) are typed now; the slider was too
   coarse for them.
 - Switching a widget's Network off and on again left it refused until SAO Utils was restarted.
+- Allowing a new host for code in the workbench that was then not saved took the permission away from
+  the widget on the desktop; it was refused at the next start.
 - A quote or a brace inside a regular expression hid the `@setting` and `@keep` lines after it.
 
 ## [1.0.2] - 2026-12-25

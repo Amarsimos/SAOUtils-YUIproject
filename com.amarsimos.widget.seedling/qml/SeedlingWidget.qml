@@ -60,6 +60,14 @@ T.Widget {
         return Props.networkAllowed(decl, settings.allow_network === true, Safety.networkHosts(source), networkHostsFor(source));
     }
 
+    // The allowed hosts that the saved code goes to.
+    function networkHostsInUse() {
+        var granted = settings.allow_network === true ? networkHostsFor(code) : [];
+        return Safety.networkHosts(code).filter(function(host) {
+            return granted.indexOf(host) !== -1;
+        });
+    }
+
     function missingNetworkHosts(source) {
         var granted = networkHostsFor(source);
         return Safety.networkHosts(source).filter(function(host) {

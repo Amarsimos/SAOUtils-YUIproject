@@ -300,7 +300,8 @@ NVG.View {
             networkAsking = false;
             var waiting = networkWaiting;
             networkWaiting = [];
-            var hosts = targetWidget.networkHosts(editor.text);
+            // With the hosts the widget on the desktop was allowed and uses: this code may never be saved.
+            var hosts = targetWidget.networkHosts(editor.text).concat(targetWidget.networkHostsInUse());
             waiting.forEach(function(waiter) {
                 if (!waiter.active || waiter.active())
                     waiter.hosts.forEach(function(host) {
