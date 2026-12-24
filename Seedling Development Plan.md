@@ -14,7 +14,7 @@
 | 工作台 | SAO_UI-Window 外观；打开 / 关闭动画、位置、层级跟随挂件（同聊天窗口）；代码区（高级）+ 预览（缩放、网格、角标、空状态）；版本（最多 20）；Problems 列表（复制、发给结衣）；○ 保存 / ✕ 关闭 |
 | 结衣写代码 | `<<seedling:>>` → 独立请求（可单独指定模型）→ 实时流入工作台；修改用 SEARCH/REPLACE；出错自动修正 2 次 + 整段兜底；聊天里用思考框显示进度，最后一句说明结果 |
 | 联网 | Network（Seedling Settings，默认关）；只因联网被拦下时询问（结衣送来的代码 / 点 ○ 保存时） |
-| 安全 | 沙箱（`sandbox.js`）+ 分词式 `safety.js`（见第三节、"三之三"和文末 Review fixes）；Network 按挂件设置 |
+| 安全 | 沙箱（`sandbox.js`）+ 分词式 `safety.js`（1.0.3 起只拦最基本的危险写法，见"三之六"；第三节第 2 层、"三之三"和文末 Review fixes 是当时的严格规则，留作记录）；Network 按挂件设置 |
 | 测试 | Seedling Settings 的 Test 页（Writing 组：不花 token 走完整个写代码流程；12.4 D5 从 System Console 搬来）；`tests/seedling/test_seedling_safety.js`、`tests/yui/test_yui.js`；部署前检查 `tests/check_deploy.js` |
 
 ---
@@ -65,6 +65,8 @@
 ---
 
 ## 三、安全：设计（分层，任何一层都不能单独依赖）
+
+> **1.0.3 起，第 2 层改成基本检查（见"三之六"）。** 下面第 2 层的白名单规则、"三之三"和文末 Review fixes 是 1.0.0 – 1.0.2 的做法，留作记录。其他几层不变。
 
 ### 第 1 层：隔离运行（新增，最重要）
 - 生成的代码**不再挂在工作台或挂件的元素下面**，而是放进一个独立的 `Sandbox.qml`：
@@ -191,6 +193,42 @@
 - **Seedling Settings** 改成结衣设置窗口的样式（General / Test 标签页、SAO Utils 自带的开关）。
 - **Send to Yui** 直接发送；以「帮我修好这个挂件：」开头的消息不经聊天请求，直接走写代码的修复流程。聊天请求的首字超时 60 → 120 秒。
 - **文档**：Seedling `README.md`（用法、安全、更新记录）；结衣 README 的更新记录；`tests/README.md`。
+
+## 三之六、改成基本检查（1.0.3，2026-12-25）
+
+**为什么改**
+- 静态检查挡不住存心绕过的代码。每补一个洞，就多拦一批正常的代码。
+- 严格规则误拦太多：测试里的 252 段普通写法，1.0.2 拦下 251 段（多数只因为 `Text` 没写 `textFormat`），AI 要反复重写，用户自己写的代码也保存不了。
+- 用户决定：只保留最基本的恶意写法。
+
+**现在拦什么**（`safety.js`，约 500 行，原来 1400 行）
+| 拦下 | 例子 |
+| :-- | :-- |
+| 列表以外的模块 | `import NERvGear 1.0`、import 文件或文件夹 |
+| 把文字当代码运行、加载别的代码 | `eval`、`Function`、`constructor`、`Loader`、`StackView`、`WorkerScript`、`Qt.createQmlObject`、`Qt.createComponent`、`Qt.include` |
+| 打开程序或网页、退出 SAO Utils、数据库、读剪贴板 | `Qt.openUrlExternally`、`Qt.quit`、`Qt.exit`、`LocalStorage`、`paste()` |
+| 本地文件 | 代码里写出 `file:/`、`qrc:/`、`nvg:/` |
+| 没允许就联网 | `http://`、`https://`、`XMLHttpRequest`（只因为这个被拦时，询问用户） |
+| 爬到挂件外面（工作台、设置） | `x.parent`、`parent.parent.parent`（取尺寸、位置除外） |
+| 会卡住 SAO Utils 的 | 没有终点的 `while` / `for`、一千万次以上的计数循环、元素或粒子超过 10000、宽高超过 10000、`open(…, false)`、`interval` 是负数或超过 2147483647 |
+
+**不再拦**：`Text` 的 `textFormat`、模板字符串、正则、`while`、`this`、`[ ]` 里的变量、`createObject`、按键处理、拖动、附加属性、列表在循环里变长、`JSON`、`Object` 的方法等普通写法。
+
+**拦不住的**（写明，不假装没有）
+- 存心绕过的代码：例如运行时才拼出来的名字。只粘贴信得过的人给的代码。
+- 算出来才知道的问题：条件永远不变的 `while`、很深的递归、由设置算出来的负数间隔。
+- 代码在运行时才拼出主机名时，看不出会连到哪里，询问框写「任意地址」，由用户决定。
+
+**仍然起作用的**：沙箱（看不到工作台、结衣、SAO Utils 的名字）、每个挂件单独的联网询问、没渲染完就暂停、读了结衣数据的挂件不能联网。
+
+**一起改的**
+- 写代码的规则 1–9 跟着改短，补上 Qt 5.13 不支持的写法和不能用的属性名（`left`、`data` 等）。
+- 代码被拦时，一次把所有问题都告诉 AI（最多 12 条），不再一次一条。
+- `props.js` 读声明时认得正则：`/["'{]/` 里的引号和括号不会再让后面的 @setting / @keep 失效。
+
+**测试**：`tests/seedling/ordinary_code.js`（252 段普通写法，必须全部放行，并且都在 Qt 5.13.2 上跑过）、`test_seedling_safety.js`（危险写法必须拦下）。发现正常的写法被误拦，就加进 `ordinary_code.js`。
+
+**教训**：Qt 5.13 的 `Timer` 间隔是负数时，SAO Utils 里所有定时器都会停住，直到有动画运行。
 
 ## 四、边界情况清单
 
@@ -552,13 +590,13 @@ user   ┬ 现在的代码      只在修改时
 | 请求不带外部内容 | 写代码的请求只有规则、要求、代码、本地生成的错误 | `writer.js` |
 | 兜底 | 挂件让 SAO Utils 异常退出时，SAO Utils 下次启动会提示停用插件 | SAO Utils |
 
-**安全检查放行 / 拒绝的范围**（规则 1–9 的依据）：
-- import 只能是：QtQuick 2.12、QtQuick.Controls 2.12、QtQuick.Layouts 1.12、QtQuick.Shapes 1.12、QtQuick.Particles 2.12、QtGraphicalEffects 1.0；不能 import 文件、文件夹、QtQuick.Window、NERvGear 等。
-- `Qt.*` 只能用：rgba rgb hsla hsva tint lighter darker colorEqual formatDate formatTime formatDateTime point size rect vector2d vector3d vector4d quaternion matrix4x4 font binding callLater md5 btoa atob，以及大写开头的常量（Qt.AlignCenter）。
-- 禁止的名字：eval、Function、constructor、prototype、`__proto__`、getPrototypeOf、setPrototypeOf、globalThis、this、arguments、caller、callee、LocalStorage、Loader、createObject、createQmlObject、createComponent、include、openUrlExternally、quit、exit、gc、while、do、WorkerScript、Window、SystemCall、NVG、NERvGear、WebSocket、fetch、Proxy、Reflect；模板字符串、正则表达式。
-- `[ ]` 里只能是数字、直接写出的字段名、for 循环计数器或 Repeater 的 index；`["open"]`、`["source"]` 这类写法一律拒绝。
-- `parent` 只能取尺寸、位置、锚线（parent.width 等）或写 `anchors.fill / centerIn: parent`；不能 `.parent`、不能存进变量。
-- 地址：只能 http(s)，必须以写全的字符串开头（至少到主机名）；`source:`、`.source =`、`open()` 都一样；file:、qrc:、C:/ 等一律拒绝。
+**安全检查放行 / 拒绝的范围**（规则 1–9 的依据；1.0.3 起只拦最基本的，完整的表见"三之六"）：
+- import 只能是：QtQuick、QtQuick.Controls、QtQuick.Layouts、QtQuick.Shapes、QtQuick.Particles、QtQuick.Window（只为了 `Screen`）、QtGraphicalEffects；不能 import 文件、文件夹、NERvGear 等。
+- `Qt.*`：除了 openUrlExternally、quit、exit、createQmlObject、createComponent、include、openDatabaseSync，都可以用；不能把 `Qt` 存进变量。
+- 禁止的名字：eval、Function、constructor（class 里的除外）、Loader、StackView、WorkerScript、importScripts、LocalStorage、Window、ApplicationWindow、Overlay、SystemCall、NVG、NERvGear；`paste()`。
+- `parent`、`parent.parent` 随便用；`x.parent` 和 `parent.parent.parent` 只能取尺寸、位置。
+- 地址：file:、qrc:、nvg: 一律拒绝；http(s) 要先允许联网。
+- 会卡住 SAO Utils 的循环、数量、尺寸、间隔和同步请求。
 
 ### 13.3 代码编写规范（给模型的要求，也是人写挂件的要求）
 
@@ -578,11 +616,11 @@ user   ┬ 现在的代码      只在修改时
 
 | 项目 | 下限 | 上限 | 由谁保证 | 说明 |
 | :-- | :-- | :-- | :-- | :-- |
-| 根元素宽、高 | 80（规则；挂件框最小 20） | 2000 | 安全检查（上限） | 太小在桌面上点不到；挂件框不能拖得比挂件本身小 |
+| 根元素宽、高 | 80（规则；挂件框最小 20） | 2000 | 规则（检查只拦 10000 以上） | 太小在桌面上点不到；挂件框不能拖得比挂件本身小 |
 | 文字字号 | 11 | 200 | 规则（不检查） | 小于 11 在桌面上看不清 |
-| Timer interval | 16 ms | — | 安全检查 | 显示时间用 1000；联网刷新 ≥ 600000（10 分钟） |
-| for 循环 | — | 1000 次 | 安全检查 | 计数器从数字或 .length 开始，朝终点走 |
-| 粒子 emitRate / maximumEmitted / count | — | 1000 | 安全检查 | |
+| Timer interval | 16 ms | 2147483647 | 规则（检查只拦负数和超过上限的） | 显示时间用 1000；联网刷新 ≥ 600000（10 分钟） |
+| 循环 | — | 一次跑完 100000 次 | 规则（检查只拦没有终点的和一千万次以上的） | |
+| 元素、粒子的个数 | — | 1000 | 规则（检查只拦 10000 以上） | |
 | 代码行数 | — | 300 | 规则 | 回复被截断时要求精简到 200 行 |
 | @setting 个数 | — | 20 | props.js | 文字设置每条 ≤ 500 字 |
 | @keep 个数 | — | 20 | props.js | 合计 ≤ 64 KB，超出不保存 |
@@ -610,7 +648,7 @@ user   ┬ 现在的代码      只在修改时
 ### 13.4 修改与重试
 
 1. 有现有代码时用 SEARCH/REPLACE 修改；对不上的块全部不生效，带着「最接近的几行」重问。
-2. 编译错误、安全检查拒绝、没生效的声明（只问一次）：带着原因重问，最多 2 次。
+2. 编译错误、安全检查拒绝（一次列出所有问题，最多 12 条）、没生效的声明（只问一次）：带着原因重问，最多 2 次。
 3. 修改两次都不行：最后要求整段重写一次（这时 system 里不再放 SEARCH/REPLACE 说明）。
 4. 回复被截断：要求精简到 200 行以内重写（原为 120）。
 5. 只因联网被拒：先问用户；用户不允许就结束，不偷偷改成不联网的版本。
@@ -621,14 +659,14 @@ user   ┬ 现在的代码      只在修改时
 
 原 15 条重新编排：每条只讲一件事，编号连续，冲突时写明谁优先。下面是摘要，原文见本节末尾；整段重写（13.4 第 3 条）时不带修改方式，规则 11 改为「输出完整的代码」。
 
-1. **模块**：只能 import 13.2 列出的 6 个模块。
-2. **Qt 函数**：只能用 13.2 列出的 Qt.* 函数和常量。
-3. **禁止的写法**：13.2 的禁止名字；拼字符串用 +，查找用 indexOf / split。
-4. **方括号**：只能是数字、写出的字段名、循环计数器 / index；按值查表用 switch 或点号。
-5. **parent**：只取尺寸和锚线；要用别的元素就给它 id。
-6. **循环**：只用 for，要有终点（≤ 1000 次或 .length），计数器朝终点走，循环里不改计数器、不加长列表。
-7. **尺寸和频率**：根元素写明宽高（80–2000，建议不小于 80）；字号 11 以上；Timer ≥ 16 ms，显示时间用 1000，联网刷新 ≥ 10 分钟；粒子 ≤ 1000。
-8. **地址**：source、.source =、open() 的地址必须以写全的 https 字符串开头；不能用 file:、qrc:、本地路径。
+1. **模块**：只能 import 13.2 列出的 7 个模块。
+2. **Qt 函数**：除了 13.2 列出的几个都可以用；不把 Qt 存进变量。
+3. **禁止的写法**：13.2 的禁止名字。
+4. **语法**：Qt 5.13 能用和不能用的 JavaScript / QML 写法；自己的属性不和 Qt 的重名；毫秒时间戳用 double。
+5. **parent**：parent、parent.parent 可以用；再往外或 x.parent 不行，用 id。
+6. **循环**：要有终点；一次跑完不超过 100000 次。
+7. **尺寸和频率**：根元素写明宽高（80–2000）；字号 11 以上；Timer ≥ 16 ms，算出来的间隔用 Math.max 兜底，显示时间用 1000，联网刷新 ≥ 10 分钟；元素和粒子 ≤ 1000。
+8. **地址和文字**：主机名写全；不写本地地址，本地图片做成 @setting 让用户填；显示外来的文字时用 PlainText。
 9. **联网**：Network 开着才可以联网（用 XMLHttpRequest）；关着时不能联网；读了结衣数据（@yui）的挂件**无论如何**不能联网（优先于本条）。
 10. **自己画**：只用 QML 和 JavaScript，时间用 Timer 和 new Date()。
 11. **格式**：13.3 的基本格式和注释写法；代码 ≤ 300 行，一个挂件做好一件事。
@@ -646,15 +684,15 @@ user   ┬ 现在的代码      只在修改时
 ````
 你是一个只写 QML 的程序。根据要求写一个 SAO Utils 桌面小挂件，只输出一个 ```qml 代码块，不要任何解释。
 代码会先经过安全检查，不符合下面规则的会被拒绝。规则：
-1. 模块：只能 import QtQuick 2.12、QtQuick.Controls 2.12、QtQuick.Layouts 1.12、QtQuick.Shapes 1.12、QtQuick.Particles 2.12、QtGraphicalEffects 1.0。不能 import 文件、文件夹或其他模块（包括 QtQuick.Window、NERvGear）。
-2. Qt 函数：只能用颜色、日期、几何和绑定：Qt.rgba / rgb / hsla / lighter / darker / tint、Qt.formatDate / formatTime / formatDateTime、Qt.point / size / rect、Qt.binding、Qt.callLater，以及 Qt.AlignCenter 这类常量。
-3. 禁止的写法：eval、Function、constructor、prototype、__proto__、this、arguments、globalThis、Loader、createObject、LocalStorage、WorkerScript、Window、反引号模板字符串（`...`）、正则表达式（/.../）。拼字符串用 +，查找文字用 indexOf / split。
-4. 方括号：[ ] 里只能写数字（list[0]）、直接写出的字段名（data["temp"]）或 for 循环的计数器 / Repeater 的 index（list[i]）。不能写别的变量，按值查表用 switch 或点号（colors.sunny）；也不要写 ["open"]、["source"]，直接用 .open(、.source。
-5. parent：只能取尺寸和锚线（parent.width、anchors.left: parent.left），或写 anchors.fill: parent / anchors.centerIn: parent。不能写 parent.parent、x.parent，也不能把 parent 存进变量或传出去；要用别的元素就给它一个 id。
-6. 循环：只用 for，并且要有终点：i < 一个不超过 1000 的数字，或 i < list.length；也可以用 for (var k in obj)。不能用 while、do。计数器从数字或 list.length 开始，每次朝终点走（i++、i += 2，倒数用 i--）；循环里不改计数器，也不往 list 里 push 让它变长；计数器在循环外不再赋别的值，也不拿它的名字当函数参数。循环里套循环时，各层终点相乘不超过 100000（例如 300 × 300）。
-7. 尺寸和频率：根元素写明 width 和 height，在 80 到 2000 之间；文字的 font.pixelSize 不小于 11；Timer 的 interval 不小于 16（毫秒），显示时间用 1000，联网刷新不短于 10 分钟（600000）；粒子的 emitRate / maximumEmitted 不超过 1000；Repeater、ListView 等的 model 写数字时不超过 1000；.repeat(、.padStart(、.padEnd(、Array( 里只写不超过 1000 的数字（重复次数由变量决定时，用 for 循环拼）。背景可以是透明的。
-8. 地址：source、url、.open( 用到的地址必须以写全的字符串开头，例如 "https://api.example.com/data?q=" + city；只能是 http / https。不能出现 file:、qrc:、C:/ 这类本地地址；source 也可以是空字符串，或代码里自己元素的 id（给效果用）。
-9. 联网：一般不要联网；只有挂件本身必须用网上的数据时（天气、汇率、新闻之类）才用 XMLHttpRequest，程序会先问用户是否允许。不要为了装饰去加载网络图片。拿不到数据时显示「--」或「offline」。用了 @yui（规则 15）的挂件无论如何都不能联网，这一条优先。
+1. 模块：只能 import QtQuick 2.12、QtQuick.Controls 2.12、QtQuick.Layouts 1.12、QtQuick.Shapes 1.12、QtQuick.Particles 2.12、QtQuick.Window 2.12、QtGraphicalEffects 1.0。不能 import 文件、文件夹或其他模块（包括 NERvGear）。
+2. Qt 函数：颜色、日期、几何、绑定和常量都可以用（Qt.rgba、Qt.formatDateTime、Qt.binding、Qt.callLater、Qt.AlignCenter 等）。不能用 Qt.openUrlExternally、Qt.quit、Qt.exit、Qt.createQmlObject、Qt.createComponent、Qt.include，也不要把 Qt 存进变量。
+3. 禁止的写法：eval、Function、constructor、Loader、StackView、WorkerScript、LocalStorage、Window、ApplicationWindow、Overlay、paste()。class 的 constructor 可以写；屏幕大小用 Screen；要动态创建元素就用 Component 的 createObject。
+4. 语法：运行环境是 Qt 5.13。JavaScript 可以用 let / const、箭头函数、模板字符串、正则、解构、class、数组展开；不能用 ?.、??、对象展开 {...a}、flat、replaceAll、async / await、setTimeout / setInterval（用 Timer）、Intl 和 toLocaleString 的选项（用 Qt.formatDateTime）。QML 不能写 required property、内联 component、带类型的函数参数。自己的属性不要和 Qt 的重名（left、right、top、bottom、x、y、z、width、height、opacity、visible、focus、data 等；剩余时间写 remaining，数据写 info），毫秒时间戳用 double 不用 int，函数不要叫 xxxChanged，同一个元素里同一个 onXxx 只写一次。
+5. parent：parent 和 parent.parent 可以用；不能写 x.parent，也不要再往外爬（parent.parent.parent 只能取尺寸）。要用更外层的元素就给它一个 id。自己的数据里不要用 parent 当字段名。
+6. 循环：要有终点，不能写 while (true)、for (;;)。一次跑完的总次数不要超过 100000（例如 300 × 300），否则会卡住 SAO Utils。
+7. 尺寸和频率：根元素写明 width 和 height，在 80 到 2000 之间；文字的 font.pixelSize 不小于 11；Timer 的 interval 不小于 16（毫秒），显示时间用 1000，联网刷新不短于 10 分钟（600000），由设置或计算得来时写成 Math.max(1000, …)（负数、NaN 或超过 2147483647 会让 SAO Utils 的定时器都停住）；Repeater、列表的元素和粒子不超过 1000 个。背景可以是透明的。
+8. 地址和文字：只能用 http / https 的地址，主机名要写全，例如 "https://api.example.com/data?q=" + city（程序会按主机名问用户是否允许）。代码里不能出现 file:、qrc: 这类本地地址；要显示本地图片，就写一个 string 的 @setting（规则 13），默认空字符串，让用户自己填 file:/// 开头的地址。显示网上来的或用户输入的文字时，给 Text 写上 textFormat: Text.PlainText。
+9. 联网：一般不要联网；只有挂件本身必须用网上的数据时（天气、汇率、新闻之类）才用 XMLHttpRequest，程序会先问用户是否允许。不要为了装饰去加载网络图片。XMLHttpRequest 的 open 只写两个参数（同步请求会卡死 SAO Utils）。拿不到数据时显示「--」或「offline」。用了 @yui（规则 15）的挂件无论如何都不能联网，这一条优先。
 10. 自己画：只用 QML 和 JavaScript，需要时间就用 Timer 和 new Date()。
 11. 格式：第一行 import QtQuick 2.12（其他模块紧接着写），然后一行 // @name 挂件名，再写唯一的根元素，给它 id: root。缩进 4 个空格；属性在前，子元素在后，Timer 放最后。颜色写成 "#RRGGBB" 或 "#AARRGGBB"；英文和数字用字体 "SAO UI"，中文不指定字体。注释只用英文，只在不容易看懂的地方写，越短越好（几个词）。代码控制在 300 行以内：不堆示例数据、不写用不到的功能，一个挂件做好一件事。输出完整的代码。
 12. 不编数据：不要用编出来的数据冒充网上的实时数据。做不到要求里的某件事时，照样写出能用的部分，并在 import 之后写一行注释说明：// SEEDLING-NOTE: 原因（一句话）。这一行会显示给用户，是给人看的说明，不受第 11 条「注释只用英文」的限制。
@@ -682,7 +720,7 @@ user   ┬ 现在的代码      只在修改时
 #### 联网打开时规则 9 换成
 
 ````
-9. 联网：可以用 XMLHttpRequest 联网，Image 也可以加载网络图片。拿不到数据时显示「--」或「offline」。
+9. 联网：可以用 XMLHttpRequest 联网，Image 也可以加载网络图片。XMLHttpRequest 的 open 只写两个参数（同步请求会卡死 SAO Utils）。拿不到数据时显示「--」或「offline」。
 ````
 
 <!-- seedling/prompt_doc.js: end -->

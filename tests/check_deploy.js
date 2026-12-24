@@ -101,7 +101,7 @@ for (const file of files) {
 // 5. names gone since the last commit but still used
 function namesIn(text) {
     const names = new Set();
-    for (const n of codeOnly(text).matchAll(/\bfunction\s+(\w+)\s*\(|\bproperty\s+[\w.<>]+\s+(\w+)/g))
+    for (const n of codeOnly(text).matchAll(/\bfunction\s+([a-zA-Z_]\w*)\s*\(|\bproperty\s+[\w.<>]+\s+([a-zA-Z_]\w*)/g))
         names.add(n[1] || n[2]);
     return names;
 }

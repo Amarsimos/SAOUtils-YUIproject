@@ -71,7 +71,8 @@ T.Widget {
         var revoked = settings.allow_network === true && !allowed;
         settings.allow_network_hosts = allowed ? (hosts || []) : [];
         settings.allow_network = allowed === true;
-        if (revoked)
+        // Off: a widget that goes online stops at once. On: the one refused for it comes back.
+        if (revoked || (allowed && problem))
             show(code);
     }
 

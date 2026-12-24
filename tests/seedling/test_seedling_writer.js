@@ -130,6 +130,8 @@ test("what the writer could not do, and whether it goes online", () => {
     assert.strictEqual(W.noteOf("// SEEDLING-NOTE: 拿不到实时汇率\nimport QtQuick 2.12"), "拿不到实时汇率");
     assert.strictEqual(W.noteOf("import QtQuick 2.12"), "");
     assert.ok(W.goesOnline("var r = new XMLHttpRequest();"));
+    assert.ok(W.goesOnline("Image { source: \"https://example.com/a.png\" } // a picture"));
+    assert.ok(W.goesOnline("Image { source: `https://example.com/${name}.png` }"));
     assert.ok(!W.goesOnline("// https://example.com in a comment\nItem {}"));
 });
 

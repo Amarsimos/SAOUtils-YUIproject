@@ -323,7 +323,9 @@ NVG.View {
             var answer = NVG.SystemCall.messageBox({
                 // "Alert": SAO Utils' alert box and sound (as MHCP-YUI's confirmations).
                 "title": "Alert",
-                "text": (question || askOnlineText) + "\n" + qsTr("Hosts: %1").arg(requestedHosts.join(", ")),
+                "text": (question || askOnlineText) + "\n" + qsTr("Hosts: %1").arg(requestedHosts.map(function(host) {
+                    return host === "*" ? qsTr("any address (put together while it runs)") : host;
+                }).join(", ")),
                 "modal": true
             });
             if (answer && typeof answer.then === "function")
@@ -710,6 +712,10 @@ NVG.View {
                     "ok": ok,
                     "result": result,
                     "status": status,
+                    // Every problem ("status" names only the first).
+                    "problems": ok ? [] : problemList.map(function(p) {
+                        return p.text;
+                    }),
                     "title": title,
                     "width": preview ? Math.round(preview.width) : 0,
                     "height": preview ? Math.round(preview.height) : 0,

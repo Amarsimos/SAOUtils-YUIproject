@@ -16,7 +16,7 @@ node tests/yui/test_yui.js
 node tests/seedling/test_seedling_safety.js
 ```
 
-测试 Seedling 的安全检查（`com.amarsimos.widget.seedling/qml/safety.js`）：每条规则都有"必须拦下"和"必须放行"的样本，包括 S1 的探针和代码审查找到的绕过写法；还检查写代码的提示词（`writer.js`）和检查规则一致（允许的模块、Qt 函数、提示词里的例子都能通过）。改了 `safety.js` 或 `writer.js` 的提示词以后都应该跑一遍。
+测试 Seedling 的安全检查（`com.amarsimos.widget.seedling/qml/safety.js`）：1.0.3 起只拦最基本的危险写法（见 `Seedling Development Plan.md`「三之六」）。`tests/seedling/ordinary_code.js` 里 252 段普通写法必须全部放行；危险写法和 S1 的探针必须拦下；还检查写代码的提示词（`writer.js`）和检查规则一致（允许的模块、提示词里的例子都能通过）。发现正常的写法被误拦，就加进 `ordinary_code.js`。改了 `safety.js` 或 `writer.js` 的提示词以后都应该跑一遍。
 
 ```
 node tests/seedling/test_seedling_props.js

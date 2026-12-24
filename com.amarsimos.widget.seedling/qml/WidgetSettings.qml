@@ -86,12 +86,16 @@ NVG.Window {
                             if (d.type === "int")
                                 return ranged && d.max - d.min <= 100 ? "slider" : "spin";
 
-                            return ranged ? "slider" : "text";
+                            // A slider has a hundred steps: too coarse for a wide range (a latitude), typed then.
+                            return ranged && d.max - d.min <= 10 ? "slider" : "text";
                         }
                         property bool ready: false
 
-                        function set(value) {
-                            if (ready)
+                        // from: which preference. Only the one shown gives its value: the hidden ones follow
+                        // "current" too, each in its own type, and wrote it back ("red" became "#ff0000",
+                        // 36.5 became 37).
+                        function set(from, value) {
+                            if (ready && from === kind)
                                 settingsWindow.targetWidget.setSetting(d.name, value);
 
                         }
@@ -103,7 +107,7 @@ NVG.Window {
                             visible: row.kind === "text"
                             label: row.d.label
                             value: row.current !== undefined ? String(row.current) : ""
-                            onValueChanged: row.set(row.d.type === "real" ? Number(value) : value)
+                            onValueChanged: row.set("text", row.d.type === "real" ? Number(value) : value)
                         }
 
                         P.SelectPreference {
@@ -111,21 +115,21 @@ NVG.Window {
                             label: row.d.label
                             model: row.d.choices || []
                             value: Math.max(0, (row.d.choices || []).indexOf(String(row.current)))
-                            onValueChanged: row.set((row.d.choices || [])[value])
+                            onValueChanged: row.set("select", (row.d.choices || [])[value])
                         }
 
                         P.SwitchPreference {
                             visible: row.kind === "switch"
                             label: row.d.label
                             value: row.current === true
-                            onValueChanged: row.set(value === true)
+                            onValueChanged: row.set("switch", value === true)
                         }
 
                         P.ColorPreference {
                             visible: row.kind === "color"
                             label: row.d.label
-                            value: row.current !== undefined ? row.current : "white"
-                            onValueChanged: row.set(String(value))
+                            value: row.kind === "color" && row.current !== undefined ? row.current : "white"
+                            onValueChanged: row.set("color", String(value))
                         }
 
                         P.SpinPreference {
@@ -136,7 +140,7 @@ NVG.Window {
                             to: row.ranged ? row.d.max : 1000000
                             stepSize: 1
                             value: row.current !== undefined ? Math.round(Number(row.current)) : 0
-                            onValueChanged: row.set(value)
+                            onValueChanged: row.set("spin", value)
                         }
 
                         P.SliderPreference {
@@ -148,7 +152,7 @@ NVG.Window {
                             stepSize: row.d.type === "int" ? 1 : (row.ranged ? (row.d.max - row.d.min) / 100 : 0.01)
                             displayValue: row.d.type === "int" ? String(Math.round(value)) : String(Math.round(value * 100) / 100)
                             value: row.current !== undefined ? Number(row.current) : 0
-                            onValueChanged: row.set(value)
+                            onValueChanged: row.set("slider", value)
                         }
 
                     }

@@ -29,10 +29,11 @@ var YUI_TYPES = ["string", "int", "real", "double", "bool", "var"];
 
 var SETTING_TYPES = ["string", "int", "real", "double", "bool", "color"];
 var KEEP_TYPES = ["string", "int", "real", "double", "bool", "var"];
-// Address properties: never set from outside (the safety check's address rule stays whole).
+// Address properties: never set from outside (what a widget loads is for its own code to say).
 var ADDRESS_NAMES = ["source", "url", "baseUrl", "fontSource"];
 
-// The brace depth at the start of each line (strings and comments skipped). Depth 1: inside the root.
+// The brace depth at the start of each line (strings, comments and regular expressions skipped). Depth 1:
+// inside the root.
 function lineDepths(text) {
     var depths = [0];
     var depth = 0;
@@ -70,6 +71,12 @@ function lineDepths(text) {
                 i++;
             }
             i++;
+            continue;
+        }
+        // /["'{]/ : where a value is expected, and closed on its line; else it divides
+        if (c === "/" && /(^|[=(,:;!&|?{}\[+*%<>~-]|\breturn|\bcase)\s*$/.test(text.slice(Math.max(0, i - 30), i))) {
+            var regex = /^\/(?:[^\/\\\[\n]|\\.|\[(?:[^\]\\\n]|\\.)*\])+\//.exec(text.slice(i, i + 500));
+            i += regex ? regex[0].length : 1;
             continue;
         }
         if (c === "{")

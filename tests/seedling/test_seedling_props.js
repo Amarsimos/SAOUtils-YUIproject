@@ -208,6 +208,25 @@ test("snapshot and apply: a round trip, and nothing saved over 64 KB", () => {
     assert.strictEqual(P.keepWarning(null, [], { old: { t: "var", v: [] }, more: { t: "var", v: ["a"] } }), "changed");
 });
 
+test("a quote or a brace inside a regular expression hides no declaration after it (1.0.3)", () => {
+    const line = (js) => P.parse(`import QtQuick 2.12
+Item {
+    id: root
+    function f(s) {
+        ${js}
+    }
+    // @setting 字号
+    property int fontSize: 16
+    // @keep
+    property var todos: []
+}
+`);
+    const read = (r) => r.settings.map((d) => d.name).concat(r.keeps.map((d) => d.name)).join();
+    ["return s.replace(/[\"']/g, '')", "return /\\{|\"/.test(s)", "var a = /[{]/, b = [/'/g, /`/]; return a.test(s) || /[/{]/.test(s)",
+        "return s.length / 2 + (s.length) / 3 + s[0] / 4", "return 6 / 2 / 1; // it's {", "var q = s.split(/\\s*{\\s*/); return q[0] / q[1] / 2"]
+        .forEach((js) => assert.strictEqual(read(line(js)), "fontSize,todos", js));
+});
+
 test("declarations are only comments: the safety check is the same with or without them", () => {
     assert.deepStrictEqual(plain(S.check(todo, false)), []);
     const bare = todo.split("\n").filter((l) => !/^\s*\/\/\s*@/.test(l)).join("\n");
