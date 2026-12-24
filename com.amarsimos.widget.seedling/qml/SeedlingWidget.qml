@@ -75,12 +75,34 @@ T.Widget {
             show(code);
     }
 
+    // A render that never finished (SAO Utils froze in it) leaves settings.render_incomplete behind, and
+    // the widget opens paused. Within a session the mark stands until the event loop runs again, so
+    // another render before that is no leftover (Save renders the preview, then the widget).
+    property var renderMark: ({
+        "open": false
+    })
+
+    function renderLeftOver() {
+        return settings.render_incomplete === true && !renderMark.open;
+    }
+
+    function markRender() {
+        var kept = settings;
+        var mark = renderMark;
+        kept.render_incomplete = true;
+        mark.open = true;
+        Qt.callLater(function() {
+            mark.open = false;
+            kept.render_incomplete = false;
+        });
+    }
+
     // Renders code into this widget; returns "" or what went wrong.
     function show(source) {
         clearShown();
         problem = "";
         renderPaused = false;
-        if (settings.render_incomplete === true) {
+        if (renderLeftOver()) {
             renderPaused = true;
             problem = qsTr("The last widget render did not finish; it is paused.");
             return problem;
@@ -96,11 +118,7 @@ T.Widget {
             return problem;
         }
         try {
-            settings.render_incomplete = true;
-            var renderSettings = settings;
-            Qt.callLater(function() {
-                renderSettings.render_incomplete = false;
-            });
+            markRender();
             // In the sandbox (sandbox.js): the code cannot see this file's names (S1, P1).
             var made = Sandbox.create(source, content, Qt.resolvedUrl("Sandbox.qml"), "Seedling");
             if (made.error)

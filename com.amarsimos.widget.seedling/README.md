@@ -5,6 +5,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-25
+
+### Fixed
+
+- Saving a widget (**○**) always failed with "The last widget render did not finish; it is paused.":
+  the guard against a render that froze SAO Utils took the preview, rendered a moment before, for an
+  unfinished one. Only a render left unfinished by an earlier session pauses the widget now.
+- For the same reason, a saved widget could open paused when MHCP-YUI connected while it started, and
+  after allowing or switching off its Network.
+
 ## [1.0.0] - 2026-12-25
 
 First version, split out of MHCP-YUI's built-in widget lab. **Changed** and **Fixed** compare with

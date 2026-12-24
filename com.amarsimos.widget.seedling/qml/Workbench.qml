@@ -255,7 +255,7 @@ NVG.View {
     // Checks and renders the editor text into the preview; true when it is shown.
     // The problems of the last refusal by the safety check ([] when it was not refused).
     property var refusedProblems: []
-    property bool renderPaused: !!targetWidget && targetWidget.settings.render_incomplete === true
+    property bool renderPaused: !!targetWidget && targetWidget.renderLeftOver()
 
     function syncKeepWarning() {
         var list = problemList.filter(function(problem) {
@@ -418,7 +418,7 @@ NVG.View {
             status = emptyHint();
             return false;
         }
-        if (targetWidget.settings.render_incomplete === true) {
+        if (targetWidget.renderLeftOver()) {
             renderPaused = true;
             result = "error";
             status = qsTr("The last widget render did not finish; it is paused.");
@@ -445,11 +445,7 @@ NVG.View {
             return false;
         }
         try {
-            targetWidget.settings.render_incomplete = true;
-            var renderSettings = targetWidget.settings;
-            Qt.callLater(function() {
-                renderSettings.render_incomplete = false;
-            });
+            targetWidget.markRender();
             // In the sandbox (sandbox.js): the code cannot see this file's names (S1, P1).
             var made = Sandbox.create(code, previewStage, Qt.resolvedUrl("Sandbox.qml"), "Seedling");
             if (made.error)
